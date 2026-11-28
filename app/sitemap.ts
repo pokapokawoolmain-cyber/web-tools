@@ -194,6 +194,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${siteUrl}/blog/hey-say-jump-juliet-fukuoka-goods`, lastModified: blogDate("hey-say-jump-juliet-fukuoka-goods"), changeFrequency: "weekly", priority: 0.8 },
     { url: `${siteUrl}/blog/txt-steal-the-wind-fukuoka-goods`, lastModified: blogDate("txt-steal-the-wind-fukuoka-goods"), changeFrequency: "weekly", priority: 0.8 },
     { url: `${siteUrl}/blog/aichi-sky-expo-guide`, lastModified: blogDate("aichi-sky-expo-guide"), changeFrequency: "weekly", priority: 0.8 },
+    { url: `${siteUrl}/blog/hinatazaka46-hinakuri-2026-goods`, lastModified: blogDate("hinatazaka46-hinakuri-2026-goods"), changeFrequency: "weekly", priority: 0.8 },
+    { url: `${siteUrl}/blog/kis-my-ft2-fan-is-kyocera-goods`, lastModified: blogDate("kis-my-ft2-fan-is-kyocera-goods"), changeFrequency: "weekly", priority: 0.8 },
+    { url: `${siteUrl}/blog/naniwa-danshi-nd5-plus-countdown-goods`, lastModified: blogDate("naniwa-danshi-nd5-plus-countdown-goods"), changeFrequency: "weekly", priority: 0.8 },
+    { url: `${siteUrl}/blog/yoyogi-national-gymnasium-guide`, lastModified: blogDate("yoyogi-national-gymnasium-guide"), changeFrequency: "weekly", priority: 0.8 },
     // 2026-11-15 トレンド型・ストック型（公開後に日付の更新が必要。各記事の確認日を参照）
     { url: `${siteUrl}/blog/jump-festa-2027-goods`, lastModified: blogDate("jump-festa-2027-goods"), changeFrequency: "weekly", priority: 0.8 },
     { url: `${siteUrl}/blog/comiket-109-ticket-guide`, lastModified: blogDate("comiket-109-ticket-guide"), changeFrequency: "weekly", priority: 0.8 },
