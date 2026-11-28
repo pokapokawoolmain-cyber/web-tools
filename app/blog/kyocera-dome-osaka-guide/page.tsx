@@ -236,6 +236,12 @@ export default function Page() {
           <strong>BIGBANG「XX : COSMOS」11/27〜29</strong>：大阪限定グッズやフード＆ドリンクも。「<Link href="/blog/bigbang-xx-cosmos-japan-goods">BIGBANG「XX : COSMOS」グッズ完全ガイド</Link>」
         </li>
         <li>
+          <strong>Kis-My-Ft2「fan IS・・・・・・」12/25・26</strong>：ドームツアーの初日。「<Link href="/blog/kis-my-ft2-fan-is-kyocera-goods">Kis-My-Ft2「fan IS」グッズガイド</Link>」
+        </li>
+        <li>
+          <strong>なにわ男子「ND⁵⁺」12/31・1/1</strong>：グループ初の単独カウントダウン（12/31 は 22:00 開演）。「<Link href="/blog/naniwa-danshi-nd5-plus-countdown-goods">なにわ男子「ND⁵⁺」グッズガイド</Link>」
+        </li>
+        <li>
           <strong>Hey! Say! JUMP「Juliet」2027/1/10〜12</strong>：「<Link href="/blog/hey-say-jump-juliet-fukuoka-goods">Hey! Say! JUMP「Juliet」グッズガイド</Link>」
         </li>
         <li>

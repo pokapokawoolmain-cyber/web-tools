@@ -1730,3 +1730,45 @@
   --heroMuted: #e5f3f6;
   background: #f6fbfb;
 }
+/* fan IS：クリスマスの夜とキスマイのピンク */
+.themeKismy {
+  --accent: #d6246e;
+  --accentInk: #a8164f;
+  --lav: #ffedf4;
+  --lavDeep: #ffc2da;
+  --heroBg: linear-gradient(150deg, #1a0b2e 0%, #5a1250 45%, #d6246e 100%);
+  --glow1: #ff7ab3;
+  --glow2: #ffd36e;
+  --glow3: #9b8cff;
+  --markHi: rgba(255, 211, 110, 0.6);
+  --heroMuted: #fde9f2;
+  background: #fff9fb;
+}
+/* ひなくり：日向坂の空色とクリスマスのあたたかい光 */
+.themeHinata {
+  --accent: #1f8fc9;
+  --accentInk: #136c9c;
+  --lav: #eaf6fd;
+  --lavDeep: #b9e1f6;
+  --heroBg: linear-gradient(160deg, #0f2f57 0%, #2a7fc0 50%, #7cc7e8 100%);
+  --glow1: #bfe8ff;
+  --glow2: #ffcf7a;
+  --glow3: #ff9aa8;
+  --markHi: rgba(255, 207, 122, 0.6);
+  --heroMuted: #e8f5fc;
+  background: #f7fbfe;
+}
+/* ND⁵⁺：年越しの夜空と初日の出の金色 */
+.themeNaniwa {
+  --accent: #c8102e;
+  --accentInk: #9c0c23;
+  --lav: #fff1ec;
+  --lavDeep: #ffcbbd;
+  --heroBg: linear-gradient(160deg, #0b1026 0%, #2a1650 45%, #c8102e 80%, #f2a93b 100%);
+  --glow1: #ffd166;
+  --glow2: #ff6b8b;
+  --glow3: #8fd3ff;
+  --markHi: rgba(255, 209, 102, 0.6);
+  --heroMuted: #fff0e6;
+  background: #fffaf7;
+}
