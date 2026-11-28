@@ -20,6 +20,7 @@ import {
 } from "../_components/oshi/OshiArticle";
 import { GoodsBudget, LiveCountdown } from "../_components/oshi/LiveWidgets";
 import { LIVE_LISTS } from "../_components/oshi/live-lists";
+import { DateCards } from "../_components/oshi/DateCards";
 
 const post = getBlogPost("kis-my-ft2-fan-is-kyocera-goods")!;
 const list = LIVE_LISTS.kismy;
@@ -45,36 +46,18 @@ const TOC: TocItem[] = [
 
 /** 自作の図：買い方の流れ（通販2回と会場販売） */
 function SaleFlow() {
-  const steps = [
-    { date: "11/25(水)〜12/1(火) 23:00", title: "オンライン販売①", note: "MERCH MARKET。今買えるのはここ", fill: "#d6246e", ink: "#fff" },
-    { date: "12/14(月)〜12/18(金)", title: "①の発送", note: "京セラドームの公演前に届く予定", fill: "#ffc2da", ink: "#5a1250" },
-    { date: "12/25(金)・12/26(土)", title: "京セラドーム大阪の会場販売", note: "アプリの入場整理券が必要（詳細は後日）", fill: "#5a1250", ink: "#fff" },
-    { date: "2027/2/23(火・祝)〜3/1(月) 23:00", title: "オンライン販売②", note: "スペシャル BOX は販売なし", fill: "#ffe7a8", ink: "#3b2a12" },
-  ];
   return (
-    <svg viewBox="0 0 360 292" role="img" aria-labelledby="km-title km-desc">
-      <title id="km-title">fan IS ドームツアー グッズの買い方の流れ</title>
-      <desc id="km-desc">事前のオンライン販売は11月25日12時から12月1日23時まで、発送は12月14日から18日。京セラドームの公演は12月25日と26日で、会場販売はアプリの入場整理券が必要。事後のオンライン販売は2027年2月23日19時から3月1日23時までで、スペシャルBOXは販売なし。</desc>
-      <line x1="24" y1="30" x2="24" y2="262" stroke="#f3c2d6" strokeWidth="4" />
-      {steps.map((st, i) => {
-        const y = 10 + i * 70;
-        return (
-          <g key={st.title}>
-            <circle cx="24" cy={y + 30} r="9" fill={st.fill} stroke="#fff" strokeWidth="3" />
-            <rect x="44" y={y + 4} width="306" height="58" rx="12" fill={st.fill} />
-            <text x="58" y={y + 23} fontSize="10.5" fontWeight="800" fill={st.ink} opacity="0.9">
-              {st.date}
-            </text>
-            <text x="58" y={y + 40} fontSize="12.5" fontWeight="900" fill={st.ink}>
-              {st.title}
-            </text>
-            <text x="58" y={y + 55} fontSize="10" fill={st.ink} opacity="0.9">
-              {st.note}
-            </text>
-          </g>
-        );
-      })}
-    </svg>
+    <DateCards
+      id="km"
+      title="fan IS ドームツアー グッズの買い方の流れ"
+      desc="事前のオンライン販売は11月25日12時から12月1日23時まで、発送は12月14日から18日。京セラドームの公演は12月25日と26日で、会場販売はアプリの入場整理券が必要。事後のオンライン販売は2027年2月23日19時から3月1日23時までで、スペシャルBOXは販売なし。"
+      cards={[
+        { date: "11/25(水)〜12/1(火) 23:00", title: "オンライン販売①", note: "MERCH MARKET で注文", fill: "#d6246e", ink: "#fff" },
+        { date: "12/14(月)〜12/18(金)", title: "①の発送", note: "京セラドームの公演前に届く予定", fill: "#ffc2da", ink: "#5a1250" },
+        { date: "12/25(金)・12/26(土)", title: "京セラドーム大阪の会場販売", note: "アプリの入場整理券が必要（詳細は後日）", fill: "#5a1250", ink: "#fff" },
+        { date: "2027/2/23(火・祝)〜3/1(月) 23:00", title: "オンライン販売②", note: "スペシャル BOX は販売なし", fill: "#ffe7a8", ink: "#3b2a12" },
+      ]}
+    />
   );
 }
 
@@ -88,7 +71,7 @@ export default function Page() {
           Kis-My-Ft2「fan IS・・・・・・」<mark>ドームツアー</mark>のグッズガイド
         </>
       }
-      heroLead="クリスマスの京セラドーム大阪から始まる Kis-My-Ft2 のドームツアー。グッズ11アイテムの価格と予算計算、12/1 23:00 しめきりのオンライン販売、会場の整理券、2024年から変わらないペンライトまでまとめました。"
+      heroLead="Kis-My-Ft2 のドームツアーが、クリスマスの京セラドーム大阪から始まります。公演前に届くオンライン販売は 12/1 23:00 まで。会場はアプリの整理券制で、ペンライトは2024年から同じものが使えます。"
       stickers={["💋 fan IS", "🎄 京セラドーム", "🛍️ 全11アイテム", "📅 12/25・12/26"]}
       heroExtra={
         <LiveCountdown

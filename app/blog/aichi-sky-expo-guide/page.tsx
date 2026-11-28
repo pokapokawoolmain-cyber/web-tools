@@ -117,19 +117,19 @@ function LockerMap() {
     { t: "カフェE（ホワイト）", d: "中型12口 600円", n: 12 },
   ];
   return (
-    <svg viewBox="0 0 360 300" role="img" aria-labelledby="al-title al-desc">
+    <svg viewBox="0 0 360 340" role="img" aria-labelledby="al-title al-desc">
       <title id="al-title">Aichi Sky Expo のコインロッカー（公式）</title>
       <desc id="al-desc">館内6か所、合わせて約190口。エントランスホールの2か所に超大型と中型、モールの3か所に大型・中型・小型、カフェEに中型。100円硬貨・現金のみ。</desc>
       {rows.map((r, i) => (
         <g key={r.t}>
-          <text x="10" y={20 + i * 46} fontSize="11.5" fontWeight="900" fill="#1b1430">
+          <text x="10" y={20 + i * 54} fontSize="11.5" fontWeight="900" fill="#1b1430">
             {r.t}
           </text>
-          <rect x="10" y={27 + i * 46} width={(r.n / 60) * 230} height="12" rx="4" fill={i < 2 ? "#b8285d" : "#ffc6da"} />
-          <text x={16 + (r.n / 60) * 230} y={37 + i * 46} fontSize="10.5" fontWeight="900" fill="#b8285d">
+          <rect x="10" y={28 + i * 54} width={(r.n / 60) * 230} height="12" rx="4" fill={i < 2 ? "#b8285d" : "#ffc6da"} />
+          <text x={16 + (r.n / 60) * 230} y={38 + i * 54} fontSize="10.5" fontWeight="900" fill="#b8285d">
             {r.n}口
           </text>
-          <text x="10" y={52 + i * 46} fontSize="10" fill="#3e3756">
+          <text x="10" y={56 + i * 54} fontSize="10" fill="#3e3756">
             {r.d}
           </text>
         </g>
@@ -148,7 +148,7 @@ export default function Page() {
           <mark>Aichi Sky Expo</mark>完全ガイド：アクセス・ロッカー・ホールAの見え方
         </>
       }
-      heroLead="中部国際空港（セントレア）のとなりにある、日本初の空港直結型の展示場。名古屋から電車で約30〜40分、ロッカーは100円硬貨だけ、ホールAは平らな床。ライブで初めて行く人向けに、公式の案内とファンの声を図つきでまとめました。"
+      heroLead="中部国際空港（セントレア）のとなりにある、空港直結の展示場。名古屋から電車で約30〜40分、ロッカーは100円硬貨だけ、ホールAは床が平ら。ライブで初めて行く人が知っておきたいことを図で説明します。"
       stickers={["✈️ 会場ガイド", "🚃 名鉄ミュースカイ", "🔐 100円硬貨のみ", "🅿️ 駐車場の閉鎖期間"]}
       unofficialNote="この記事は、Aichi Sky Expo（愛知県国際展示場）の公式サイトと、ファンのブログなどの情報をもとに ToolBoxJP 編集部がまとめた非公式のガイドです。会場の運営会社とは関係ありません。図はすべて編集部が作った簡略図です。座席や物販の場所は公演ごとに変わるので、主催者の案内も確認してください（2026年11月29日時点）。"
     >

@@ -94,7 +94,7 @@ export default function Page() {
           <mark>KAWAII LAB.</mark>のライブグッズまとめ：4グループの物販と次のライブ
         </>
       }
-      heroLead="11/6 に東京ガーデンシアターで開かれた「KAWAII LAB. ファンクラブ限定フリーライブ」の物販を振り返りながら、CANDY TUNE・SWEET STEADY・CUTIE STREET・MORE STAR の4グループのグッズ40アイテム、整理券アプリでの買い方、12月〜1月のライブ予定をまとめました。"
+      heroLead="11/6 に東京ガーデンシアターで開かれた「KAWAII LAB. ファンクラブ限定フリーライブ」。CANDY TUNE・SWEET STEADY・CUTIE STREET・MORE STAR、4グループの物販を振り返りながら、12月〜1月のライブに向けた買い方を整理しました。"
       stickers={["🍬 KAWAII LAB.", "🎀 4グループ", "🛍️ 全40アイテム", "📅 12月〜1月のライブ"]}
       heroExtra={
         <LiveCountdown

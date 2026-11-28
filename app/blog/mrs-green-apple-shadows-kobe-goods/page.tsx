@@ -99,7 +99,7 @@ export default function Page() {
           Mrs. GREEN APPLE「SHADOWS」<mark>神戸公演</mark>のグッズと楽しみ方
         </>
       }
-      heroLead="Ringo Jam 10周年のファンクラブツアー「SHADOWS」。12/2・12/3 の GLION ARENA KOBE 公演に向けて、グッズ34アイテムの予算計算、購入制限、FLYING GHOST などの会場のお楽しみ、神戸の街で配られる『旅のしおり』までまとめました。"
+      heroLead="Ringo Jam 10周年のファンクラブツアー「SHADOWS」が、12/2・12/3 に GLION ARENA KOBE へ。グッズ34アイテムの予算と購入制限に加えて、FLYING GHOST や神戸の街で配られる『旅のしおり』など、会場の外の楽しみも拾いました。"
       stickers={["👻 SHADOWS", "🍏 Ringo Jam", "🛍️ 全34アイテム", "📅 12/2・12/3 神戸"]}
       heroExtra={
         <LiveCountdown

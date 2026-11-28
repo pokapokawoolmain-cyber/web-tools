@@ -101,7 +101,7 @@ export default function Page() {
           M!LK「シャカリキレボリューション」<mark>愛知公演</mark>のグッズガイド
         </>
       }
-      heroLead="M!LK史上最大規模のアリーナツアー。12/12・12/13 の Aichi Sky Expo 公演に向けて、グッズ18アイテムの予算計算、愛知だけの「事前購入・会場受取」、ペンライトとうちわのルール、入場の本人確認までまとめました。"
+      heroLead="M!LK 史上最大規模のアリーナツアーが、12/12・12/13 に Aichi Sky Expo へ。愛知だけの「事前購入・会場受取」は 11/29 23:50 しめきり。受取はライブ会場とは別のホールBです。"
       stickers={["🥛 シャカレボ", "🎤 Aichi Sky Expo", "🛍️ 全18アイテム", "📅 12/12・12/13"]}
       heroExtra={
         <LiveCountdown
