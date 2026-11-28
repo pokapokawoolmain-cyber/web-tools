@@ -21,6 +21,7 @@ import {
 } from "../_components/oshi/OshiArticle";
 import { GoodsBudget, LiveCountdown } from "../_components/oshi/LiveWidgets";
 import { LIVE_LISTS } from "../_components/oshi/live-lists";
+import { DateCards } from "../_components/oshi/DateCards";
 
 const post = getBlogPost("txt-steal-the-wind-fukuoka-goods")!;
 const list = LIVE_LISTS.txt;
@@ -58,43 +59,18 @@ const SHOWS = [
 
 /** 自作の図：POP UP STORE と公演の期間 */
 function PopupBars() {
-  const rows = [
-    { t: "福岡 POP UP（福岡PARCO）", s: 0, e: 10, fill: "#8be9e0" },
-    { t: "福岡公演 12/19・20", s: 8, e: 9, fill: "#0a6b6b" },
-    { t: "東京 POP UP（神宮前）", s: 12, e: 31, fill: "#6aa7ff" },
-    { t: "大阪 POP UP（梅田）", s: 36, e: 51, fill: "#ffd6a8" },
-  ];
-  const X = (d: number) => 16 + (d / 52) * 328;
   return (
-    <svg viewBox="0 0 360 230" role="img" aria-labelledby="tx-title tx-desc">
-      <title id="tx-title">POP UP STORE と公演の期間</title>
-      <desc id="tx-desc">福岡のPOP UPは12月11日から21日、福岡公演は12月19日・20日。東京のPOP UPは12月23日から1月11日（12/31〜1/2休業）、大阪は1月16日から31日。</desc>
-      {[
-        { d: 0, l: "12/11" },
-        { d: 12, l: "12/23" },
-        { d: 21, l: "1/1" },
-        { d: 36, l: "1/16" },
-        { d: 51, l: "1/31" },
-      ].map((m) => (
-        <g key={m.l}>
-          <line x1={X(m.d)} y1="16" x2={X(m.d)} y2="186" stroke="#e5eef0" />
-          <text x={X(m.d)} y="204" fontSize="10.5" fill="#625b7c" textAnchor="middle">
-            {m.l}
-          </text>
-        </g>
-      ))}
-      {rows.map((r, i) => (
-        <g key={r.t}>
-          <text x="16" y={30 + i * 42} fontSize="11" fontWeight="900" fill="#1b1430">
-            {r.t}
-          </text>
-          <rect x={X(r.s)} y={36 + i * 42} width={Math.max(X(r.e) - X(r.s), 10)} height="14" rx="5" fill={r.fill} />
-        </g>
-      ))}
-      <text x="16" y="224" fontSize="10.5" fill="#625b7c">
-        ※ 愛知の POP UP は開催予定（詳細は後日）
-      </text>
-    </svg>
+    <DateCards
+      id="tx"
+      title="POP UP STORE と公演の期間"
+      desc="福岡のPOP UPは12月11日から21日、福岡公演は12月19日・20日。東京のPOP UPは12月23日から1月11日（12/31〜1/2休業）、大阪は1月16日から31日。愛知は開催予定。"
+      cards={[
+        { date: "12/11(金)〜12/21(月)", title: "福岡 POP UP（福岡PARCO）", note: "公演の前後に寄れる", fill: "#8be9e0", ink: "#0a3d3d" },
+        { date: "12/19(土)・12/20(日)", title: "福岡公演（みずほPayPayドーム福岡）", note: "12/20 はライブビューイングも", fill: "#0a6b6b", ink: "#fff" },
+        { date: "12/23(水)〜2027/1/11(月)", title: "東京 POP UP（神宮前）", note: "12/31〜1/2 は休業", fill: "#6aa7ff", ink: "#0b2350" },
+        { date: "2027/1/16(土)〜1/31(日)", title: "大阪 POP UP（梅田）", note: "愛知は開催予定（詳細は後日）", fill: "#ffd6a8", ink: "#4a2a08" },
+      ]}
+    />
   );
 }
 
@@ -108,7 +84,7 @@ export default function Page() {
           TXT「STEAL THE WIND」<mark>福岡公演</mark>のグッズガイド
         </>
       }
-      heroLead="TOMORROW X TOGETHER、3度目の日本ドームツアーは 12/19・12/20 のみずほPayPayドーム福岡から。グッズ27アイテムの予算計算、予約販売と購入数の上限、福岡PARCO ほか3都市の POP UP STORE、ハイタッチ会やライブビューイングまでまとめました。"
+      heroLead="TOMORROW X TOGETHER、3度目の日本ドームツアーは 12/19・12/20 のみずほPayPayドーム福岡から。予約販売の購入数、3都市の POP UP STORE、ハイタッチ会とライブビューイング。日程が細かく分かれているので、表と図で並べました。"
       stickers={["🌬️ STEAL THE WIND", "🏟️ 4大ドーム", "🛍️ 全27アイテム", "📅 12/19・12/20 福岡"]}
       heroExtra={
         <LiveCountdown

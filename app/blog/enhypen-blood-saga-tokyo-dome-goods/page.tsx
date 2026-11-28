@@ -83,7 +83,7 @@ export default function Page() {
           ENHYPEN「BLOOD SAGA」<mark>東京ドーム</mark>グッズ完全ガイド
         </>
       }
-      heroLead="12/1・12/2 の東京ドーム公演は、グッズの買い方が「Weverse Shop の会場受取」と「カプセルトイ」の2つだけ。商品ページの公開時刻、受取時間、購入数の上限、ペンライトの座席登録まで、公式の案内をもとに1ページにまとめました。"
+      heroLead="12/1・12/2 の東京ドームは、並べば買える「ふつうの会場物販」の案内がありません。買えるのは「Weverse Shop の会場受取」とカプセルトイだけ。商品ページが公開される時刻と受取の時間帯を先に確認しておけば、当日あわてずに済みます。"
       stickers={["🩸 BLOOD SAGA", "🏟️ 東京ドーム", "🛍️ 全25アイテム", "📅 12/1・12/2"]}
       heroExtra={
         <LiveCountdown
@@ -223,6 +223,10 @@ export default function Page() {
         商品ページが公開される 11/30(月) 17:00 に、欲しいものを先に決めておくとスムーズ。上の予算計算で合計を出して、Mochicoのリストに残しておこう！
       </Bubble>
 
+      <Card kind="memo" label="ENGENE Membership ブースは予約制">
+        <p>会場限定のフォトカードがもらえる ENGENE Membership ブースは、11/27(金) 19:00 から予約受付中です。ブースの時間は 12/1 が 11:30〜18:15、12/2 が 9:00〜15:45。フォトカードはチケット1枚につき1枚です。</p>
+      </Card>
+
       <ArticleAd />
 
       <H2 id="capsule" num={4}>
@@ -320,6 +324,7 @@ export default function Page() {
           { href: "https://enhypen-jp.weverse.io/news/882f56a7578a", label: "ENHYPEN JAPAN OFFICIAL SITE「会場販売のご案内」（会場受取・カプセルトイ・購入制限・支払い）" },
           { href: "https://enhypen-jp.weverse.io/news/f1516fcdee64", label: "ENHYPEN JAPAN OFFICIAL SITE「事前予約販売のご案内」（ラインナップ・特典・配送）" },
           { href: "https://enhypen-jp.weverse.io/news/dc6a5edd28d5", label: "ENHYPEN JAPAN OFFICIAL SITE「OFFICIAL LIGHT STICK 座席登録のご案内」" },
+          { href: "https://enhypen-jp.weverse.io/news/513801fcf2c9", label: "ENHYPEN JAPAN OFFICIAL SITE「ENGENE Membership ブースのご案内」" },
           { href: "https://enhypen-jp.weverse.io/news/513801fcf2c9", label: "ENHYPEN JAPAN OFFICIAL SITE「ENGENE Membership (JP) 会場限定特典」" },
           { href: "https://enhypen-jp.weverse.io/news/f2708367741d", label: "ENHYPEN JAPAN OFFICIAL SITE「特典受け取り予約の開始」" },
           { href: "https://metropolisjapan.com/events/enhypen-tokyo-dome-2026/", label: "Metropolis「ENHYPEN: 'BLOOD SAGA' World Tour in Tokyo」（ツアーのコンセプト）" },

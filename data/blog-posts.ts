@@ -488,7 +488,7 @@ export const BLOG_POSTS: BlogPost[] = [
     description:
       "米津玄師 2026 TOUR / GHOST のツアーグッズ全20アイテムの価格一覧と、予算のモデルコース、会場別の物販時間、アプリ整理券の配布日、神奈川公演の会場受け取り、購入制限・支払い方法を公式情報をもとにまとめました。",
     publishedAt: "2026-11-07",
-    updatedAt: "2026-11-16",
+    updatedAt: "2026-11-29",
     category: "推し活ガイド",
     readingMinutes: 9,
   },

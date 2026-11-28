@@ -21,6 +21,7 @@ import {
 } from "../_components/oshi/OshiArticle";
 import { GoodsBudget, LiveCountdown } from "../_components/oshi/LiveWidgets";
 import { LIVE_LISTS } from "../_components/oshi/live-lists";
+import { DateCards } from "../_components/oshi/DateCards";
 
 const post = getBlogPost("le-sserafim-pureflow-kyocera-goods")!;
 const list = LIVE_LISTS.lesserafim;
@@ -47,36 +48,17 @@ const TOC: TocItem[] = [
 
 /** 自作の図：3つの買い方の時期 */
 function BuyTimeline() {
-  const rows = [
-    { t: "オンライン事前予約", d: "11/24〜11/28 17:59（終了）・12/16までにお届け予定", x1: 0, x2: 1, fill: "#bcd7fb", done: true },
-    { t: "POP UP STORE（心斎橋PARCO）", d: "12/9〜12/20 10:00〜20:00", x1: 2, x2: 4, fill: "#5ec8ff" },
-    { t: "会場販売（京セラドーム大阪）", d: "12/19・12/20（詳細は後日発表）", x1: 3.6, x2: 4, fill: "#1556a8" },
-  ];
-  const X = (v: number) => 20 + v * 80;
   return (
-    <svg viewBox="0 0 360 236" role="img" aria-labelledby="ls-title ls-desc">
-      <title id="ls-title">LE SSERAFIM 京セラドーム公演のグッズの買い方と時期</title>
-      <desc id="ls-desc">オンライン事前予約は11月24日から28日で終了。心斎橋PARCOのPOP UP STOREは12月9日から20日。会場販売は12月19日・20日で、詳細は後日発表。</desc>
-      {["11/24", "12/2", "12/9", "12/16", "12/20"].map((d, i) => (
-        <g key={d}>
-          <line x1={X(i)} y1="20" x2={X(i)} y2="196" stroke="#e5e7eb" />
-          <text x={X(i)} y="214" fontSize="10.5" fill="#625b7c" textAnchor="middle">
-            {d}
-          </text>
-        </g>
-      ))}
-      {rows.map((r, i) => (
-        <g key={r.t}>
-          <text x="20" y={34 + i * 58} fontSize="11.5" fontWeight="900" fill="#1b1430">
-            {r.t}
-          </text>
-          <rect x={X(r.x1)} y={42 + i * 58} width={Math.max(X(r.x2) - X(r.x1), 14)} height="16" rx="6" fill={r.fill} opacity={r.done ? 0.6 : 1} />
-          <text x="20" y={74 + i * 58} fontSize="10" fill="#3e3756">
-            {r.d}
-          </text>
-        </g>
-      ))}
-    </svg>
+    <DateCards
+      id="ls"
+      title="LE SSERAFIM 京セラドーム公演のグッズの買い方と時期"
+      desc="オンライン事前予約は11月24日から28日で終了。心斎橋PARCOのPOP UP STOREは12月9日から20日。会場販売は12月19日・20日で、詳細は後日発表。"
+      cards={[
+        { date: "11/24〜11/28 17:59（受付終了）", title: "オンライン事前予約", note: "12/16 までにお届け予定", fill: "#bcd7fb", ink: "#0b2a55", done: true },
+        { date: "12/9(水)〜12/20(日) 10:00〜20:00", title: "POP UP STORE（心斎橋PARCO）", note: "公演前に買える", fill: "#5ec8ff", ink: "#06304d" },
+        { date: "12/19(土)・12/20(日)", title: "会場販売（京セラドーム大阪）", note: "時間・場所は後日発表", fill: "#1556a8", ink: "#fff" },
+      ]}
+    />
   );
 }
 
@@ -90,7 +72,7 @@ export default function Page() {
           LE SSERAFIM「PUREFLOW」<mark>京セラドーム大阪</mark>のグッズガイド
         </>
       }
-      heroLead="LE SSERAFIM 初の京セラドーム大阪公演（12/19・12/20）。グッズ26アイテムの予算計算、事前予約・会場販売・心斎橋PARCOの POP UP STORE の3つの買い方、購入数の上限、サウンドチェックやハイタッチ会の当日の持ち物までまとめました。"
+      heroLead="LE SSERAFIM、初めての京セラドーム大阪（12/19・12/20）。グッズの買い方は事前予約・会場販売・心斎橋PARCO の POP UP STORE の3つ。どれを使うかで、当日の動きが大きく変わります。"
       stickers={["💙 PUREFLOW", "🏟️ 京セラドーム", "🛍️ 全26アイテム", "📅 12/19・12/20"]}
       heroExtra={
         <LiveCountdown

@@ -140,16 +140,16 @@ export default function Page() {
       <Timeline
         items={[
           {
-            date: "11/12(木)",
+            date: "11/12(木)（終了）",
             text: (
               <>
-                <strong>HOSHIMACHI SUISEI ARENA TOUR 2026 “Once Upon a Stellar”</strong> 福岡公演（マリンメッセ福岡A館）。ツアーの最終公演で、全国51館と海外の映画館でライブビューイングあり。
+                <strong>HOSHIMACHI SUISEI ARENA TOUR 2026 “Once Upon a Stellar”</strong> 福岡公演（マリンメッセ福岡A館）。ツアーの最終公演で、全国51館と海外の映画館でライブビューイングもありました。
               </>
             ),
-            hot: true,
           },
           {
             date: "12/19(土)・20(日)",
+            hot: true,
             text: (
               <>
                 <strong>にじさんじ Girls Idol Festival 〜虹をつないで、未来を見つけて〜</strong>（インテックス大阪5号館）。詳細は公式サイトで順次発表。
