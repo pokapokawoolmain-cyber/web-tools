@@ -88,7 +88,7 @@ export function TaskFinder() {
             else if (e.key === "Enter" && hits[active]) { e.preventDefault(); go(hits[active].entry.href); }
             else if (e.key === "Escape") setQuery("");
           }}
-          className="w-full pl-10 pr-3 py-3 min-h-[52px] rounded-xl bg-zinc-950/60 border border-white/15 text-white text-[16px] placeholder:text-zinc-500 focus:outline-none focus:border-blue-400 focus:ring-2 focus:ring-blue-500/40"
+          className="w-full pl-10 pr-3 py-3 min-h-[52px] rounded-xl bg-zinc-950/60 border border-white/15 text-white text-[16px] placeholder:text-zinc-400 focus:outline-none focus:border-blue-400 focus:ring-2 focus:ring-blue-500/40"
         />
       </div>
 
@@ -120,7 +120,7 @@ export function TaskFinder() {
         </ul>
       ) : (
         <div className="mt-3">
-          <p className="text-[11px] font-semibold text-zinc-500 mb-2">よく使われている作業</p>
+          <p className="text-[12px] font-semibold text-zinc-400 mb-2">よく使われている作業</p>
           <div className="flex flex-wrap gap-1.5">
             {QUICK_TASKS.map((t) => (
               <Link

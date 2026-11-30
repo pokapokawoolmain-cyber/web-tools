@@ -1,10 +1,23 @@
 // 販売の条件のページ（購入内容の確認・特定商取引法に基づく表記・規約）の共通の枠
-export function LegalShell({ title, updated, children }: { title: string; updated?: string; children: React.ReactNode }) {
+export function LegalShell({
+  title,
+  updated,
+  children,
+  backHref = "/sns-starter-kit",
+  backLabel = "SNS Starter Kit",
+}: {
+  title: string;
+  updated?: string;
+  children: React.ReactNode;
+  /** 上部の戻り先（既定は SNS Starter Kit。他の商品の表記ページでも同じ枠を使う） */
+  backHref?: string;
+  backLabel?: string;
+}) {
   return (
     <div className="min-h-screen bg-white">
       <div className="max-w-3xl mx-auto px-4 py-12 sm:py-16">
         <p className="text-sm text-slate-500 mb-2">
-          <a href="/sns-starter-kit" className="underline underline-offset-2">SNS Starter Kit</a>
+          <a href={backHref} className="underline underline-offset-2">{backLabel}</a>
         </p>
         <h1 className="text-2xl sm:text-3xl font-bold text-slate-900 mb-2">{title}</h1>
         {updated && <p className="text-sm text-slate-500 mb-10">最終更新日：{updated}</p>}

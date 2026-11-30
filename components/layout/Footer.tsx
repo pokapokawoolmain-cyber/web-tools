@@ -20,7 +20,7 @@ export function Footer() {
           <Link href="/" className="inline-flex items-center gap-2 font-bold text-[17px] text-slate-900 dark:text-white hover:opacity-70 transition-opacity mb-3">
             <span>ToolBox</span>
           </Link>
-          <p className="text-[14px] text-slate-500 dark:text-zinc-500 leading-relaxed max-w-sm">
+          <p className="text-[14px] text-slate-500 dark:text-zinc-400 leading-relaxed max-w-sm">
             「すぐ使える」「シンプルで迷わない」「ブラウザだけで完結する」無料ツール集。
           </p>
         </div>
@@ -29,7 +29,7 @@ export function Footer() {
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-8 mb-12">
           {Object.entries(toolsByCategory).map(([cat, tools]) => (
             <div key={cat}>
-              <h3 className="text-[12px] font-semibold text-slate-400 dark:text-zinc-500 uppercase tracking-wider mb-3">{cat}</h3>
+              <h3 className="text-[12px] font-semibold text-slate-500 dark:text-zinc-400 uppercase tracking-wider mb-3">{cat}</h3>
               <ul className="space-y-2.5">
                 {tools.map(t => (
                   <li key={t.id}>
@@ -47,7 +47,7 @@ export function Footer() {
 
         {/* カテゴリTOP + Quick links */}
         <div className="mb-8">
-          <p className="text-[11px] font-semibold text-slate-400 dark:text-zinc-600 uppercase tracking-wider mb-3">カテゴリ一覧</p>
+          <p className="text-[12px] font-semibold text-slate-500 dark:text-zinc-400 mb-3">カテゴリ一覧</p>
           <div className="flex flex-wrap gap-2 mb-4">
             {ALL_CATEGORIES.map((cat) => (
               <Link
@@ -95,7 +95,7 @@ export function Footer() {
         </div>
 
         {/* Bottom bar */}
-        <div className="pt-6 border-t border-slate-200 dark:border-zinc-800 flex flex-col sm:flex-row justify-between gap-3 text-[12px] text-slate-400 dark:text-zinc-600">
+        <div className="pt-6 border-t border-slate-200 dark:border-zinc-800 flex flex-col sm:flex-row justify-between gap-3 text-[12px] text-slate-500 dark:text-zinc-400">
           <p>© {currentYear} ToolBox. All rights reserved.</p>
           <div className="flex gap-4 flex-wrap">
             <Link href="/about" className="hover:text-slate-600 dark:hover:text-zinc-400 transition-colors">運営者情報</Link>

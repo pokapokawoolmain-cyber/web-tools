@@ -14,7 +14,7 @@ const formatDate = (iso: string) => {
   return `${y}年${m}月${d}日`;
 };
 
-export function TemplatePicker({ template: t, appEnabled }: { template: GoodsTemplate; appEnabled: boolean }) {
+export function TemplatePicker({ template: t }: { template: GoodsTemplate }) {
   const [picked, setPicked] = useState<Set<number>>(() => new Set(t.selectAll ? t.items.map((_, i) => i) : []));
   const groups = useMemo(() => {
     const map = new Map<string, number[]>();
@@ -133,21 +133,17 @@ export function TemplatePicker({ template: t, appEnabled }: { template: GoodsTem
             <p className="text-[12px] text-[#625b7c]">{chosen.length}点を選択中</p>
             <p className="text-[20px] font-black tabular-nums">合計 {yen(total)}</p>
           </div>
-          {appEnabled ? (
-            chosen.length > 0 ? (
-              <Link
-                href={startHref}
-                onClick={onStart}
-                className="inline-flex min-h-[48px] items-center gap-1.5 rounded-xl bg-[#7c4dff] px-5 text-[15px] font-bold text-white hover:bg-[#5a2fd2]"
-              >
-                このリストで始める
-                <ArrowRight className="h-4 w-4" aria-hidden />
-              </Link>
-            ) : (
-              <span className="inline-flex min-h-[48px] items-center rounded-xl bg-[#ebe6f6] px-5 text-[14px] font-bold text-[#625b7c]">グッズを選んでください</span>
-            )
+          {chosen.length > 0 ? (
+            <Link
+              href={startHref}
+              onClick={onStart}
+              className="inline-flex min-h-[48px] items-center gap-1.5 rounded-xl bg-[#7c4dff] px-5 text-[15px] font-bold text-white hover:bg-[#5a2fd2]"
+            >
+              このリストで始める
+              <ArrowRight className="h-4 w-4" aria-hidden />
+            </Link>
           ) : (
-            <span className="inline-flex min-h-[48px] items-center rounded-xl bg-[#ebe6f6] px-5 text-[14px] font-bold text-[#625b7c]">アプリは近日公開</span>
+            <span className="inline-flex min-h-[48px] items-center rounded-xl bg-[#ebe6f6] px-5 text-[14px] font-bold text-[#625b7c]">グッズを選んでください</span>
           )}
         </div>
       </div>

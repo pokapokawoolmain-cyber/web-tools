@@ -10,7 +10,7 @@ const TABS = [
     id: "pdf",
     label: "PDF",
     Icon: FileText,
-    gradient: "from-blue-500 to-blue-600",
+    gradient: "from-blue-600 to-blue-700",
     heading: "PDFをまとめる・軽くする・変換する",
     desc: "PDF結合・分割・圧縮・回転・画像変換まで、よく使うPDF作業をブラウザで完結。アプリ不要、ファイルは外部送信なし。",
     img: "/previews/home/pdf-merge.jpg",
@@ -28,7 +28,7 @@ const TABS = [
     id: "image",
     label: "画像",
     Icon: ImageIcon,
-    gradient: "from-emerald-500 to-teal-600",
+    gradient: "from-emerald-700 to-teal-700",
     heading: "画像を圧縮・変換・証明写真に",
     desc: "JPG・PNG・HEIC・WebPの圧縮・変換・リサイズ・証明写真作成。写真はすべてブラウザ内で処理し、サーバーに送信されません。",
     img: "/previews/home/image-converter.jpg",
@@ -46,7 +46,7 @@ const TABS = [
     id: "money",
     label: "お金",
     Icon: TrendingUp,
-    gradient: "from-amber-500 to-orange-500",
+    gradient: "from-amber-700 to-orange-700",
     heading: "FIRE・NISA・手取り・税金を計算する",
     desc: "FIREシミュレーター・新NISA積立・住宅ローン・ふるさと納税・手取り計算まで、お金の計算を一か所にまとめました。",
     img: "/previews/home/fire-result.jpg",
@@ -64,7 +64,7 @@ const TABS = [
     id: "business",
     label: "仕事",
     Icon: FileCheck,
-    gradient: "from-violet-500 to-purple-600",
+    gradient: "from-violet-600 to-purple-700",
     heading: "請求書・見積書・契約書をその場で作成",
     desc: "請求書・見積書・業務委託契約書・履歴書・退職届。フォームを埋めるだけでPDF出力まで完結。Wordや専用ソフト不要。",
     img: "/previews/home/invoice.jpg",
@@ -82,7 +82,7 @@ const TABS = [
     id: "life",
     label: "生活",
     Icon: Sparkles,
-    gradient: "from-pink-500 to-rose-500",
+    gradient: "from-pink-700 to-rose-700",
     heading: "Wi-Fi QR・シフト計算・生活の作業を楽に",
     desc: "来客用Wi-FiのQRコード・副業税金計算・シフト給与計算・ガソリン代計算。日常のちょっとした作業をすぐ片付けます。",
     img: "/previews/home/wifi-qr.jpg",
@@ -118,9 +118,6 @@ export function CategoryTabSection() {
       <div className="container-base">
         {/* 見出し */}
         <div className="mb-10">
-          <p className="text-[11px] font-bold uppercase tracking-widest text-slate-400 dark:text-zinc-500 mb-3">
-            EXPLORE
-          </p>
           <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">
             カテゴリから探す
           </h2>
@@ -148,7 +145,7 @@ export function CategoryTabSection() {
                   "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-1 rounded-t",
                   isActive
                     ? "border-slate-900 text-slate-900 dark:border-white dark:text-white"
-                    : "border-transparent text-slate-500 dark:text-zinc-500 hover:text-slate-700 dark:hover:text-zinc-300",
+                    : "border-transparent text-slate-500 dark:text-zinc-400 hover:text-slate-700 dark:hover:text-zinc-300",
                 ].join(" ")}
               >
                 <Icon className="w-3.5 h-3.5 flex-shrink-0" />
