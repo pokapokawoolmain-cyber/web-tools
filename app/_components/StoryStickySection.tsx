@@ -22,7 +22,7 @@ const STORIES = [
       { name: "JPG→PDF変換", href: "/tools/jpg-to-pdf" },
       { name: "PDF→JPG変換", href: "/tools/pdf-to-jpg" },
     ],
-    accent: "text-blue-500 dark:text-blue-400",
+    accent: "text-blue-600 dark:text-blue-400",
     border: "border-blue-500/20",
   },
   {
@@ -39,7 +39,7 @@ const STORIES = [
       { name: "証明写真作成", href: "/tools/id-photo" },
       { name: "画像リサイズ", href: "/tools/image-resize" },
     ],
-    accent: "text-emerald-500 dark:text-emerald-400",
+    accent: "text-emerald-700 dark:text-emerald-400",
     border: "border-emerald-500/20",
   },
   {
@@ -56,7 +56,7 @@ const STORIES = [
       { name: "手取り計算", href: "/tools/net-income" },
       { name: "住宅ローン計算", href: "/tools/mortgage-calculator" },
     ],
-    accent: "text-amber-500 dark:text-amber-400",
+    accent: "text-amber-700 dark:text-amber-400",
     border: "border-amber-500/20",
   },
   {
@@ -73,7 +73,7 @@ const STORIES = [
       { name: "業務委託契約書", href: "/tools/business-contract-generator" },
       { name: "履歴書・職務経歴書", href: "/tools/resume-builder" },
     ],
-    accent: "text-violet-500 dark:text-violet-400",
+    accent: "text-violet-600 dark:text-violet-400",
     border: "border-violet-500/20",
   },
   {
@@ -90,7 +90,7 @@ const STORIES = [
       { name: "ガソリン代計算", href: "/tools/gas-calculator" },
       { name: "副業利益・税金計算", href: "/tools/side-job-profit" },
     ],
-    accent: "text-pink-500 dark:text-pink-400",
+    accent: "text-pink-700 dark:text-pink-400",
     border: "border-pink-500/20",
   },
 ] as const;
@@ -137,11 +137,6 @@ export function StoryStickySection() {
     <section className="bg-white dark:bg-zinc-950 border-t border-slate-100 dark:border-zinc-800">
       {/* Section heading */}
       <div className="container-base pt-16 sm:pt-24 pb-12 sm:pb-16">
-        <ScrollReveal>
-          <p className="text-[11px] font-bold uppercase tracking-widest text-slate-400 dark:text-zinc-500 mb-4">
-            WHAT YOU CAN DO
-          </p>
-        </ScrollReveal>
         <h2 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-slate-900 dark:text-white leading-[1.1] tracking-tight">
           <ScrollReveal mode="clip">
             <span className="block">ひとつのサイトで、</span>
@@ -163,9 +158,6 @@ export function StoryStickySection() {
               className="min-h-screen flex items-center py-20"
             >
               <div>
-                <p className={`text-[11px] font-mono font-bold uppercase tracking-widest mb-5 ${s.accent}`}>
-                  {s.num} — {s.category}
-                </p>
                 <h3 className="text-3xl xl:text-4xl font-bold text-slate-900 dark:text-white leading-tight mb-6 whitespace-pre-line">
                   {s.heading}
                 </h3>
@@ -260,9 +252,6 @@ export function StoryStickySection() {
               key={s.num}
               className="border-t border-slate-100 dark:border-zinc-800 pt-10"
             >
-              <p className={`text-[11px] font-mono font-bold uppercase tracking-widest mb-3 ${s.accent}`}>
-                {s.num} — {s.category}
-              </p>
               <h3 className="text-2xl font-bold text-slate-900 dark:text-white leading-tight mb-3 whitespace-pre-line">
                 {s.heading}
               </h3>
