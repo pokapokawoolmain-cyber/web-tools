@@ -10,7 +10,10 @@ const SNS_KIT_LEGAL_FILES = [
   "app/sns-starter-kit/terms/page.tsx",
   "app/sns-starter-kit/tokushoho/page.tsx",
   "app/sns-starter-kit/purchase/page.tsx",
-  "app/sns-starter-kit/purchase/PurchaseConsent.tsx", "lib/sns-starter-kit/foreign-transfer.ts", "app/privacy/page.tsx"];
+  "app/sns-starter-kit/purchase/PurchaseConsent.tsx",
+  "lib/sns-starter-kit/foreign-transfer.ts",
+  "app/privacy/page.tsx",
+];
 function snsKitLegalVersion(): string {
   const h = createHash("sha256");
   for (const f of SNS_KIT_LEGAL_FILES) h.update(readFileSync(join(process.cwd(), f)));
