@@ -105,7 +105,15 @@ export async function createPaidOrder(input: CreateOrderInput): Promise<{ order:
       : [`受注枠を超えた状態で決済が成立しました（理由: ${gate.reason}）。納期の調整が必要です。`],
   };
 
-  await store.createOrder(order);
+  try {
+    await store.createOrder(order);
+  } catch (error) {
+    // 完了画面とStripeの通知（Webhook）が同時に同じ決済を処理した場合、
+    // 後から来た側は一意制約で失敗する。そのときは先に作られた注文を返す。
+    const raced = await store.getOrderByPaymentSession(session.sessionId);
+    if (raced) return { order: raced, created: false };
+    throw error;
+  }
 
   // 支払い直後に要件記入待ちへ進める。PAIDのまま滞留させない。
   return { order: await setStatus(order, "REQUIREMENTS_PENDING"), created: true };

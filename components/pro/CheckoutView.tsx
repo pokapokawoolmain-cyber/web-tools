@@ -21,6 +21,7 @@ import {
   standardIncludes,
 } from "@/lib/pro/product";
 import { trackProCheckoutStart } from "@/lib/analytics/track";
+import { TERMS_PATH, TOKUSHOHO_PATH } from "@/lib/pro/commerce";
 import type { DiagnosisAnswers } from "@/lib/pro/diagnosis";
 import { ANSWERS_STORAGE_KEY } from "./DiagnosisView";
 import { Container, PRIMARY_BUTTON, PrimaryLink, SURFACE, TEXT, TestModeNotice } from "./ui";
@@ -232,6 +233,11 @@ export function CheckoutView({ testMode }: { testMode: boolean }) {
               制作と動作確認のために、実際の形式がわかるファイルを提出することに同意します。
               お名前・取引先名などは別の文字に置きかえて提出できます。
               お預かりしたファイルは外部のAIサービスへ送信されません。
+              あわせて、
+              <a href={TERMS_PATH} target="_blank" rel="noopener" className="underline underline-offset-2">サービス利用規約</a>
+              （キャンセル・返金の条件を含みます）と
+              <a href={TOKUSHOHO_PATH} target="_blank" rel="noopener" className="underline underline-offset-2">特定商取引法に基づく表記</a>
+              を確認し、同意します。
             </span>
           </label>
 

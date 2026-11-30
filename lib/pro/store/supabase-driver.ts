@@ -25,11 +25,11 @@ let cached: SupabaseClient | null = null;
 
 async function client(): Promise<SupabaseClient> {
   if (cached) return cached;
-  const url = process.env.SUPABASE_URL;
-  const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  const url = process.env.PRO_SUPABASE_URL;
+  const key = process.env.PRO_SUPABASE_SERVICE_ROLE_KEY;
   if (!url || !key) {
     throw new Error(
-      "Supabaseストアが選択されていますが SUPABASE_URL / SUPABASE_SERVICE_ROLE_KEY が未設定です。"
+      "Supabaseストアが選択されていますが PRO_SUPABASE_URL / PRO_SUPABASE_SERVICE_ROLE_KEY が未設定です。"
     );
   }
   const { createClient } = await import("@supabase/supabase-js");

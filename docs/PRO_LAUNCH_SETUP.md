@@ -7,68 +7,66 @@ EC / CSV 月次締めオートパック（59,800円）を本番で販売開始�
 
 ---
 
-## 現在の状態
+## 現在の状態（2026-11-30 更新）
 
 | 項目 | 状態 |
 |---|---|
-| 商品ページ・診断・デモ | 実装済み・動作確認済み |
-| 注文・要件・ファイル提出・顧客確認・QA・納品・修正受付 | 実装済み・E2E 34項目PASS |
-| 決済 | **MOCK（テストモード）で動作中**。本番決済は未契約・未有効化 |
-| 注文データの保存先 | **ローカルファイル（fs）**。Supabaseプロジェクトは未発行 |
-| 法務表示（特商法・利用規約・返金規定） | **未整備** |
+| 商品ページ・診断・デモ | 実装済み |
+| 注文・要件・ファイル提出・顧客確認・QA・納品・修正受付・削除依頼 | 実装済み・E2E 51項目PASS |
+| 決済（Stripe Checkout） | **実装済み**。`pro:stripe-test` 31項目PASS。**本番キー未設定**のため現在は MOCK |
+| 決済完了通知（Webhook） | **実装済み**。支払い後にブラウザを閉じられても注文が作られる |
+| 注文データの保存先（Supabase） | **実装済み**。ローカルのSupabaseで E2E 51項目PASS・外部の公開鍵から読めないことを確認。**本番のプロジェクト未作成** |
+| 法務表示 | **実装済み**: `/services/ec-csv-monthly-close/tokushoho`・`/terms`、お申し込み画面の同意欄。**返金条件はCEO承認待ち** |
 
-**この3つ（決済・Supabase・法務表示）が揃うまで、実際の販売は開始できない。**
-逆に言えば、それ以外は完成している。
-
----
-
-## STEP1: Supabaseプロジェクトの作成（注文データの保存先）
-
-現状はローカルのJSONファイルに保存しているため、Vercelへデプロイすると
-**注文データが消える**（サーバーレス環境のファイルシステムは永続化されない）。
-本番運用の前に必ず実施すること。
-
-1. [Supabase](https://supabase.com) でプロジェクトを新規作成する。
-   - リージョンは `Northeast Asia (Tokyo)` を選ぶ（顧客が日本のため）。
-2. 作成後、`SQL Editor` を開く。
-3. このリポジトリの `supabase/migrations/0001_pro_orders.sql` の中身を
-   すべて貼り付けて実行する。
-   - テーブル3つ（`pro_orders` / `pro_files` / `pro_revisions`）と
-     非公開ストレージバケット（`pro-order-files`）が作られる。
-   - RLSは有効化され、ポリシーは1つも作られない（＝既定で全拒否）。
-     サーバー側の service role からのみ読み書きできる状態になる。
-4. `Project Settings` → `API` から次の2つを控える。
-   - `Project URL`
-   - `service_role` の secret key（**`anon` ではない**）
-
-> **service role key の扱い**
-> このキーはRLSをすべて無視できる。絶対に `NEXT_PUBLIC_` を付けず、
-> ブラウザ側のコードへ渡さないこと。Vercelの環境変数にだけ入れる。
+**残りはすべて「人がする設定」だけ。** コードの変更は不要。
 
 ---
 
-## STEP2: 決済サービスの契約と有効化（CEO判断が必要）
+## STEP0: 返金・キャンセル条件の承認（CEO判断）
 
-現在は MOCK 決済で動作しており、**実際の入金は発生しない**。
-商品ページとお申し込み画面には「テストモードです」と表示される。
+`lib/pro/commerce.ts` の `refund` に次の案を入れてある（特商法表記・利用規約・同意欄の全部に同じ文が出る）。
 
-本番決済を始めるには、次のCEO判断・手続きが必要になる。
+1. 仕様に同意する前 → 連絡でキャンセル・全額返金
+2. 標準の範囲に収まらず制作できない → 全額返金
+3. 当方都合で納期＋5営業日を過ぎる／保証期間の不具合を直せない → 全額返金
+4. 仕様に同意し制作開始後のお客様都合 → 原則不可
+5. 重複請求など当方原因・法令上の権利は制限の対象外
 
-1. 決済サービスの選定と契約（Stripe を想定して実装してある）
-2. 本人確認（KYC）・事業者情報の登録
-3. 入金先の銀行口座登録
-4. 本番APIキー（`sk_live_...`）の取得
+販売事業者の表記（氏名・屋号・連絡先・所在地の開示方法）は、SNS Starter Kit で承認済みのものをそのまま使っている。
 
-取得できたら、開発側の作業は次の1ファイルだけで完了する。
+---
 
-- `lib/pro/payments/stripe-provider.ts` の `createCheckoutSession` /
-  `verifySession` を実装する（コメントに実装内容を記載済み）
+## STEP1: Supabase（注文データの保存先）
 
-環境変数を `PRO_PAYMENT_PROVIDER=stripe` に切り替えれば本番決済になる。
-**画面側のコードは1行も変更不要。**
+Supabase 無料枠は2プロジェクトまで（SNS Starter Kit・Mochico で使用中の可能性が高い）。どちらかを選ぶ。
 
-> テストキー（`sk_test_`）を設定した場合、注文は自動的に
-> `testMode: true` として記録され、本番売上と区別できる。
+- **A. SNS Starter Kit のプロジェクトに同居させる**（追加費用なし）。テーブル名は `pro_` で始まり衝突しない。権限は service role のみ。
+- **B. 有料プラン（Pro）にして専用プロジェクトを作る**（月額費用あり。データを完全に分けられる）。
+
+手順（A・B共通）:
+
+1. Supabase の `SQL Editor` で `supabase/migrations/0001_pro_orders.sql` の中身をすべて貼り付けて実行する。
+   - テーブル3つ（`pro_orders` / `pro_files` / `pro_revisions`）と非公開ストレージ（`pro-order-files`）が作られる。
+   - RLSは有効・ポリシー無し。権限は service role にだけ付与する（ブラウザ用の鍵からは読めない）。
+2. `Project Settings` → `API` から `Project URL` と `service_role` の secret key を控える（**`anon` ではない**）。
+
+> service role key はRLSをすべて無視できる。`NEXT_PUBLIC_` を付けず、Vercelの環境変数にだけ入れる。
+
+---
+
+## STEP2: Stripe（本番決済）
+
+SNS Starter Kit で使っている Stripe アカウントをそのまま使える（同じアカウントで売っても、他商品の決済IDでこの商品の注文は作れないようにしてある）。
+
+1. Stripe ダッシュボード → 開発者 → APIキー で本番の秘密キー（`sk_live_...`）を用意する。
+   制限付きキー（`rk_live_...`）にする場合は「Checkout Sessions: 書き込み」を許可する。
+2. 開発者 → Webhook → エンドポイントを追加
+   - URL: `https://www.toolboxjp.com/api/pro/webhooks/stripe`
+   - イベント: `checkout.session.completed`
+   - 作成後の「署名シークレット」（`whsec_...`）を控える。
+3. 支払い方法はカードのみ（コンビニ払い等は使わない設定にしてある）。
+
+> 先に `sk_test_...` と テスト用の `whsec_...` で試すと、注文は `testMode: true` として記録され本番売上と区別される。
 
 ---
 
@@ -79,14 +77,15 @@ EC / CSV 月次締めオートパック（59,800円）を本番で販売開始�
 | 変数名 | 値 | 必須 |
 |---|---|---|
 | `PRO_STORE` | `supabase` | ✅ |
-| `SUPABASE_URL` | STEP1で控えたProject URL | ✅ |
-| `SUPABASE_SERVICE_ROLE_KEY` | STEP1で控えたservice role key | ✅ |
-| `PRO_PAYMENT_PROVIDER` | `mock`（当面）または `stripe` | ✅ |
+| `PRO_SUPABASE_URL` | STEP1で控えたProject URL | ✅ |
+| `PRO_SUPABASE_SERVICE_ROLE_KEY` | STEP1で控えたservice role key | ✅ |
+| `PRO_PAYMENT_PROVIDER` | `stripe` | ✅ |
+| `STRIPE_SECRET_KEY` | STEP2の秘密キー | ✅ |
+| `STRIPE_WEBHOOK_SECRET` | STEP2の署名シークレット | ✅ |
 | `PRO_PAYMENT_SECRET` | 32文字以上のランダム文字列 | ✅ |
 | `PRO_OPS_PASSWORD` | 制作運用コンソールの合言葉（8文字以上） | ✅ |
 | `PRO_SALES_MODE` | `open` | ✅ |
 | `PRO_MAX_CONCURRENT_ORDERS` | `2` | |
-| `STRIPE_SECRET_KEY` | STEP2で取得した本番キー | Stripe時のみ |
 
 `PRO_PAYMENT_SECRET` の作り方（ターミナルで実行）:
 
@@ -94,8 +93,8 @@ EC / CSV 月次締めオートパック（59,800円）を本番で販売開始�
 openssl rand -base64 32
 ```
 
-> `PRO_OPS_PASSWORD` が未設定だと、制作運用コンソールは
-> **常にアクセスを拒否する**（設定漏れで誰でも開ける状態にしないため）。
+> `PRO_OPS_PASSWORD` が未設定だと、制作運用コンソールは**常にアクセスを拒否する**。
+> 環境変数を変えたら、Vercel で再デプロイ（Redeploy）すると反映される。
 
 ---
 
@@ -115,36 +114,20 @@ openssl rand -base64 32
 
 ---
 
-## STEP5: 法務表示の整備（販売開始の前提条件）
+## STEP5: 法務表示（実装済み）
 
-以下は未整備。**有料販売の前に必ず用意すること。**
-
-1. **特定商取引法に基づく表記**
-   販売事業者名・所在地・連絡先・販売価格・支払時期・引渡時期・
-   返品/キャンセルの条件を記載したページが法律上必要。
-2. **利用規約**（本サービス向け。無料ツールの規約とは別に必要）
-   - 標準商品の範囲と対象外
-   - 納期
-   - バグ保証7日間の定義（合意した受入基準を満たさないこと）
-   - 仕様変更が保証対象外であること
-   - 責任の上限
-3. **プライバシーポリシーの追記**
-   - 顧客ファイルを預かること
-   - 保管期間90日
-   - 削除の依頼方法
-   - 外部AIサービスへ送信しないこと
-4. **返金・キャンセル規定**
-   - 制作開始前／後で条件が変わる場合はその明示
-
-既存の `/terms` `/privacy` は無料ツール向けの内容のため、
-そのままでは有料サービスに適用できない。
+- 特定商取引法に基づく表記: `/services/ec-csv-monthly-close/tokushoho`
+- サービス利用規約（範囲・納期・保証・返金・データの扱い）: `/services/ec-csv-monthly-close/terms`
+- お申し込み画面で、上の2つへの同意がないと支払いへ進めない
+- 文言はすべて `lib/pro/commerce.ts` の1か所で管理している
 
 ---
 
 ## STEP6: 公開前の最終確認
 
 ```bash
-npm run pro:qa      # 処理エンジンとセキュリティの自動確認（13項目）
+npm run pro:qa          # 処理エンジンとセキュリティの自動確認（13項目）
+npm run pro:stripe-test # Stripe決済・Webhook署名の確認（31項目・実キー不要）
 npm run pro:perf    # 性能実測
 npm run build       # ビルド確認
 ```
@@ -152,10 +135,12 @@ npm run build       # ビルド確認
 本番デプロイ後:
 
 1. `/services/ec-csv-monthly-close` を開き、「テストモードです」の表示が
-   **意図どおりか**確認する（本番決済に切り替えたら消える）。
-2. 診断を最後まで進め、A判定で購入ボタンが出ることを確認。
-3. `/pro/ops` を開き、合言葉で入れることを確認。
-4. GA4のRealtimeで `pro_product_view` が記録されることを確認。
+   **消えている**ことを確認する（`sk_live_` のときだけ消える）。
+2. 実際に1件購入し、Stripe の決済ページ → 完了画面 → ご注文ページまで進むことを確認。
+   確認後、`/pro/ops` で注文をキャンセルし、Stripe ダッシュボードから返金する。
+3. Stripe ダッシュボードの Webhook 画面で、配信が成功（200）していることを確認。
+4. `/pro/ops` を開き、合言葉で入れることを確認。
+5. GA4のRealtimeで `pro_product_view` が記録されることを確認。
 
 ---
 
@@ -211,5 +196,9 @@ npm run build       # ビルド確認
   （`xlsx` ライブラリに未修正の脆弱性があることも判断材料にしている）
 - **Safari は未検証**。Chrome / Edge のみ動作確認済み。
 - 納品物・要件のメール通知は未実装。注文ページのURLでのやり取りになる。
+  お客様が完了画面を見ずに閉じた場合（Webhookで注文が作られた場合）は、
+  `/pro/ops` に注文が出るので、お客様のメールアドレスへ注文ページのURLを手動で送る。
 - 保管期限切れファイルの自動削除バッチは未実装
   （期限のデータは持っており、`pro_files.expires_at` で抽出できる）。
+  販売開始から90日後までに実装するか、手動で削除する。
+- 返金は Stripe ダッシュボードから手動で行う（アプリからの自動返金はない）。

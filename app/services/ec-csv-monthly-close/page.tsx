@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 // ============================================================
 // Product #01 商品ページ（§1 / CEO Product Direction）
 //
@@ -44,6 +45,8 @@ import {
   publishedSupport,
   unverifiedSupport,
 } from "@/lib/pro/product";
+import { TERMS_PATH, TOKUSHOHO_PATH } from "@/lib/pro/commerce";
+import { productionLaunchBlockers } from "@/lib/pro/capacity";
 
 // 受注枠を毎回評価するため静的化しない。
 export const dynamic = "force-dynamic";
@@ -52,12 +55,18 @@ const TITLE = "月末のCSV集計、来月からやめませんか。";
 const DESCRIPTION =
   "毎月くり返しているExcel・CSVの集計作業を、お客様専用ツールに置きかえます。打ち合わせ不要・オンライン完結。59,800円（税込）。";
 
-export const metadata = generateMeta({
+const BASE_METADATA = generateMeta({
   title: "EC / CSV 月次締めオートパック",
   description: DESCRIPTION,
   path: PRO_BASE_PATH,
   keywords: ["CSV 集計 自動化", "Excel 集計 代行", "月次締め 自動化", "EC 売上集計", "業務自動化 依頼"],
 });
+
+// 本番で販売の設定がそろうまでは、検索結果に出さない（購入できないページを案内しない）。
+export function generateMetadata(): Metadata {
+  if (productionLaunchBlockers().length === 0) return BASE_METADATA;
+  return { ...BASE_METADATA, robots: { index: false, follow: false } };
+}
 
 const PAINS = [
   "毎月おなじ手順で、CSVをExcelへ貼り付けている",
@@ -473,6 +482,13 @@ export default async function Page() {
           </p>
           <PrimaryCta gate={gate} />
         </Section>
+
+        {/* 販売条件（特定商取引法に基づく表記・規約） */}
+        <nav aria-label="販売条件" className={`border-t ${SURFACE.border} py-8 flex flex-wrap gap-x-6 gap-y-2 text-[13px] ${TEXT.muted}`}>
+          <a href={TOKUSHOHO_PATH} className="underline underline-offset-2">特定商取引法に基づく表記</a>
+          <a href={TERMS_PATH} className="underline underline-offset-2">サービス利用規約</a>
+          <a href="/privacy" className="underline underline-offset-2">プライバシーポリシー</a>
+        </nav>
       </Container>
 
       <JsonLd

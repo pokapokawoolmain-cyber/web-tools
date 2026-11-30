@@ -63,6 +63,14 @@ alter table public.pro_files     enable row level security;
 alter table public.pro_revisions enable row level security;
 
 -- ------------------------------------------------------------
+-- 権限: 新しい Supabase プロジェクトでは public スキーマのテーブルに
+-- 自動で権限が付かないため、service role にだけ明示的に付与する。
+-- anon / authenticated からは権限ごと外す（RLS と二重の防御）。
+-- ------------------------------------------------------------
+revoke all on table public.pro_orders, public.pro_files, public.pro_revisions from anon, authenticated;
+grant select, insert, update, delete on table public.pro_orders, public.pro_files, public.pro_revisions to service_role;
+
+-- ------------------------------------------------------------
 -- Storage バケット（非公開）。
 -- 署名URLもアプリ側では使わず、必ずAPIルートで注文トークンを検証してから
 -- サーバー経由で配信する。

@@ -109,5 +109,37 @@ check("本番キーなら本番扱い", stripeProvider.testMode === false);
 await verify("本番キーでテストセッションは拒否", session({ livemode: false }), (v) => v === null);
 await verify("本番キー・本番セッション・支払い済み → paid", session({ id: "cs_live_a1B2c3D4e5F6g7H8", livemode: true }), (v) => v?.state === "paid", "cs_live_a1B2c3D4e5F6g7H8");
 
+// --- Webhook の署名検証 ---
+const { verifyStripeSignature } = await import("../lib/pro/payments/stripe-webhook");
+const { createHmac } = await import("node:crypto");
+const whSecret = "whsec_unit_test_secret";
+const body = JSON.stringify({ type: "checkout.session.completed", data: { object: { id: "cs_test_a1B2c3D4e5F6g7H8" } } });
+const now = Math.floor(Date.now() / 1000);
+const sig = (t: number, payload: string, key = whSecret) => createHmac("sha256", key).update(`${t}.${payload}`).digest("hex");
+check("Webhook: 正しい署名は受理", verifyStripeSignature(body, `t=${now},v1=${sig(now, body)}`, whSecret, now));
+check("Webhook: 本文の改ざんは拒否", !verifyStripeSignature(body.replace("a1B2", "zzzz"), `t=${now},v1=${sig(now, body)}`, whSecret, now));
+check("Webhook: 別の秘密鍵の署名は拒否", !verifyStripeSignature(body, `t=${now},v1=${sig(now, body, "whsec_other")}`, whSecret, now));
+check("Webhook: 5分より古い署名は拒否", !verifyStripeSignature(body, `t=${now - 301},v1=${sig(now - 301, body)}`, whSecret, now));
+check("Webhook: 署名ヘッダー無し・秘密鍵未設定は拒否", !verifyStripeSignature(body, null, whSecret, now) && !verifyStripeSignature(body, `t=${now},v1=${sig(now, body)}`, "", now));
+check("Webhook: 複数の v1 のうち1つ一致で受理（鍵の切替期間）", verifyStripeSignature(body, `t=${now},v1=deadbeef,v1=${sig(now, body)}`, whSecret, now));
+
+// --- 本番の販売開始ガード ---
+const { productionLaunchBlockers } = await import("../lib/pro/capacity");
+const ready = {
+  VERCEL_ENV: "production",
+  PRO_STORE: "supabase",
+  PRO_SUPABASE_URL: "https://example.supabase.co",
+  PRO_SUPABASE_SERVICE_ROLE_KEY: "x",
+  PRO_PAYMENT_PROVIDER: "stripe",
+  STRIPE_SECRET_KEY: "sk_live_x",
+  STRIPE_WEBHOOK_SECRET: "whsec_x",
+} as unknown as NodeJS.ProcessEnv;
+check("本番: 設定がそろえば販売できる", productionLaunchBlockers(ready).length === 0);
+check("本番: 何も設定しないと止まる", productionLaunchBlockers({ VERCEL_ENV: "production" } as unknown as NodeJS.ProcessEnv).length === 6);
+check("本番: テストキーでは止まる", productionLaunchBlockers({ ...ready, STRIPE_SECRET_KEY: "sk_test_x" }).includes("STRIPE_SECRET_KEY(live)"));
+check("本番: 保存先がfsなら止まる", productionLaunchBlockers({ ...ready, PRO_STORE: "fs" }).includes("PRO_STORE=supabase"));
+check("本番: Webhook未設定なら止まる", productionLaunchBlockers({ ...ready, STRIPE_WEBHOOK_SECRET: "" }).includes("STRIPE_WEBHOOK_SECRET"));
+check("Preview・ローカルは止めない（テスト決済で確認できる）", productionLaunchBlockers({ VERCEL_ENV: "preview" } as unknown as NodeJS.ProcessEnv).length === 0 && productionLaunchBlockers({} as NodeJS.ProcessEnv).length === 0);
+
 console.log(`\nStripe検証: ${pass} PASS / ${fail} FAIL`);
 if (fail > 0) process.exit(1);

@@ -28,7 +28,30 @@ export function salesMode(): SalesMode {
   return raw === "paused" || raw === "closed" ? raw : "open";
 }
 
-export type BlockReason = "sales_paused" | "sales_closed" | "capacity_full" | "no_supported_format";
+export type BlockReason = "sales_paused" | "sales_closed" | "capacity_full" | "no_supported_format" | "not_configured";
+
+/**
+ * 本番環境（Vercel Production）で、販売に必要な設定がそろっているか。
+ *
+ * 既定値（保存先=fs・決済=mock・販売=open）のまま本番へ出ると、
+ * 「テスト決済で申し込めて、注文は一時領域に消える」状態になる。
+ * それを防ぐため、本番では次がすべてそろうまで自動的に受付を止める。
+ *   - PRO_STORE=supabase と接続情報
+ *   - PRO_PAYMENT_PROVIDER=stripe と本番キー（sk_live_ / rk_live_）
+ *   - STRIPE_WEBHOOK_SECRET
+ * Preview・ローカルでは従来どおり（テスト決済で全フローを確認できる）。
+ */
+export function productionLaunchBlockers(env: NodeJS.ProcessEnv = process.env): string[] {
+  if (env.VERCEL_ENV !== "production") return [];
+  const missing: string[] = [];
+  if ((env.PRO_STORE ?? "").trim().toLowerCase() !== "supabase") missing.push("PRO_STORE=supabase");
+  if (!env.PRO_SUPABASE_URL) missing.push("PRO_SUPABASE_URL");
+  if (!env.PRO_SUPABASE_SERVICE_ROLE_KEY) missing.push("PRO_SUPABASE_SERVICE_ROLE_KEY");
+  if ((env.PRO_PAYMENT_PROVIDER ?? "").trim().toLowerCase() !== "stripe") missing.push("PRO_PAYMENT_PROVIDER=stripe");
+  if (!/^(sk|rk)_live_/.test((env.STRIPE_SECRET_KEY ?? "").trim())) missing.push("STRIPE_SECRET_KEY(live)");
+  if (!env.STRIPE_WEBHOOK_SECRET) missing.push("STRIPE_WEBHOOK_SECRET");
+  return missing;
+}
 
 export interface SalesGate {
   /** 今この瞬間に購入手続きへ進めるか。 */
@@ -56,6 +79,15 @@ export function evaluateSalesGate(activeOrderCount: number): SalesGate {
       purchaseEnabled: false,
       reason: "no_supported_format",
       message: "現在、動作確認済みの入力形式がないため販売を停止しています。",
+    };
+  }
+
+  if (productionLaunchBlockers().length > 0) {
+    return {
+      ...base,
+      purchaseEnabled: false,
+      reason: "not_configured",
+      message: "現在、販売開始の準備中です。お申し込みの受付開始までお待ちください。",
     };
   }
 
