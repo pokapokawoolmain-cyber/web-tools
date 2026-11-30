@@ -17,6 +17,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Check } from "lucide-react";
 import { Mascot } from "../../Mascot";
 import { GoodsArt, type GoodsArtKind } from "./GoodsArt";
+import { ScreenView, type ScreenKind } from "./ScreenViews";
 import s from "./story.module.css";
 
 type Tone = "lav" | "pink" | "sky" | "mint" | "peach" | "cream";
@@ -39,30 +40,30 @@ const GOODS: StoryGoods[] = [
 ];
 const INITIAL_OWNED = ["light", "towel"];
 
-/** デモのあと、同じスマホが実画面に切り替わる場面（public/mochico/shots の実画面・デモデータ） */
-const SCREENS = [
+/** デモのあと、同じスマホが Mochico 本体の画面に切り替わる場面（グッズと取得状況はデモと同じ） */
+const SCREENS: { tag: string; title: [string, string]; body: string; kind: ScreenKind; anim: "fade" | "up" | "slide" }[] = [
   {
-    tag: "03 ─ 共有",
+    tag: "03 ─ 絞り込み",
+    title: ["まだのものだけ、", "さっと確認。"],
+    body: "「未取得」で絞り込めば、持っていないグッズだけに。",
+    kind: "filter",
+    anim: "fade",
+  },
+  {
+    tag: "04 ─ 共有",
     title: ["送るだけで、", "仲間と共有。"],
     body: "共有URLを送れば、仲間も同じリストを使えます。",
-    img: "/mochico/shots/share.webp",
-    alt: "共有シート。共有URLのコピーと、共有の停止ができる",
+    kind: "share",
+    anim: "up",
   },
   {
-    tag: "04 ─ イベント",
+    tag: "05 ─ マイイベント",
     title: ["ライブごとに、", "まとめて。"],
     body: "イベントごとに、取得数と進み具合がひと目で。",
-    img: "/mochico/shots/events.webp",
-    alt: "マイイベント画面。イベントごとに取得数と進み具合が表示されている",
+    kind: "events",
+    anim: "slide",
   },
-  {
-    tag: "05 ─ 実際の画面",
-    title: ["写真つきで、", "物販でも迷わない。"],
-    body: "持ってるもの・まだのものが、写真ですぐ分かる。",
-    img: "/mochico/shots/event.webp",
-    alt: "イベント画面。グッズが写真つきで2列に並び、取得数とパーセントが表示されている",
-  },
-] as const;
+];
 /** 固定して通過する距離（svh 単位）。CSS の .story の高さと合わせる */
 const RUN = { introM: 150, introD: 130, hold: 60, screen: 70 } as const;
 
@@ -258,12 +259,12 @@ export function GoodsStory({ cta, secondary }: { cta: ReactNode; secondary?: Rea
       }
       grid.style.setProperty("--reveal", String(easeOut(span(p, T.reveal[0], T.reveal[1]))));
 
-      // 実画面：右からスライドして画面が切り替わる（前の画面は少し左へ）
+      // 画面の切り替え（--v: 0〜1。出方は CSS が layer の種類ごとに決める）
+      // 絞り込みは「前の一覧が消えてから、絞り込んだ一覧が出る」（2つの一覧を重ねない）
+      grid.style.opacity = String(1 - Math.min(1, raw[0] * 2));
       screens.forEach((el, k) => {
-        const v = sc[k];
-        const next = sc[k + 1] ?? 0;
-        el.style.transform = `translate3d(${(1 - v) * 100 - next * 18}%, 0, 0)`;
-        el.style.visibility = v > 0.001 ? "visible" : "hidden";
+        el.style.setProperty("--v", String(sc[k]));
+        el.style.visibility = sc[k] > 0.001 ? "visible" : "hidden";
       });
       // 実画面が出ている間は、下のデモのカードを押せない・フォーカスできないようにする
       const covered = sc[0] > 0.02;
@@ -397,7 +398,7 @@ export function GoodsStory({ cta, secondary }: { cta: ReactNode; secondary?: Rea
             </div>
 
             {SCREENS.map((sc) => (
-              <div key={sc.img} className={`${s.copy} ${s.copyDark}`} data-copy="">
+              <div key={sc.kind} className={`${s.copy} ${s.copyDark}`} data-copy="">
                 <p className={s.scene}>{sc.tag}</p>
                 <h2 className={s.h2}>
                   {sc.title[0]}
@@ -405,10 +406,11 @@ export function GoodsStory({ cta, secondary }: { cta: ReactNode; secondary?: Rea
                   {sc.title[1]}
                 </h2>
                 <p className={s.subDark}>{sc.body}</p>
-                <figure className={s.staticShot}>
-                  {/* eslint-disable-next-line @next/next/no-img-element -- 静的表示用（動きありでは非表示） */}
-                  <img src={sc.img} alt={sc.alt} width={390} height={780} loading="lazy" decoding="async" />
-                </figure>
+                <div className={s.staticShot} aria-hidden="true">
+                  <div className={s.staticScreen}>
+                    <ScreenView kind={sc.kind} goods={GOODS} owned={owned} idp={`st-${sc.kind}`} />
+                  </div>
+                </div>
               </div>
             ))}
           </div>
@@ -483,8 +485,9 @@ export function GoodsStory({ cta, secondary }: { cta: ReactNode; secondary?: Rea
                   </div>
                 </div>
                 {SCREENS.map((sc, k) => (
-                  // eslint-disable-next-line @next/next/no-img-element -- 実画面（小さい WebP）
-                  <img key={sc.img} className={s.screenShot} data-screen={k} src={sc.img} alt={sc.alt} width={390} height={780} decoding="async" />
+                  <div key={sc.kind} className={`${s.layer} ${s[`layer-${sc.anim}`]}`} data-screen={k} aria-hidden="true">
+                    <ScreenView kind={sc.kind} goods={GOODS} owned={owned} idp={`l-${sc.kind}`} />
+                  </div>
                 ))}
               </div>
             </div>
