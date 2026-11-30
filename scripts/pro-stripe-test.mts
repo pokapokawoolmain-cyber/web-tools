@@ -59,7 +59,7 @@ try {
 check("キー未設定はテスト扱い", stripeProvider.testMode === true);
 check("通信していない", captured.length === 0);
 
-process.env.STRIPE_SECRET_KEY = "sk_test_dummyKeyForUnitTest123";
+process.env.STRIPE_SECRET_KEY = "sk_test_FAKE0unit";
 
 // --- セッション作成 ---
 captured = [];
@@ -72,7 +72,7 @@ const created = await stripeProvider.createCheckoutSession({
 });
 const sent = captured[0]?.body;
 check("POST /v1/checkout/sessions", captured[0]?.method === "POST" && captured[0]?.url.endsWith("/v1/checkout/sessions"));
-check("秘密鍵はAuthorizationヘッダーのみ", captured[0]?.auth === "Bearer sk_test_dummyKeyForUnitTest123" && !captured[0]?.url.includes("sk_"));
+check("秘密鍵はAuthorizationヘッダーのみ", captured[0]?.auth === "Bearer sk_test_FAKE0unit" && !captured[0]?.url.includes("sk_"));
 check("金額は円そのまま", sent?.get("line_items[0][price_data][unit_amount]") === String(STANDARD_PRICE_JPY) && sent?.get("line_items[0][price_data][currency]") === "jpy");
 check("支払い方法はカードのみ", sent?.get("payment_method_types[0]") === "card");
 check("戻り先にセッションIDの置換子", sent?.get("success_url") === "https://www.toolboxjp.com/services/ec-csv-monthly-close/checkout/complete?session={CHECKOUT_SESSION_ID}");
@@ -104,7 +104,7 @@ check("不正な形式のIDは通信せず拒否", bad === null && captured.leng
 const mockId = await stripeProvider.verifySession("cs_eyJhbW91bnQ.abc");
 check("MOCKのセッションIDは拒否", mockId === null && captured.length === 0);
 
-process.env.STRIPE_SECRET_KEY = "sk_live_dummyKeyForUnitTest123";
+process.env.STRIPE_SECRET_KEY = "sk_live_FAKE0unit";
 check("本番キーなら本番扱い", stripeProvider.testMode === false);
 await verify("本番キーでテストセッションは拒否", session({ livemode: false }), (v) => v === null);
 await verify("本番キー・本番セッション・支払い済み → paid", session({ id: "cs_live_a1B2c3D4e5F6g7H8", livemode: true }), (v) => v?.state === "paid", "cs_live_a1B2c3D4e5F6g7H8");
