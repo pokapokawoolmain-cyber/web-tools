@@ -41,7 +41,7 @@ const FAQ_ITEMS = [300, 500, 700, 1000].map((man) => {
   const required = calcRequiredIncome(man * 10000 * 12);
   return {
     q: `手取り${man}万円の額面はいくらですか？`,
-    a: `独身・会社員で毎月の手取りを${man}万円にするには、額面の月収で約${man1(required / 12)}万円（年収で約${man0(required)}万円）が目安です（2026年分の税制・賞与なし）。額面から社会保険料・所得税・住民税が引かれて手取りになります。`,
+    a: `独身・会社員で年間の手取りを月平均${man}万円（年${man * 12}万円）にするには、額面の月収で約${man1(required / 12)}万円（年収で約${man0(required)}万円）が目安です（2026年分の所得税と2027年度の住民税で計算・賞与なし）。月々の振込額は、住民税の金額や年末調整で月ごとに少し変わります。額面から社会保険料・所得税・住民税が引かれて手取りになります。`,
   };
 })).concat([
   {
@@ -215,13 +215,13 @@ export default function SalaryPage() {
           <section className="mt-12" id="gakumen">
             <h2 className="text-lg font-bold text-slate-900 dark:text-white mb-1">手取りから額面の目安（逆引き）</h2>
             <p className="text-[13px] text-slate-500 dark:text-zinc-400 mb-4">
-              「手取り◯万円なら額面はいくら？」を逆に引ける表です。月の手取りを12か月受け取るのに必要な額面（月収・年収）を、上の早見表と同じ計算で求めています。
+              「手取り◯万円なら額面はいくら？」を逆に引ける表です。年間の手取りを12で割った「月平均の手取り」に必要な額面（月収・年収）を、上の早見表と同じ計算（2026年分の所得税と2027年度の住民税）で求めています。実際の毎月の振込額は、住民税の金額や年末調整で月ごとに少し変わります。
             </p>
             <div className="overflow-x-auto">
               <table className="w-full border-collapse text-sm">
                 <thead>
                   <tr className="bg-slate-100 dark:bg-zinc-800">
-                    <th className="border border-slate-200 dark:border-zinc-700 px-3 py-2 text-left">月の手取り</th>
+                    <th className="border border-slate-200 dark:border-zinc-700 px-3 py-2 text-left">手取り（月平均）</th>
                     <th className="border border-slate-200 dark:border-zinc-700 px-3 py-2 text-left">額面の月収目安</th>
                     <th className="border border-slate-200 dark:border-zinc-700 px-3 py-2 text-left">額面の年収目安</th>
                   </tr>
