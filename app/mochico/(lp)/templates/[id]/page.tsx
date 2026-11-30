@@ -25,6 +25,5 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
 export default async function TemplatePage({ params }: { params: Promise<{ id: string }> }) {
   const t = getTemplate((await params).id);
   if (!t) notFound();
-  const appEnabled = process.env.NEXT_PUBLIC_MOCHICO_APP_ENABLED === "true";
-  return <TemplatePicker template={t} appEnabled={appEnabled} />;
+  return <TemplatePicker template={t} />;
 }

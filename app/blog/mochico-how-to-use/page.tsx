@@ -118,14 +118,14 @@ export default function Page() {
       <figure className={s.shot}>
         {/* eslint-disable-next-line @next/next/no-img-element -- LP と同じ静的な小さい WebP（遅延読込） */}
         <img
-          src="/mochico/shots/event.webp"
-          alt="Mochicoのイベント画面。グッズが写真つきで2列に並び、取得済みのグッズに印がついている。上部に取得数と割合"
+          src="/mochico/shots/demo-event.webp"
+          alt="Mochicoのイベント画面。グッズが画像つきで2列に並び、取得済みのグッズにはチェックと「取得済み」の文字がついている。上部に取得数と割合"
           width={390}
           height={780}
           loading="lazy"
           decoding="async"
         />
-        <figcaption>イベントのグッズ一覧（テスト用のデータで撮影）。</figcaption>
+        <figcaption>イベントのグッズ一覧（デモ用のグッズで表示）。</figcaption>
       </figure>
 
       <h2 id="random">ランダム商品を絵柄ごとに管理する</h2>
