@@ -6,7 +6,8 @@
 // ライトテーマに固定し、テーマ切替ボタン（押しても変わらないUI）を出さない。
 // ============================================================
 
-const FORCED_LIGHT_PREFIXES = ["/sns-starter-kit", "/mochico/templates"];
+// /services/ec-csv-monthly-close・/orders は Product #01（月次CSV）の顧客向け画面（社内用 /pro/ops は対象外）
+const FORCED_LIGHT_PREFIXES = ["/sns-starter-kit", "/mochico/templates", "/services/ec-csv-monthly-close", "/orders"];
 /** Mochico 関連記事（ToolBoxJP ブログ内だが Mochico の白基調で表示する）。記事を増やしたらここに足す */
 export const MOCHICO_ARTICLE_PATHS = [
   "/blog/oshi-goods-management",

@@ -113,7 +113,16 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
     ];
-    return [...wwwRedirects, ...vercelHostRedirects, ...toolRedirects, ...blogRedirects, ...hubRedirects];
+    // Product #01 の旧URL（開発時の暫定パス）から canonical route へ。
+    const productRedirects = [
+      { source: "/pro/csv-monthly", destination: "/services/ec-csv-monthly-close", permanent: true },
+      {
+        source: "/pro/csv-monthly/:path*",
+        destination: "/services/ec-csv-monthly-close/:path*",
+        permanent: true,
+      },
+    ];
+    return [...wwwRedirects, ...vercelHostRedirects, ...toolRedirects, ...blogRedirects, ...hubRedirects, ...productRedirects];
   },
 
   // ヘッダー設定（SEO・セキュリティ）
