@@ -1,0 +1,570 @@
+/* ============================================================
+   Scene 01〜03（GoodsStory）
+   - 色: アイボリー / 淡いラベンダー → 見せ場で深い紫。ピンクは補助（ほっぺ・取得済みの印）だけ
+   - data-motion="on"   : 画面固定＋スクロール演出（JS が位置を書き込む）
+   - data-motion="static"/"off": 完成した一覧と見出しを順に並べる（動きを減らす設定・JS 失敗時）
+   - 動かすのは transform / opacity のみ
+   ============================================================ */
+.story {
+  --ivory: #fbf8f1;
+  --lav: #efe9ff;
+  --deepBg: #1d0d45;
+  --ink: #1b1430;
+  --ink2: #3e3756;
+  --accent: #7c4dff;
+  --accentInk: #5a2fd2;
+  --pink: #f472b6;
+  --header: 57px;
+  --stageH: calc(100svh - var(--header));
+  /* スマホ本体の幅。画面の高さにも合わせて縮める（3段のカードが画面に収まるように） */
+  /* 高さの目安: 本体 ≒ 348px + カード3段（幅×0.86×3 + 名前と価格）。見出しの下（約160px）に収まる幅にする */
+  --pw: min(78vw, 300px, max(228px, calc((100svh - var(--header) - 170px - 348px) / 1.29 + 44px)));
+  /* カード1枚の幅（= 浮遊グッズの大きさ）: (本体幅 - 縁8×2 - 内側余白10×2 - 列の間8) / 2 */
+  --thumb: calc((var(--pw) - 44px) / 2);
+  position: relative;
+  background: var(--ivory);
+  color: var(--ink);
+}
+@media (min-width: 768px) {
+  .story {
+    --pw: min(330px, max(240px, calc((100svh - var(--header) - 40px - 348px) / 1.29 + 44px)));
+  }
+}
+
+/* ---------- 固定する舞台 ---------- */
+.stage {
+  position: relative;
+  overflow: hidden;
+  padding: 24px 0 40px;
+  background:
+    radial-gradient(60% 50% at 78% 30%, rgba(201, 184, 255, 0.55), transparent 70%),
+    radial-gradient(50% 40% at 10% 90%, rgba(239, 233, 255, 0.9), transparent 70%),
+    var(--ivory);
+}
+.story[data-motion="on"] {
+  /* 舞台の高さ + 固定して通過する距離（短く・気持ちよく） */
+  height: calc(var(--stageH) + 150svh);
+}
+@media (min-width: 768px) {
+  .story[data-motion="on"] { height: calc(var(--stageH) + 130svh); }
+}
+.story[data-motion="on"] .stage {
+  position: sticky;
+  top: var(--header);
+  height: var(--stageH);
+  padding: 0;
+}
+.deep {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  background:
+    radial-gradient(55% 45% at 72% 42%, rgba(139, 92, 246, 0.42), transparent 70%),
+    radial-gradient(40% 30% at 15% 12%, rgba(244, 114, 182, 0.12), transparent 70%),
+    var(--deepBg);
+  pointer-events: none;
+}
+.glow {
+  position: absolute;
+  inset: auto 0 0;
+  height: 120px;
+  background: linear-gradient(transparent, rgba(255, 255, 255, 0.04));
+  pointer-events: none;
+}
+
+.layout {
+  position: relative;
+  z-index: 1;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 20px;
+  display: grid;
+  gap: 28px;
+}
+.story[data-motion="on"] .layout {
+  height: 100%;
+  padding-top: 20px;
+  align-content: start;
+  gap: 18px;
+}
+@media (min-width: 768px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 40px;
+    padding: 0 32px;
+  }
+  .story[data-motion="on"] .layout {
+    align-content: center;
+    padding-top: 0;
+    gap: 40px;
+  }
+}
+
+/* ---------- 見出し（3場面を同じ場所に重ねる） ---------- */
+.copyCol {
+  display: grid;
+  gap: 40px;
+}
+.story[data-motion="on"] .copyCol {
+  gap: 0;
+}
+.story[data-motion="on"] .copy {
+  grid-area: 1 / 1;
+  align-self: start;
+  will-change: opacity, transform;
+}
+@media (min-width: 768px) {
+  .story[data-motion="on"] .copy { align-self: center; }
+}
+.story[data-motion="on"] .copy:not(:first-child) {
+  opacity: 0;
+}
+.copy[data-hidden="true"] {
+  visibility: hidden;
+}
+
+.wordmark {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+}
+.wordmark small {
+  margin-left: 4px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink2);
+}
+.kicker {
+  display: inline-block;
+  margin: 18px 0 0;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: var(--lav);
+  color: var(--accentInk);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+.h1 {
+  margin: 12px 0 0;
+  font-size: clamp(2.3rem, 10.4vw, 4.4rem);
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+  font-weight: 900;
+}
+.sub {
+  margin: 14px 0 0;
+  font-size: clamp(0.98rem, 3.9vw, 1.15rem);
+  line-height: 1.75;
+  color: var(--ink2);
+  font-weight: 500;
+}
+.ctas {
+  margin-top: 22px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+}
+@media (max-width: 767px) {
+  .wordmark { font-size: 16px; }
+  .kicker { margin-top: 12px; font-size: 12px; }
+  .sub { margin-top: 10px; }
+  .ctas { margin-top: 16px; }
+}
+
+.scene {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  color: #c9b8ff;
+}
+.h2 {
+  margin: 10px 0 0;
+  font-size: clamp(1.85rem, 8.2vw, 3.6rem);
+  line-height: 1.16;
+  letter-spacing: -0.03em;
+  font-weight: 900;
+  color: #fff;
+}
+.subDark {
+  margin: 12px 0 0;
+  font-size: clamp(0.95rem, 3.7vw, 1.1rem);
+  line-height: 1.7;
+  color: #ddd2ff;
+}
+.demoNote {
+  display: inline-block;
+  margin: 12px 0 0;
+  padding: 4px 10px;
+  border: 1px solid rgba(221, 210, 255, 0.4);
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #ddd2ff;
+}
+@media (max-width: 767px) {
+  /* スマホ幅では見出しをスマホの上に置くので、1〜2行に収める */
+  .story[data-motion="on"] .copyDark .h2 br { display: none; }
+  .story[data-motion="on"] .copyDark .h2 { font-size: clamp(1.5rem, 7vw, 2rem); }
+  .story[data-motion="on"] .copyDark .subDark { margin-top: 6px; font-size: 0.9rem; }
+  .story[data-motion="on"] .copyDark .scene { display: none; }
+  .story[data-motion="on"] .demoNote { margin-top: 8px; }
+}
+/* 静的表示（深い紫を使わない）では文字色を戻す */
+.story:not([data-motion="on"]) .scene { color: var(--accentInk); }
+.story:not([data-motion="on"]) .h2 { color: var(--ink); }
+.story:not([data-motion="on"]) .subDark { color: var(--ink2); }
+.story:not([data-motion="on"]) .demoNote { color: var(--accentInk); border-color: #ddd2ff; }
+
+/* ---------- スマートフォン ---------- */
+.phoneCol {
+  display: flex;
+  justify-content: center;
+}
+.phone {
+  width: var(--pw);
+  border-radius: calc(var(--pw) * 0.14);
+  padding: 8px;
+  background: linear-gradient(145deg, #3b2a6b, #120a2b 60%, #2a1c55);
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.08) inset,
+    0 30px 60px -20px rgba(29, 13, 69, 0.55),
+    0 12px 24px -12px rgba(29, 13, 69, 0.4);
+  will-change: transform;
+}
+.screen {
+  position: relative;
+  overflow: hidden;
+  border-radius: calc(var(--pw) * 0.12);
+  background: #fbfaff;
+  color: var(--ink);
+}
+.notch {
+  position: absolute;
+  top: 7px;
+  left: 50%;
+  width: 30%;
+  height: 16px;
+  margin-left: -15%;
+  border-radius: 999px;
+  background: #120a2b;
+}
+.appBar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 26px 12px 7px;
+  font-size: 12px;
+  font-weight: 800;
+  border-bottom: 1px solid #efeaf8;
+}
+.appIcon {
+  display: inline-grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  background: var(--lav);
+}
+.hop {
+  animation: hop 0.42s cubic-bezier(0.3, 0.7, 0.4, 1);
+}
+@keyframes hop {
+  0% { transform: translateY(0); }
+  40% { transform: translateY(-5px); }
+  70% { transform: translateY(0) scale(1.06, 0.94); }
+  100% { transform: none; }
+}
+.appBody {
+  padding: 10px 10px 12px;
+}
+.evTitle {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 900;
+  letter-spacing: -0.01em;
+}
+.evTitle small {
+  margin-left: 4px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: #f3f0fa;
+  color: #625b7c;
+  font-size: 9.5px;
+  font-weight: 800;
+  vertical-align: 2px;
+}
+.evDate {
+  margin: 2px 0 0;
+  font-size: 10px;
+  color: #7a7394;
+}
+.progress {
+  margin-top: 8px;
+  padding: 8px 10px;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 0 0 1px #efeaf8;
+}
+.progressRow {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+.progressNum {
+  font-size: 16px;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+}
+.progressNum span {
+  font-size: 10px;
+  font-weight: 700;
+  color: #7a7394;
+}
+.progressPct {
+  font-size: 12px;
+  font-weight: 900;
+  color: var(--accentInk);
+  font-variant-numeric: tabular-nums;
+}
+.bar {
+  margin-top: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: #efeaf8;
+  overflow: hidden;
+}
+.barFill {
+  height: 100%;
+  background: linear-gradient(90deg, #8b5cf6, #7c4dff);
+  transform-origin: left;
+  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.chips {
+  display: flex;
+  gap: 4px;
+  margin-top: 8px;
+}
+.chips span {
+  padding: 3px 7px;
+  border-radius: 999px;
+  font-size: 9.5px;
+  font-weight: 800;
+  color: #625b7c;
+  background: #f3f0fa;
+  white-space: nowrap;
+}
+.chips span[data-on="true"] {
+  background: var(--ink);
+  color: #fff;
+}
+
+/* ---------- カード一覧 ---------- */
+.grid {
+  --reveal: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 8px;
+}
+.card {
+  display: block;
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+.thumb {
+  --fill: 1;
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 0.86;
+  border-radius: 12px;
+}
+/* カードの地（着地に合わせて色が満ちる）。着地前は点線の空き枠 */
+.thumb::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--tone);
+  opacity: var(--fill);
+}
+.story[data-motion="on"] .thumb {
+  box-shadow: inset 0 0 0 1.5px rgba(124, 77, 255, calc(0.28 * (1 - var(--fill))));
+}
+.tone-lav { --tone: #ece5ff; }
+.tone-pink { --tone: #ffe6f2; }
+.tone-sky { --tone: #e3f3fb; }
+.tone-mint { --tone: #e2f6ee; }
+.tone-peach { --tone: #fff0e3; }
+.tone-cream { --tone: #f8f2e2; }
+.thumbArt {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+.thumbArt svg,
+.flyInner svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.story[data-motion="on"]:not([data-landed="true"]) .thumbArt {
+  visibility: hidden;
+}
+.badge {
+  position: absolute;
+  left: 5px;
+  top: 5px;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 6px 2px 4px;
+  border-radius: 999px;
+  font-size: 9.5px;
+  font-weight: 800;
+  line-height: 1.4;
+  background: rgba(255, 255, 255, 0.92);
+  color: #625b7c;
+  box-shadow: 0 0 0 1px #e6e0f3;
+  opacity: var(--reveal);
+}
+.badge i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  border: 1.5px solid #a59fbd;
+}
+.card[data-owned="true"] .badge {
+  background: var(--accentInk);
+  color: #fff;
+  box-shadow: none;
+}
+.card[data-owned="true"] .thumb {
+  box-shadow: inset 0 0 0 2.5px var(--accent);
+}
+.meta {
+  display: block;
+  padding: 5px 2px 0;
+  opacity: var(--reveal);
+  transform: translateY(calc((1 - var(--reveal)) * 6px));
+}
+.name {
+  display: block;
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1.35;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.price {
+  display: block;
+  font-size: 10px;
+  font-weight: 700;
+  color: #7a7394;
+}
+.card:active .thumb {
+  transform: scale(0.97);
+}
+.card:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 12px;
+}
+
+/* ---------- 浮遊するグッズ ---------- */
+.flyLayer {
+  display: none;
+}
+.story[data-motion="on"] .flyLayer {
+  display: block;
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  pointer-events: none;
+}
+.story[data-motion="on"][data-landed="true"] .flyer {
+  visibility: hidden;
+}
+.flyer {
+  --amp: 1;
+  position: absolute;
+  width: var(--thumb);
+  height: calc(var(--thumb) * 0.86);
+  will-change: transform;
+  transform-origin: 50% 50%;
+}
+/* 床に落ちる影（着地すると消える） */
+.flyer::after {
+  content: "";
+  position: absolute;
+  left: 18%;
+  right: 18%;
+  bottom: -14%;
+  height: 12%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(29, 13, 69, 0.3), transparent);
+  opacity: calc(var(--amp) * 0.9);
+}
+.flyInner {
+  position: absolute;
+  inset: 0;
+  animation: bob 5.2s ease-in-out infinite;
+}
+.f1 .flyInner { animation-duration: 6s; animation-delay: -1.4s; }
+.f2 .flyInner { animation-duration: 4.6s; animation-delay: -2.2s; }
+.f3 .flyInner { animation-duration: 5.6s; animation-delay: -0.6s; }
+.f4 .flyInner { animation-duration: 6.4s; animation-delay: -3s; }
+.f5 .flyInner { animation-duration: 4.9s; animation-delay: -1.8s; }
+.story[data-offscreen="true"] .flyInner {
+  animation-play-state: paused;
+}
+@keyframes bob {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+  50% { transform: translate3d(0, calc(var(--amp) * -9px), 0) rotate(calc(var(--amp) * 3deg)); }
+}
+
+/* 浮遊の初期位置（舞台に対する割合）。傾き・大きさは JS が進捗から付ける。
+   スマホ幅：見出しとボタンにかからないよう、スマホ本体のまわり（画面の下半分）に置く */
+.f0 { left: -5%; top: max(47%, 340px); }
+.f1 { left: 66%; top: max(44%, 326px); }
+.f2 { left: -7%; top: max(68%, 470px); }
+.f3 { left: 68%; top: max(65%, 452px); }
+.f4 { left: 26%; top: max(84%, 560px); }
+.f5 { left: 36%; top: max(57%, 400px); }
+@media (min-width: 768px) {
+  .story[data-motion="on"] .flyLayer {
+    left: max(0px, calc(50% - 540px));
+    right: max(0px, calc(50% - 540px));
+  }
+  .f0 { left: 49%; top: 12%; }
+  .f1 { left: 86%; top: 8%; }
+  .f2 { left: 51%; top: 64%; }
+  .f3 { left: 87%; top: 52%; }
+  .f4 { left: 70%; top: 80%; }
+  .f5 { left: 57%; top: 38%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flyInner,
+  .barFill,
+  .hop {
+    animation: none !important;
+    transition: none !important;
+  }
+}

@@ -3,12 +3,11 @@
 //   クライアント側で動くのは「デモ2つ」と「演出（LpEnhancer）」だけ。
 // ============================================================
 import Link from "next/link";
-import { CalendarDays, Images, Share2 } from "lucide-react";
 import { BRAND, FAQ } from "@/lib/mochico/content";
 import { BLOG_POSTS } from "@/data/blog-posts";
 import { Mascot } from "../Mascot";
-import { PhoneMock } from "./PhoneMock";
-import { OwnedDemo } from "./OwnedDemo";
+import { GoodsStory } from "./story/GoodsStory";
+import { AdFreeGuard } from "./AdFreeGuard";
 import { ShareDemo } from "./ShareDemo";
 import { LpEnhancer } from "./LpEnhancer";
 import { CtaLink } from "./CtaLink";
@@ -48,112 +47,17 @@ function PrimaryCta({
 export function MochicoLanding({ appEnabled }: { appEnabled: boolean }) {
   return (
     <div id={ROOT_ID} className={s.lp}>
-      {/* ---------- 01 Hero ---------- */}
-      <section className={s.hero} aria-labelledby="mochico-hero-title" data-companion="hide">
-        <div className={`${s.container} ${s.heroGrid}`}>
-          <div>
-            <p className={s.wordmark}>
-              <Mascot size={36} float={false} />
-              Mochico <small>モチコ</small>
-            </p>
-            <h1 id="mochico-hero-title" className={s.h1}>
-              推しグッズ、
-              <br />
-              <em>ぜんぶここに。</em>
-            </h1>
-            <p className={s.heroTag}>推しグッズを見やすく管理・共有できる、グッズ管理アプリ</p>
-            <p className={s.heroLead}>
-              ライブやイベントのグッズを見やすくまとめて、持っているものをタップするだけ。
-              <br />
-              <strong>リストはみんなで共有。「持ってる」は、あなただけ。</strong>
-            </p>
-            <div className={s.heroCtas}>
-              <PrimaryCta appEnabled={appEnabled} placement="hero" />
-              <a href="#how" className={s.ghost}>
-                使い方を見る
-              </a>
-            </div>
-            {!appEnabled && <p className={s.ctaNote}>Mochicoアプリは現在公開準備中です。公開までもう少しお待ちください。</p>}
-          </div>
-          <div className={s.heroVisual}>
-            <span className={s.heroMascot}>
-              <Mascot size={72} />
-            </span>
-            <PhoneMock />
-          </div>
-        </div>
-      </section>
-
-      {/* ---------- 02 Mochicoとは ---------- */}
-      <section className={s.section} aria-labelledby="about-title" data-companion="idle">
-        <div className={s.container}>
-          <header data-reveal="">
-            <p className={s.eyebrow}>Mochicoとは</p>
-            <h2 id="about-title" className={s.h2}>
-              ライブ・イベントのグッズ管理を、
-              <br />
-              写真つきの一覧でひと目で。
-            </h2>
-            <p className={s.lead}>
-              Mochicoは、推し活のグッズ管理のためのアプリです。イベントごとにグッズをまとめ、写真・名前・価格・概要を一覧で表示。どれを持っていて、どれがまだなのかがすぐ分かります。
-            </p>
-          </header>
-          <div className={s.points}>
-            <article className={s.point} data-reveal="">
-              <span className={s.pointIcon}>
-                <CalendarDays size={20} aria-hidden="true" />
-              </span>
-              <h3>イベントごとに整理</h3>
-              <p>ツアーや公演ごとにリストを作成。会場限定やランダムグッズも、カテゴリをつけて見やすく並べられます。</p>
-            </article>
-            <article className={s.point} data-reveal="">
-              <span className={s.pointIcon}>
-                <Images size={20} aria-hidden="true" />
-              </span>
-              <h3>写真つきで、ひと目で分かる</h3>
-              <p>グッズの写真をそのまま一覧に。スマートフォンで撮った写真は自動で縮小され、位置情報は保存されません。</p>
-            </article>
-            <article className={s.point} data-reveal="">
-              <span className={s.pointIcon}>
-                <Share2 size={20} aria-hidden="true" />
-              </span>
-              <h3>リストは仲間と共有</h3>
-              <p>作ったリストはURLで共有できます。受け取った人は、自分の管理に追加してそのまま使えます。</p>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      {/* ---------- 03 持ってるをタップ（体験デモ） ---------- */}
-      <section className={s.section} style={{ paddingTop: 0 }} aria-labelledby="demo-title" data-companion="peek">
-        <div className={`${s.container} ${s.demoWrap}`}>
-          <header data-reveal="">
-            <p className={s.eyebrow}>持ってるグッズ管理</p>
-            <h2 id="demo-title" className={s.h2}>
-              「持ってる」は、
-              <br />
-              タップするだけ。
-            </h2>
-            <p className={s.lead}>確認ダイアログは出しません。タップした瞬間に印がつき、取得数とパーセントもすぐ更新。間違えても「元に戻す」で戻せます。</p>
-            <ul className={s.stepList}>
-              <li>
-                <span className={s.check} aria-hidden="true">✓</span>
-                <span>
-                  <b>色だけに頼らない表示。</b>取得済みはチェック・文字・枠の3つで分かります。
-                </span>
-              </li>
-              <li>
-                <span className={s.check} aria-hidden="true">✓</span>
-                <span>
-                  <b>すべて / 未取得 / 取得済み</b>で絞り込んで、まだ手に入れていないものだけを確認できます。
-                </span>
-              </li>
-            </ul>
-          </header>
-          <div data-reveal="">
-            <OwnedDemo />
-          </div>
-        </div>
+      {/* ---------- Scene 01〜03: 浮かぶグッズ → 一覧へ整列 → タップで記録 ---------- */}
+      <section aria-labelledby="mochico-hero-title" data-companion="hide">
+        <GoodsStory
+          cta={<PrimaryCta appEnabled={appEnabled} placement="hero" />}
+          secondary={
+            <a href="#how" className={s.ghost}>
+              使い方を見る
+            </a>
+          }
+        />
+        {!appEnabled && <p className={`${s.container} ${s.ctaNote}`}>Mochicoアプリは現在公開準備中です。公開までもう少しお待ちください。</p>}
       </section>
 
       {/* ---------- 04 共有 ---------- */}
@@ -327,6 +231,7 @@ export function MochicoLanding({ appEnabled }: { appEnabled: boolean }) {
       </section>
 
       <LpEnhancer rootId={ROOT_ID} />
+      <AdFreeGuard />
     </div>
   );
 }
