@@ -25,7 +25,8 @@
     "goods:schedule-test": "tsx scripts/goods-schedule-test.mts",
     "pro:qa": "tsx scripts/pro-qa.mts",
     "pro:perf": "tsx --expose-gc scripts/pro-perf.mts",
-    "pro:e2e": "tsx scripts/pro-e2e.mts"
+    "pro:e2e": "tsx scripts/pro-e2e.mts",
+    "pro:stripe-test": "tsx scripts/pro-stripe-test.mts"
   },
   "dependencies": {
     "@ffmpeg/ffmpeg": "^0.12.15",
