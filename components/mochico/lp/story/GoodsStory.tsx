@@ -39,6 +39,33 @@ const GOODS: StoryGoods[] = [
 ];
 const INITIAL_OWNED = ["light", "towel"];
 
+/** デモのあと、同じスマホが実画面に切り替わる場面（public/mochico/shots の実画面・デモデータ） */
+const SCREENS = [
+  {
+    tag: "03 ─ 共有",
+    title: ["送るだけで、", "仲間と共有。"],
+    body: "共有URLを送れば、仲間も同じリストを使えます。",
+    img: "/mochico/shots/share.webp",
+    alt: "共有シート。共有URLのコピーと、共有の停止ができる",
+  },
+  {
+    tag: "04 ─ イベント",
+    title: ["ライブごとに、", "まとめて。"],
+    body: "イベントごとに、取得数と進み具合がひと目で。",
+    img: "/mochico/shots/events.webp",
+    alt: "マイイベント画面。イベントごとに取得数と進み具合が表示されている",
+  },
+  {
+    tag: "05 ─ 実際の画面",
+    title: ["写真つきで、", "物販でも迷わない。"],
+    body: "持ってるもの・まだのものが、写真ですぐ分かる。",
+    img: "/mochico/shots/event.webp",
+    alt: "イベント画面。グッズが写真つきで2列に並び、取得数とパーセントが表示されている",
+  },
+] as const;
+/** 固定して通過する距離（svh 単位）。CSS の .story の高さと合わせる */
+const RUN = { introM: 150, introD: 130, hold: 60, screen: 70 } as const;
+
 const yen = (n: number) => `¥${n.toLocaleString("ja-JP")}`;
 const clamp01 = (v: number) => (v < 0 ? 0 : v > 1 ? 1 : v);
 /** a〜b の区間での進み具合（0〜1） */
@@ -108,14 +135,20 @@ export function GoodsStory({ cta, secondary }: { cta: ReactNode; secondary?: Rea
     const flyers = q<HTMLElement>("[data-flyer]");
     const thumbs = q<HTMLElement>("[data-thumb]");
 
+    const screens = q<HTMLElement>("[data-screen]");
     type Layout = {
       mobile: boolean;
       phoneDy: number;
       pin: number;
+      /** 1svh の px・Scene 01〜03 の距離・実画面の開始位置・1場面の距離（px） */
+      svh: number;
+      intro: number;
+      sStart: number;
+      sLen: number;
       fly: { dx: number; dy: number; s0: number }[];
     };
     let L: Layout | null = null;
-    let lastP = -1;
+    let lastP = -1e9;
     let landed: boolean | null = null;
     let frame = 0;
 
@@ -128,7 +161,7 @@ export function GoodsStory({ cta, secondary }: { cta: ReactNode; secondary?: Rea
       // スマホ：Scene 01 では見出しの下にあるスマホを、Scene 02 で見出しのすぐ下まで上げる
       let phoneDy = 0;
       if (mobile) {
-        const head = Math.max(copies[1].offsetHeight, copies[2].offsetHeight);
+        const head = Math.max(...copies.slice(1).map((c) => c.offsetHeight));
         const copyTop = copies[1].getBoundingClientRect().top - st.top;
         const top = phone.getBoundingClientRect().top - st.top;
         phoneDy = Math.min(0, copyTop + head + 18 - top);
@@ -147,8 +180,10 @@ export function GoodsStory({ cta, secondary }: { cta: ReactNode; secondary?: Rea
         };
       });
       const pin = root.offsetHeight - stage.offsetHeight;
-      L = { mobile, phoneDy, pin, fly };
-      lastP = -1;
+      const svh = (stage.offsetHeight + (parseFloat(getComputedStyle(stage).top) || 0)) / 100;
+      const intro = (mobile ? RUN.introM : RUN.introD) * svh;
+      L = { mobile, phoneDy, pin, fly, svh, intro, sStart: intro + RUN.hold * svh, sLen: RUN.screen * svh };
+      lastP = -1e9;
       landed = null;
       render();
     };
@@ -163,15 +198,23 @@ export function GoodsStory({ cta, secondary }: { cta: ReactNode; secondary?: Rea
     const render = () => {
       frame = 0;
       if (!L) return;
-      const p = progress();
-      if (Math.abs(p - lastP) < 0.0004) return;
-      lastP = p;
+      const px = progress() * L.pin;
+      if (Math.abs(px - lastP) < 0.5) return;
+      lastP = px;
+      const p = Math.min(1, px / L.intro);
+      // 実画面の場面ごとの切り替わり（0〜1）
+      const raw = SCREENS.map((_, k) => span(px, L!.sStart + k * L!.sLen, L!.sStart + (k + 0.4) * L!.sLen));
+      const sc = raw.map(easeInOut);
+      // 見出しは重ねない：前の見出しが消えてから次の見出しが出る
+      const outOf = (k: number) => 1 - easeOut(span(raw[k] ?? 0, 0, 0.45));
+      const inOf = (k: number) => easeOut(span(raw[k], 0.55, 1));
 
       // 見出しの入れ替え（01 → 02 → 03）
       const c1 = 1 - easeOut(span(p, T.copy1Out[0], T.copy1Out[1]));
       const c2 = easeOut(span(p, T.copy2In[0], T.copy2In[1])) * (1 - span(p, T.copy2Out[0], T.copy2Out[1]));
-      const c3 = easeOut(span(p, T.copy3In[0], T.copy3In[1]));
-      [c1, c2, c3].forEach((o, i) => {
+      const c3 = easeOut(span(p, T.copy3In[0], T.copy3In[1])) * outOf(0);
+      const cs = SCREENS.map((_, k) => inOf(k) * outOf(k + 1));
+      [c1, c2, c3, ...cs].forEach((o, i) => {
         const el = copies[i];
         el.style.opacity = String(o);
         el.style.transform = `translate3d(0, ${(1 - o) * (i === 0 ? -18 : 18)}px, 0)`;
@@ -214,6 +257,21 @@ export function GoodsStory({ cta, secondary }: { cta: ReactNode; secondary?: Rea
         grid.style.pointerEvents = isLanded ? "" : "none";
       }
       grid.style.setProperty("--reveal", String(easeOut(span(p, T.reveal[0], T.reveal[1]))));
+
+      // 実画面：右からスライドして画面が切り替わる（前の画面は少し左へ）
+      screens.forEach((el, k) => {
+        const v = sc[k];
+        const next = sc[k + 1] ?? 0;
+        el.style.transform = `translate3d(${(1 - v) * 100 - next * 18}%, 0, 0)`;
+        el.style.visibility = v > 0.001 ? "visible" : "hidden";
+      });
+      // 実画面が出ている間は、下のデモのカードを押せない・フォーカスできないようにする
+      const covered = sc[0] > 0.02;
+      if ((grid.dataset.covered === "true") !== covered) {
+        grid.dataset.covered = String(covered);
+        if (covered) grid.setAttribute("inert", "");
+        else grid.removeAttribute("inert");
+      }
     };
 
     const schedule = () => {
@@ -226,7 +284,7 @@ export function GoodsStory({ cta, secondary }: { cta: ReactNode; secondary?: Rea
       if (!(e.target as HTMLElement).closest("[data-grid]")) return;
       const top = window.scrollY + root.getBoundingClientRect().top;
       const stickyTop = parseFloat(getComputedStyle(stage).top) || 0;
-      window.scrollTo({ top: top - stickyTop + L.pin * 0.92, behavior: "auto" });
+      window.scrollTo({ top: top - stickyTop + L.intro * 0.96, behavior: "auto" });
     };
 
     // 幅・向きの変化だけで測り直す（アドレスバーの伸縮による高さの変化では測り直さない）
@@ -337,6 +395,22 @@ export function GoodsStory({ cta, secondary }: { cta: ReactNode; secondary?: Rea
               <p className={s.subDark}>タップで取得済み。もう一度タップで元どおり。</p>
               <p className={s.demoNote}>このデモは保存されません</p>
             </div>
+
+            {SCREENS.map((sc) => (
+              <div key={sc.img} className={`${s.copy} ${s.copyDark}`} data-copy="">
+                <p className={s.scene}>{sc.tag}</p>
+                <h2 className={s.h2}>
+                  {sc.title[0]}
+                  <br />
+                  {sc.title[1]}
+                </h2>
+                <p className={s.subDark}>{sc.body}</p>
+                <figure className={s.staticShot}>
+                  {/* eslint-disable-next-line @next/next/no-img-element -- 静的表示用（動きありでは非表示） */}
+                  <img src={sc.img} alt={sc.alt} width={390} height={780} loading="lazy" decoding="async" />
+                </figure>
+              </div>
+            ))}
           </div>
 
           {/* ---------- スマートフォン（イベント画面の再現・操作できるデモ） ---------- */}
@@ -408,6 +482,10 @@ export function GoodsStory({ cta, secondary }: { cta: ReactNode; secondary?: Rea
                     })}
                   </div>
                 </div>
+                {SCREENS.map((sc, k) => (
+                  // eslint-disable-next-line @next/next/no-img-element -- 実画面（小さい WebP）
+                  <img key={sc.img} className={s.screenShot} data-screen={k} src={sc.img} alt={sc.alt} width={390} height={780} decoding="async" />
+                ))}
               </div>
             </div>
           </div>
