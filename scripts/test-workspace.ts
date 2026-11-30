@@ -11,6 +11,7 @@ import { searchTools, toSearchEntries } from "../lib/tool-search";
 import { TOOLS } from "../data/tools";
 import { classifyArticleLink } from "../lib/analytics/article";
 import { hasAvoidedDigits, splitSubName, toDaijiAmount } from "../lib/envelope";
+import { MAX_MEMBERS, SAMPLE, effectiveStatus, newMember, parseLog, phaseForHour, sanitize } from "../lib/ai-office/office";
 import { pickPromo } from "../components/blog/ServicePromo";
 import { GOODS_TEMPLATES, getTemplate, parsePick, sumPrice } from "../lib/mochico/templates";
 import {
@@ -306,6 +307,45 @@ test("連名と会社名の分け方（阿部・服部などの名字は会社�
   assert.deepEqual(splitSubName("阿部太郎・服部花子"), { org: "", names: ["阿部太郎", "服部花子"] });
   assert.deepEqual(splitSubName("株式会社ABC"), { org: "株式会社ABC", names: [] });
   assert.deepEqual(splitSubName("総務部一同"), { org: "", names: ["総務部一同"] });
+});
+
+console.log("AI社員の小さなオフィス");
+test("作業ログを読み取る（全角の｜・1桁の時刻・時刻順の並べ替え・形の違う行は飛ばす）", () => {
+  const { entries, skipped } = parseLog("13:40 | Muse | 投稿\n7:05｜チャッピー｜朝の確認\nメモ書き\n25:00 | x | y\n\n09:12 | Claude君 | 実装 | 続き");
+  assert.deepEqual(entries.map((e) => e.time), ["07:05", "09:12", "13:40"]);
+  assert.equal(entries[1].text, "実装 | 続き");
+  assert.equal(skipped, 2);
+});
+test("ステータス未設定の社員は、ログに名前があれば「今日働いた」", () => {
+  const { entries } = parseLog("10:00 | claude君 | 作業");
+  const base = { ...SAMPLE.members[1], status: "" as const };
+  assert.equal(effectiveStatus(base, entries), "worked");
+  assert.equal(effectiveStatus({ ...base, name: "ほか" }, entries), "off");
+  assert.equal(effectiveStatus({ ...base, status: "judge" }, entries), "judge");
+});
+test("サンプルは3人＋CEO、本名を含まない", () => {
+  assert.deepEqual(SAMPLE.members.map((m) => m.name), ["チャッピー", "Claude君", "Muse"]);
+  assert.equal(SAMPLE.goal.title, "副業で単月 ¥100,000");
+  assert.ok(!JSON.stringify(SAMPLE).includes("吉田"));
+  assert.ok(!JSON.stringify(SAMPLE).includes("満足屋"));
+});
+test("保存データの読み戻し（壊れた値は直し、6人までに切る）", () => {
+  const many = Array.from({ length: 9 }, (_, i) => ({ id: `x${i}`, name: `n${i}`, color: "purple", status: "busy", tasks: ["a", "b", "c", "d"], look: 99 }));
+  const o = sanitize({ version: 1, company: "C", goal: { title: "G", progress: 140 }, members: many, log: "" })!;
+  assert.equal(o.members.length, MAX_MEMBERS);
+  assert.equal(o.goal.progress, 100);
+  assert.equal(o.members[0].status, "");
+  assert.equal(o.members[0].tasks.length, 3);
+  assert.ok(o.members[0].look >= 0 && o.members[0].look < 7);
+  assert.equal(sanitize({ version: 2, members: [] }), null);
+  assert.equal(sanitize("x"), null);
+});
+test("社員を追加すると、使っていない色が選ばれる", () => {
+  const m = newMember(SAMPLE.members);
+  assert.ok(!SAMPLE.members.some((x) => x.color === m.color));
+});
+test("時刻で朝・昼・夕方・夜・深夜に切り替わる", () => {
+  assert.deepEqual([5, 10, 11, 16, 17, 18, 19, 21, 22, 3].map(phaseForHour), ["morning", "morning", "day", "day", "evening", "evening", "night", "night", "latenight", "latenight"]);
 });
 
 console.log(`\n${passed} passed`);
