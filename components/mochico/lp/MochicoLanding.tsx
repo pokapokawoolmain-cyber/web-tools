@@ -60,51 +60,28 @@ const ORBIT: GoodsArtKind[] = [
   "key",
 ];
 
-/** アプリ本体が公開されている環境だけ「はじめる」を有効にする（未公開の本番で壊れた入口へ誘導しない） */
-function PrimaryCta({
-  appEnabled,
-  placement,
-  compact = false,
-}: {
-  appEnabled: boolean;
-  placement: "hero" | "final";
-  compact?: boolean;
-}) {
-  if (appEnabled) {
-    // 通常のページ遷移にする（アプリ側で計測・広告を止める処理を確実に効かせるため）
-    return (
-      <CtaLink placement={placement} className={s.cta}>
-        Mochicoをはじめる
-      </CtaLink>
-    );
-  }
+/** 「Mochicoをはじめる」（通常のページ遷移にする：アプリ側で計測・広告を止める処理を確実に効かせるため） */
+function PrimaryCta({ placement }: { placement: "hero" | "final" }) {
   return (
-    <span className={s.ctaSoon} aria-label="Mochicoアプリは近日公開予定です">
-      アプリは近日公開
-      {!compact && <span aria-hidden="true">・</span>}
-      {!compact && <span style={{ fontWeight: 700 }}>準備中</span>}
-    </span>
+    <CtaLink placement={placement} className={s.cta}>
+      Mochicoをはじめる
+    </CtaLink>
   );
 }
 
-export function MochicoLanding({ appEnabled }: { appEnabled: boolean }) {
+export function MochicoLanding() {
   return (
     <div id={ROOT_ID} className={s.lp}>
       {/* ---------- Scene 01〜03: 浮かぶグッズ → 一覧へ整列 → タップで記録 ---------- */}
       <section aria-labelledby="mochico-hero-title" data-companion="hide">
         <GoodsStory
-          cta={<PrimaryCta appEnabled={appEnabled} placement="hero" />}
+          cta={<PrimaryCta placement="hero" />}
           secondary={
             <a href="#how" className={s.ghost}>
               使い方を見る
             </a>
           }
         />
-        {!appEnabled && (
-          <p className={`${s.container} ${s.ctaNote}`}>
-            Mochicoアプリは現在公開準備中です。公開までもう少しお待ちください。
-          </p>
-        )}
       </section>
 
       {/* ---------- Scene 04: リストはみんなで。持ってるものは、自分だけ。 ---------- */}
@@ -251,13 +228,8 @@ export function MochicoLanding({ appEnabled }: { appEnabled: boolean }) {
           </h2>
           <p className={sc.finalLead}>{BRAND.catch}</p>
           <div className={sc.finalCta}>
-            <PrimaryCta appEnabled={appEnabled} placement="final" />
+            <PrimaryCta placement="final" />
           </div>
-          {!appEnabled && (
-            <p className={sc.finalNote}>
-              公開の準備ができしだい、このページからご利用いただけます。
-            </p>
-          )}
           <p className={sc.legal}>
             Mochicoは ToolBoxJP が提供するサービスです。
             <br />

@@ -1,6 +1,6 @@
 // ============================================================
 // Mochico 公開 LP（/mochico）— 検索・SNS・共有からの入口
-//   アプリ本体の入口は /mochico/app。本体が未公開の環境では CTA を「近日公開」にする。
+//   アプリ本体の入口は /mochico/app（サービス提供中。CTA は常に「Mochicoをはじめる」）
 // ============================================================
 import type { Metadata } from "next";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -34,7 +34,6 @@ export const metadata: Metadata = {
 };
 
 export default function MochicoPage() {
-  const appEnabled = process.env.NEXT_PUBLIC_MOCHICO_APP_ENABLED === "true";
   return (
     <>
       <JsonLd
@@ -92,7 +91,7 @@ export default function MochicoPage() {
           },
         ]}
       />
-      <MochicoLanding appEnabled={appEnabled} />
+      <MochicoLanding />
     </>
   );
 }

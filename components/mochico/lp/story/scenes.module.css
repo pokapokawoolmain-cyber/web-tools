@@ -663,11 +663,6 @@
   display: flex;
   justify-content: center;
 }
-.finalNote {
-  margin-top: 12px;
-  font-size: 13px;
-  color: #ddd2ff;
-}
 .legal {
   margin-top: 40px;
   font-size: 12px;
