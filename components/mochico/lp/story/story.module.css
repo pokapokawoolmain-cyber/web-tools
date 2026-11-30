@@ -15,10 +15,14 @@
   --accentInk: #5a2fd2;
   --pink: #f472b6;
   --header: 57px;
+  /* 見せる範囲（アドレスバー・タブバーが出ていても必ず見える高さ）と、
+     背景で覆う範囲（バーが縮んだときの最大の高さ）を分ける。iPhone でバーが縮むと下に隙間が出ないように */
   --stageH: calc(100svh - var(--header));
+  --stageL: calc(100lvh - var(--header));
   /* スマホ本体の幅。画面の高さにも合わせて縮める（3段のカードが画面に収まるように） */
   /* 高さの目安: 本体 ≒ 348px + カード3段（幅×0.86×3 + 名前と価格）。見出しの下（約160px）に収まる幅にする */
-  --pw: min(78vw, 300px, max(228px, calc((100svh - var(--header) - 170px - 348px) / 1.29 + 44px)));
+  /* 高さが足りない画面では、JS がスマホ全体を縮めて見える範囲に収める（GoodsStory の phoneK） */
+  --pw: min(78vw, 300px);
   /* カード1枚の幅（= 浮遊グッズの大きさ）: (本体幅 - 縁8×2 - 内側余白10×2 - 列の間8) / 2 */
   --thumb: calc((var(--pw) - 44px) / 2);
   position: relative;
@@ -44,18 +48,19 @@
 .story[data-motion="on"] {
   /* 舞台の高さ + 固定して通過する距離（短く・気持ちよく） */
   /* Scene 01〜03（150）+ デモを触る間（60）+ 実画面3場面（70×3）。GoodsStory の RUN と合わせる */
-  height: calc(var(--stageH) + 420svh);
+  height: calc(var(--stageL) + 420svh);
 }
 @media (min-width: 768px) {
-  .story[data-motion="on"] { height: calc(var(--stageH) + 400svh); }
+  .story[data-motion="on"] { height: calc(var(--stageL) + 400svh); }
 }
 .story[data-motion="on"] .stage {
   position: sticky;
   top: var(--header);
-  height: var(--stageH);
+  height: var(--stageL);
   padding: 0;
 }
 .deep {
+  will-change: opacity;
   position: absolute;
   inset: 0;
   opacity: 0;
@@ -83,7 +88,7 @@
   gap: 28px;
 }
 .story[data-motion="on"] .layout {
-  height: 100%;
+  height: var(--stageH);
   padding-top: 20px;
   align-content: start;
   gap: 18px;
@@ -370,7 +375,6 @@
 
 /* ---------- カード一覧 ---------- */
 .grid {
-  --reveal: 1;
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 8px;
@@ -389,7 +393,6 @@
   touch-action: manipulation;
 }
 .thumb {
-  --fill: 1;
   position: relative;
   display: block;
   width: 100%;
@@ -403,11 +406,27 @@
   inset: 0;
   border-radius: inherit;
   background: var(--tone);
-  opacity: var(--fill);
 }
-.story[data-motion="on"] .thumb {
-  box-shadow: inset 0 0 0 1.5px rgba(124, 77, 255, calc(0.28 * (1 - var(--fill))));
+/* デモの一覧：カードの地（着地に合わせて満ちる）と、着地前の空き枠。JS が opacity を直接書く */
+[data-grid] .thumb::before {
+  display: none;
 }
+.fill,
+.slot {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+.fill {
+  background: var(--tone);
+}
+.slot {
+  opacity: 0;
+  box-shadow: inset 0 0 0 1.5px rgba(124, 77, 255, 0.28);
+}
+.story[data-motion="on"] .fill { opacity: 0; }
+.story[data-motion="on"] .slot { opacity: 1; }
+.story[data-motion="on"] [data-reveal-el] { opacity: 0; }
 .tone-lav { --tone: #ece5ff; }
 .tone-pink { --tone: #ffe6f2; }
 .tone-sky { --tone: #e3f3fb; }
@@ -443,7 +462,6 @@
   background: rgba(255, 255, 255, 0.92);
   color: #625b7c;
   box-shadow: 0 0 0 1px #e6e0f3;
-  opacity: var(--reveal);
 }
 .badge i {
   width: 9px;
@@ -462,8 +480,6 @@
 .meta {
   display: block;
   padding: 5px 2px 0;
-  opacity: var(--reveal);
-  transform: translateY(calc((1 - var(--reveal)) * 6px));
 }
 .name {
   display: block;
@@ -497,23 +513,22 @@
   display: block;
   position: absolute;
   z-index: 2;
-  inset: 0;
+  inset: 0 0 auto;
+  height: var(--stageH);
   pointer-events: none;
 }
 .story[data-motion="on"][data-landed="true"] .flyer {
   visibility: hidden;
 }
 .flyer {
-  --amp: 1;
   position: absolute;
   width: var(--thumb);
   height: calc(var(--thumb) * 0.86);
   will-change: transform;
   transform-origin: 50% 50%;
 }
-/* 床に落ちる影（着地すると消える） */
-.flyer::after {
-  content: "";
+/* 床に落ちる影（着地すると消える。JS が opacity を書く） */
+.flyShadow {
   position: absolute;
   left: 18%;
   right: 18%;
@@ -521,7 +536,7 @@
   height: 12%;
   border-radius: 50%;
   background: radial-gradient(closest-side, rgba(29, 13, 69, 0.3), transparent);
-  opacity: calc(var(--amp) * 0.9);
+  opacity: 0.9;
 }
 .flyInner {
   position: absolute;
@@ -538,7 +553,7 @@
 }
 @keyframes bob {
   0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
-  50% { transform: translate3d(0, calc(var(--amp) * -9px), 0) rotate(calc(var(--amp) * 3deg)); }
+  50% { transform: translate3d(0, -8px, 0) rotate(3deg); }
 }
 
 /* 浮遊の初期位置（舞台に対する割合）。傾き・大きさは JS が進捗から付ける。
@@ -576,7 +591,6 @@
   display: none;
 }
 .story[data-motion="on"] .layer {
-  --v: 0;
   display: block;
   position: absolute;
   z-index: 3;
@@ -584,8 +598,7 @@
   visibility: hidden;
   pointer-events: none;
 }
-/* 絞り込み：同じ画面のまま中身が入れ替わる */
-/* 絞り込み：見出し・取得数はそのまま、チップと一覧だけが入れ替わる */
+/* 絞り込み：見出し・取得数はそのまま、チップと一覧だけが入れ替わる（一覧の出方は JS） */
 .layer-fade .view {
   background: transparent;
 }
@@ -597,20 +610,21 @@
 .layer-fade .chips {
   background: #fbfaff;
 }
-.layer-fade .grid {
-  opacity: clamp(0, calc(var(--v) * 2 - 1), 1);
-  transform: translate3d(0, calc((1 - var(--v)) * 10px), 0);
+.story[data-motion="on"] .layer-fade .grid {
+  opacity: 0;
 }
-/* 共有：下からシートが上がる */
-.layer-up .sheetDim {
-  opacity: var(--v);
+/* 共有：下からシートが上がる（JS が書く） */
+.story[data-motion="on"] .layer-up .sheetDim {
+  opacity: 0;
 }
-.layer-up .sheet {
-  transform: translate3d(0, calc((1 - var(--v)) * 105%), 0);
+.story[data-motion="on"] .layer-up .sheet {
+  transform: translate3d(0, 105%, 0);
+  will-change: transform;
 }
 /* マイイベント：右から画面が入る */
-.layer-slide {
-  transform: translate3d(calc((1 - var(--v)) * 100%), 0, 0);
+.story[data-motion="on"] .layer-slide {
+  transform: translate3d(100%, 0, 0);
+  will-change: transform;
   box-shadow: -12px 0 24px -12px rgba(29, 13, 69, 0.35);
 }
 .view {
