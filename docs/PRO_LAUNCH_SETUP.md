@@ -13,9 +13,9 @@ EC / CSV 月次締めオートパック（59,800円）を本番で販売開始�
 |---|---|
 | 商品ページ・診断・デモ | 実装済み |
 | 注文・要件・ファイル提出・顧客確認・QA・納品・修正受付・削除依頼 | 実装済み・E2E 51項目PASS |
-| 決済（Stripe Checkout） | **実装済み**。`pro:stripe-test` 31項目PASS。**本番キー未設定**のため現在は MOCK |
+| 決済（Stripe Checkout） | **実装済み**。`pro:stripe-test` 37項目PASS。**本番キー未設定**のため現在は MOCK |
 | 決済完了通知（Webhook） | **実装済み**。支払い後にブラウザを閉じられても注文が作られる |
-| 注文データの保存先（Supabase） | **実装済み**。ローカルのSupabaseで E2E 51項目PASS・外部の公開鍵から読めないことを確認。**本番のプロジェクト未作成** |
+| 注文データの保存先（Supabase） | **実装済み**。ローカルのSupabaseで E2E 51項目PASS。**本番 `toolboxjp-production` にテーブル作成済み（2026-11-30）**・公開鍵から読めないことを本番で確認済み |
 | 法務表示 | **実装済み**: `/services/ec-csv-monthly-close/tokushoho`・`/terms`、お申し込み画面の同意欄。**返金条件はCEO承認待ち** |
 
 **残りはすべて「人がする設定」だけ。** コードの変更は不要。
@@ -42,12 +42,14 @@ EC / CSV 月次締めオートパック（59,800円）を本番で販売開始�
 テーブル名は `pro_` で始まり、SNS Kit の `sns_starter_kit_reservations` とは衝突しない。権限は service role のみ。
 接続先・鍵は SNS Kit と同じ値になる（`PRO_SUPABASE_URL` = `SNS_KIT_SUPABASE_URL`、`PRO_SUPABASE_SERVICE_ROLE_KEY` = `SNS_KIT_SUPABASE_SERVICE_ROLE_KEY`）。
 
-手順:
+**適用済み（2026-11-30）。** 作業は不要。記録:
 
-1. Supabase の `SQL Editor` で `supabase/migrations/0001_pro_orders.sql` の中身をすべて貼り付けて実行する。
-   - テーブル3つ（`pro_orders` / `pro_files` / `pro_revisions`）と非公開ストレージ（`pro-order-files`）が作られる。
-   - RLSは有効・ポリシー無し。権限は service role にだけ付与する（ブラウザ用の鍵からは読めない）。
-2. 接続先・鍵は SNS Kit で設定済みの値をそのまま使う（新しく発行しない）。
+- `supabase db query --linked -f supabase/migrations/0001_pro_orders.sql` で適用（既存の `sns_starter_kit_reservations`・`sns-kit-delivery*` は変更なし）。
+- 確認結果: 3テーブルとも RLS 有効・ポリシー無し、権限は service_role のみ、`pro-order-files` は非公開。
+- 公開鍵（anon）での確認: 3テーブルとも `permission denied`、ストレージへのアップロードは拒否、一覧は空。
+- 接続先・鍵は SNS Kit で設定済みの値をそのまま使う（新しく発行しない）。
+
+やり直す場合は、同じ SQL を Supabase の `SQL Editor` で実行しても安全（`if not exists`・`on conflict do nothing`）。
 
 > service role key はRLSをすべて無視できる。`NEXT_PUBLIC_` を付けず、Vercelの環境変数にだけ入れる。
 
