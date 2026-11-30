@@ -38,17 +38,16 @@ EC / CSV 月次締めオートパック（59,800円）を本番で販売開始�
 
 ## STEP1: Supabase（注文データの保存先）
 
-Supabase 無料枠は2プロジェクトまで（SNS Starter Kit・Mochico で使用中の可能性が高い）。どちらかを選ぶ。
+**決定（2026-11-30 CEO）: SNS Starter Kit と同じ本番プロジェクト `toolboxjp-production`（ref `jxhvakzqtxocxwrdpyiw`・東京）に同居させる。**
+テーブル名は `pro_` で始まり、SNS Kit の `sns_starter_kit_reservations` とは衝突しない。権限は service role のみ。
+接続先・鍵は SNS Kit と同じ値になる（`PRO_SUPABASE_URL` = `SNS_KIT_SUPABASE_URL`、`PRO_SUPABASE_SERVICE_ROLE_KEY` = `SNS_KIT_SUPABASE_SERVICE_ROLE_KEY`）。
 
-- **A. SNS Starter Kit のプロジェクトに同居させる**（追加費用なし）。テーブル名は `pro_` で始まり衝突しない。権限は service role のみ。
-- **B. 有料プラン（Pro）にして専用プロジェクトを作る**（月額費用あり。データを完全に分けられる）。
-
-手順（A・B共通）:
+手順:
 
 1. Supabase の `SQL Editor` で `supabase/migrations/0001_pro_orders.sql` の中身をすべて貼り付けて実行する。
    - テーブル3つ（`pro_orders` / `pro_files` / `pro_revisions`）と非公開ストレージ（`pro-order-files`）が作られる。
    - RLSは有効・ポリシー無し。権限は service role にだけ付与する（ブラウザ用の鍵からは読めない）。
-2. `Project Settings` → `API` から `Project URL` と `service_role` の secret key を控える（**`anon` ではない**）。
+2. 接続先・鍵は SNS Kit で設定済みの値をそのまま使う（新しく発行しない）。
 
 > service role key はRLSをすべて無視できる。`NEXT_PUBLIC_` を付けず、Vercelの環境変数にだけ入れる。
 
@@ -77,8 +76,8 @@ SNS Starter Kit で使っている Stripe アカウントをそのまま使え�
 | 変数名 | 値 | 必須 |
 |---|---|---|
 | `PRO_STORE` | `supabase` | ✅ |
-| `PRO_SUPABASE_URL` | STEP1で控えたProject URL | ✅ |
-| `PRO_SUPABASE_SERVICE_ROLE_KEY` | STEP1で控えたservice role key | ✅ |
+| `PRO_SUPABASE_URL` | `SNS_KIT_SUPABASE_URL` と同じ値 | ✅ |
+| `PRO_SUPABASE_SERVICE_ROLE_KEY` | `SNS_KIT_SUPABASE_SERVICE_ROLE_KEY` と同じ値 | ✅ |
 | `PRO_PAYMENT_PROVIDER` | `stripe` | ✅ |
 | `STRIPE_SECRET_KEY` | STEP2の秘密キー | ✅ |
 | `STRIPE_WEBHOOK_SECRET` | STEP2の署名シークレット | ✅ |
