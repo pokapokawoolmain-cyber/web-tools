@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { generateMeta } from "@/lib/seo";
 import { privacyEffectiveDateLabel } from "@/lib/sns-starter-kit/legal";
+import { ForeignTransferNotice } from "@/components/sns-starter-kit/legal/ForeignTransferNotice";
 
 export const metadata: Metadata = generateMeta({
   title: "プライバシーポリシー",
@@ -151,7 +152,16 @@ export default function PrivacyPage() {
             <P>
               商品案内メールの送信には、Resend（Plus Five Five, Inc.）を利用します。送信に必要なメールアドレス、氏名及びメール本文（購入番号・ダウンロード用リンク等）が取り扱われます。Resendの送信地域の設定にかかわらず、メール本文・配信記録等は米国で保存されます。
             </P>
-            <P>【確定待ち：外国にある事業者への提供・委託の根拠と、本人への情報提供の記載（専門家の確認後に追記）】</P>
+            <P>
+              外国にある第三者への提供：商品案内メールの送信のため、購入に関する個人データを米国のResendに提供します。この提供は、購入の確認画面で次の情報をお示ししたうえで、ご本人の同意（個人情報保護法第28条第1項）に基づいて行います。同意の日時と、お示しした情報の版は、同意の記録として保存します。
+            </P>
+            <ForeignTransferNotice heading={false} />
+            <P>
+              クラウドサービスの利用：注文記録・商品ファイルの保存（Supabase）及びサイト・注文処理の実行（Vercel）には、米国の事業者が提供するクラウドサービスを利用しています。注文記録等の保存先は日本国内（東京）です。外国の事業者のサービスを利用するにあたっては、米国の個人情報の保護に関する制度（上記）を把握したうえで、安全管理措置を講じています。
+            </P>
+            <P>
+              お問い合わせの受信：privacy@toolboxjp.com宛てのメールは、メール転送（お名前.com、日本）を経て、Google LLC（米国）のメールサービス（Gmail）で受信し、販売者が確認・回答します。
+            </P>
             <P>
               保存：情報の種類及び利用目的ごとに保存期間を定め、必要性がなくなった情報は削除又は個人を識別できない状態にします。法令上の保存義務、未解決の問い合わせ・紛争等がある場合は、必要な情報を必要な期間に限って保存します。
             </P>
