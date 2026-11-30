@@ -202,14 +202,14 @@ export default function Page() {
       <figure className={s.shot}>
         {/* eslint-disable-next-line @next/next/no-img-element -- LP と同じ静的な小さい WebP（遅延読込） */}
         <img
-          src="/mochico/shots/share.webp"
-          alt="Mochicoの共有画面。共有URLのコピーと送信、共有の停止ができ、自分の取得状況は共有されないと表示されている"
+          src="/mochico/shots/demo-share.webp"
+          alt="Mochicoの共有画面。共有URLのコピーと送信、共有の停止ができ、あなたの取得状況は共有されないと表示されている"
           width={390}
           height={780}
           loading="lazy"
           decoding="async"
         />
-        <figcaption>共有の画面。一覧だけが共有され、自分の取得状況は共有されません（テスト用のデータで撮影）。</figcaption>
+        <figcaption>共有の画面。一覧だけが共有され、自分の取得状況は共有されません（デモ用のグッズで表示）。</figcaption>
       </figure>
       <p>
         使い方の詳しい手順は「<Link href="/blog/mochico-how-to-use">Mochico（モチコ）の使い方</Link>」で紹介しています。

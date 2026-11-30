@@ -35,7 +35,7 @@ export function HouseBanner({ className = "" }: { className?: string }) {
         {/* アプリの画面（広い画面だけ） */}
         <span aria-hidden="true" className="relative hidden h-[104px] w-[64px] shrink-0 overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm md:block dark:border-zinc-700">
           {/* eslint-disable-next-line @next/next/no-img-element -- 小さな静的画像（LP と同じスクリーンショット） */}
-          <img src="/mochico/shots/event.webp" alt="" loading="lazy" decoding="async" className="h-full w-full object-cover object-top" />
+          <img src="/mochico/shots/demo-event.webp" alt="" loading="lazy" decoding="async" className="h-full w-full object-cover object-top" />
         </span>
       </Link>
     </aside>

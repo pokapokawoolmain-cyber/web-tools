@@ -693,7 +693,7 @@
   border-radius: 8px;
   border: 1px solid #e6e0f3;
   background: #fbfaff;
-  font-family: ui-monospace, monospace;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   font-size: 8.5px;
   white-space: nowrap;
   overflow: hidden;
