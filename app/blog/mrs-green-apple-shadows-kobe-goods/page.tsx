@@ -123,6 +123,7 @@ export default function Page() {
           <>神戸は 12/2(水)・12/3(木) 18:00 開演。全員「顔写真登録あり」のチケットでの入場</>,
           <>グッズは1会計で各商品2点まで（フォトカードセット15点・ランダムフィギュア9点・ネイルパーツ1点まで）</>,
           <>神戸の街では 11/27〜12/6 に無料の『旅のしおり』を配布。CITY QUEST のデジタルラリーも</>,
+          <>神戸のあとは福岡（12/9・10）・宮城（12/15・16）・神奈川（12/19・20）・愛知（12/27・28）</>,
         ]}
       />
 
@@ -149,6 +150,41 @@ export default function Page() {
         <Link href="/blog/glion-arena-kobe-guide">GLION ARENA KOBE 完全ガイド</Link>
         」で詳しく解説しています。
       </p>
+      <h3>神戸のあとの日程</h3>
+      <p>「SHADOWS」は神戸のあとも続きます（公式特設サイトのスケジュールより・12/2 確認）。</p>
+      <div className={s.tableWrap} role="region" aria-label="SHADOWS 神戸のあとの日程" tabIndex={0}>
+        <table className={s.table}>
+          <tbody>
+            <tr>
+              <th scope="row">福岡</th>
+              <td>
+                12/9(水)・12/10(木) マリンメッセ福岡A館（<Link href="/blog/marine-messe-fukuoka-guide">会場ガイド</Link>）
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">宮城</th>
+              <td>
+                12/15(火)・12/16(水) セキスイハイムスーパーアリーナ（<Link href="/blog/sekisui-heim-super-arena-guide">会場ガイド</Link>）
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">神奈川</th>
+              <td>12/19(土)・12/20(日) ぴあアリーナMM</td>
+            </tr>
+            <tr>
+              <th scope="row">愛知</th>
+              <td>
+                12/27(日)・12/28(月) Aichi Sky Expo（<Link href="/blog/aichi-sky-expo-guide">会場ガイド</Link>）
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">長野（振替）</th>
+              <td>2027年3/23(火)・3/24(水) 長野市若里多目的スポーツアリーナ</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p className={s.tableNote}>開場・開演の時刻や会場ごとの販売の案内は、各公演の前に公式特設サイトで確認してください。</p>
 
       <H2 id="goods" num={2}>
         グッズ全34アイテムと予算計算

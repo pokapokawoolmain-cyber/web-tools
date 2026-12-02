@@ -38,7 +38,7 @@ export const metadata = mochicoArticleMeta(post, [
 const TOC: TocItem[] = [
   { id: "schedule", label: "ND⁵⁺ の日程（大阪で年越し→東京）" },
   { id: "goods", label: "グッズ全9アイテムと予算計算" },
-  { id: "sale", label: "オンライン販売は 11/30 12:00 から" },
+  { id: "sale", label: "オンライン販売①は 12/6 23:00 まで受付中" },
   { id: "night", label: "22:00 開演のカウコン、帰りはどうする？" },
   { id: "prep", label: "年越しドームの持ち物" },
 ];
@@ -201,7 +201,7 @@ export default function Page() {
       <Bubble>個人7種のアイテムは、誰の分を買ったか分からなくなりがち。Mochicoのリストに参加して、メンバーごとに持っているものを記録しておくと、東京ドームの前に買い足すものがすぐ分かるよ。</Bubble>
 
       <H2 id="sale" num={3}>
-        オンライン販売は 11/30 12:00 から
+        オンライン販売①は 12/6 23:00 まで受付中
       </H2>
       <div className={s.tableWrap} role="region" aria-label="グッズの買い方" tabIndex={0}>
         <table className={s.table}>
