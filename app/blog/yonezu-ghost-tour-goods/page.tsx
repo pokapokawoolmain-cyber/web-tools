@@ -38,6 +38,9 @@ export const metadata = mochicoArticleMeta(post, [
   "米津玄師 GHOST 受注生産",
   "米津玄師 グッズ 通販",
   "米津玄師 GHOST 事後通販",
+  "米津玄師 物販 何時から",
+  "米津玄師 グッズ 販売時間",
+  "米津玄師 ライブ ガチャ",
 ]);
 
 const TOC: TocItem[] = [
@@ -206,6 +209,8 @@ function TourRoute() {
 export default function Page() {
   const now = new Date();
   const orderOpen = now <= new Date(ONLINE[1].end);
+  const { nextIndex } = tourStatus(now);
+  const nextStop = nextIndex === -1 ? null : STOPS[nextIndex];
   return (
     <OshiArticleLayout
       post={post}
@@ -217,7 +222,7 @@ export default function Page() {
       }
       heroLead="価格の一覧、予算のモデルコース、オンラインの受注生産と事後通販、アプリ整理券の配布日、会場受け取り、支払い方法まで。公式の発表をもとに、物販の前に知っておきたいことを1ページにまとめました。"
       stickers={["🎤 ライブ物販", "👻 GHOST", "🧾 価格一覧つき", orderOpen ? "🛒 受注生産 受付中" : "🛒 事後通販 12/24〜"]}
-      unofficialNote="この記事は、公式サイトの発表をもとにToolBoxJP編集部がまとめた非公式のガイドです。米津玄師さん・REISSUE RECORDSとは関係ありません。販売時間や在庫は変わることがあるので、出かける前に必ず公式の最新情報を確認してください（2026年11月29日更新）。"
+      unofficialNote="この記事は、公式サイトの発表をもとにToolBoxJP編集部がまとめた非公式のガイドです。米津玄師さん・REISSUE RECORDSとは関係ありません。販売時間や在庫は変わることがあるので、出かける前に必ず公式の最新情報を確認してください（2026年12月2日更新）。"
     >
       <p>
         11月6日・7日の長野ビッグハット公演で幕を開けた「米津玄師 2026 TOUR / GHOST」。全国6都市14公演のアリーナツアーは福岡までの8公演を終え、<strong>残りは宮城（12/3・4）・愛知（12/8・9）・横浜（12/16・17）</strong>です。国内公演のあとは、12月26日からアジア・北米・ヨーロッパの11都市を回るワールドツアーも控えています。
@@ -237,6 +242,16 @@ export default function Page() {
 
       <Tldr
         items={[
+          ...(nextStop
+            ? [
+                <>
+                  <strong>
+                    次は{nextStop.city}（{nextStop.date}）。物販は{nextStop.sale}
+                  </strong>
+                  （会場別の時間は<a href="#schedule">こちら</a>）
+                </>,
+              ]
+            : []),
           <>会場物販はチケットがなくても買える。混雑する時間帯は、公式アプリ「米津玄師 STORE」の整理券で案内</>,
           <>神奈川公演だけ、事前決済の「会場受け取り」あり（受け取り場所は横浜ランドマークホール）</>,
           <>1アイテム1人3点まで。ツアーグッズ1万円以上でショッピングバッグの先着プレゼントあり</>,

@@ -40,7 +40,7 @@ const TOC: TocItem[] = [
   { id: "schedule", label: "東京ドーム公演の日程とチケット" },
   { id: "goods", label: "グッズ全27アイテムと予算計算" },
   { id: "limits", label: "購入制限（20点・3点・1点）と受注販売" },
-  { id: "howto", label: "東京ドームでの買い方（これまでの会場の例）" },
+  { id: "howto", label: "東京ドームでの買い方（販売時間・整理券・場所）" },
   { id: "entry", label: "入場時の本人確認と、スマホ撮影OKのルール" },
   { id: "day", label: "当日のタイムラインと持ち物" },
 ];
@@ -94,7 +94,7 @@ export default function Page() {
           ]}
         />
       }
-      unofficialNote="この記事は、YOASOBI 公式の「超惑星」特設サイトなどの公式発表をもとに ToolBoxJP 編集部がまとめた非公式のガイドです。出演者・主催者とは関係ありません。東京公演のグッズ販売の詳細は 11/28 時点で「COMING SOON」（後日発表）です。発表されたら公式の案内を必ず確認してください。"
+      unofficialNote="この記事は、YOASOBI 公式の「超惑星」特設サイトなどの公式発表をもとに ToolBoxJP 編集部がまとめた非公式のガイドです。出演者・主催者とは関係ありません。東京公演の販売時間・整理券・販売場所は、12/2 時点の特設サイトの内容です。当日の変更もあるので、出かける前に公式の案内を必ず確認してください。"
     >
       <p>
         YOASOBI のアジア・オセアニアツアー「YOASOBI 11-CITY ASIA-OCEANIA TOUR 2026-2027 “超惑星”」。日本では京セラドーム大阪・バンテリンドーム ナゴヤ・大和ハウス プレミストドーム・みずほPayPayドーム福岡を回り、<strong>12月5日(土)・6日(日) の東京ドーム</strong>で国内ドーム公演の最後を迎えます。
@@ -204,25 +204,49 @@ export default function Page() {
       <ArticleAd />
 
       <H2 id="howto" num={4}>
-        東京ドームでの買い方（これまでの会場の例）
+        東京ドームでの買い方（販売時間・整理券・場所）
       </H2>
       <p>
-        東京公演の販売情報は、11/28 時点で公式特設サイトに「COMING SOON」と書かれています。参考に、<strong>ほかの会場ではこういう流れでした</strong>。
+        東京公演の販売情報が、公式特設サイトで発表されました（12/2 確認）。12/5(土)・12/6(日) とも同じ流れです。
       </p>
+      <div className={s.tableWrap} role="region" aria-label="東京ドーム公演のグッズ販売" tabIndex={0}>
+        <table className={s.table}>
+          <tbody>
+            <tr>
+              <th scope="row">販売場所</th>
+              <td>22ゲート前の常設テント（ビジョン側）。グッズとガチャ</td>
+            </tr>
+            <tr>
+              <th scope="row">10:00〜12:59</th>
+              <td>
+                <strong>整理券を持っている人だけ</strong>
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">13:00〜</th>
+              <td>整理券なしのフリー販売（予定時刻）。終演後1時間ほどまで</td>
+            </tr>
+            <tr>
+              <th scope="row">旅する本屋さんYOASOBI号</th>
+              <td>25ゲート前の特設テントで 11:00 から。整理券なしで買える</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
       <ul>
         <li>
-          <strong>整理券：</strong>予約サイト「YOASOBI Reservation」で受付（これまでは公演の4〜8日前の 19:00 から。福岡は 11/20(金) 19:00）。アカウント登録は YOASOBI Reservation・ファンクラブ「YOA&apos;S」・YOASOBI Online Store のどれかで、<strong>1アカウント1会場日程につき1枠</strong>。
+          <strong>整理券：</strong>予約サイト「YOASOBI Reservation」で <strong>11/27(金) 19:00 から先着順</strong>（予定数に達し次第終了）。<strong>1アカウント1日程につき1枠</strong>で、小学生以下の子どもは同伴できます。整理券があっても、売り切れで買えないことはあります。
         </li>
         <li>
-          <strong>販売時間（福岡の例）：</strong>10:00 販売開始〜終演後1時間ほど。10:00〜12:59 は整理券を持っている人だけ、13:00 からはフリー販売。
+          <strong>フォトスポット：</strong>10:00 から終演後1時間ほどまで。
         </li>
         <li>
-          <strong>そのほか：</strong>FC ブース（会員にオリジナルステッカー）、会場限定の CD・Blu-ray 特典、本の移動販売「旅する本屋さんYOASOBI号」、フォトスポットなどがありました。
+          <strong>場内のカレー・翠ジンソーダ：</strong>チケットを持っている人だけ、開場から開演まで。場外（黄色いビル2F・ラクーア1F）の翠ジンソーダはチケットがなくても買えます。
         </li>
       </ul>
-      <Card kind="info" label="これから確認すること">
+      <Card kind="point" label="整理券が取れなかったら">
         <p>
-          東京公演の販売場所・時間・整理券の受付日時は、公式の発表待ちです。事前通販の受付はすでに終了しています。発表されたら、上の予算計算で決めた「絶対に買うもの」から順に動けるようにしておきましょう。
+          13:00 からのフリー販売を狙いましょう。開場（12/5 は 15:30、12/6 は 14:30）の前に買い終えたいので、13時台に並び始めるのが目安です。購入数の上限（上の「購入制限」）を先に決めておくと、列での迷いが減ります。
         </p>
       </Card>
 
@@ -245,7 +269,8 @@ export default function Page() {
       </H2>
       <Timeline
         items={[
-          { date: "発表待ち", text: "東京公演の整理券の受付（これまでは公演の4〜8日前の 19:00 開始）" },
+          { date: "11/27(金) 19:00〜", text: "東京公演の整理券（YOASOBI Reservation・先着）" },
+          { date: "各日 10:00〜", text: "グッズ販売（12:59 までは整理券の人だけ、13:00 からフリー）" },
           { date: "12/5(土) 15:30 / 12/6(日) 14:30", text: "開場" },
           { date: "12/5(土) 18:00 / 12/6(日) 17:00", text: "開演", hot: true },
           { date: "12/11(金) 23:59", text: "スーツケース・FC限定チャームの受注しめきり" },
@@ -273,7 +298,7 @@ export default function Page() {
       />
       <Sources
         items={[
-          { href: "https://www.yoasobi-music.jp/special/superplanet/", label: "YOASOBI「11-CITY ASIA-OCEANIA TOUR 2026-2027 “超惑星”」特設サイト（日程・チケット・本人確認・購入制限・受注販売・各会場の販売の例）" },
+          { href: "https://www.yoasobi-music.jp/special/superplanet/", label: "YOASOBI「11-CITY ASIA-OCEANIA TOUR 2026-2027 “超惑星”」特設サイト（日程・チケット・本人確認・購入制限・受注販売・東京公演の販売時間と整理券。12/2確認）" },
           { href: "https://www.yoasobi-music.jp/news/588376", label: "YOASOBI OFFICIAL SITE ニュース（ツアー名の変更・追加公演）" },
           { href: "https://global.topstarnews.net/en/articleView.html?idxno=16278618", label: "Topstarnews「YOASOBI to Hold Third Solo Concert in Korea」（海外公演）" },
         ]}
