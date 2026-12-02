@@ -27,7 +27,6 @@ export function WorkspaceSection() {
     <section className="py-14 sm:py-20 bg-white dark:bg-zinc-950 border-b border-slate-100 dark:border-zinc-800">
       <div className="container-base">
         <ScrollReveal className="mb-8">
-          <p className="text-[11px] font-bold uppercase tracking-widest text-slate-400 dark:text-zinc-500 mb-1.5">WORKSPACE</p>
           <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">ファイルを入れて、まとめて片付ける</h2>
           <p className="text-[14px] text-slate-500 dark:text-zinc-400 mt-2 max-w-2xl">
             ツールを選ばなくても大丈夫。ファイルを入れると、よく使う作業を自動でおすすめします。複数のファイルも一度に終わり、ファイルは端末の外へ送信しません。
@@ -47,7 +46,7 @@ export function WorkspaceSection() {
                   <div className="min-w-0">
                     <p className="flex items-center gap-2 text-[17px] font-bold text-slate-900 dark:text-white">
                       {title}
-                      <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-blue-600 text-white">NEW</span>
+                      <span className="text-[11px] font-bold px-1.5 py-0.5 rounded bg-blue-600 text-white">NEW</span>
                     </p>
                     <p className="text-[13px] text-slate-500 dark:text-zinc-400 mt-0.5">{lead}</p>
                   </div>

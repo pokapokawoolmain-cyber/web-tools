@@ -6,6 +6,7 @@
 import type { LucideIcon } from "lucide-react";
 import {
   // お金・投資
+  Armchair,
   Flame,
   TrendingUp,
   Home,
@@ -255,6 +256,7 @@ export const TOOL_ICONS: Record<string, ToolIconDef> = {
   "prompt-builder": { icon: TerminalSquare, color: AI },
   "chatgpt-format": { icon: Sparkles, color: AI },
   "ai-humanize": { icon: Bot, color: AI },
+  "ai-office": { icon: Armchair, color: AI },
   "x-post-preview": { icon: MessageSquare, color: AI },
   "note-format": { icon: NotebookPen, color: AI },
 

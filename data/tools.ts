@@ -117,6 +117,7 @@ export const TOOLS: ToolItem[] = [
   { id: "ai-decline", title: "AI断り文作成", seoTitle: "AI断り文作成｜角が立たない丁寧な断り方を自動作成【無料】", description: "誘い・依頼・提案を、相手の気分を害さずに丁寧に断る文面を自動作成。感謝＋理由＋代替案の型で下書き。", href: "/tools/ai-decline", emoji: "🙅", category: "AI文章ツール", isNew: true },
   { id: "ai-inquiry", title: "AI問い合わせ文作成", seoTitle: "AI問い合わせ文作成｜企業・店舗・役所への問い合わせメールを自動作成【無料】", description: "商品・在庫・予約・不具合・請求など、企業や店舗への問い合わせメールを自動作成。用件を入力するだけで丁寧な文面を下書き。", href: "/tools/ai-inquiry", emoji: "📮", category: "AI文章ツール", isNew: true },
   { id: "prompt-builder", title: "ChatGPTプロンプト作成補助", seoTitle: "ChatGPTプロンプト作成補助｜役割・出力形式を整えたプロンプトを自動生成【無料】", description: "やりたいことを入力するだけで、役割・出力形式・条件を整えた精度の高いプロンプトを自動生成。ChatGPT・Claude・Geminiに使えます。", href: "/tools/prompt-builder", emoji: "⌨️", category: "AI文章ツール", isNew: true, isPopular: true },
+  { id: "ai-office", title: "AI社員の小さなオフィス", seoTitle: "AI社員の小さなオフィス｜AIチームが働く様子をドット絵で見える化【無料】", description: "AIを社員として登録し、今日の作業ログを貼るだけ。ドット絵のオフィスで働く様子が見られる。ログイン不要・端末の中だけに保存。", href: "/ai-office", emoji: "🏢", category: "AI文章ツール", isNew: true },
   { id: "chatgpt-format", title: "ChatGPT改行整形", seoTitle: "ChatGPT改行整形ツール｜AI文章をnote・ブログ・X向けに自動整形", description: "ChatGPTやAIの出力文章を一瞬で見やすく整形。note・ブログ・X・LINE・Discord向けに自動調整。コピペで崩れる問題を解決。", href: "/tools/chatgpt-format", emoji: "✨", category: "AI文章ツール", isNew: true, isPopular: true },
   { id: "ai-humanize", title: "AI文章自然化", seoTitle: "AI文章自然化ツール｜AIっぽい文章を人間らしく自動変換", description: "「AIっぽい」と感じさせる文章を自然な日本語に変換。語尾の繰り返し・固い言い回し・不自然な構造を自動修正。AI感スコア表示付き。", href: "/tools/ai-humanize", emoji: "🤖", category: "AI文章ツール", isNew: true, isPopular: true },
   { id: "x-post-preview", title: "X投稿プレビュー", seoTitle: "X投稿プレビュー・改行シミュレーター｜実際の表示を確認", description: "X（旧Twitter）投稿の実際の表示をプレビュー。改行・文字数・ハッシュタグの見え方をポスト前に確認。スマホ表示も再現。", href: "/tools/x-post-preview", emoji: "𝕏", category: "AI文章ツール", isNew: true },
@@ -193,6 +194,7 @@ export function getNewTools(): ToolItem[] {
 // 直近で新設・更新したツールIDと更新日（YYYY-MM-DD）。
 // リリースノートと連動。「最近の更新」の表示に使う。
 export const TOOL_UPDATED_AT: Record<string, string> = {
+  "ai-office": "2026-11-30",
   "ai-email": "2026-07-06",
   "ai-keigo": "2026-07-06",
   "prompt-builder": "2026-07-06",

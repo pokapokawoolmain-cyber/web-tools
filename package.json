@@ -22,7 +22,11 @@
     "goods:share-test": "tsx scripts/goods-share-rls-test.mts",
     "goods:account-test": "NODE_OPTIONS=--conditions=react-server tsx scripts/goods-account-deletion-test.mts",
     "goods:phase3-test": "tsx scripts/goods-phase3-test.mts",
-    "goods:schedule-test": "tsx scripts/goods-schedule-test.mts"
+    "goods:schedule-test": "tsx scripts/goods-schedule-test.mts",
+    "pro:qa": "tsx scripts/pro-qa.mts",
+    "pro:perf": "tsx --expose-gc scripts/pro-perf.mts",
+    "pro:e2e": "tsx scripts/pro-e2e.mts",
+    "pro:stripe-test": "tsx scripts/pro-stripe-test.mts"
   },
   "dependencies": {
     "@ffmpeg/ffmpeg": "^0.12.15",

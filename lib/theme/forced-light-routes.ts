@@ -6,7 +6,8 @@
 // ライトテーマに固定し、テーマ切替ボタン（押しても変わらないUI）を出さない。
 // ============================================================
 
-const FORCED_LIGHT_PREFIXES = ["/sns-starter-kit", "/mochico/templates"];
+// /services/ec-csv-monthly-close・/orders は Product #01（月次CSV）の顧客向け画面（社内用 /pro/ops は対象外）
+const FORCED_LIGHT_PREFIXES = ["/sns-starter-kit", "/mochico/templates", "/services/ec-csv-monthly-close", "/orders"];
 /** Mochico 関連記事（ToolBoxJP ブログ内だが Mochico の白基調で表示する）。記事を増やしたらここに足す */
 export const MOCHICO_ARTICLE_PATHS = [
   "/blog/oshi-goods-management",
@@ -24,6 +25,28 @@ export const MOCHICO_ARTICLE_PATHS = [
   "/blog/sekisui-heim-super-arena-guide",
   "/blog/port-messe-nagoya-guide",
   "/blog/vtuber-live-goods-guide",
+  "/blog/enhypen-blood-saga-tokyo-dome-goods",
+  "/blog/snowman-all-suite-fukuoka-goods",
+  "/blog/mrs-green-apple-shadows-kobe-goods",
+  "/blog/number-i-no3-tour-goods",
+  "/blog/yoasobi-superplanet-tokyo-dome-goods",
+  "/blog/tokyo-dome-guide",
+  "/blog/kyocera-dome-osaka-guide",
+  "/blog/paypay-dome-fukuoka-guide",
+  "/blog/glion-arena-kobe-guide",
+  "/blog/bigbang-xx-cosmos-japan-goods",
+  "/blog/le-sserafim-pureflow-kyocera-goods",
+  "/blog/kawaii-lab-live-goods",
+  "/blog/vantelin-dome-nagoya-guide",
+  "/blog/tokyo-garden-theater-guide",
+  "/blog/milk-shakariki-revolution-aichi-goods",
+  "/blog/hey-say-jump-juliet-fukuoka-goods",
+  "/blog/txt-steal-the-wind-fukuoka-goods",
+  "/blog/aichi-sky-expo-guide",
+  "/blog/hinatazaka46-hinakuri-2026-goods",
+  "/blog/kis-my-ft2-fan-is-kyocera-goods",
+  "/blog/naniwa-danshi-nd5-plus-countdown-goods",
+  "/blog/yoyogi-national-gymnasium-guide",
   "/blog/jump-festa-2027-goods",
   "/blog/comiket-109-ticket-guide",
   "/blog/disney-christmas-2026-goods",
