@@ -18,7 +18,7 @@ import {
   oshiStyles as s,
   type TocItem,
 } from "../_components/oshi/OshiArticle";
-import { GoodsBudget, LiveCountdown } from "../_components/oshi/LiveWidgets";
+import { GoodsBudget } from "../_components/oshi/LiveWidgets";
 import { LIVE_LISTS } from "../_components/oshi/live-lists";
 
 const post = getBlogPost("mrs-green-apple-shadows-kobe-goods")!;
@@ -99,28 +99,20 @@ export default function Page() {
           Mrs. GREEN APPLE「SHADOWS」<mark>神戸公演</mark>のグッズと楽しみ方
         </>
       }
-      heroLead="Ringo Jam 10周年のファンクラブツアー「SHADOWS」が、12/2・12/3 に GLION ARENA KOBE へ。グッズ34アイテムの予算と購入制限に加えて、FLYING GHOST や神戸の街で配られる『旅のしおり』など、会場の外の楽しみも拾いました。"
-      stickers={["👻 SHADOWS", "🍏 Ringo Jam", "🛍️ 全34アイテム", "📅 12/2・12/3 神戸"]}
-      heroExtra={
-        <LiveCountdown
-          shows={[
-            { label: "12/2(水) 神戸公演の開演", start: "2026-12-02T18:00:00+09:00" },
-            { label: "12/3(木) 神戸公演の開演", start: "2026-12-03T18:00:00+09:00" },
-          ]}
-        />
-      }
-      unofficialNote="この記事は、Mrs. GREEN APPLE の公式サイト・ファンクラブ「Ringo Jam」の案内、主催者（キョードーインフォメーション）の公演ページなどをもとに ToolBoxJP 編集部がまとめた非公式のガイドです。出演者・主催者とは関係ありません。会場での販売方法は公式の最新情報を確認してください（2026年11月28日時点）。"
+      heroLead="Ringo Jam 10周年のファンクラブツアー「SHADOWS」。神戸公演（12/2・12/3、GLION ARENA KOBE）は終わり、次は福岡（12/9・12/10）です。神戸で案内されたグッズ34アイテムの予算と購入制限、FLYING GHOST や『旅のしおり』などの楽しみ方をまとめました。"
+      stickers={["👻 SHADOWS", "🍏 Ringo Jam", "🛍️ 全34アイテム", "📅 次は福岡 12/9・10"]}
+      unofficialNote="この記事は、Mrs. GREEN APPLE の公式サイト・ファンクラブ「Ringo Jam」の案内、主催者（キョードーインフォメーション）の公演ページなどをもとに ToolBoxJP 編集部がまとめた非公式のガイドです。出演者・主催者とは関係ありません。会場での販売方法は公式の最新情報を確認してください（2026年12月4日時点）。"
     >
       <p>
         Mrs. GREEN APPLE のファンクラブ「Ringo Jam」の10周年を記念したツアー「Mrs. GREEN APPLE Ringo Jam Tour “SHADOWS”」。オリジナルキャラクターのゴースト「メメル」と「ジャミー」が登場する、遊び心たっぷりのツアーです。
       </p>
       <p>
-        神戸公演は<strong>12月2日(水)・3日(木) の GLION ARENA KOBE</strong>。2025年に開業した海辺の新しいアリーナで、約1万人規模です。11月の長野公演（11/18・19）は大森元貴さんの体調不良で 2027年3月23日・24日に延期されましたが、神戸公演の延期は発表されていません（11/28時点）。
+        神戸公演は<strong>12月2日(水)・3日(木) の GLION ARENA KOBE</strong>で行われました。2025年に開業した海辺の新しいアリーナで、約1万人規模です。11月の長野公演（11/18・19）は大森元貴さんの体調不良で 2027年3月23日・24日に延期されました。<strong>次は 12/9(水)・12/10(木) のマリンメッセ福岡A館</strong>です（このあとの日程は下の表）。
       </p>
 
       <Tldr
         items={[
-          <>神戸は 12/2(水)・12/3(木) 18:00 開演。全員「顔写真登録あり」のチケットでの入場</>,
+          <>神戸公演（12/2・12/3）は終了。<strong>次は福岡 12/9(水)・12/10(木)</strong>。神戸は全員「顔写真登録あり」のチケットでの入場だった</>,
           <>グッズは1会計で各商品2点まで（フォトカードセット15点・ランダムフィギュア9点・ネイルパーツ1点まで）</>,
           <>神戸の街では 11/27〜12/6 に無料の『旅のしおり』を配布。CITY QUEST のデジタルラリーも</>,
           <>神戸のあとは福岡（12/9・10）・宮城（12/15・16）・神奈川（12/19・20）・愛知（12/27・28）</>,
@@ -282,7 +274,7 @@ export default function Page() {
       </H2>
       <Card kind="caution" label="全員、顔写真の登録が必要">
         <p>
-          神戸公演は「顔写真登録【あり】のチケット」での入場です。<strong>申込者も同行者も、事前に顔写真の登録が必要</strong>です。まだの人は早めに済ませましょう。
+          神戸公演は「顔写真登録【あり】のチケット」での入場でした。<strong>申込者も同行者も、事前に顔写真の登録が必要</strong>です。このあとの会場に行く人も、チケットの案内で登録の有無を確認し、まだの人は早めに済ませましょう。
         </p>
       </Card>
       <Checklist

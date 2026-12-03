@@ -258,7 +258,7 @@ export default function Page() {
           <>
             {orderOpen ? (
               <>
-                <strong>公式ONLINE STOREで受注生産を受付中</strong>（1次は12/4(金) 23:59まで、2次は12/20まで）。12/24(木) 19:00からは事後通販（在庫販売）も
+                <strong>公式ONLINE STOREで受注生産を受付中</strong>（{now <= new Date(ONLINE[0].end) ? "1次は12/4(金) 23:59まで、2次は12/20まで" : "1次は締め切り。2次を12/20(日) 23:59まで受付中"}）。12/24(木) 19:00からは事後通販（在庫販売）も
               </>
             ) : (
               <>
@@ -428,7 +428,10 @@ export default function Page() {
           <tbody>
             {ONLINE.map((o) => (
               <tr key={o.key}>
-                <th scope="row">{o.label}</th>
+                <th scope="row">
+                  {o.label}
+                  {o.end && now > new Date(o.end) ? "（受付終了）" : ""}
+                </th>
                 <td>{o.period}</td>
                 <td>{o.ship}</td>
               </tr>
