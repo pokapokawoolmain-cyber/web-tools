@@ -4,7 +4,6 @@ import { mochicoArticleMeta } from "../_components/mochico/meta";
 import {
   ArticleAd,
   Bubble,
-  Card,
   Checklist,
   Figure,
   H2,
@@ -39,7 +38,7 @@ const TOC: TocItem[] = [
   { id: "schedule", label: "4大ドーム10公演の日程" },
   { id: "goods", label: "グッズ全12アイテムと予算計算" },
   { id: "rules", label: "購入制限・ペンライト・オンライン販売" },
-  { id: "venue", label: "会場販売はどうなる？（発表待ち）" },
+  { id: "venue", label: "福岡の会場販売：時間と整理券" },
   { id: "day", label: "福岡公演の持ち物" },
 ];
 
@@ -130,7 +129,7 @@ export default function Page() {
         items={[
           <>福岡は 12/12(土) 18:00、12/13(日) 15:00 開演。その後、名古屋・東京・大阪で全10公演</>,
           <>会場もオンラインも1商品2点まで。オリジナルペンライト（8,000円）はツアー後の通販なし</>,
-          <>会場販売の詳細は発表待ち。オンラインの2回目は 2027/1/12〜1/18</>,
+          <>福岡の会場販売は 12/12 9:00〜18:30・12/13 9:00〜15:30。入場整理券（先着）が必要。オンラインの2回目は 2027/1/12〜1/18</>,
         ]}
       />
 
@@ -202,14 +201,35 @@ export default function Page() {
       <ArticleAd />
 
       <H2 id="venue" num={4}>
-        会場販売はどうなる？（発表待ち）
+        福岡の会場販売：時間と整理券
       </H2>
-      <p>11/29 時点で、公式は会場販売の「販売場所、販売スケジュールの詳細は決まり次第お知らせ」としています。</p>
-      <Card kind="info" label="同じ事務所のツアーの例">
-        <p>
-          同じ STARTO ENTERTAINMENT の Snow Man「ALL SUITE」では、会場販売に入場整理券（MERCH MARKET Goods App）が必要で、チケットを持つ代表者向けと同行者・チケットなしの人向けの2つの区分で申し込む形でした（<Link href="/blog/snowman-all-suite-fukuoka-goods">Snow Man 福岡公演のガイド</Link>）。JUMP の福岡公演も同じ形になるかは、公式の発表を待ちましょう。
-        </p>
-      </Card>
+      <p>STARTO ENTERTAINMENT のツアーページに、福岡の会場販売の案内が出ました（12/4 確認）。</p>
+      <div className={s.tableWrap} role="region" aria-label="福岡公演の会場販売" tabIndex={0}>
+        <table className={s.table}>
+          <tbody>
+            <tr>
+              <th scope="row">場所</th>
+              <td>物販特設会場（会場内）</td>
+            </tr>
+            <tr>
+              <th scope="row">12/12(土)</th>
+              <td>9:00〜18:30</td>
+            </tr>
+            <tr>
+              <th scope="row">12/13(日)</th>
+              <td>9:00〜15:30</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <ul>
+        <li>
+          <strong>入場整理券が必要：</strong>整理券がないと物販会場に入れません。アプリ「MERCH MARKET Goods App」（会員登録が必要）か、「コンサートグッズ販売会場 入場整理券予約サイト」のアカウントで予約します。
+        </li>
+        <li>各販売日、1アカウント1名1回まで。<strong>先着順</strong>で、定員に達し次第終了。本人以外は入れず、整理券は購入を約束するものではありません。</li>
+        <li>公演チケットを持っている人は、開場時間（開演の2時間前の予定）を避けて予約するよう案内されています。</li>
+        <li>予約の受付開始日時と、会場での支払い方法は、12/4 時点のツアーページには書かれていません（未発表）。</li>
+      </ul>
       <p>福岡のドームの行き方・帰りの混雑・海風対策は「<Link href="/blog/paypay-dome-fukuoka-guide">みずほPayPayドーム福岡 完全ガイド</Link>」にまとめています。</p>
 
       <H2 id="day" num={5}>

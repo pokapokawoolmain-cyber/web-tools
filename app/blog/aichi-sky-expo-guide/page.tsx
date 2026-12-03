@@ -37,7 +37,7 @@ const TOC: TocItem[] = [
   { id: "hall", label: "ホールAの座席と見え方" },
   { id: "locker", label: "ロッカーは6か所・100円硬貨のみ" },
   { id: "food", label: "飲食・トイレ・電波" },
-  { id: "parking", label: "車で行く人へ（12/14〜24 は駐車場閉鎖）" },
+  { id: "parking", label: "車で行く人へ（駐車場と閉鎖期間）" },
 ];
 
 /** 自作の図：名古屋から会場までの道のり */
@@ -138,8 +138,13 @@ function LockerMap() {
   );
 }
 
+/** 駐車場の閉鎖期間（12/14〜24）の表示を日付で切り替えるため、1時間ごとに作り直す */
+export const revalidate = 3600;
+const PARKING_CLOSED_END = new Date("2026-12-24T23:59:59+09:00");
+
 export default function Page() {
   const milk = LIVE_LISTS.milk;
+  const closurePending = new Date() <= PARKING_CLOSED_END;
   return (
     <OshiArticleLayout
       post={post}
@@ -163,7 +168,7 @@ export default function Page() {
         items={[
           <>名鉄名古屋駅からミュースカイで最速28分（特別車両券が必要）。中部国際空港駅から徒歩約5分</>,
           <>ロッカーは館内6か所・約190口で、100円硬貨・現金のみ。両替はビジネスセンター</>,
-          <>ホールAは平らな床。12/14〜12/24 は会場の駐車場が閉鎖される</>,
+          <>ホールAは平らな床。{closurePending ? "12/14〜12/24 は会場の駐車場が閉鎖される" : "会場の駐車場は24時間入出庫できる（12/14〜24 の閉鎖は終了）"}</>,
         ]}
       />
 
@@ -239,17 +244,19 @@ export default function Page() {
       </ul>
 
       <H2 id="parking" num={6}>
-        車で行く人へ（12/14〜24 は駐車場閉鎖）
+        {closurePending ? "車で行く人へ（12/14〜24 は駐車場閉鎖）" : "車で行く人へ"}
       </H2>
       <ul>
         <li>第1・第2駐車場があり、24時間入出庫できます（事前予約不可）。支払いはクレジット・交通系IC・電子マネー・QR・現金。</li>
         <li>セントレア東ICから約2分。普通車は高さ2.5mまで。</li>
       </ul>
+      {closurePending && (
       <Card kind="caution" label="駐車場の閉鎖期間">
         <p>
           公式のお知らせによると、<strong>2026年12月14日(月)〜12月24日(木)は第1・第2駐車場が閉鎖</strong>され、12/13 中の出庫が必要です。12/12・13 の M!LK 公演の日は使えますが、出し忘れに注意。閉鎖期間中はセントレアの空港駐車場が案内されています。
         </p>
       </Card>
+      )}
 
       <h3>12月の Aichi Sky Expo のライブ</h3>
       <p>

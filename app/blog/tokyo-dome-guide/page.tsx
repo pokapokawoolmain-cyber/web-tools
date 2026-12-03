@@ -130,15 +130,18 @@ function GateTiers() {
   );
 }
 
+/** 公演の「（終了）」表示を日付で切り替えるため、1時間ごとに作り直す */
+export const revalidate = 3600;
+
 const DEC = [
-  { date: "12/1(火)・12/2(水)", name: "ENHYPEN「BLOOD SAGA」", href: "/blog/enhypen-blood-saga-tokyo-dome-goods", list: LIVE_LISTS.enhypen.listUrl },
-  { date: "12/5(土)・12/6(日)", name: "YOASOBI「超惑星」", href: "/blog/yoasobi-superplanet-tokyo-dome-goods", list: LIVE_LISTS.yoasobi.listUrl },
-  { date: "12/9(水)・12/10(木)", name: "Number_i「LIVE TOUR No.Ⅲ」", href: "/blog/number-i-no3-tour-goods", list: LIVE_LISTS.numberi.listUrl },
-  { date: "12/13(日)〜12/15(火)", name: "BIGBANG「XX : COSMOS」", href: "/blog/bigbang-xx-cosmos-japan-goods", list: LIVE_LISTS.bigbang.listUrl },
-  { date: "12/29(火)・12/30(水)・1/1(金・祝)", name: "Hey! Say! JUMP「Juliet」", href: "/blog/hey-say-jump-juliet-fukuoka-goods", list: LIVE_LISTS.jump.listUrl },
-  { date: "2027/1/7(木)・1/8(金)", name: "TXT「STEAL THE WIND」", href: "/blog/txt-steal-the-wind-fukuoka-goods", list: LIVE_LISTS.txt.listUrl },
-  { date: "2027/1/15(金)・1/16(土)", name: "なにわ男子「ND⁵⁺」", href: "/blog/naniwa-danshi-nd5-plus-countdown-goods", list: LIVE_LISTS.naniwa.listUrl },
-  { date: "2027/2/21(日)〜2/23(火・祝)", name: "Kis-My-Ft2「fan IS・・・・・・」", href: "/blog/kis-my-ft2-fan-is-kyocera-goods", list: LIVE_LISTS.kismy.listUrl },
+  { date: "12/1(火)・12/2(水)", name: "ENHYPEN「BLOOD SAGA」", last: "2026-12-02", href: "/blog/enhypen-blood-saga-tokyo-dome-goods", list: LIVE_LISTS.enhypen.listUrl },
+  { date: "12/5(土)・12/6(日)", name: "YOASOBI「超惑星」", last: "2026-12-06", href: "/blog/yoasobi-superplanet-tokyo-dome-goods", list: LIVE_LISTS.yoasobi.listUrl },
+  { date: "12/9(水)・12/10(木)", name: "Number_i「LIVE TOUR No.Ⅲ」", last: "2026-12-10", href: "/blog/number-i-no3-tour-goods", list: LIVE_LISTS.numberi.listUrl },
+  { date: "12/13(日)〜12/15(火)", name: "BIGBANG「XX : COSMOS」", last: "2026-12-15", href: "/blog/bigbang-xx-cosmos-japan-goods", list: LIVE_LISTS.bigbang.listUrl },
+  { date: "12/29(火)・12/30(水)・1/1(金・祝)", name: "Hey! Say! JUMP「Juliet」", last: "2027-01-01", href: "/blog/hey-say-jump-juliet-fukuoka-goods", list: LIVE_LISTS.jump.listUrl },
+  { date: "2027/1/7(木)・1/8(金)", name: "TXT「STEAL THE WIND」", last: "2027-01-08", href: "/blog/txt-steal-the-wind-fukuoka-goods", list: LIVE_LISTS.txt.listUrl },
+  { date: "2027/1/15(金)・1/16(土)", name: "なにわ男子「ND⁵⁺」", last: "2027-01-16", href: "/blog/naniwa-danshi-nd5-plus-countdown-goods", list: LIVE_LISTS.naniwa.listUrl },
+  { date: "2027/2/21(日)〜2/23(火・祝)", name: "Kis-My-Ft2「fan IS・・・・・・」", last: "2027-02-23", href: "/blog/kis-my-ft2-fan-is-kyocera-goods", list: LIVE_LISTS.kismy.listUrl },
 ];
 
 export default function Page() {
@@ -186,7 +189,10 @@ export default function Page() {
           <tbody>
             {DEC.map((d) => (
               <tr key={d.name}>
-                <th scope="row">{d.date}</th>
+                <th scope="row">
+                  {d.date}
+                  {new Date() > new Date(`${d.last}T23:59:59+09:00`) ? "（終了）" : ""}
+                </th>
                 <td>
                   <Link href={d.href}>{d.name} のグッズガイド</Link>
                 </td>

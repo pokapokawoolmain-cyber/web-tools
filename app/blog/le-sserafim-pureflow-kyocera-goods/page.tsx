@@ -83,7 +83,7 @@ export default function Page() {
           ]}
         />
       }
-      unofficialNote="この記事は、LE SSERAFIM JAPAN OFFICIAL SITE などの公式発表をもとに ToolBoxJP 編集部がまとめた非公式のガイドです。出演者・主催者とは関係ありません。会場販売の詳細は 11/28 時点で「別途お知らせ」です。出かける前に必ず公式の最新情報を確認してください。"
+      unofficialNote="この記事は、LE SSERAFIM JAPAN OFFICIAL SITE などの公式発表をもとに ToolBoxJP 編集部がまとめた非公式のガイドです。出演者・主催者とは関係ありません。会場販売の詳細は 12/4 時点で「別途お知らせ」です。出かける前に必ず公式の最新情報を確認してください。"
     >
       <p>
         LE SSERAFIM の「2026 LE SSERAFIM TOUR &apos;PUREFLOW&apos; IN KYOCERA DOME OSAKA」は、グループ初の京セラドーム大阪公演。<strong>12月19日(土)・20日(日)</strong>の2日間です。
@@ -96,7 +96,7 @@ export default function Page() {
         items={[
           <>12/19(土) 開場15:00・開演17:00、12/20(日) 開場14:00・開演16:00。指定席は16,500円</>,
           <>心斎橋PARCO 9F の POP UP STORE は 12/9〜12/20（予約は FC 先着 11/26〜、一般先着 12/2 18:00〜）</>,
-          <>会場販売も予定（詳細は後日発表）。購入数の目安は各商品3個まで、フォトカード類は10個まで</>,
+          <>会場販売も予定（時間・場所・方法は 12/4 時点で未発表）。終了した事前予約の購入数は各商品3個まで・フォトカード類は10個までだった（会場販売の上限は未発表）</>,
         ]}
       />
 
@@ -165,10 +165,10 @@ export default function Page() {
           <strong>オンライン事前予約（終了）：</strong>LE SSERAFIM Weverse Shop で 11/24〜11/28 17:59。12/4 以降に順次発送し、期間内の注文分は 12/16 までに届く予定です。
         </li>
         <li>
-          <strong>購入数の目安（事前予約）：</strong>各商品・各オプション3個まで。ACRYLIC STAND は5個、PHOTO CARD・INSTANT PHOTO CARD・PHOTO CAN BADGE・ACRYLIC KEYRING・LIGHT RING は10個まで。
+          <strong>購入数（終了した事前予約のルール。会場販売の上限とは別）：</strong>各商品・各オプション3個まで。ACRYLIC STAND は5個、PHOTO CARD・INSTANT PHOTO CARD・PHOTO CAN BADGE・ACRYLIC KEYRING・LIGHT RING は10個まで。
         </li>
         <li>
-          <strong>会場販売：</strong>公演会場と POP UP STORE での販売が予定されています。会場での時間・場所・方法は別途発表されます。
+          <strong>会場販売：</strong>公演会場と POP UP STORE での販売が予定されています。会場での時間・場所・方法・購入数の上限・支払い方法は<strong>12/4 時点で未発表</strong>です（発表され次第更新します）。
         </li>
       </ul>
 
@@ -192,7 +192,7 @@ export default function Page() {
         <li>対象 CD を1枚買うごとに POP UP 限定フォトカード1枚（全5種からランダム）。</li>
       </ul>
       <Card kind="point" label="公演の前に POP UP で買うのが安心">
-        <p>会場販売の詳細はまだ発表前。公演の日にグッズの列で時間を使いたくない人は、12/9〜12/18 の平日に POP UP STORE で買っておくのも手です。</p>
+        <p>会場販売の詳細は 12/4 時点で未発表。公演の日にグッズの列で時間を使いたくない人は、12/9〜12/18 の平日に POP UP STORE で買っておくのも手です。</p>
       </Card>
 
       <H2 id="events" num={5}>

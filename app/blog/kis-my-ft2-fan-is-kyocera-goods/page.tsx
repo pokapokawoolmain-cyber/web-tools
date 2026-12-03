@@ -128,7 +128,7 @@ export default function Page() {
             </tr>
             <tr>
               <th scope="row">東京ドーム</th>
-              <td>2027/2/21〜2/23</td>
+              <td>2027/2/21〜2/23（報道による。12/4 時点で公式ページの日程欄では確認できず）</td>
               <td>未確認</td>
             </tr>
           </tbody>
@@ -197,14 +197,14 @@ export default function Page() {
           <strong>オンライン販売②：</strong>2027/2/23(火・祝) 19:00〜3/1(月) 23:00。<strong>スペシャル BOX は事後の販売がありません</strong>。COSTUME BOOK とペンライトは売り切れ次第終了です。
         </li>
         <li>
-          <strong>会場販売：</strong>入場整理券が必要で、アプリ「MERCH MARKET Goods App」から申し込みます（会員登録が必要・事前登録できます）。申込期間と販売方法は「決まり次第お知らせ」です。
+          <strong>会場販売：</strong>入場整理券が必要で、アプリ「MERCH MARKET Goods App」から申し込みます（会員登録が必要・事前登録できます）。申込期間・販売方法・支払い方法は<strong>12/4 時点で未発表</strong>（公式は「決まり次第お知らせ」）。発表され次第更新します。
         </li>
         <li>
           <strong>購入制限：</strong>会場・オンラインストアともに<strong>1人1商品2点まで</strong>。
         </li>
       </ul>
-      <Card kind="caution" label="スペシャル BOX は今がチャンス">
-        <p>カレンダーとフォトカードブックの「スペシャル BOX（7,500円）」は、ツアー後のオンライン販売がありません。確実に欲しいなら 12/1 までのオンライン販売①か、会場で。</p>
+      <Card kind="caution" label="スペシャル BOX は会場だけ">
+        <p>カレンダーとフォトカードブックの「スペシャル BOX（7,500円）」は、ツアー後のオンライン販売がありません。オンライン販売①（〜12/1）は終わったので、<strong>ここから買えるのは会場だけ</strong>です。</p>
       </Card>
 
       <ArticleAd />

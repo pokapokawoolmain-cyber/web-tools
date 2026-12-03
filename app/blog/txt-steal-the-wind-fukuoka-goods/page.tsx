@@ -109,7 +109,7 @@ export default function Page() {
         items={[
           <>福岡は 12/19(土) 開場15:00・開演17:00、12/20(日) 開場14:00・開演16:00。指定席16,500円</>,
           <>福岡PARCO の POP UP STORE は 12/11〜12/21（一般の先着予約は 12/4 18:00〜）</>,
-          <>12/20 の福岡公演は全国の映画館でライブビューイング。ハイタッチ会の第2回応募は 12/1 10:59 まで</>,
+          <>12/20 の福岡公演は全国の映画館でライブビューイング。ハイタッチ会の第2回応募は 12/1 10:59 で終了、当落は 12/10 20:00 ごろ</>,
         ]}
       />
 
@@ -173,7 +173,7 @@ export default function Page() {
           <strong>購入数（予約販売）：</strong>各商品3個まで。PHOTO CARD・PHOTO CARD 10SET・INSTANT PHOTO CARD・MINI IMAGE PICKET KEYRING・CAN BADGE・LOCAL PPULBATU FIGURE KEYRING は各10個まで。
         </li>
         <li>
-          <strong>公演会場：</strong>POP UP STORE と公演会場での販売も予定されています。会場での時間・方法は公式の発表待ちです。
+          <strong>公演会場：</strong>POP UP STORE と公演会場での販売も予定されています。会場での時間・方法・支払い方法は<strong>12/4 時点で未発表</strong>です（発表され次第更新します）。
         </li>
       </ul>
 
@@ -231,7 +231,8 @@ export default function Page() {
       </H2>
       <Timeline
         items={[
-          { date: "12/1(火) 10:59 まで", text: "ハイタッチ会 第2回の応募（「PERFECT STORM」の対象商品を購入）。当落は 12/10 20:00 ごろ", hot: true },
+          { date: "12/1(火) 10:59 まで（終了）", text: "ハイタッチ会 第2回の応募（「PERFECT STORM」の対象商品を購入）" },
+          { date: "12/10(木) 20:00 ごろ", text: "ハイタッチ会 第2回の当落発表（Meet Pass アプリ）", hot: true },
           { date: "12/9(水) 18:00〜12/16(水) 22:00", text: "ライブビューイングのプレリクエスト先着（ローソンチケット）" },
           { date: "12/20(日) 16:00", text: "福岡公演 2日目を全国の映画館で生中継" },
         ]}
