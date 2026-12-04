@@ -18,6 +18,9 @@ import {
   MOTION_BOOT_SCRIPT,
   easeInOut,
   easeOut,
+  makePut,
+  r1,
+  r3,
   span,
   useStickyProgress,
 } from "./useStickyProgress";
@@ -80,9 +83,11 @@ export function ShareStory() {
       ph.querySelector<HTMLElement>("[data-count]")!,
     );
     let dx: number[] = [0, 0];
+    let put = makePut();
 
     return {
       measure(stage) {
+        put = makePut();
         phones.forEach((p) => (p.style.transform = "none"));
         const st = stage.getBoundingClientRect();
         const cx = st.left + st.width / 2;
@@ -96,21 +101,21 @@ export function ShareStory() {
         const t = easeInOut(span(p, T.split[0], T.split[1]));
         phones.forEach((ph, i) => {
           const rot = (i === 0 ? -3 : 3) * t;
-          ph.style.transform = `translate3d(${dx[i] * (1 - t)}px, 0, 0) rotate(${rot}deg) scale(${1.06 - 0.06 * t})`;
+          put(ph, "transform", `translate3d(${r1(dx[i] * (1 - t))}px, 0, 0) rotate(${r3(rot)}deg) scale(${r3(1.06 - 0.06 * t)})`);
         });
-        bracket.style.transform = `scaleX(${t})`;
-        bracket.style.opacity = String(t);
+        put(bracket, "transform", `scaleX(${r3(t)})`);
+        put(bracket, "opacity", String(r3(t)));
         const lb = easeOut(span(p, T.labels[0], T.labels[1]));
         labels.forEach((l) => {
-          l.style.opacity = String(lb);
-          l.style.transform = `translate3d(0, ${(1 - lb) * 8}px, 0)`;
+          put(l, "opacity", String(r3(lb)));
+          put(l, "transform", `translate3d(0, ${r1((1 - lb) * 8)}px, 0)`);
         });
         const l2 = easeOut(span(p, T.line2[0], T.line2[1]));
-        line2.style.opacity = String(l2);
-        line2.style.transform = `translate3d(0, ${(1 - l2) * 14}px, 0)`;
+        put(line2, "opacity", String(r3(l2)));
+        put(line2, "transform", `translate3d(0, ${r1((1 - l2) * 14)}px, 0)`);
         const lk = easeOut(span(p, T.lock[0], T.lock[1]));
-        lock.style.opacity = String(lk);
-        lock.style.transform = `translate(-50%, -50%) scale(${0.6 + 0.4 * lk})`;
+        put(lock, "opacity", String(r3(lk)));
+        put(lock, "transform", `translate(-50%, -50%) scale(${r3(0.6 + 0.4 * lk)})`);
         // チェックはその場で1つずつ付く（人ごとに別のタイミング）
         const [c0, c1] = T.checks;
         checks.forEach((list, i) => {
@@ -121,7 +126,7 @@ export function ShareStory() {
               ((c1 - c0 - 0.08) * k) / Math.max(1, list.length - 1) +
               (i === 1 ? 0.02 : 0);
             const v = easeOut(span(p, a, a + 0.08));
-            el.style.setProperty("--c", String(v));
+            put(el, "--c", String(r3(v)));
             if (v > 0.5) n++;
           });
           const txt = String(n);

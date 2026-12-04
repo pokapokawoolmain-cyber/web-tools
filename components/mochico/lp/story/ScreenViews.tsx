@@ -64,7 +64,7 @@ function FilterView({ goods, owned, idp }: { goods: ViewGoods[]; owned: Set<stri
             ぜんぶ取得済み！
           </p>
         ) : (
-          <div className={s.grid}>
+          <div className={s.grid} data-lgrid="">
             {rest.map((g) => (
               <span key={g.id} className={s.card}>
                 <span className={`${s.thumb} ${s[`tone-${g.tone}`]}`}>
@@ -92,8 +92,8 @@ function FilterView({ goods, owned, idp }: { goods: ViewGoods[]; owned: Set<stri
 function ShareView() {
   return (
     <div className={s.sheetWrap}>
-      <span className={s.sheetDim} />
-      <div className={s.sheet}>
+      <span className={s.sheetDim} data-dim="" />
+      <div className={s.sheet} data-sheet="">
         <div className={s.sheetHead}>
           グッズリストを共有
           <X size={14} strokeWidth={2.6} />

@@ -21,6 +21,7 @@
   --accentInk: #5a2fd2;
   --header: 57px;
   --stageH: calc(100svh - var(--header));
+  --stageL: calc(100lvh - var(--header));
   position: relative;
 }
 
@@ -88,11 +89,11 @@
 }
 /* 場面を固定して通過する距離（track）。説明文はそのあとに流れる */
 .shareTrack { position: relative; }
-.share[data-motion="on"] .shareTrack { height: calc(var(--stageH) + 120svh); }
+.share[data-motion="on"] .shareTrack { height: calc(var(--stageL) + 120svh); }
 .share[data-motion="on"] .shareStage {
   position: sticky;
   top: var(--header);
-  height: var(--stageH);
+  height: var(--stageL);
   padding: 0;
   overflow: hidden;
 }
@@ -105,6 +106,7 @@
   gap: 28px;
 }
 .share[data-motion="on"] .shareInner {
+  height: var(--stageH);
   padding-top: 22px;
   align-content: start;
   gap: 22px;
