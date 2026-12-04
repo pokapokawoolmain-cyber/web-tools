@@ -499,6 +499,75 @@ export function MochicoListCard({
   );
 }
 
+/** 会場ガイドの「基本情報のチェック表」（全会場で同じ形）。確認できなかった項目は「公式に記載なし」と書く */
+export type VenueRow = { label: string; value: ReactNode };
+export type BinocularRow = { area: string; view: string; mag: string };
+export function VenueBasics({
+  venue,
+  rows,
+  checked,
+  binoculars,
+}: {
+  venue: string;
+  rows: VenueRow[];
+  /** 公式サイトを確認した日（例：2026年12月4日） */
+  checked: string;
+  /** 座席エリア別の見え方と双眼鏡の目安（編集部の目安） */
+  binoculars?: BinocularRow[];
+}) {
+  return (
+    <section aria-labelledby="venue-basics-title" className={s.venueBasics}>
+      <h2 id="venue-basics-title">{venue}の基本情報（チェック表）</h2>
+      <div className={s.tableWrap} role="region" aria-label={`${venue}の基本情報（横にスクロールできます）`} tabIndex={0}>
+        <table className={s.table}>
+          <tbody>
+            {rows.map((r) => (
+              <tr key={r.label}>
+                <th scope="row">{r.label}</th>
+                <td>{r.value}</td>
+              </tr>
+            ))}
+            <tr>
+              <th scope="row">本人確認</th>
+              <td>
+                公演によっては入場時に本人確認があり、公的な身分証の原本が必要なことがあります。会場ではなく公演ごとのルールなので、チケットの案内を必ず確認しましょう（
+                <Link href="/blog/live-ensei-checklist">遠征の持ち物チェックリスト</Link>）。
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p className={s.tableNote}>公式サイトの案内をもとに作成（確認日：{checked}）。「公式に記載なし」は、確認できる公式のページに書かれていなかった項目です。</p>
+      {binoculars && binoculars.length > 0 && (
+        <>
+          <h3>座席の見え方と双眼鏡の目安</h3>
+          <div className={s.tableWrap} role="region" aria-label="座席エリア別の双眼鏡の目安（横にスクロールできます）" tabIndex={0}>
+            <table className={s.table}>
+              <thead>
+                <tr>
+                  <th scope="col">エリア</th>
+                  <th scope="col">見え方</th>
+                  <th scope="col">双眼鏡の目安</th>
+                </tr>
+              </thead>
+              <tbody>
+                {binoculars.map((b) => (
+                  <tr key={b.area}>
+                    <th scope="row">{b.area}</th>
+                    <td>{b.view}</td>
+                    <td>{b.mag}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className={s.tableNote}>編集部の目安です（会場の公式情報ではありません）。ステージの組み方や座席の位置で変わります。倍率が高いほど手ぶれしやすいので、10倍以上なら防振タイプがあると見やすくなります。</p>
+        </>
+      )}
+    </section>
+  );
+}
+
 export function Sources({ items }: { items: { href: string; label: string }[] }) {
   return (
     <div className={s.sources}>

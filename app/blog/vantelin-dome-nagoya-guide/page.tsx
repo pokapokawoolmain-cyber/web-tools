@@ -17,6 +17,7 @@ import {
   Toc,
   oshiStyles as s,
   type TocItem,
+  VenueBasics,
 } from "../_components/oshi/OshiArticle";
 import { LIVE_LISTS } from "../_components/oshi/live-lists";
 
@@ -254,6 +255,25 @@ export default function Page() {
           { href: "https://www.nagoya-dome.co.jp/aboutus/facilities.php", title: "館内施設（公式）", icon: "🏟️" },
         ]}
       />
+      <VenueBasics
+        venue="バンテリンドーム ナゴヤ"
+        checked="2026年12月4日"
+        rows={[
+            { label: "収容", value: "49,185人（2026年時点・アリーナ使用時の最大）" },
+            { label: "クローク", value: "なし（荷物預かりのサービスは行っていないと公式に明記）" },
+            { label: "コインロッカー", value: "2階コンコース5か所。数に限りあり" },
+            { label: "トイレ", value: "公式に記載なし" },
+            { label: "コンビニ", value: "館内のコンビニは公式に記載なし" },
+            { label: "持ち込み", value: "野球以外のイベントでは、ビン・缶・飲食物・クーラーボックス、自席に置けない大きな荷物などは不可。金属探知機を使う場合もある" },
+            { label: "物販（これまでの例）", value: "BIGBANG は9:00から終演後まで、事前のデジタル整理券制でした" },
+        ]}
+        binoculars={[
+          { area: "アリーナ前方", view: "ステージがよく見え、表情も分かる", mag: "肉眼〜4倍" },
+          { area: "アリーナ後方・スタンド下段", view: "表情は見えにくい。モニターと併用", mag: "8倍" },
+          { area: "スタンド上段・天井席", view: "人の形は分かるが表情は見えない", mag: "10〜12倍（防振があると安心）" },
+        ]}
+      />
+
       <Sources
         items={[
           { href: "https://www.nagoya-dome.co.jp/enjoy/access.php", label: "バンテリンドーム ナゴヤ「アクセス」（駅・徒歩・所要時間・駐車場）" },

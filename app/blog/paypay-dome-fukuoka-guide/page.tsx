@@ -17,6 +17,7 @@ import {
   Toc,
   oshiStyles as s,
   type TocItem,
+  VenueBasics,
 } from "../_components/oshi/OshiArticle";
 import { LIVE_LISTS } from "../_components/oshi/live-lists";
 
@@ -268,6 +269,25 @@ export default function Page() {
           { href: "https://www.nishitetsu.jp/bus/", title: "西鉄バス", icon: "🚌" },
         ]}
       />
+      <VenueBasics
+        venue="みずほPayPayドーム福岡"
+        checked="2026年12月4日"
+        rows={[
+            { label: "収容", value: "40,029人（2026年11月1日以降・公式の施設概要）" },
+            { label: "クローク", value: "公式に記載なし" },
+            { label: "コインロッカー", value: "数・場所は公式に記載なし（飲食物はコインロッカーに預けるよう案内あり）" },
+            { label: "トイレ", value: "場所は公式のデジタルマップで確認できる。数は公式に記載なし" },
+            { label: "コンビニ", value: "館内のコンビニは公式に記載なし" },
+            { label: "持ち込み", value: "飲食物は持ち込み禁止（ドームなどで買ったものを除く）。ペットボトル・紙パックは1L以内1本、水筒は2L以内。ビン・缶は不可。手荷物検査あり" },
+            { label: "物販（これまでの例）", value: "Snow Man・Hey! Say! JUMP は会場内の物販特設会場で、入場整理券が必要でした" },
+        ]}
+        binoculars={[
+          { area: "アリーナ前方", view: "ステージがよく見え、表情も分かる", mag: "肉眼〜4倍" },
+          { area: "アリーナ後方・スタンド下段", view: "表情は見えにくい。モニターと併用", mag: "8倍" },
+          { area: "スタンド上段・天井席", view: "人の形は分かるが表情は見えない", mag: "10〜12倍（防振があると安心）" },
+        ]}
+      />
+
       <Sources
         items={[
           { href: "https://www.softbankhawks.co.jp/stadium/access.html", label: "みずほPayPayドーム福岡「アクセス」（唐人町駅・臨時列車・臨時バス・バス停の変更）" },

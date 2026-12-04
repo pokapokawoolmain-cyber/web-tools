@@ -17,6 +17,7 @@ import {
   Toc,
   oshiStyles as s,
   type TocItem,
+  VenueBasics,
 } from "../_components/oshi/OshiArticle";
 
 const post = getBlogPost("sekisui-heim-super-arena-guide")!;
@@ -301,6 +302,21 @@ export default function Page() {
           「Mochico（モチコ）」は、イベントごとにグッズを写真つきで一覧にして、持っているものをタップで記録できるアプリです。物販の前の買い物リストにも、終わったあとの記録にも使えます。
         </p>
       </MochicoNudge>
+
+      <VenueBasics
+        venue="セキスイハイムスーパーアリーナ"
+        checked="2026年12月4日"
+        rows={[
+            { label: "収容・クローク・ロッカー・トイレ", value: "12/4 時点で会場の公式サイトに接続できず、確認できていません（確認でき次第追記します）" },
+            { label: "改修・休館の予定", value: "「令和11年度中に休館予定」はガイド記事の情報で、公式の発表では確認できていません" },
+            { label: "物販（これまでの例）", value: "米津玄師 GHOST はサブアリーナ（屋内）で販売されました" },
+        ]}
+        binoculars={[
+          { area: "アリーナ（フロア）", view: "前方は肉眼で十分。後方はモニター頼りに", mag: "肉眼〜6倍" },
+          { area: "スタンド下段", view: "全体を見渡せる", mag: "6〜8倍" },
+          { area: "スタンド上段・後方", view: "表情は見えにくい", mag: "8〜10倍" },
+        ]}
+      />
 
       <Sources
         items={[

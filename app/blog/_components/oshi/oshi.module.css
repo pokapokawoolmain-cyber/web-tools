@@ -1813,3 +1813,11 @@
   font-size: 0.9rem;
   opacity: 0.8;
 }
+
+/* 会場ガイドの基本情報チェック表 */
+.venueBasics {
+  margin-top: 8px;
+}
+.venueBasics th[scope="row"] {
+  white-space: nowrap;
+}

@@ -17,6 +17,7 @@ import {
   Toc,
   oshiStyles as s,
   type TocItem,
+  VenueBasics,
 } from "../_components/oshi/OshiArticle";
 
 const post = getBlogPost("marine-messe-fukuoka-guide")!;
@@ -400,6 +401,23 @@ export default function Page() {
           { href: "https://www.marinemesse.or.jp/messe/faq", title: "よくあるご質問", icon: "❓" },
           { href: "https://www.marinemesse.or.jp/messe/facilities", title: "施設案内（トイレ・ロッカー・授乳室）", icon: "🗺️" },
           { href: "https://www.nishitetsu.jp/bus/", title: "西鉄バス（時刻表・臨時バス）", icon: "🚌" },
+        ]}
+      />
+
+      <VenueBasics
+        venue="マリンメッセ福岡A館"
+        checked="2026年12月4日"
+        rows={[
+            { label: "収容", value: "公式に記載なし（確認できた公式ページの範囲）" },
+            { label: "クローク・ロッカー", value: "公式のよくある質問に公式に記載なし。トイレ・ロッカーの位置は公式の「施設案内」のマップで確認できる" },
+            { label: "トイレ", value: "身障者用トイレあり（場所は施設案内のマップ）" },
+            { label: "飲食・コンビニ", value: "2階にレストラン、各階に自動販売機。館内のコンビニは公式に記載なし（周辺のコンビニ・ATMは公式の周辺マップで案内）" },
+            { label: "物販（これまでの例）", value: "米津玄師 GHOST は外テントで販売されました" },
+        ]}
+        binoculars={[
+          { area: "アリーナ（フロア）", view: "前方は肉眼で十分。後方はモニター頼りに", mag: "肉眼〜6倍" },
+          { area: "スタンド下段", view: "全体を見渡せる", mag: "6〜8倍" },
+          { area: "スタンド上段・後方", view: "表情は見えにくい", mag: "8〜10倍" },
         ]}
       />
 
