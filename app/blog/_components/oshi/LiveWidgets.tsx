@@ -65,8 +65,15 @@ export function GoodsBudget({ items, listHref, listLabel }: { items: BudgetItem[
       else next.add(i);
       return next;
     });
+  const priced = items.filter((it) => it.price !== null);
+  const fullSet = priced.reduce((a, it) => a + (it.price ?? 0), 0);
+  const randomCount = items.filter((it) => it.random).length;
   return (
     <div>
+      <p className={s.goodsTotal}>
+        全{priced.length}点を1つずつ買うと<strong>合計 {yen(fullSet)}</strong>
+        <small>（色・サイズ違いは1つとして計算{randomCount > 0 ? "。ランダム商品は1回分" : ""}）</small>
+      </p>
       <div className={s.goodsTools} role="group" aria-label="価格帯で絞り込む">
         {BANDS.map((b) => (
           <button key={b.key} type="button" className={s.goodsChip} aria-pressed={band === b.key} onClick={() => setBand(b.key)}>

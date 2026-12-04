@@ -214,6 +214,9 @@ export default function Page() {
         </table>
       </div>
       <p className={s.tableNote}>出典：STARTO ENTERTAINMENT「Snow Man DOME TOUR 2026-2027 ALL SUITE」。悪天候などで時間変更・中断・中止になる場合や、終了前でも列に並べない場合があります。</p>
+      <p>
+        <strong>支払い方法：</strong>STARTO ENTERTAINMENT のツアーページには、会場での支払い方法の記載がありません（12/4 確認・未発表）。現金とキャッシュレスの両方を用意していくと安心です。
+      </p>
       <Card kind="point" label="オリジナルペンライトは別の窓口">
         <p>
           オリジナルペンライト（4,500円）は物販特設会場ではなく、<strong>会場の外に設ける専用販売窓口だけ</strong>で販売。当日の公演チケットを持っている人だけが買えて、<strong>チケット1枚につき1本</strong>です。入口と購入時にデジタルチケットか紙チケットを見せます。場所と時間は当日会場で案内されます。

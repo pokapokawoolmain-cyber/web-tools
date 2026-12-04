@@ -1606,6 +1606,20 @@
   font-weight: 800;
   color: var(--ink2);
 }
+.goodsTotal {
+  margin: 0 0 10px;
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+.goodsTotal strong {
+  margin-left: 0.4em;
+  font-size: 1.15em;
+}
+.goodsTotal small {
+  display: block;
+  font-size: 0.8em;
+  opacity: 0.75;
+}
 .goodsSum {
   position: sticky;
   bottom: 10px;
@@ -1771,4 +1785,31 @@
   --markHi: rgba(255, 209, 102, 0.6);
   --heroMuted: #fff0e6;
   background: #fffaf7;
+}
+
+/* 売り切れ・再販の追記欄 */
+.stockLog ul {
+  list-style: none;
+  padding: 0;
+  margin: 12px 0 0;
+  display: grid;
+  gap: 8px;
+}
+.stockLog li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 4px 12px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+.stockLog time {
+  font-weight: 800;
+  white-space: nowrap;
+}
+.stockLogLead {
+  font-size: 0.9rem;
+  opacity: 0.8;
 }
