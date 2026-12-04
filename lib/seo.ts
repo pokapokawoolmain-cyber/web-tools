@@ -30,7 +30,11 @@ function faviconFor(path: string): string | undefined {
     const slug = path.split("/")[2];
     if (slug) return `/api/favicon?tool=${slug}`;
   }
-  if (path === "/blog" || path.startsWith("/blog/")) {
+  if (path.startsWith("/blog/")) {
+    const slug = path.split("/")[2];
+    if (slug) return `/api/favicon?blog=${slug}`;
+  }
+  if (path === "/blog") {
     return `/api/favicon?emoji=${encodeURIComponent("📝")}&color=f472b6`;
   }
   const cat = CATEGORY_FAVICONS[path];
