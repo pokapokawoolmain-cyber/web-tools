@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { SELLER, TERMS_EFFECTIVE_DATE, TEXT } from "@/lib/sns-starter-kit/commerce";
 import { LegalShell, TermTable } from "@/components/sns-starter-kit/legal/LegalShell";
+import { InquiryMailNotice } from "@/components/sns-starter-kit/legal/InquiryMailNotice";
 
 export const metadata: Metadata = {
   title: { absolute: "特定商取引法に基づく表記｜SNS Starter Kit | ToolBoxJP" },
@@ -17,7 +18,7 @@ export default function TokushohoPage() {
           ["運営統括責任者", SELLER.representative],
           ["所在地", SELLER.addressNote],
           ["電話番号", SELLER.phoneNote],
-          ["メールアドレス", <a key="m" href={`mailto:${SELLER.email}`} className="underline underline-offset-2">{SELLER.email}</a>],
+          ["メールアドレス", <><a key="m" href={`mailto:${SELLER.email}`} className="underline underline-offset-2">{SELLER.email}</a>（送信の前に、下の「お問い合わせのメールの受信について」をご確認ください）</>],
           ["商品名", TEXT.product],
           ["販売価格", TEXT.price],
           ["商品代金以外の必要料金", <>インターネットの接続料金・通信料金。{TEXT.external}</>],
@@ -35,6 +36,7 @@ export default function TokushohoPage() {
           ["別売りの商品", TEXT.separate],
         ]}
       />
+      <InquiryMailNotice />
     </LegalShell>
   );
 }

@@ -52,7 +52,7 @@ export default function SnsKitTermsPage() {
 
       <LegalSection title="第5条（サポート）">
         <p>{TEXT.support}</p>
-        <p>窓口: {SELLER.email}。お問い合わせの際は、鍵・パスワード・<code>.env.local</code> の中身やその画面のスクリーンショットを送らないでください（エラーの文言とコマンドの結果を文字でお送りください）。</p>
+        <p>窓口: {SELLER.email}（このアドレス宛てのメールは Google の Gmail〔米国〕で受信します。送信の前に、<a href="/sns-starter-kit/tokushoho" className="underline underline-offset-2">特定商取引法に基づく表記</a>の「お問い合わせのメールの受信について」をご確認ください）。お問い合わせの際は、鍵・パスワード・<code>.env.local</code> の中身やその画面のスクリーンショットを送らないでください（エラーの文言とコマンドの結果を文字でお送りください）。</p>
         <p>サポートでは、原因の切り分けの手助けと、同梱の手順書の該当箇所のご案内を行います。修正版の提供はお約束していません。</p>
       </LegalSection>
 

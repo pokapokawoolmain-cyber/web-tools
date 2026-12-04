@@ -13,6 +13,8 @@ const SNS_KIT_LEGAL_FILES = [
   "app/sns-starter-kit/purchase/PurchaseConsent.tsx",
   "lib/sns-starter-kit/foreign-transfer.ts",
   "app/privacy/page.tsx",
+  "components/sns-starter-kit/legal/ForeignTransferNotice.tsx",
+  "components/sns-starter-kit/legal/InquiryMailNotice.tsx",
 ];
 function snsKitLegalVersion(): string {
   const h = createHash("sha256");

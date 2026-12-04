@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { generateMeta } from "@/lib/seo";
 import { privacyEffectiveDateLabel } from "@/lib/sns-starter-kit/legal";
 import { ForeignTransferNotice } from "@/components/sns-starter-kit/legal/ForeignTransferNotice";
+import { InquiryMailNotice } from "@/components/sns-starter-kit/legal/InquiryMailNotice";
 
 export const metadata: Metadata = generateMeta({
   title: "プライバシーポリシー",
@@ -156,9 +157,8 @@ export default function PrivacyPage() {
               外国にある第三者への提供：購入に関する個人データは、注文の記録・商品ファイルの保存（Supabase、シンガポール）、注文処理の実行（Vercel、米国）及びダウンロード案内メールの送信（Resend、米国）のため、外国にある第三者に提供します。この提供は、購入の確認画面で次の情報をお示ししたうえで、規約等への同意とは別に取得するご本人の同意（個人情報保護法第28条第1項）に基づいて行います。同意の日時と、お示しした情報の版は、同意の記録として保存します。
             </P>
             <ForeignTransferNotice heading={false} />
-            <P>
-              お問い合わせの受信：privacy@toolboxjp.com宛てのメールは、メール転送（お名前.com、日本）を経て、Google LLC（米国）のメールサービス（Gmail）で受信し、販売者が確認・回答します。
-            </P>
+            <P>お問い合わせの受信：</P>
+            <InquiryMailNotice heading={false} />
             <P>
               保存：情報の種類及び利用目的ごとに保存期間を定め、必要性がなくなった情報は削除又は個人を識別できない状態にします。法令上の保存義務、未解決の問い合わせ・紛争等がある場合は、必要な情報を必要な期間に限って保存します。
             </P>
