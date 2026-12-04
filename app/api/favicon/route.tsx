@@ -13,6 +13,7 @@ import { ImageResponse } from "next/og";
 import { NextRequest } from "next/server";
 import { createElement } from "react";
 import { TOOL_ICONS } from "@/data/tool-icons";
+import { blogIconFor } from "@/data/blog-icons";
 
 export const runtime = "edge";
 
@@ -63,9 +64,11 @@ export async function GET(req: NextRequest) {
     "Cache-Control": "public, max-age=604800, stale-while-revalidate=86400",
   };
 
-  // ── ツール: lucideアイコン（輪郭のみ・ネオンカラー） ──
-  if (tool && TOOL_ICONS[tool]) {
-    const { icon, color } = TOOL_ICONS[tool];
+  // ── ツール・ブログ記事: lucideアイコン（輪郭のみ・ネオンカラー） ──
+  const blog = searchParams.get("blog");
+  const def = tool && TOOL_ICONS[tool] ? TOOL_ICONS[tool] : blog ? blogIconFor(blog) : null;
+  if (def) {
+    const { icon, color } = def;
     const node = extractIconNode(icon);
     if (node) {
       return new ImageResponse(
