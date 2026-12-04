@@ -82,6 +82,7 @@ export const BLOG_POSTS: BlogPost[] = [
     description:
       "代々木第一体育館でライブを見る人向けに、原宿駅・明治神宮前駅からの行き方、原宿口と渋谷口、北・南スタンドのA〜Lブロックの読み方、館内にロッカーがないときの荷物の置き場所、トイレや売店、駐車場までをまとめました。",
     publishedAt: "2026-11-29",
+    updatedAt: "2026-12-04",
     category: "推し活ガイド",
     readingMinutes: 7,
     faqs: [
@@ -223,6 +224,7 @@ export const BLOG_POSTS: BlogPost[] = [
     description:
       "バンテリンドーム ナゴヤでのライブに行く人向けの会場ガイド。ナゴヤドーム前矢田駅と大曽根駅の使い分け、帰りの混雑を避けるルート、2階コンコース5か所だけのロッカー、持ち込み禁止のもの、座席の見え方と双眼鏡を図つきで解説します。",
     publishedAt: "2026-11-28",
+    updatedAt: "2026-12-04",
     category: "推し活ガイド",
     readingMinutes: 8,
     faqs: [
@@ -236,6 +238,7 @@ export const BLOG_POSTS: BlogPost[] = [
     description:
       "東京ガーデンシアター（有明）でのライブに行く人向けの会場ガイド。3つの最寄り駅と有明テニスの森駅のすすめ、アリーナとバルコニー1〜3の見え方と双眼鏡、現金不可のロッカーとクロークなしの注意、売店・トイレ、帰りの混雑と有明ガーデンでの時間調整を図つきで解説します。",
     publishedAt: "2026-11-28",
+    updatedAt: "2026-12-04",
     category: "推し活ガイド",
     readingMinutes: 8,
     faqs: [
@@ -542,7 +545,7 @@ export const BLOG_POSTS: BlogPost[] = [
     description:
       "マリンメッセ福岡A館の公式情報とファンの体験談をまとめた会場ガイド。博多駅・天神からのバスと地下鉄、帰りのバス待ちを避ける方法、A館・B館・サンパレスの違い、座席の見え方、ロッカー、駐車場3か所の違いまで図つきで解説します。",
     publishedAt: "2026-11-08",
-    updatedAt: "2026-12-02",
+    updatedAt: "2026-12-04",
     category: "推し活ガイド",
     readingMinutes: 9,
   },
@@ -562,6 +565,7 @@ export const BLOG_POSTS: BlogPost[] = [
     description:
       "ポートメッセなごや（第1展示館）でのライブに行く人向けのガイド。あおなみ線が終演後に混む理由を図で解説し、シャトルバス・時間ずらし・宿泊での避け方、ロッカーや喫煙所などの館内情報、物販と会場の建物の違いまでまとめました。",
     publishedAt: "2026-11-08",
+    updatedAt: "2026-12-04",
     category: "推し活ガイド",
     readingMinutes: 7,
   },
@@ -580,6 +584,7 @@ export const BLOG_POSTS: BlogPost[] = [
     description:
       "大阪城ホールの公式情報とファンの体験談をまとめた会場ガイド。4つの最寄り駅と帰りの入場規制の避け方、160個しかない100円玉専用ロッカー、アリーナ・スタンド・立見の見え方と双眼鏡の倍率、物販の日の動き方まで図つきで解説します。",
     publishedAt: "2026-11-08",
+    updatedAt: "2026-12-04",
     category: "推し活ガイド",
     readingMinutes: 9,
   },
@@ -642,7 +647,7 @@ export const BLOG_POSTS: BlogPost[] = [
     description:
       "Kアリーナ横浜の公式情報とファンの体験談をまとめた会場ガイド。帰りに詰まる歩道橋と迂回ルート、LEVEL別の見え方と双眼鏡の倍率、トイレが空きやすい階、現金のみのロッカー、キャッシュレスのみの売店まで図つきで解説します。",
     publishedAt: "2026-11-07",
-    updatedAt: "2026-11-08",
+    updatedAt: "2026-12-04",
     category: "推し活ガイド",
     readingMinutes: 9,
   },

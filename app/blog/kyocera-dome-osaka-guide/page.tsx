@@ -17,6 +17,7 @@ import {
   Toc,
   oshiStyles as s,
   type TocItem,
+  VenueBasics,
 } from "../_components/oshi/OshiArticle";
 import { LIVE_LISTS } from "../_components/oshi/live-lists";
 
@@ -264,6 +265,25 @@ export default function Page() {
           { href: "https://www.kyoceradome-osaka.jp/facility/", title: "施設概要（公式）", icon: "🏟️" },
         ]}
       />
+      <VenueBasics
+        venue="京セラドーム大阪"
+        checked="2026年12月4日"
+        rows={[
+            { label: "収容", value: "最大収容 55,000人（公式の施設概要）" },
+            { label: "クローク", value: "公式に記載なし" },
+            { label: "コインロッカー", value: "2階のフロアマップにロッカーの表示あり。数・料金は公式に記載なし" },
+            { label: "トイレ", value: "2階スタジアムモールに大型の女性専用トイレ（個室37）。3階（入場ゲート・下段席）は男女各7か所、5階（上段席）は男女各4か所。各階に車いす対応トイレ" },
+            { label: "コンビニ", value: "館内のコンビニは公式に記載なし（2・3・5階は売店・飲食店）" },
+            { label: "持ち込み", value: "危険物、ペット、ビン・缶、凍らせたものや1,000mlを超えるペットボトル、クーラーボックスは不可。手荷物検査あり" },
+            { label: "物販（これまでの例）", value: "Number_i は整理券なしで11:00〜18:30でした" },
+        ]}
+        binoculars={[
+          { area: "アリーナ前方", view: "ステージがよく見え、表情も分かる", mag: "肉眼〜4倍" },
+          { area: "アリーナ後方・スタンド下段", view: "表情は見えにくい。モニターと併用", mag: "8倍" },
+          { area: "スタンド上段・天井席", view: "人の形は分かるが表情は見えない", mag: "10〜12倍（防振があると安心）" },
+        ]}
+      />
+
       <Sources
         items={[
           { href: "https://www.kyoceradome-osaka.jp/facility/", label: "京セラドーム大阪「施設概要」（住所・収容人員・構造）" },

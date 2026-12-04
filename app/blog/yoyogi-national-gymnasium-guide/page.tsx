@@ -16,6 +16,7 @@ import {
   Toc,
   oshiStyles as s,
   type TocItem,
+  VenueBasics,
 } from "../_components/oshi/OshiArticle";
 import { LIVE_LISTS } from "../_components/oshi/live-lists";
 
@@ -359,6 +360,26 @@ export default function Page() {
           { href: "https://www.jpnsport.go.jp/yoyogi/facility/parking.html", title: "駐車場のご案内", icon: "🅿️" },
         ]}
       />
+      <VenueBasics
+        venue="国立代々木競技場 第一体育館"
+        checked="2026年12月4日"
+        rows={[
+            { label: "収容", value: "12,898席（最大12,934席）。アリーナは最大4,124席" },
+            { label: "クローク", value: "公式に記載なし" },
+            { label: "コインロッカー", value: "第一体育館のロッカーは公式に記載なし" },
+            { label: "トイレ", value: "南北のロビー（地下1階）に売店とトイレ。多目的トイレは1階の東西2か所" },
+            { label: "コンビニ", value: "館内のコンビニは公式に記載なし（軽食の売店 VORTEX など）" },
+            { label: "退場", value: "規制退場の有無・所要時間は公式に記載なし（公演ごとの案内に従う）" },
+            { label: "駐車場", value: "2026年12月1日付で「有料駐車場の全面貸切による一般利用の中止」のお知らせあり" },
+            { label: "物販（これまでの例）", value: "日向坂46「ひなくり2026」は11:00から終演後30分ほど。会場受取もありました" },
+        ]}
+        binoculars={[
+          { area: "アリーナ（フロア）", view: "前方は肉眼で十分。後方はモニター頼りに", mag: "肉眼〜6倍" },
+          { area: "スタンド下段", view: "全体を見渡せる", mag: "6〜8倍" },
+          { area: "スタンド上段・後方", view: "表情は見えにくい", mag: "8〜10倍" },
+        ]}
+      />
+
       <Sources
         items={[
           { href: "https://www.jpnsport.go.jp/yoyogi/access.html", label: "国立代々木競技場「アクセス」（最寄り駅と徒歩時間・駐輪場）" },

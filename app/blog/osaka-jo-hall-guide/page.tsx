@@ -17,6 +17,7 @@ import {
   Toc,
   oshiStyles as s,
   type TocItem,
+  VenueBasics,
 } from "../_components/oshi/OshiArticle";
 
 const post = getBlogPost("osaka-jo-hall-guide")!;
@@ -522,6 +523,20 @@ export default function Page() {
           { href: "https://www.osaka-johall.com/seat/", title: "座席表・360°パノラマビュー", icon: "🪑" },
           { href: "https://www.osaka-johall.com/floorguide/coinlocker/", title: "コインロッカー", icon: "🔐" },
           { href: "https://www.osaka-johall.com/faq/", title: "よくあるご質問", icon: "❓" },
+        ]}
+      />
+
+      <VenueBasics
+        venue="大阪城ホール"
+        checked="2026年12月4日"
+        rows={[
+            { label: "収容", value: "公式に記載なし（確認できた公式ページの範囲）" },
+            { label: "クローク", value: "公式に記載なし" },
+            { label: "コインロッカー", value: "1階と2階のロビーに合計160個" },
+            { label: "トイレ", value: "1階：女性・男性・臨時男性トイレ、おむつ替えベッド。2階：女性トイレ、多目的トイレ" },
+            { label: "コンビニ", value: "館内のコンビニは公式に記載なし（1階・2階ロビーに売店、ロビー各所に自動販売機）" },
+            { label: "休館の予定", value: "大規模改修工事のため、2027年1月12日（火）〜3月10日（水）は休館（公式のお知らせ・2026年3月23日）" },
+            { label: "物販（これまでの例）", value: "米津玄師 GHOST は外テントで販売されました" },
         ]}
       />
 

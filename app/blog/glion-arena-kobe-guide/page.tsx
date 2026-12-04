@@ -17,6 +17,7 @@ import {
   Toc,
   oshiStyles as s,
   type TocItem,
+  VenueBasics,
 } from "../_components/oshi/OshiArticle";
 import { LIVE_LISTS } from "../_components/oshi/live-lists";
 
@@ -268,6 +269,16 @@ export default function Page() {
           { href: "https://www.shinkibus.co.jp/bus/portloop/", title: "ポートループ（神姫バス）", icon: "🚌" },
         ]}
       />
+      <VenueBasics
+        venue="GLION ARENA KOBE"
+        checked="2026年12月4日"
+        rows={[
+            { label: "収容・クローク・ロッカー・トイレ", value: "12/4 時点で会場の公式サイトに接続できず、確認できていません（確認でき次第追記します）" },
+            { label: "ポートループの最終便", value: "記事中の時刻は「2026年4月改正の時刻表」をもとにしたものです。乗る前に神戸市の公式の時刻表で確認してください" },
+            { label: "物販（これまでの例）", value: "ミセス「SHADOWS」は10:00〜19:30（予定）でした" },
+        ]}
+      />
+
       <Sources
         items={[
           { href: "https://www.totteikobe.jp/about_gilionarenakobe", label: "TOTTEI「GLION ARENA KOBE について」（開業日・収容・展望デッキ）" },

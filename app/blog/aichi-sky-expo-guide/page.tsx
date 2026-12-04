@@ -16,6 +16,7 @@ import {
   Toc,
   oshiStyles as s,
   type TocItem,
+  VenueBasics,
 } from "../_components/oshi/OshiArticle";
 import { LIVE_LISTS } from "../_components/oshi/live-lists";
 
@@ -280,6 +281,20 @@ export default function Page() {
           { href: "https://www.aichiskyexpo.com/visitors/floormap/", title: "フロアマップ（公式）", icon: "🗺️" },
         ]}
       />
+      <VenueBasics
+        venue="Aichi Sky Expo"
+        checked="2026年12月4日"
+        rows={[
+            { label: "収容", value: "ホールAは10,000m²（100m×100m）・天井高20m。座席数は公式に記載なし" },
+            { label: "クローク", value: "なし（手荷物預かり所はないと公式に明記）" },
+            { label: "コインロッカー", value: "館内6か所。100円硬貨のみ（両替はビジネスセンター）" },
+            { label: "トイレ", value: "多目的トイレは各展示ホールに3か所。全体の数は公式に記載なし" },
+            { label: "コンビニ", value: "館内にはない（売店「SHOP」は催事により営業時間が違う）。近くには、ローソン S FLIGHT OF DREAMS店、ローソン 中部国際空港店、ファミリーマート セントレアホテルプラザ店、セブン‐イレブン 東横INN中部国際空港本館店、ファミリーマート 東横INN中部国際空港店（公式の案内より。営業時間は各店で確認）" },
+            { label: "帰りの交通", value: "規制退場や名鉄の臨時列車は、会場の公式サイトに公式に記載なし。名鉄名古屋から中部国際空港までミュースカイで最速28分（特別車両券が必要）" },
+            { label: "物販（これまでの例）", value: "M!LK は事前購入の会場受取がライブ会場とは別のホールBでした" },
+        ]}
+      />
+
       <Sources
         items={[
           { href: "https://www.aichiskyexpo.com/access/", label: "Aichi Sky Expo「アクセス」（名鉄・ミュースカイ・空港バス・高速船・タクシー）" },

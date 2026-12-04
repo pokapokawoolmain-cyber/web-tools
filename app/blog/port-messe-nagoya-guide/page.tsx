@@ -17,6 +17,7 @@ import {
   Toc,
   oshiStyles as s,
   type TocItem,
+  VenueBasics,
 } from "../_components/oshi/OshiArticle";
 
 const post = getBlogPost("port-messe-nagoya-guide")!;
@@ -291,6 +292,25 @@ export default function Page() {
           { href: "https://portmesse.com/facility/tenjikan01", title: "第1展示館", icon: "🏢" },
           { href: "https://portmesse.com/faq", title: "よくあるご質問", icon: "❓" },
           { href: "https://kinjo-p.jp/", title: "金城ふ頭駐車場", icon: "🅿️" },
+        ]}
+      />
+
+      <VenueBasics
+        venue="ポートメッセなごや"
+        checked="2026年12月4日"
+        rows={[
+            { label: "収容", value: "第1展示館は全面20,160m²・可動階段席5,848席。コンサート時の最大収容は公式に記載なし" },
+            { label: "クローク", value: "公式に記載なし" },
+            { label: "コインロッカー", value: "第1展示館：ICロッカー（小32・中12・大8、200/300/500円、交通系IC・電子マネー）と現金ロッカー（小40・中12・大8）。交流センター1F：現金ロッカー（小104・中30・大16）。催事によっては使えないことがある" },
+            { label: "トイレ", value: "多目的トイレは第1展示館の1F・2Fに各2か所など。全体の数は公式に記載なし" },
+            { label: "飲食・コンビニ", value: "コンベンションセンター2Fにフードコート、第1展示館2Fに KAZE CAFÉ（その日のコンサートのチケット提示者のみ・テイクアウト）。館内のコンビニは公式に記載なし" },
+            { label: "帰りの交通", value: "あおなみ線の臨時列車は、あおなみ線のお知らせで案内。シャトルバスの有無は各イベントに問い合わせ（公式の案内より）" },
+            { label: "物販（これまでの例）", value: "米津玄師 GHOST は第3展示館で販売されました" },
+        ]}
+        binoculars={[
+          { area: "前方ブロック", view: "肉眼で十分", mag: "肉眼〜4倍" },
+          { area: "中ほど", view: "表情は見えにくい", mag: "6〜8倍" },
+          { area: "後方ブロック", view: "床が平らなので前の人で見えにくいことも", mag: "8〜10倍" },
         ]}
       />
 

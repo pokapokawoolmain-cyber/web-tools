@@ -17,6 +17,7 @@ import {
   Toc,
   oshiStyles as s,
   type TocItem,
+  VenueBasics,
 } from "../_components/oshi/OshiArticle";
 import { LIVE_LISTS } from "../_components/oshi/live-lists";
 
@@ -369,6 +370,20 @@ export default function Page() {
           { href: "https://www.tokyo-dome.co.jp/faq/dome", title: "東京ドーム よくあるご質問（公式）", icon: "❓" },
         ]}
       />
+      <VenueBasics
+        venue="東京ドーム"
+        checked="2026年12月4日"
+        rows={[
+            { label: "収容", value: "公式に記載なし（確認できた公式ページの範囲）" },
+            { label: "クローク", value: "公式に記載なし（ベビーカーは入場ゲートで預かり）" },
+            { label: "コインロッカー", value: "場内各所にあり。空き状況や場所は、公式からリンクされたロッカーの案内ページで確認できる。場内は完全キャッシュレス" },
+            { label: "トイレ", value: "1塁側・3塁側とも、座席の後方に車いす対応トイレ。全体の数は公式に記載なし" },
+            { label: "コンビニ", value: "館内のコンビニは公式に記載なし" },
+            { label: "退場", value: "公式は混雑緩和のため「分散退場」への協力をお願いしている。ブロック別の退場の順番や所要時間は公式に記載なし（公演ごとの案内に従う）" },
+            { label: "物販（これまでの例）", value: "YOASOBI は22ゲート前の常設テントで10:00から、Number_i は整理券なしで10:00〜18:30でした" },
+        ]}
+      />
+
       <Sources
         items={[
           { href: "https://www.tokyo-dome.co.jp/dome/access/", label: "東京ドームシティ「東京ドーム アクセス」（住所・駅・22/25ゲートへのルート）" },

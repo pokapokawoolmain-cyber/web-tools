@@ -17,6 +17,7 @@ import {
   Toc,
   oshiStyles as s,
   type TocItem,
+  VenueBasics,
 } from "../_components/oshi/OshiArticle";
 
 const post = getBlogPost("tokyo-garden-theater-guide")!;
@@ -262,6 +263,19 @@ export default function Page() {
           { href: "https://www.shopping-sumitomo-rd.com/tokyo_garden_theater/faq/", title: "よくあるご質問（公式）", icon: "❓" },
         ]}
       />
+      <VenueBasics
+        venue="東京ガーデンシアター"
+        checked="2026年12月4日"
+        rows={[
+            { label: "収容", value: "約8,000人（公式）" },
+            { label: "クローク", value: "なし（公式のよくある質問に明記）" },
+            { label: "コインロッカー", value: "館内（4階）と館外（モール&スパ棟3階、ホテル軒下1階は24時間）。現金は使えず、電子マネーとクレジットカードのみ。キャリーバッグ用のバゲッジポートは3〜5階（電子マネーのみ）。数は公式に記載なし" },
+            { label: "トイレ", value: "全フロアで約300基。多機能トイレは2階・3階に各1か所、4階・5階に各2か所" },
+            { label: "飲食・コンビニ", value: "3〜5階に売店、2階にタリーズコーヒー。館内のコンビニは公式に記載なし（となりの有明ガーデンに約60の飲食店）" },
+            { label: "物販（これまでの例）", value: "KAWAII LAB.（11/6）は公演チケットを持つ人だけが買えました" },
+        ]}
+      />
+
       <Sources
         items={[
           { href: "https://www.shopping-sumitomo-rd.com/tokyo_garden_theater/", label: "東京ガーデンシアター公式（収容・住所・公演予定）" },
