@@ -662,6 +662,11 @@ export default function Page() {
         goodsCount={20}
         note="ツアーのグッズを Mochico のリストで公開中。買ったものをチェックしておけば、ツアー後の通販で買い足すものがすぐ分かります。"
       />
+      <p>
+        <Link href="/mochico/templates/yonezu-ghost-2026" className={s.hl}>
+          この20アイテムで自分の買う物リストを作る（Mochico・無料）
+        </Link>
+      </p>
       <MochicoNudge title="買ったグッズを、写真つきの一覧にしておくなら">
         <p>
           「Mochico（モチコ）」は、ライブやイベントごとにグッズを写真つきで一覧にして、持っているものをタップで記録できるアプリです。ガチャのようなランダムグッズは絵柄ごとに個数を記録でき、リストはリンクで友達と共有できます。

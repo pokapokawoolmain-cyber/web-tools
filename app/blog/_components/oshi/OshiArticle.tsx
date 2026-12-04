@@ -182,6 +182,20 @@ export function OshiArticleLayout({
           <div className={s.body}>
             <ServicePromoTop post={post} />
             {children}
+            {post.stockLog && post.stockLog.length > 0 && (
+              <section aria-labelledby="stock-log-title" className={s.stockLog}>
+                <h2 id="stock-log-title">売り切れ・再販の情報</h2>
+                <p className={s.stockLogLead}>公式の発表をもとに、売り切れ・再販・販売方法の変更を新しい順に追記していきます。</p>
+                <ul>
+                  {post.stockLog.map((l) => (
+                    <li key={`${l.date}-${l.text}`}>
+                      <time dateTime={l.date}>{formatDate(l.date)}</time>
+                      <span>{l.text}</span>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )}
             {post.faqs && post.faqs.length > 0 && (
               <section aria-labelledby="faq-title">
                 <h2 id="faq-title">よくある質問</h2>
