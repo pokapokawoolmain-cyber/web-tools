@@ -575,6 +575,7 @@ export const BLOG_POSTS: BlogPost[] = [
     description:
       "Vtuberの現地イベントで迷いやすいグッズの買い方を整理。事前オーダーの会場受け取り・当日販売・オンラインガチャ・受注生産の違い、受注グッズの締切を逃さないコツ、入場やライブビューイングの注意点を、この冬の大きなライブを例に解説します。",
     publishedAt: "2026-11-08",
+    updatedAt: "2026-12-04",
     category: "推し活ガイド",
     readingMinutes: 8,
   },
@@ -637,7 +638,7 @@ export const BLOG_POSTS: BlogPost[] = [
     description:
       "ライブ遠征の前日にそのまま使える持ち物チェックリスト。本人確認の身分証、現金とキャッシュレスの両方が必要な理由、2026年4月からの飛行機のモバイルバッテリーのルール、グッズの持ち帰り、冬の寒さ対策、新幹線の特大荷物までまとめました。",
     publishedAt: "2026-11-07",
-    updatedAt: "2026-11-08",
+    updatedAt: "2026-12-04",
     category: "推し活ガイド",
     readingMinutes: 8,
   },
@@ -1958,6 +1959,7 @@ export const BLOG_POSTS: BlogPost[] = [
     description:
       "アクスタや缶バッジが増えて、何を持っているか分からなくなっていませんか。紙・メモ・写真・スプレッドシート・アプリの向き不向き、重複買いを防ぐ記録項目、イベント単位の整理と友達との共有のコツをまとめました。",
     publishedAt: "2026-10-26",
+    updatedAt: "2026-12-04",
     category: "推し活・グッズ管理",
     readingMinutes: 9,
   },
@@ -1967,6 +1969,7 @@ export const BLOG_POSTS: BlogPost[] = [
     description:
       "ライブのグッズ物販で迷わないための買い物リストの作り方。公式発表で確認すること、リストに書く項目、優先順位と予算の決め方、当日の列での使い方、事後通販までの流れをまとめました。",
     publishedAt: "2026-10-26",
+    updatedAt: "2026-12-04",
     category: "推し活・グッズ管理",
     readingMinutes: 8,
   },
@@ -1976,6 +1979,7 @@ export const BLOG_POSTS: BlogPost[] = [
     description:
       "同じライブやイベントに行く友達と、グッズの一覧を共有する方法を比較。LINEのメモ・共有スプレッドシート・共有リンクの向き不向きと、「誰が何を持っているか」を見せないための注意点を解説します。",
     publishedAt: "2026-10-26",
+    updatedAt: "2026-12-04",
     category: "推し活・グッズ管理",
     readingMinutes: 7,
   },
@@ -1985,6 +1989,7 @@ export const BLOG_POSTS: BlogPost[] = [
     description:
       "缶バッジやトレーディングカード、アクリルスタンドなどのランダムグッズは「種類ごとに1件」で記録するのがコツ。コンプまでの残りが分かる一覧の作り方、交換や事後通販での使い方を紹介します。",
     publishedAt: "2026-10-26",
+    updatedAt: "2026-12-04",
     category: "推し活・グッズ管理",
     readingMinutes: 7,
   },
@@ -1994,6 +1999,7 @@ export const BLOG_POSTS: BlogPost[] = [
     description:
       "「持っていたのにまた買ってしまった」を防ぐには、買う前に確認できる一覧と、記録するタイミングが大切です。会場・通販・くじ・交換など入手経路別の注意点と、重複に気づける記録の仕方をまとめました。",
     publishedAt: "2026-10-26",
+    updatedAt: "2026-12-04",
     category: "推し活・グッズ管理",
     readingMinutes: 7,
   },
@@ -2003,6 +2009,7 @@ export const BLOG_POSTS: BlogPost[] = [
     description:
       "Googleスプレッドシートで推しグッズのリストを作る手順を、列の項目例・プルダウン・チェックボックス・条件付き書式つきで解説。写真や外出先での確認が苦手な点と、アプリとの使い分けも紹介します。",
     publishedAt: "2026-10-26",
+    updatedAt: "2026-12-04",
     category: "推し活・グッズ管理",
     readingMinutes: 8,
   },
@@ -2012,6 +2019,7 @@ export const BLOG_POSTS: BlogPost[] = [
     description:
       "推しグッズ管理アプリ「Mochico（モチコ）」の使い方ガイド。ログイン、イベントとグッズの登録、「取得済み」の記録、リストの共有と停止、ホーム画面への追加、設定と退会までを画面に沿って説明します。",
     publishedAt: "2026-10-26",
+    updatedAt: "2026-12-04",
     category: "推し活・グッズ管理",
     readingMinutes: 7,
   },
