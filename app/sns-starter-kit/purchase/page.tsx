@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 import { CHECKOUT_PATH, PURCHASABLE, SELLER, TERMS_EFFECTIVE_DATE, TEXT } from "@/lib/sns-starter-kit/commerce";
 import { LegalShell, TermTable } from "@/components/sns-starter-kit/legal/LegalShell";
 import { PurchaseConsent } from "./PurchaseConsent";
+import { ForeignTransferNotice } from "@/components/sns-starter-kit/legal/ForeignTransferNotice";
 
 export const metadata: Metadata = {
   title: { absolute: "購入内容の確認｜SNS Starter Kit | ToolBoxJP" },
@@ -36,6 +37,7 @@ export default function PurchasePage() {
           ["販売者", <>{SELLER.name}・{SELLER.email}</>],
         ]}
       />
+      <ForeignTransferNotice />
       <PurchaseConsent action={CHECKOUT_PATH} termsVersion={TERMS_EFFECTIVE_DATE} legalVersion={process.env.SNS_KIT_LEGAL_VERSION ?? ""} buildCommit={process.env.SNS_KIT_BUILD_COMMIT ?? ""} />
       <p className="text-sm text-slate-500">{TEXT.cancelBeforeConfirm}</p>
     </LegalShell>
