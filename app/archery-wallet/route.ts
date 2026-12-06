@@ -2,11 +2,11 @@
 // アーチェリー会員証 Wallet 追加ページ（サブコンテンツ）
 // 会員証ツールは東京都アーチェリー協会向けに刷新し、独立した Vercel プロジェクト
 // （archery-wallet）へ移した。ここは旧URLを残すための転送だけを行う。
-// 独自ドメイン（archery-wallet.toolboxjp.com）の DNS が通ったら DESTINATION を差し替える。
+// 転送先は独自ドメイン（archery-wallet.toolboxjp.com、2026-12-06 に DNS 登録済み）。
 // Route Handler で独立配信するため、toolboxjp の Header/Footer/デザインには非干渉。
 // ========================================
 
-const DESTINATION = "https://archery-wallet.vercel.app/";
+const DESTINATION = "https://archery-wallet.toolboxjp.com/";
 
 export const dynamic = "force-static";
 
