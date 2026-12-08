@@ -11,6 +11,10 @@ const SNS_KIT_LEGAL_FILES = [
   "app/sns-starter-kit/tokushoho/page.tsx",
   "app/sns-starter-kit/purchase/page.tsx",
   "app/sns-starter-kit/purchase/PurchaseConsent.tsx",
+  "lib/sns-starter-kit/foreign-transfer.ts",
+  "app/privacy/page.tsx",
+  "components/sns-starter-kit/legal/ForeignTransferNotice.tsx",
+  "app/contact/ContactForm.tsx",
 ];
 function snsKitLegalVersion(): string {
   const h = createHash("sha256");
@@ -138,6 +142,11 @@ const nextConfig: NextConfig = {
       {
         source: "/sns-starter-kit/checkout",
         destination: "https://ceo.toolboxjp.com/api/sns-kit/checkout",
+      },
+      // お問い合わせフォームの送信（同意を確かめて販売者のメールへ送る）。中身は ACOS が受け付ける
+      {
+        source: "/contact/send",
+        destination: "https://ceo.toolboxjp.com/api/inquiry",
       },
     ];
   },

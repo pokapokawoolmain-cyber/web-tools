@@ -52,7 +52,7 @@ export default function SnsKitTermsPage() {
 
       <LegalSection title="第5条（サポート）">
         <p>{TEXT.support}</p>
-        <p>窓口: {SELLER.email}。お問い合わせの際は、鍵・パスワード・<code>.env.local</code> の中身やその画面のスクリーンショットを送らないでください（エラーの文言とコマンドの結果を文字でお送りください）。</p>
+        <p>窓口: <a href="/contact" className="underline underline-offset-2">お問い合わせフォーム</a>（購入前の方を含みます）。購入後のサポートは、ご案内のメールに記載のアドレスへのメール（ご案内のメールへの返信を含みます）でも受け付けます。お問い合わせの際は、鍵・パスワード・<code>.env.local</code> の中身やその画面のスクリーンショットを送らないでください（エラーの文言とコマンドの結果を文字でお送りください）。</p>
         <p>サポートでは、原因の切り分けの手助けと、同梱の手順書の該当箇所のご案内を行います。修正版の提供はお約束していません。</p>
       </LegalSection>
 

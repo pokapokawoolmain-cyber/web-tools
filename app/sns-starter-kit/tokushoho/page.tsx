@@ -17,7 +17,7 @@ export default function TokushohoPage() {
           ["運営統括責任者", SELLER.representative],
           ["所在地", SELLER.addressNote],
           ["電話番号", SELLER.phoneNote],
-          ["メールアドレス", <a key="m" href={`mailto:${SELLER.email}`} className="underline underline-offset-2">{SELLER.email}</a>],
+          ["お問い合わせ先", <><a key="m" href="/contact" className="underline underline-offset-2">お問い合わせフォーム</a>（購入前の方を含みます。送信の前に、外国にある事業者への提供の情報をお示しし、同意をいただきます）。購入後のサポートは、ご案内のメールに記載のアドレスへのメールでも受け付けます。</>],
           ["商品名", TEXT.product],
           ["販売価格", TEXT.price],
           ["商品代金以外の必要料金", <>インターネットの接続料金・通信料金。{TEXT.external}</>],
