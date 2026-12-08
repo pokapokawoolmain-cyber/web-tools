@@ -11,6 +11,7 @@ import { searchTools, toSearchEntries } from "../lib/tool-search";
 import { TOOLS } from "../data/tools";
 import { classifyArticleLink } from "../lib/analytics/article";
 import { hasAvoidedDigits, splitSubName, toDaijiAmount } from "../lib/envelope";
+import { catalogTotal } from "../lib/goods/share-total";
 import { MAX_MEMBERS, SAMPLE, effectiveStatus, newMember, parseLog, phaseForHour, sanitize } from "../lib/ai-office/office";
 import { pickPromo } from "../components/blog/ServicePromo";
 import { GOODS_TEMPLATES, getTemplate, parsePick, sumPrice } from "../lib/mochico/templates";
@@ -346,6 +347,12 @@ test("社員を追加すると、使っていない色が選ばれる", () => {
 });
 test("時刻で朝・昼・夕方・夜・深夜に切り替わる", () => {
   assert.deepEqual([5, 10, 11, 16, 17, 18, 19, 21, 22, 3].map(phaseForHour), ["morning", "morning", "day", "day", "evening", "evening", "night", "night", "latenight", "latenight"]);
+});
+
+console.log("Mochico 共有ページ");
+test("合計金額は価格のある商品の単純合計、価格なしは別に数える", () => {
+  assert.deepEqual(catalogTotal([{ price: 15000 }, { price: 700 }, { price: null }]), { total: 15700, priced: 2, unpriced: 1 });
+  assert.deepEqual(catalogTotal([]), { total: 0, priced: 0, unpriced: 0 });
 });
 
 console.log(`\n${passed} passed`);

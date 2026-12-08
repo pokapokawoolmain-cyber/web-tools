@@ -4,18 +4,33 @@
 //   表示するのはカタログ（イベント・グッズ）だけ。作成者や他ユーザーの所持状態は出さない。
 // ============================================================
 import type { Metadata } from "next";
+import { cache } from "react";
 import { cookies } from "next/headers";
 import { Clock, Link2Off, SearchX, WifiOff } from "lucide-react";
-import { SHARE_COOKIE, getSharedCatalog, isShareTokenFormat } from "@/lib/goods/share";
+import { SHARE_COOKIE, getSharedCatalog as fetchSharedCatalog, isShareTokenFormat } from "@/lib/goods/share";
+import { catalogTotal } from "@/lib/goods/share-total";
 import { getSessionUser } from "@/lib/goods/data";
 import { StateMessage } from "../../_components/StateMessage";
 import { ShareCatalogView, type ShareRelation } from "../../_components/ShareCatalogView";
 
-export const metadata: Metadata = {
-  title: "共有されたグッズリスト",
+/** 同じリクエストの中では1回だけ読む（タイトル用と本文用） */
+const getSharedCatalog = cache(fetchSharedCatalog);
+
+const BASE_META: Metadata = {
   referrer: "no-referrer",
   robots: { index: false, follow: false, nocache: true, googleBot: { index: false, follow: false } },
 };
+
+/** タブのタイトル：「{イベント名} グッズ一覧 全{点数}点・合計{金額}円」（読めないときは汎用） */
+export async function generateMetadata(): Promise<Metadata> {
+  const token = (await cookies()).get(SHARE_COOKIE)?.value;
+  if (!isShareTokenFormat(token)) return { ...BASE_META, title: "共有されたグッズリスト" };
+  const catalog = await getSharedCatalog(token);
+  if (catalog.status !== "ok") return { ...BASE_META, title: "共有されたグッズリスト" };
+  const sum = catalogTotal(catalog.goods);
+  const total = sum.priced > 0 ? `・合計${sum.total.toLocaleString("ja-JP")}円` : "";
+  return { ...BASE_META, title: `${catalog.event.title} グッズ一覧 全${catalog.goods.length}点${total}` };
+}
 
 export default async function ShareViewPage({ searchParams }: { searchParams: Promise<{ join?: string }> }) {
   const { join } = await searchParams;

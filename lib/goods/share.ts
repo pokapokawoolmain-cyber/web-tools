@@ -109,3 +109,4 @@ export async function getSharedCatalog(token: string): Promise<SharedCatalog | {
     })),
   };
 }
+
