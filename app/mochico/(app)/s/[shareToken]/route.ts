@@ -5,13 +5,42 @@
 //   * この応答には HTML もスクリプトも無い → アクセス解析がトークン入り URL を記録しない
 //   * 以降の画面（閲覧・ログイン・参加）の URL にトークンが出ない
 // トークンの正否はここでは判定しない（/mochico/s/view でサーバー側検証）。ログにも出さない。
+//
+// 例外: SNS・チャットのリンクプレビュー取得ボットには、OG メタだけの最小 HTML を返す
+//   （Cookie を持たないため、リダイレクト先では汎用表示になってしまう）。lib/goods/share-preview.tsx 参照。
 // ============================================================
 import type { NextRequest } from "next/server";
 import { redirectTo } from "@/lib/goods/http";
-import { SHARE_COOKIE, SHARE_COOKIE_MAX_AGE, SHARE_COOKIE_PATH, isShareTokenFormat } from "@/lib/goods/share";
+import { SHARE_COOKIE, SHARE_COOKIE_MAX_AGE, SHARE_COOKIE_PATH, getSharedCatalog, isShareTokenFormat } from "@/lib/goods/share";
+import { isLinkPreviewBot, sharePreviewHtml } from "@/lib/goods/share-preview";
+
+function publicOrigin(request: NextRequest): string {
+  const host = request.headers.get("x-forwarded-host") ?? request.headers.get("host") ?? "www.toolboxjp.com";
+  const proto = request.headers.get("x-forwarded-proto") ?? (request.nextUrl.protocol === "https:" ? "https" : "http");
+  return `${proto}://${host}`;
+}
 
 export async function GET(request: NextRequest, { params }: { params: Promise<{ shareToken: string }> }) {
   const { shareToken } = await params;
+
+  if (isLinkPreviewBot(request.headers.get("user-agent"))) {
+    const valid = isShareTokenFormat(shareToken);
+    const catalog = valid ? await getSharedCatalog(shareToken) : null;
+    const ok = catalog?.status === "ok" ? catalog : null;
+    const base = `${publicOrigin(request)}/mochico/s/${valid ? shareToken : ""}`;
+    const html = sharePreviewHtml({ catalog: ok, pageUrl: base, imageUrl: ok ? `${base}/og` : null });
+    return new Response(html, {
+      status: 200,
+      headers: {
+        "Content-Type": "text/html; charset=utf-8",
+        "Referrer-Policy": "no-referrer",
+        "Cache-Control": "public, max-age=0, s-maxage=600",
+        "X-Robots-Tag": "noindex, nofollow",
+        Vary: "User-Agent",
+      },
+    });
+  }
+
   const res = redirectTo("/mochico/s/view");
   res.headers.set("Referrer-Policy", "no-referrer");
   res.headers.set("Cache-Control", "private, no-store");
