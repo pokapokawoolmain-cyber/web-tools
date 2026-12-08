@@ -1,13 +1,23 @@
-import { FOREIGN_TRANSFER, RECIPIENTS, SYSTEMS } from "@/lib/sns-starter-kit/foreign-transfer";
+import { FOREIGN_TRANSFER, PURCHASE_RECIPIENTS, SYSTEMS, type Recipient } from "@/lib/sns-starter-kit/foreign-transfer";
 
 // 外国にある第三者への個人データの提供の情報（個人情報保護法 28条2項）。購入の確認ページとプライバシーポリシーで同じ内容を表示する
-export function ForeignTransferNotice({ heading = true }: { heading?: boolean }) {
+export function ForeignTransferNotice({
+  heading = true,
+  title = "外国にある第三者への個人データの提供",
+  intro = FOREIGN_TRANSFER.intro,
+  recipients = PURCHASE_RECIPIENTS,
+}: {
+  heading?: boolean;
+  title?: string;
+  intro?: string;
+  recipients?: Recipient[];
+}) {
   return (
     <section className="rounded-xl border border-slate-300 dark:border-slate-600 p-5 space-y-4 text-[15px] leading-7">
-      {heading && <h2 className="text-lg font-bold">外国にある第三者への個人データの提供</h2>}
-      <p>{FOREIGN_TRANSFER.intro}</p>
+      {heading && <h2 className="text-lg font-bold">{title}</h2>}
+      <p>{intro}</p>
 
-      {RECIPIENTS.map((r) => (
+      {recipients.map((r) => (
         <div key={r.name} className="space-y-2 border-t border-slate-200 dark:border-slate-700 pt-3">
           <h3 className="font-bold">
             {r.name}（{r.entity}）

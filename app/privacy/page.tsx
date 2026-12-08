@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import { generateMeta } from "@/lib/seo";
 import { privacyEffectiveDateLabel } from "@/lib/sns-starter-kit/legal";
 import { ForeignTransferNotice } from "@/components/sns-starter-kit/legal/ForeignTransferNotice";
-import { InquiryMailNotice } from "@/components/sns-starter-kit/legal/InquiryMailNotice";
+import { INQUIRY_RECIPIENTS, INQUIRY_TEXT } from "@/lib/sns-starter-kit/foreign-transfer";
 
 export const metadata: Metadata = generateMeta({
   title: "プライバシーポリシー",
@@ -22,7 +22,6 @@ export const metadata: Metadata = generateMeta({
 //   内容を変えずに正式な条文として残し、以降の番号を繰り下げた。
 // ============================================================
 const LAST_UPDATED = privacyEffectiveDateLabel();
-const CONTACT_EMAIL = "privacy@toolboxjp.com";
 
 const P = ({ children }: { children: ReactNode }) => (
   <p className="text-[15px] text-slate-600 dark:text-slate-400 leading-relaxed">{children}</p>
@@ -36,9 +35,10 @@ const UL = ({ items }: { items: ReactNode[] }) => (
   </ul>
 );
 
+// 窓口はお問い合わせフォーム（購入前の方を含む正規の受付の入口。送信の前に外国提供の情報を示し、同意を取る）
 const Mail = () => (
-  <a href={`mailto:${CONTACT_EMAIL}`} className="text-blue-600 dark:text-blue-400 hover:underline">
-    {CONTACT_EMAIL}
+  <a href="/contact" className="text-blue-600 dark:text-blue-400 hover:underline">
+    お問い合わせフォーム（https://www.toolboxjp.com/contact）
   </a>
 );
 
@@ -154,16 +154,21 @@ export default function PrivacyPage() {
               商品案内メールの送信には、Resend（Plus Five Five, Inc.）を利用します。送信に必要なメールアドレス、氏名及びメール本文（購入番号・ダウンロード用リンク等）が取り扱われます。Resendの送信地域の設定にかかわらず、メール本文・配信記録等は米国で保存されます。
             </P>
             <P>
-              外国にある第三者への提供：購入に関する個人データは、注文の記録・商品ファイルの保存（Supabase、シンガポール）、注文処理の実行（Vercel、米国）及びダウンロード案内メールの送信（Resend、米国）のため、外国にある第三者に提供します。この提供は、購入の確認画面で次の情報をお示ししたうえで、規約等への同意とは別に取得するご本人の同意（個人情報保護法第28条第1項）に基づいて行います。同意の日時と、お示しした情報の版は、同意の記録として保存します。
+              外国にある第三者への提供：購入に関する個人データは、注文の記録・商品ファイルの保存（Supabase、シンガポール）、注文処理の実行（Vercel、米国）、ダウンロード案内メールの送信（Resend、米国）及び購入後のメールサポートの受信・回答（Google、Gmail）のため、外国にある第三者に提供します。この提供は、購入の確認画面で次の情報をお示ししたうえで、規約等への同意とは別に取得するご本人の同意（個人情報保護法第28条第1項）に基づいて行います。同意の日時と、お示しした情報の版は、同意の記録として保存します。
             </P>
             <ForeignTransferNotice heading={false} />
-            <P>お問い合わせの受信：</P>
-            <InquiryMailNotice heading={false} />
+            <P>
+              お問い合わせの受付：お問い合わせ（購入前のご質問、販売者の住所・電話番号の開示請求、保有個人データの開示等の請求、購入後のサポートを含みます）は、<Mail />で受け付けます。フォームの内容は、Vercel（米国）で受け付け、Resend（米国）を経て、販売者が使うGoogleのGmailに届き、同意の記録をSupabase（シンガポール）に保存します。この提供は、フォームの送信の前に次の情報をお示ししたうえで、フォームで取得するご本人の同意に基づいて行います。同意がない場合は送信されません。
+            </P>
+            <ForeignTransferNotice heading={false} intro={INQUIRY_TEXT.intro} recipients={INQUIRY_RECIPIENTS} />
+            <P>
+              購入後のメールサポート：購入者には、ご案内のメールで、購入後のサポートのメールアドレスをお知らせします。このアドレスへのメール（ご案内のメールへの返信を含みます）は、お名前.com（GMOインターネットグループ株式会社、日本）のメール転送を経てGmailで受信します。この受信は、購入の確認画面で取得する上記の同意（Google を含みます）に基づいて行います。
+            </P>
             <P>
               保存：情報の種類及び利用目的ごとに保存期間を定め、必要性がなくなった情報は削除又は個人を識別できない状態にします。法令上の保存義務、未解決の問い合わせ・紛争等がある場合は、必要な情報を必要な期間に限って保存します。
             </P>
             <P>
-              お問い合わせ・開示等：購入に関する個人情報の取扱い及び保有個人データの開示・訂正・利用停止等については、privacy@toolboxjp.comへご連絡ください。必要な本人確認の上、法令に従って対応します。
+              お問い合わせ・開示等：購入に関する個人情報の取扱い及び保有個人データの開示・訂正・利用停止等については、<Mail />でご連絡ください。必要な本人確認の上、法令に従って対応します。
             </P>
           </Section>
 

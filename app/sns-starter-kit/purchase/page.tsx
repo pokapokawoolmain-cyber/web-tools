@@ -34,7 +34,7 @@ export default function PurchasePage() {
           ["外部サービスの料金", TEXT.external],
           ["別売り", TEXT.separate],
           ["領収書", TEXT.invoice],
-          ["販売者", <>{SELLER.name}・{SELLER.email}</>],
+          ["販売者", <>{SELLER.name}（お問い合わせ: <a href="/contact" className="underline underline-offset-2">お問い合わせフォーム</a>）</>],
         ]}
       />
       <ForeignTransferNotice />
