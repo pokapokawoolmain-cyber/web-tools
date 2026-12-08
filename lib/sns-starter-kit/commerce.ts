@@ -26,7 +26,7 @@ export const SELLER = {
 } as const;
 
 /** 規約・特商法の表記の施行日（最終更新日） */
-export const TERMS_EFFECTIVE_DATE = "2026年11月21日";
+export const TERMS_EFFECTIVE_DATE = "2026年12月8日";
 
 export const TEXT = {
   product: "SNS Starter Kit Standard 1.0.0",
