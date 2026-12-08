@@ -107,8 +107,8 @@ export default function ProTermsPage() {
 
       <LegalSection title="お問い合わせ">
         <p>
-          <a href={`mailto:${SELLER.email}`} className="underline underline-offset-2">{SELLER.email}</a>
-          （販売事業者の情報は
+          <a href="/contact" className="underline underline-offset-2">お問い合わせフォーム</a>
+          （お問い合わせの種類は「その他」を選び、ご注文ページのURLを添えてください。販売事業者の情報は
           <a href={TOKUSHOHO_PATH} className="underline underline-offset-2">特定商取引法に基づく表記</a>
           をご覧ください）
         </p>

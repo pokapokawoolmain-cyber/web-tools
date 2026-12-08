@@ -23,7 +23,7 @@ export default function ProTokushohoPage() {
           ["運営統括責任者", SELLER.representative],
           ["所在地", SELLER.addressNote],
           ["電話番号", SELLER.phoneNote],
-          ["メールアドレス", <a key="m" href={`mailto:${SELLER.email}`} className="underline underline-offset-2">{SELLER.email}</a>],
+          ["お問い合わせ先", <><a key="m" href="/contact" className="underline underline-offset-2">お問い合わせフォーム</a>（ご注文の前後を問いません。送信の前に、外国にある事業者への提供の情報をお示しし、同意をいただきます）</>],
           ["サービス名", TEXT.product],
           ["販売価格", TEXT.price],
           ["サービスの内容", TEXT.form],
