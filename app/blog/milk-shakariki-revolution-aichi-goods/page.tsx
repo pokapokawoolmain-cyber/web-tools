@@ -129,7 +129,7 @@ export default function Page() {
         ]}
       />
 
-      <MochicoListCard href={list.listUrl} tour="M!LK「シャカリキレボリューション」" goodsCount={list.items.length} />
+      <MochicoListCard items={list.items} campaign="milk-shakariki-revolution-aichi-goods" placement="intro" href={list.listUrl} tour="M!LK「シャカリキレボリューション」" goodsCount={list.items.length} />
 
       <Toc items={TOC} />
 
@@ -182,7 +182,7 @@ export default function Page() {
       <p>
         欲しいものに<strong>チェックを入れると合計がその場で出ます</strong>。「シャカレボご当地ステッカー」は愛知ver.（全5種ランダム）で、愛知公演だけの販売です。
       </p>
-      <GoodsBudget items={list.items} listHref={listHref} listLabel="Mochicoでリストを開く" />
+      <GoodsBudget items={list.items} listHref={listHref} campaign="milk-shakariki-revolution-aichi-goods" />
       <p className={s.tableNote}>価格は公式の「愛知 事前購入・会場受取」のお知らせ（税込）をもとに作成した Mochico のリストの内容です。メンバー別・色別の商品があります。</p>
       <div className={s.tableWrap} role="region" aria-label="主な購入制限" tabIndex={0}>
         <table className={s.table}>
@@ -282,7 +282,7 @@ export default function Page() {
           { text: "防寒着", why: "海辺の空港島。12月は風が冷たい" },
         ]}
       />
-      <MochicoListCard href={list.listUrl} tour="M!LK「シャカリキレボリューション」" goodsCount={list.items.length} note="受け取ったグッズや、生写真・トレカの絵柄をMochicoのリストに残しておくと、大阪・横浜公演で交換に出すダブりがすぐ分かります。" />
+      <MochicoListCard items={list.items} campaign="milk-shakariki-revolution-aichi-goods" placement="footer" href={list.listUrl} tour="M!LK「シャカリキレボリューション」" goodsCount={list.items.length} note="受け取ったグッズや、生写真・トレカの絵柄をMochicoのリストに残しておくと、大阪・横浜公演で交換に出すダブりがすぐ分かります。" />
 
       <OfficialLinks
         items={[

@@ -123,7 +123,7 @@ export default function Page() {
         ]}
       />
 
-      <MochicoListCard href={list.listUrl} tour="KAWAII LAB. フリーライブ" goodsCount={list.items.length} />
+      <MochicoListCard items={list.items} campaign="kawaii-lab-live-goods" placement="intro" href={list.listUrl} tour="KAWAII LAB. フリーライブ" goodsCount={list.items.length} />
 
       <Toc items={TOC} />
 
@@ -156,7 +156,7 @@ export default function Page() {
       <p>
         欲しいものに<strong>チェックを入れると合計がその場で出ます</strong>。複数グループを推している人は、ここで一度合計を出してみるのがおすすめです。
       </p>
-      <GoodsBudget items={list.items} listHref={listHref} listLabel="Mochicoでリストを開く" />
+      <GoodsBudget items={list.items} listHref={listHref} campaign="kawaii-lab-live-goods" />
       <p className={s.tableNote}>価格は 11/6 の会場販売をもとに作成した Mochico のリストの内容です（税込）。後日の通販での価格・取り扱いは公式の発表を確認してください。</p>
       <Bubble>
         ランダム缶バッジ（500円）とランダムトレカ（200円）は、推しが出るまで…になりがち。Mochico のリストに参加すると、ランダムグッズは絵柄ごとに何個持っているか記録できるよ。
@@ -252,7 +252,7 @@ export default function Page() {
           { text: "トレカや缶バッジを入れる小袋", why: "ランダムグッズの仕分けに" },
         ]}
       />
-      <MochicoListCard href={list.listUrl} tour="KAWAII LAB. フリーライブ" goodsCount={list.items.length} note="通販で買い足すときや、次のライブで交換に出すダブりを探すときに、Mochicoのリストのチェックが役に立ちます。" />
+      <MochicoListCard items={list.items} campaign="kawaii-lab-live-goods" placement="footer" href={list.listUrl} tour="KAWAII LAB. フリーライブ" goodsCount={list.items.length} note="通販で買い足すときや、次のライブで交換に出すダブりを探すときに、Mochicoのリストのチェックが役に立ちます。" />
 
       <OfficialLinks
         items={[

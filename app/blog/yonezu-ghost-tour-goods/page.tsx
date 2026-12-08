@@ -2,6 +2,9 @@ import Link from "next/link";
 import { Fragment } from "react";
 import { getBlogPost } from "@/data/blog-posts";
 import { mochicoArticleMeta } from "../_components/mochico/meta";
+import { GoodsBudget } from "../_components/oshi/LiveWidgets";
+import { withUtm } from "../_components/oshi/utm";
+import { getTemplate } from "@/lib/mochico/templates";
 import {
   ArticleAd,
   Bubble,
@@ -23,6 +26,9 @@ import {
 } from "../_components/oshi/OshiArticle";
 
 const post = getBlogPost("yonezu-ghost-tour-goods")!;
+/** 記事の導線はテンプレートページ（ログインなしで一覧と合計を見て、そのまま自分のリストを作れる） */
+const TEMPLATE_HREF = "/mochico/templates/yonezu-ghost-2026";
+const BUDGET_ITEMS = getTemplate("yonezu-ghost-2026")!.items.map(({ name, price, random }) => ({ name, price, random }));
 
 /** 「次の会場」「次の整理券」を日付で切り替えるため、1時間ごとに作り直す */
 export const revalidate = 3600;
@@ -366,6 +372,8 @@ export default function Page() {
       <p>
         ここにガチャガチャを足すなら、1回{yen(700)}×回数ぶんを別に考えておきましょう（1回の並びで6回まで）。
       </p>
+      <p>買うものにチェックを入れると、合計がすぐ分かります（ガチャは1回分で計算）。</p>
+      <GoodsBudget items={BUDGET_ITEMS} listHref={TEMPLATE_HREF} campaign="yonezu-ghost-tour-goods" />
 
       <H2 id="ways" num={3}>
         買い方は4通り（当日・会場受け取り・受注生産・事後通販）
@@ -657,17 +665,20 @@ export default function Page() {
       </Bubble>
 
       <MochicoListCard
-        href="https://www.toolboxjp.com/mochico/s/GbM-K6gxn2r--yL4zupShjI6v74V6pEtozHoSR7P8fk"
+        href={TEMPLATE_HREF}
+        items={BUDGET_ITEMS}
+        campaign="yonezu-ghost-tour-goods"
+        placement="footer"
         tour="米津玄師「GHOST」"
         goodsCount={20}
         note="ツアーのグッズを Mochico のリストで公開中。買ったものをチェックしておけば、ツアー後の通販で買い足すものがすぐ分かります。"
       />
       <p>
-        <Link href="/mochico/templates/yonezu-ghost-2026" className={s.hl}>
+        <Link href={withUtm(TEMPLATE_HREF, "yonezu-ghost-tour-goods", "footer")} className={s.hl}>
           この20アイテムで自分の買う物リストを作る（Mochico・無料）
         </Link>
       </p>
-      <MochicoNudge title="買ったグッズを、写真つきの一覧にしておくなら">
+      <MochicoNudge title="買ったグッズを、写真つきの一覧にしておくなら" campaign="yonezu-ghost-tour-goods">
         <p>
           「Mochico（モチコ）」は、ライブやイベントごとにグッズを写真つきで一覧にして、持っているものをタップで記録できるアプリです。ガチャのようなランダムグッズは絵柄ごとに個数を記録でき、リストはリンクで友達と共有できます。
         </p>

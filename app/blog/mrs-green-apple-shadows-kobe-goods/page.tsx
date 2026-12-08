@@ -119,7 +119,7 @@ export default function Page() {
         ]}
       />
 
-      <MochicoListCard href={list.listUrl} tour="ミセス「SHADOWS」" goodsCount={list.items.length} />
+      <MochicoListCard items={list.items} campaign="mrs-green-apple-shadows-kobe-goods" placement="intro" href={list.listUrl} tour="ミセス「SHADOWS」" goodsCount={list.items.length} />
 
       <Toc items={TOC} />
 
@@ -184,7 +184,7 @@ export default function Page() {
       <p>
         欲しいものに<strong>チェックを入れると合計がその場で出ます</strong>。Tシャツ・ロングスリーブは色ちがいで6種類あるので、推し色を先に決めておくと迷いません。
       </p>
-      <GoodsBudget items={list.items} listHref={listHref} listLabel="Mochicoでリストを開く" />
+      <GoodsBudget items={list.items} listHref={listHref} campaign="mrs-green-apple-shadows-kobe-goods" />
       <p className={s.tableNote}>
         価格は公式発表をもとに作成した Mochico のリストの内容です（税込）。ナイロンブルゾン・ニット・グラフィックフォトのロンT・ネイルパーツ&シールは、10/2 からのオンライン先行で追加された商品です。会場で同じ商品が買えるかは、公式の最新情報を確認してください。
       </p>
@@ -296,7 +296,7 @@ export default function Page() {
           { text: "エコバッグ", why: "ブルゾンやニットなどかさばるグッズ用" },
         ]}
       />
-      <MochicoListCard href={list.listUrl} tour="ミセス「SHADOWS」" goodsCount={list.items.length} note="神戸で買ったものをMochicoのリストでチェックしておけば、ランダムフィギュアのダブりも、次の公演で買い足すものもすぐ分かります。" />
+      <MochicoListCard items={list.items} campaign="mrs-green-apple-shadows-kobe-goods" placement="footer" href={list.listUrl} tour="ミセス「SHADOWS」" goodsCount={list.items.length} note="神戸で買ったものをMochicoのリストでチェックしておけば、ランダムフィギュアのダブりも、次の公演で買い足すものもすぐ分かります。" />
 
       <OfficialLinks
         items={[

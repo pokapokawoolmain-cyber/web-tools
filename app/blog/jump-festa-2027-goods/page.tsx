@@ -2,6 +2,7 @@ import { CalendarCheck, ExternalLink, ShoppingBag } from "lucide-react";
 import Link from "next/link";
 import { getBlogPost } from "@/data/blog-posts";
 import { mochicoArticleMeta } from "../_components/mochico/meta";
+import { withUtm } from "../_components/oshi/utm";
 import {
   ArticleAd,
   Card,
@@ -141,7 +142,7 @@ export default function Page() {
       </div>
       <p className={s.tableNote}>出典：ジャンプフェスタ2027「JF公式ショップ」。一部の商品はイベント限定価格です。完売した商品の後日通販は、発表され次第追記します。</p>
       <p>
-        <Link href="/mochico/templates/jump-festa-2027" className={s.back}>
+        <Link href={withUtm("/mochico/templates/jump-festa-2027", "jump-festa-2027-goods", "inline")} className={s.back}>
           <ShoppingBag className="inline w-4 h-4 mr-1" aria-hidden />
           JF公式ショップの商品で買う物リストを作る（Mochico・無料）
         </Link>
@@ -251,7 +252,7 @@ export default function Page() {
         ランダムグッズの記録のコツは<Link href="/blog/random-goods-management">ランダムグッズの管理方法</Link>、遠方から行く場合の準備は<Link href="/blog/live-ensei-checklist">遠征の持ち物チェックリスト</Link>にまとめています。年末に続けて行くなら<Link href="/blog/comiket-109-ticket-guide">コミケC109のチケット・リストバンドの買い方</Link>もあわせてどうぞ。
       </p>
 
-      <MochicoNudge title="欲しいグッズと締切を、1つのリストで">
+      <MochicoNudge title="欲しいグッズと締切を、1つのリストで" href="/mochico/templates/jump-festa-2027" label="JF公式ショップの商品で買う物リストを作る" campaign="jump-festa-2027-goods">
         <p>
           「Mochico（モチコ）」は、イベントごとにグッズを写真つきで一覧にして、持っている・まだのものをタップで記録できるアプリです。ランダム商品は絵柄ごとの所持数を記録でき、予約や応募の締切を登録すると締切までの残りが表示されます。
         </p>

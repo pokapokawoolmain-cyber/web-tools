@@ -121,7 +121,7 @@ export default function Page() {
         ]}
       />
 
-      <MochicoListCard href={list.listUrl} tour="Number_i「No.Ⅲ」" goodsCount={list.items.length} />
+      <MochicoListCard items={list.items} campaign="number-i-no3-tour-goods" placement="intro" href={list.listUrl} tour="Number_i「No.Ⅲ」" goodsCount={list.items.length} />
 
       <Toc items={TOC} />
 
@@ -149,7 +149,7 @@ export default function Page() {
       <p>
         欲しいものに<strong>チェックを入れると合計がその場で出ます</strong>。1会計4点までなので、友達の分を頼まれている人は数も確認しておきましょう。
       </p>
-      <GoodsBudget items={list.items} listHref={listHref} listLabel="Mochicoでリストを開く" />
+      <GoodsBudget items={list.items} listHref={listHref} campaign="number-i-no3-tour-goods" />
       <p className={s.tableNote}>価格は公式発表をもとに作成した Mochico のリストの内容です（税込）。会場販売の取り扱いアイテムは一部変更になる場合があります（公式 11/5・11/25 追記）。</p>
       <Card kind="point" label="ブリスターパックは開演前に開けない">
         <p>
@@ -223,7 +223,7 @@ export default function Page() {
           { text: "防寒着", why: "12月の屋外の物販列は冷える" },
         ]}
       />
-      <MochicoListCard href={list.listUrl} tour="Number_i「No.Ⅲ」" goodsCount={list.items.length} note="大阪で買ったものをMochicoのリストでチェックしておけば、東京公演で買い足すものがすぐ分かります。" />
+      <MochicoListCard items={list.items} campaign="number-i-no3-tour-goods" placement="footer" href={list.listUrl} tour="Number_i「No.Ⅲ」" goodsCount={list.items.length} note="大阪で買ったものをMochicoのリストでチェックしておけば、東京公演で買い足すものがすぐ分かります。" />
 
       <OfficialLinks
         items={[

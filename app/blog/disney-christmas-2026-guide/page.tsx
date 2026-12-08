@@ -6,6 +6,7 @@ import {
   ArticleAd,
   Card,
   H2,
+  MochicoNudge,
   OfficialLinks,
   OshiArticleLayout,
   Sources,
@@ -177,6 +178,17 @@ export default function Page() {
         <li>ディズニーリゾートラインで「ディズニー・クリスマス・ライナー」を運行。期間限定のフリーきっぷとスーベニアメダルを販売</li>
         <li>フリーきっぷを使う人は11月10日〜12月25日にスタンプラリー。乗った人にクリスマス限定のシール（11月11日から・ひとり1枚・なくなり次第終了）</li>
       </ul>
+
+      <MochicoNudge
+        title="買いたいグッズを、価格つきのリストに"
+        href="/mochico/templates/disney-christmas-2026"
+        label="クリスマスグッズ20点で買う物リストを作る"
+        campaign="disney-christmas-2026-guide"
+      >
+        <p>
+          「Mochico（モチコ）」は、イベントごとにグッズを一覧にして、買えたものをタップで記録できるアプリです。クリスマスグッズの名前と価格を入れたリストから、そのまま自分の買う物リストを作れます。
+        </p>
+      </MochicoNudge>
 
       <H2 id="links" num={6}>
         公式情報へのリンク

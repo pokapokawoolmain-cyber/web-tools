@@ -113,7 +113,7 @@ export default function Page() {
         ]}
       />
 
-      <MochicoListCard href={list.listUrl} tour="ENHYPEN「BLOOD SAGA」" goodsCount={list.items.length} />
+      <MochicoListCard items={list.items} campaign="enhypen-blood-saga-tokyo-dome-goods" placement="intro" href={list.listUrl} tour="ENHYPEN「BLOOD SAGA」" goodsCount={list.items.length} />
 
       <Toc items={TOC} />
 
@@ -162,7 +162,7 @@ export default function Page() {
       <p>
         Mochico で公開しているリストのアイテムです。<strong>欲しいものにチェックを入れると、合計金額がその場で出ます</strong>。価格帯のボタンで絞り込めます。
       </p>
-      <GoodsBudget items={list.items} listHref={listHref} listLabel="Mochicoでリストを開く" />
+      <GoodsBudget items={list.items} listHref={listHref} campaign="enhypen-blood-saga-tokyo-dome-goods" />
       <p className={s.tableNote}>
         価格は公式発表をもとに作成した Mochico のリストの内容です。メンバー別・サイズ別の商品は、Weverse Shop の商品ページで選びます。商品ページは 11/30(月) 17:00 公開予定なので、最新の価格・在庫は公式で確認してください。
       </p>
@@ -311,7 +311,7 @@ export default function Page() {
           { text: "大きめのエコバッグ", why: "ドーム内に大きな荷物は持ち込めない。グッズはまとめて持ち歩く" },
         ]}
       />
-      <MochicoListCard href={list.listUrl} tour="ENHYPEN「BLOOD SAGA」" goodsCount={list.items.length} note="受け取ったグッズは、Mochicoのリストでチェックしておくと、名古屋・福岡・大阪公演で買い足すときに迷いません。" />
+      <MochicoListCard items={list.items} campaign="enhypen-blood-saga-tokyo-dome-goods" placement="footer" href={list.listUrl} tour="ENHYPEN「BLOOD SAGA」" goodsCount={list.items.length} note="受け取ったグッズは、Mochicoのリストでチェックしておくと、名古屋・福岡・大阪公演で買い足すときに迷いません。" />
 
       <OfficialLinks
         items={[

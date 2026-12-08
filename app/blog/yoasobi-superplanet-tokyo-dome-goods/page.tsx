@@ -111,7 +111,7 @@ export default function Page() {
         ]}
       />
 
-      <MochicoListCard href={list.listUrl} tour="YOASOBI「超惑星」" goodsCount={list.items.length} />
+      <MochicoListCard items={list.items} campaign="yoasobi-superplanet-tokyo-dome-goods" placement="intro" href={list.listUrl} tour="YOASOBI「超惑星」" goodsCount={list.items.length} />
 
       <Toc items={TOC} />
 
@@ -159,7 +159,7 @@ export default function Page() {
       <p>
         欲しいものに<strong>チェックを入れると合計がその場で出ます</strong>。冬のドームらしく、マフラーやイヤーマフ、ジャージ上下などの防寒アイテムもそろっています。
       </p>
-      <GoodsBudget items={list.items} listHref={listHref} listLabel="Mochicoでリストを開く" />
+      <GoodsBudget items={list.items} listHref={listHref} campaign="yoasobi-superplanet-tokyo-dome-goods" />
       <p className={s.tableNote}>価格は公式発表をもとに作成した Mochico のリストの内容です（税込）。会場での取り扱いは公式の東京公演の案内で確認してください。</p>
       <Bubble>
         ボンバージャケット（28,000円）とスーツケース（25,000円）は別格。スーツケースは会場ではなく受注販売だから、12/11 のしめきりを忘れないでね！
@@ -290,7 +290,7 @@ export default function Page() {
           { text: "双眼鏡（撮影機能のないもの）", why: "スタンド後方なら8〜10倍が目安" },
         ]}
       />
-      <MochicoListCard href={list.listUrl} tour="YOASOBI「超惑星」" goodsCount={list.items.length} note="買ったものや受注で頼んだものをMochicoのリストでチェックしておけば、届く前でも「もう頼んだか」がすぐ分かります。" />
+      <MochicoListCard items={list.items} campaign="yoasobi-superplanet-tokyo-dome-goods" placement="footer" href={list.listUrl} tour="YOASOBI「超惑星」" goodsCount={list.items.length} note="買ったものや受注で頼んだものをMochicoのリストでチェックしておけば、届く前でも「もう頼んだか」がすぐ分かります。" />
 
       <OfficialLinks
         items={[

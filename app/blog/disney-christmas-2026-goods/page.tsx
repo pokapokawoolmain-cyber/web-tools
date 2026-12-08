@@ -3,6 +3,7 @@ import { CalendarCheck, ExternalLink, ShoppingBag } from "lucide-react";
 import { getBlogPost } from "@/data/blog-posts";
 import { getTemplate, sumPrice } from "@/lib/mochico/templates";
 import { mochicoArticleMeta } from "../_components/mochico/meta";
+import { withUtm } from "../_components/oshi/utm";
 import {
   ArticleAd,
   Card,
@@ -257,12 +258,12 @@ export default function Page() {
         店に入れる時間が限られることもあるので、欲しい物と合計金額を前もって決めておくと迷いません。上の20点を、そのまま自分の買う物リストにできるテンプレートを用意しました。
       </p>
       <p>
-        <Link href="/mochico/templates/disney-christmas-2026" className={s.back}>
+        <Link href={withUtm("/mochico/templates/disney-christmas-2026", "disney-christmas-2026-goods", "inline")} className={s.back}>
           <ShoppingBag className="inline w-4 h-4 mr-1" aria-hidden />
           この20点で買う物リストを作る（Mochico・無料）
         </Link>
       </p>
-      <MochicoNudge title="買う物と買えた物を、1つのリストで">
+      <MochicoNudge title="買う物と買えた物を、1つのリストで" href="/mochico/templates/disney-christmas-2026" label="この20点で買う物リストを作る" campaign="disney-christmas-2026-goods">
         <p>
           「Mochico（モチコ）」は、イベントごとにグッズを一覧にして、買えたものをタップで記録できるアプリです。テンプレートから作れば、名前と価格を入力する手間がありません。リストはリンクで一緒に行く人と共有できます（買えたかどうかは本人にだけ表示）。
         </p>

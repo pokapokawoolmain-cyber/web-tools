@@ -14,6 +14,7 @@ import { getSiteUrl } from "@/lib/utils";
 import { BLOG_POSTS, type BlogPost } from "@/data/blog-posts";
 import { MOCHICO_GUIDE_CATEGORY } from "../mochico/MochicoArticle";
 import s from "./oshi.module.css";
+import { listSummary, withUtm, yenLabel, type CtaPlacement } from "./utm";
 import { ArticleLinkTracker } from "../ArticleLinkTracker";
 import { ServicePromoBottom, ServicePromoTop } from "@/components/blog/ServicePromo";
 
@@ -407,7 +408,21 @@ export function Figure({ caption, children }: { caption: string; children: React
 }
 
 /** Mochico の紹介（記事の流れに沿った一か所だけ。広告と分かる表記を添える） */
-export function MochicoNudge({ title, children }: { title: string; children: ReactNode }) {
+export function MochicoNudge({
+  title,
+  children,
+  href = "/mochico",
+  label = "Mochico（モチコ）を見てみる",
+  campaign,
+}: {
+  title: string;
+  children: ReactNode;
+  /** 行き先（既定は紹介ページ。テンプレートがある記事はテンプレートページ） */
+  href?: string;
+  label?: string;
+  /** 記事の slug（UTM の utm_campaign。末尾の導線として utm_content=footer） */
+  campaign?: string;
+}) {
   return (
     <aside className={s.nudge} aria-label="ToolBoxJPのアプリの紹介">
       <div className={s.nudgeHead}>
@@ -420,8 +435,8 @@ export function MochicoNudge({ title, children }: { title: string; children: Rea
         </span>
       </div>
       {children}
-      <Link href="/mochico" className={s.nudgeButton}>
-        Mochico（モチコ）を見てみる<span aria-hidden="true">→</span>
+      <Link href={withUtm(href, campaign, "footer")} className={s.nudgeButton}>
+        {label}<span aria-hidden="true">→</span>
       </Link>
       <span className={s.nudgeNote}>無料・アプリのダウンロード不要（ブラウザで使えます）</span>
     </aside>
@@ -460,12 +475,22 @@ export function MochicoListCard({
   tour,
   goodsCount,
   note,
+  items,
+  campaign,
+  placement = "footer",
 }: {
   href: string | null;
   tour: string;
   goodsCount: number;
   note?: string;
+  /** 渡すとボタンを「全◯点・合計◯円のリストをMochicoで管理する」にする */
+  items?: { price: number | null }[];
+  /** 記事の slug（UTM の utm_campaign） */
+  campaign?: string;
+  /** 記事のどこに置いたか（intro = 冒頭、footer = 末尾） */
+  placement?: CtaPlacement;
 }) {
+  const sum = items ? listSummary(items) : null;
   return (
     <aside className={s.listCard} aria-label="Mochicoのグッズリスト">
       <div className={s.listCardHead}>
@@ -486,11 +511,12 @@ export function MochicoListCard({
         <span>アプリのダウンロード不要</span>
       </div>
       {href ? (
-        <a href={href} className={s.listCardButton} rel="nofollow">
-          グッズリストを開く<span aria-hidden="true">→</span>
+        <a href={withUtm(href, campaign, placement)} className={s.listCardButton} rel="nofollow">
+          {sum && sum.total > 0 ? `全${sum.count}点・合計${yenLabel(sum.total)}のリストをMochicoで管理する` : "グッズリストを開く"}
+          <span aria-hidden="true">→</span>
         </a>
       ) : (
-        <Link href="/mochico" className={s.listCardButton}>
+        <Link href={withUtm("/mochico", campaign, placement)} className={s.listCardButton}>
           Mochicoを見てみる<span aria-hidden="true">→</span>
         </Link>
       )}

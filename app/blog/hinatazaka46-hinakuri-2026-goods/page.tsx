@@ -123,7 +123,7 @@ export default function Page() {
         ]}
       />
 
-      <MochicoListCard href={list.listUrl} tour="日向坂46「ひなくり2026」" goodsCount={list.items.length} />
+      <MochicoListCard items={list.items} campaign="hinatazaka46-hinakuri-2026-goods" placement="intro" href={list.listUrl} tour="日向坂46「ひなくり2026」" goodsCount={list.items.length} />
 
       <Toc items={TOC} />
 
@@ -178,7 +178,7 @@ export default function Page() {
       <p>
         欲しいものに<strong>チェックを入れると合計がその場で出ます</strong>。ペンライトは「ひなくり2026 ペンライト」（3,100円）のほか、箱推しペンライト・推しメンペンライト・ミニペンライトキーホルダーがあります。
       </p>
-      <GoodsBudget items={list.items} listHref={listHref} listLabel="Mochicoでリストを開く" />
+      <GoodsBudget items={list.items} listHref={listHref} campaign="hinatazaka46-hinakuri-2026-goods" />
       <p className={s.tableNote}>価格は公式のグッズ情報（税込）をもとに作成した Mochico のリストの内容です。推しメン別の商品があります。ビッグスウェット（8,500円）はファンクラブ会員限定です。</p>
       <ul>
         <li>
@@ -299,7 +299,7 @@ export default function Page() {
           { text: "防寒着", why: "12月の夕方、原宿口の外で待つ時間は冷える" },
         ]}
       />
-      <MochicoListCard href={list.listUrl} tour="日向坂46「ひなくり2026」" goodsCount={list.items.length} note="代々木で買ったグッズや生写真の絵柄を Mochico のリストに残しておくと、愛知公演や交換のときにダブりがすぐ分かります。" />
+      <MochicoListCard items={list.items} campaign="hinatazaka46-hinakuri-2026-goods" placement="footer" href={list.listUrl} tour="日向坂46「ひなくり2026」" goodsCount={list.items.length} note="代々木で買ったグッズや生写真の絵柄を Mochico のリストに残しておくと、愛知公演や交換のときにダブりがすぐ分かります。" />
 
       <OfficialLinks
         items={[

@@ -129,7 +129,7 @@ export default function Page() {
         ]}
       />
 
-      <MochicoListCard href={list.listUrl} tour="BIGBANG「XX : COSMOS」" goodsCount={list.items.length} />
+      <MochicoListCard items={list.items} campaign="bigbang-xx-cosmos-japan-goods" placement="intro" href={list.listUrl} tour="BIGBANG「XX : COSMOS」" goodsCount={list.items.length} />
 
       <Toc items={TOC} />
 
@@ -171,7 +171,7 @@ export default function Page() {
       <p>
         欲しいものに<strong>チェックを入れると合計がその場で出ます</strong>。MA-1（29,900円）やボアフリースジャケット（22,900円）は、それだけでフォトカードの条件（25,000円）に届くかどうかの分かれ目です。
       </p>
-      <GoodsBudget items={list.items} listHref={listHref} listLabel="Mochicoでリストを開く" />
+      <GoodsBudget items={list.items} listHref={listHref} campaign="bigbang-xx-cosmos-japan-goods" />
       <p className={s.tableNote}>
         価格は公式のグッズ一覧（税込）をもとに作成した Mochico のリストの内容です。「スウェットセットアップ」は会場限定、「カプセルトイ」（ランダム全16種）は会場のみの販売です。
       </p>
@@ -301,7 +301,7 @@ export default function Page() {
           { text: "モバイルバッテリー" },
         ]}
       />
-      <MochicoListCard href={list.listUrl} tour="BIGBANG「XX : COSMOS」" goodsCount={list.items.length} note="会場ごとの限定品を集める人は、Mochicoのリストで買ったものをチェックしておくと、次の会場で何を買えばいいかすぐ分かります。" />
+      <MochicoListCard items={list.items} campaign="bigbang-xx-cosmos-japan-goods" placement="footer" href={list.listUrl} tour="BIGBANG「XX : COSMOS」" goodsCount={list.items.length} note="会場ごとの限定品を集める人は、Mochicoのリストで買ったものをチェックしておくと、次の会場で何を買えばいいかすぐ分かります。" />
 
       <OfficialLinks
         items={[

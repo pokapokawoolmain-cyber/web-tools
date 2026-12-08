@@ -133,7 +133,7 @@ export default function Page() {
         ]}
       />
 
-      <MochicoListCard href={list.listUrl} tour="Hey! Say! JUMP「Juliet」" goodsCount={list.items.length} />
+      <MochicoListCard items={list.items} campaign="hey-say-jump-juliet-fukuoka-goods" placement="intro" href={list.listUrl} tour="Hey! Say! JUMP「Juliet」" goodsCount={list.items.length} />
 
       <Toc items={TOC} />
 
@@ -179,7 +179,7 @@ export default function Page() {
         グッズ全12アイテムと予算計算
       </H2>
       <p>欲しいものに<strong>チェックを入れると合計がその場で出ます</strong>。ジャンボうちわ・ブリスターキーホルダー・フォトシートセットは個人7種、オリジナルフォトセットは混合1種と個人7種、靴下は2種です。</p>
-      <GoodsBudget items={list.items} listHref={listHref} listLabel="Mochicoでリストを開く" />
+      <GoodsBudget items={list.items} listHref={listHref} campaign="hey-say-jump-juliet-fukuoka-goods" />
       <p className={s.tableNote}>価格は STARTO ENTERTAINMENT の公演ページをもとに作成した Mochico のリストの内容です。</p>
       <Bubble>パーカー（8,500円）とペンライト（8,000円）で一気に予算が上がるから、推しのうちわ＋フォトセットの組み合わせと比べてみてね。</Bubble>
 
@@ -246,7 +246,7 @@ export default function Page() {
           { text: "モバイルバッテリー" },
         ]}
       />
-      <MochicoListCard href={list.listUrl} tour="Hey! Say! JUMP「Juliet」" goodsCount={list.items.length} note="福岡で買ったものをMochicoのリストでチェックしておけば、名古屋・東京・大阪や1月のオンライン販売で買い足すものがすぐ分かります。" />
+      <MochicoListCard items={list.items} campaign="hey-say-jump-juliet-fukuoka-goods" placement="footer" href={list.listUrl} tour="Hey! Say! JUMP「Juliet」" goodsCount={list.items.length} note="福岡で買ったものをMochicoのリストでチェックしておけば、名古屋・東京・大阪や1月のオンライン販売で買い足すものがすぐ分かります。" />
 
       <OfficialLinks
         items={[
