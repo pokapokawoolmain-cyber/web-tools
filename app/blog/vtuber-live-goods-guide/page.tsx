@@ -298,7 +298,7 @@ export default function Page() {
           <strong>届いたら写真を残す。</strong>持っているものの一覧になり、次の受注で迷わなくなります。
         </li>
       </ol>
-      <MochicoNudge title="締切までの日数を、一覧でひと目に">
+      <MochicoNudge title="締切までの日数を、一覧でひと目に" campaign="vtuber-live-goods-guide">
         <p>
           「Mochico（モチコ）」では、グッズごとに予約開始・締切・販売開始の日時を登録できます。一覧に「予約受付中・あと3日」のように締切までの残りが表示されるので、受注グッズの申し込み忘れを防げます。周年・誕生日・コラボをイベントごとに分けて管理でき、持っているものはタップで記録できます。
         </p>

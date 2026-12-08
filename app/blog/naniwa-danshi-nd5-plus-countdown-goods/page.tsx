@@ -128,7 +128,7 @@ export default function Page() {
         ]}
       />
 
-      <MochicoListCard href={list.listUrl} tour="なにわ男子「ND⁵⁺」" goodsCount={list.items.length} />
+      <MochicoListCard items={list.items} campaign="naniwa-danshi-nd5-plus-countdown-goods" placement="intro" href={list.listUrl} tour="なにわ男子「ND⁵⁺」" goodsCount={list.items.length} />
 
       <Toc items={TOC} />
 
@@ -189,7 +189,7 @@ export default function Page() {
       <p>
         欲しいものに<strong>チェックを入れると合計がその場で出ます</strong>。ジャンボうちわ・ちょこっとミラーシール・ミニフォトカードセットは個人7種で、表示は1つの価格です。
       </p>
-      <GoodsBudget items={list.items} listHref={listHref} listLabel="Mochicoでリストを開く" />
+      <GoodsBudget items={list.items} listHref={listHref} campaign="naniwa-danshi-nd5-plus-countdown-goods" />
       <p className={s.tableNote}>価格は STARTO のツアーページ（税込）をもとに作成した Mochico のリストの内容です。</p>
       <ul>
         <li>
@@ -267,7 +267,7 @@ export default function Page() {
           { text: "モバイルバッテリー", why: "年越しの連絡とチケット表示でスマホの電池が減る" },
         ]}
       />
-      <MochicoListCard href={list.listUrl} tour="なにわ男子「ND⁵⁺」" goodsCount={list.items.length} note="大阪で買ったグッズを Mochico のリストに残しておくと、1月の東京ドームやオンライン販売②で、足りないものだけを買えます。" />
+      <MochicoListCard items={list.items} campaign="naniwa-danshi-nd5-plus-countdown-goods" placement="footer" href={list.listUrl} tour="なにわ男子「ND⁵⁺」" goodsCount={list.items.length} note="大阪で買ったグッズを Mochico のリストに残しておくと、1月の東京ドームやオンライン販売②で、足りないものだけを買えます。" />
 
       <OfficialLinks
         items={[

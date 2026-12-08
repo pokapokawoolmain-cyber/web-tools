@@ -113,7 +113,7 @@ export default function Page() {
         ]}
       />
 
-      <MochicoListCard href={list.listUrl} tour="TXT「STEAL THE WIND」" goodsCount={list.items.length} />
+      <MochicoListCard items={list.items} campaign="txt-steal-the-wind-fukuoka-goods" placement="intro" href={list.listUrl} tour="TXT「STEAL THE WIND」" goodsCount={list.items.length} />
 
       <Toc items={TOC} />
 
@@ -158,7 +158,7 @@ export default function Page() {
         グッズ全27アイテムと予算計算
       </H2>
       <p>欲しいものに<strong>チェックを入れると合計がその場で出ます</strong>。キャラクター「PPULBATU」のシュシュや、NEW ERA® とのコラボキャップもあります。</p>
-      <GoodsBudget items={list.items} listHref={listHref} listLabel="Mochicoでリストを開く" />
+      <GoodsBudget items={list.items} listHref={listHref} campaign="txt-steal-the-wind-fukuoka-goods" />
       <p className={s.tableNote}>価格は公式発表をもとに作成した Mochico のリストの内容です（税込）。LOCAL PPULBATU FIGURE KEYRING は福岡・東京・大阪・愛知の都市ごとのデザインです。カプセルトイは POP UP STORE では専用コインで回します。</p>
       <Bubble>コーデュロイジャケット（15,000円）とユニフォーム（7,800円）で予算が大きく変わるよ。冬のドームの物販列で着るなら、フーディーも人気になりそう。</Bubble>
 
@@ -258,7 +258,7 @@ export default function Page() {
         ]}
       />
       <p>ドームの行き方・帰りの混雑は「<Link href="/blog/paypay-dome-fukuoka-guide">みずほPayPayドーム福岡 完全ガイド</Link>」にまとめています。</p>
-      <MochicoListCard href={list.listUrl} tour="TXT「STEAL THE WIND」" goodsCount={list.items.length} note="予約で頼んだもの・POP UPで買ったもの・会場で買ったものを、Mochicoのリスト1つでまとめてチェックできます。" />
+      <MochicoListCard items={list.items} campaign="txt-steal-the-wind-fukuoka-goods" placement="footer" href={list.listUrl} tour="TXT「STEAL THE WIND」" goodsCount={list.items.length} note="予約で頼んだもの・POP UPで買ったもの・会場で買ったものを、Mochicoのリスト1つでまとめてチェックできます。" />
 
       <OfficialLinks
         items={[

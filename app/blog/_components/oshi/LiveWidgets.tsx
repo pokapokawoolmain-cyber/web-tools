@@ -6,6 +6,7 @@
 // ============================================================
 import { useEffect, useMemo, useState } from "react";
 import s from "./oshi.module.css";
+import { listSummary, withUtm, yenLabel } from "./utm";
 
 export type LiveShow = { label: string; start: string };
 
@@ -50,7 +51,11 @@ const BANDS = [
 ] as const;
 const yen = (n: number) => `¥${n.toLocaleString("ja-JP")}`;
 
-export function GoodsBudget({ items, listHref, listLabel }: { items: BudgetItem[]; listHref: string; listLabel: string }) {
+/**
+ * グッズのチェック式予算計算＋Mochico のリストへの導線（記事の本文中＝utm_content=inline）。
+ * listLabel を省くと「全◯点・合計◯円のリストをMochicoで保存する」（上の合計と同じ計算）
+ */
+export function GoodsBudget({ items, listHref, listLabel, campaign }: { items: BudgetItem[]; listHref: string; listLabel?: string; campaign?: string }) {
   const [band, setBand] = useState<(typeof BANDS)[number]["key"]>("all");
   const [picked, setPicked] = useState<Set<number>>(() => new Set());
   const visible = useMemo(() => {
@@ -99,8 +104,8 @@ export function GoodsBudget({ items, listHref, listLabel }: { items: BudgetItem[
         <span>
           えらんだ {picked.size} 点：<span className={s.goodsSumNum}>{yen(total)}</span>
         </span>
-        <a href={listHref} rel="nofollow">
-          {listLabel} →
+        <a href={withUtm(listHref, campaign, "inline")} rel="nofollow">
+          {listLabel ?? `全${listSummary(items).count}点・合計${yenLabel(listSummary(items).total)}のリストをMochicoで保存する`} →
         </a>
         <span className={s.goodsSumNote}>チェックした内容は保存されません。買うものを残しておくなら Mochico のリストへ。</span>
       </div>

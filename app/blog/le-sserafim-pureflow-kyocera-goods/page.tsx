@@ -100,7 +100,7 @@ export default function Page() {
         ]}
       />
 
-      <MochicoListCard href={list.listUrl} tour="LE SSERAFIM「PUREFLOW」" goodsCount={list.items.length} />
+      <MochicoListCard items={list.items} campaign="le-sserafim-pureflow-kyocera-goods" placement="intro" href={list.listUrl} tour="LE SSERAFIM「PUREFLOW」" goodsCount={list.items.length} />
 
       <Toc items={TOC} />
 
@@ -148,7 +148,7 @@ export default function Page() {
       <p>
         欲しいものに<strong>チェックを入れると合計がその場で出ます</strong>。マスコットリングは OFFICIAL LIGHT STICK を彩るアクセサリーで、LIGHT RING は公演に合わせた特別価格です。
       </p>
-      <GoodsBudget items={list.items} listHref={listHref} listLabel="Mochicoでリストを開く" />
+      <GoodsBudget items={list.items} listHref={listHref} campaign="le-sserafim-pureflow-kyocera-goods" />
       <p className={s.tableNote}>価格は公式発表をもとに作成した Mochico のリストの内容です（税込）。メンバー別・サイズ別の商品があります。会場・POP UP での取り扱いと価格は公式の最新情報を確認してください。</p>
       <Bubble>
         マスコットリング・キャラクタータグ・ミニパペット・ラゲッジタグは、それぞれ KIMACHI・SAKKUKKU・HEURIMONG・ZUHARONG・HONGPPIPPI の5種類。推しキャラを決めてからチェックしてみてね。
@@ -220,7 +220,7 @@ export default function Page() {
           { text: "モバイルバッテリー", why: "電子チケットと passchord でスマホを使う" },
         ]}
       />
-      <MochicoListCard href={list.listUrl} tour="LE SSERAFIM「PUREFLOW」" goodsCount={list.items.length} note="予約で頼んだもの・POP UPで買ったもの・会場で買ったものを、Mochicoのリスト1つでまとめてチェックできます。" />
+      <MochicoListCard items={list.items} campaign="le-sserafim-pureflow-kyocera-goods" placement="footer" href={list.listUrl} tour="LE SSERAFIM「PUREFLOW」" goodsCount={list.items.length} note="予約で頼んだもの・POP UPで買ったもの・会場で買ったものを、Mochicoのリスト1つでまとめてチェックできます。" />
 
       <OfficialLinks
         items={[

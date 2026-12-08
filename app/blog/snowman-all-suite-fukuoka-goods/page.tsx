@@ -127,7 +127,7 @@ export default function Page() {
         ]}
       />
 
-      <MochicoListCard href={list.listUrl} tour="Snow Man「ALL SUITE」" goodsCount={list.items.length} />
+      <MochicoListCard items={list.items} campaign="snowman-all-suite-fukuoka-goods" placement="intro" href={list.listUrl} tour="Snow Man「ALL SUITE」" goodsCount={list.items.length} />
 
       <Toc items={TOC} />
 
@@ -154,7 +154,7 @@ export default function Page() {
       <p>
         欲しいものに<strong>チェックを入れると合計がその場で出ます</strong>。1商品2点までなので、友達の分もまとめて買う人は数を確認しておきましょう。
       </p>
-      <GoodsBudget items={list.items} listHref={listHref} listLabel="Mochicoでリストを開く" />
+      <GoodsBudget items={list.items} listHref={listHref} campaign="snowman-all-suite-fukuoka-goods" />
       <p className={s.tableNote}>
         価格は公式発表をもとに作成した Mochico のリストの内容です（税込）。ジャンボうちわ・アクリルスタンド・ネームバッジ＆ステッカーセットは個人9種、パジャマは2種、入浴料は1種×2個セット。パンフレットは目黒蓮さんを除く8名で撮影とされています。
       </p>
@@ -264,7 +264,7 @@ export default function Page() {
           { text: "モバイルバッテリー", why: "チケット・整理券・決済がすべてスマホ" },
         ]}
       />
-      <MochicoListCard href={list.listUrl} tour="Snow Man「ALL SUITE」" goodsCount={list.items.length} note="買ったグッズをMochicoのリストでチェックしておけば、1月のオンライン販売で買い足すものがすぐ分かります。" />
+      <MochicoListCard items={list.items} campaign="snowman-all-suite-fukuoka-goods" placement="footer" href={list.listUrl} tour="Snow Man「ALL SUITE」" goodsCount={list.items.length} note="買ったグッズをMochicoのリストでチェックしておけば、1月のオンライン販売で買い足すものがすぐ分かります。" />
 
       <OfficialLinks
         items={[

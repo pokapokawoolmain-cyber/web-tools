@@ -218,7 +218,7 @@ export default function Page() {
         ]}
       />
 
-      <MochicoNudge title="「買う予定」と「買えたもの」を日ごとの一覧に">
+      <MochicoNudge title="「買う予定」と「買えたもの」を日ごとの一覧に" campaign="comiket-109-ticket-guide">
         <p>
           「Mochico（モチコ）」は、イベントごとにグッズを写真・名前・価格つきで一覧にして、買えたものをタップで記録できるアプリです。予約・販売開始の日付も登録でき、リストはリンクで一緒に行く友達と共有できます（買えたかどうかは本人にだけ表示）。
         </p>

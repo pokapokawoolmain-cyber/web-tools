@@ -99,7 +99,7 @@ export default function Page() {
         ]}
       />
 
-      <MochicoListCard href={list.listUrl} tour="Kis-My-Ft2「fan IS・・・・・・」" goodsCount={list.items.length} />
+      <MochicoListCard items={list.items} campaign="kis-my-ft2-fan-is-kyocera-goods" placement="intro" href={list.listUrl} tour="Kis-My-Ft2「fan IS・・・・・・」" goodsCount={list.items.length} />
 
       <Toc items={TOC} />
 
@@ -153,7 +153,7 @@ export default function Page() {
       <p>
         欲しいものに<strong>チェックを入れると合計がその場で出ます</strong>。ジャンボうちわとアクリルスタンドは個人6種、前髪くりっぷは6種で、表示はいずれも1つの価格です。
       </p>
-      <GoodsBudget items={list.items} listHref={listHref} listLabel="Mochicoでリストを開く" />
+      <GoodsBudget items={list.items} listHref={listHref} campaign="kis-my-ft2-fan-is-kyocera-goods" />
       <p className={s.tableNote}>価格は STARTO のツアーページ（税込）をもとに作成した Mochico のリストの内容です。</p>
       <div className={s.tableWrap} role="region" aria-label="ドーム公演の新アイテム" tabIndex={0}>
         <table className={s.table}>
@@ -241,7 +241,7 @@ export default function Page() {
           { text: "モバイルバッテリー", why: "整理券もチケットもスマホで使う" },
         ]}
       />
-      <MochicoListCard href={list.listUrl} tour="Kis-My-Ft2「fan IS・・・・・・」" goodsCount={list.items.length} note="大阪で買ったグッズを Mochico のリストに残しておくと、2月の東京ドームの前に、持っていないものだけを確認できます。" />
+      <MochicoListCard items={list.items} campaign="kis-my-ft2-fan-is-kyocera-goods" placement="footer" href={list.listUrl} tour="Kis-My-Ft2「fan IS・・・・・・」" goodsCount={list.items.length} note="大阪で買ったグッズを Mochico のリストに残しておくと、2月の東京ドームの前に、持っていないものだけを確認できます。" />
 
       <OfficialLinks
         items={[
