@@ -2,6 +2,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { createServerClient } from "@supabase/ssr";
 import { fetchWithTimeout } from "./fetch";
+import { SRC_COOKIE, SRC_COOKIE_PATH, decodeSrc } from "../attribution";
 
 export async function refreshGoodsSession(request: NextRequest) {
   const url = process.env.NEXT_PUBLIC_GOODS_SUPABASE_URL;
@@ -24,6 +25,18 @@ export async function refreshGoodsSession(request: NextRequest) {
   });
 
   // getUser() は Auth サーバーでトークンを検証する（Cookie の自己申告を信用しない）
-  await supabase.auth.getUser();
+  const { data } = await supabase.auth.getUser();
+
+  // 流入元（lib/goods/attribution.ts）: ログインできたら1回だけ記録して Cookie を消す。
+  //   記録されるのは «登録して24時間以内» の人だけ（DB 側で判定）。既存ユーザーは消すだけ
+  const src = request.cookies.get(SRC_COOKIE)?.value;
+  if (src !== undefined && data.user) {
+    const v = decodeSrc(src);
+    if (v) {
+      const { error } = await supabase.rpc("mochico_record_signup_source", { p_entry: v.entry, p_source: v.source, p_campaign: v.campaign });
+      if (error) console.error("[mochico-src] rpc failed", error.code);
+    }
+    response.cookies.set(SRC_COOKIE, "", { path: SRC_COOKIE_PATH, maxAge: 0 });
+  }
   return response;
 }

@@ -7,7 +7,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { LegalPage, P, Section, UL, linkClass } from "@/components/mochico/legal/LegalPage";
 
-const UPDATED = "2026年10月4日";
+const UPDATED = "2026年12月8日";
 
 export const metadata: Metadata = {
   title: { absolute: "Mochico プライバシーポリシー｜ToolBoxJP" },
@@ -75,13 +75,16 @@ export default function MochicoPrivacyPage() {
           本サービスのアプリ画面（ログイン後の画面や共有リストの画面）では、Google Analytics・Vercel Analytics によるアクセス解析と Google AdSense による広告を動作させない設定にしています。紹介ページ（/mochico）には当サイト共通の解析・広告が適用されます。
         </P>
         <P>
+          サービス改善のため、紹介ページ・テンプレートページ・共有リストを開いた回数とボタンが押された回数を、日付・ページの種類・どの記事から来たかの区別だけの «件数» として数えています（個人や端末、共有リンクは記録しません）。また、新しく登録した人については、最初に開いたページの種類と、どの記事から来たかの区別だけをアカウントに記録します（そのための Cookie を最長30日使い、ログイン後に削除します）。これらは集計した数としてだけ利用し、退会時に削除します。
+        </P>
+        <P>
           通信できないときに一覧を表示するため、直近に表示したリストの内容を端末内（ブラウザ）に一時保存します。ログアウト時と退会時に削除します。
         </P>
       </Section>
 
       <Section n={5} title="退会したときの取扱い">
         <P>設定画面から退会できます。退会すると、次の情報を削除します。</P>
-        <UL items={["アカウントとメールアドレス", "表示設定などのプロフィール", "あなたの取得状況", "共有リストへの参加情報"]} />
+        <UL items={["アカウントとメールアドレス", "表示設定などのプロフィール", "あなたの取得状況", "共有リストへの参加情報", "登録したときの流入元（どの記事から来たか）"]} />
         <P>
           あなたが作成したリストのうち、ほかに参加している人がいないものは、グッズと画像を含めて削除します。
         </P>

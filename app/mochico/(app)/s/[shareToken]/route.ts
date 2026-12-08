@@ -13,6 +13,8 @@ import type { NextRequest } from "next/server";
 import { redirectTo } from "@/lib/goods/http";
 import { SHARE_COOKIE, SHARE_COOKIE_MAX_AGE, SHARE_COOKIE_PATH, getSharedCatalog, isShareTokenFormat } from "@/lib/goods/share";
 import { isLinkPreviewBot, sharePreviewHtml } from "@/lib/goods/share-preview";
+import { SRC_COOKIE, SRC_COOKIE_MAX_AGE, SRC_COOKIE_PATH, cleanValue, encodeSrc, isBotUa } from "@/lib/goods/attribution";
+import { goodsAdminClient } from "@/lib/goods/supabase/admin";
 
 function publicOrigin(request: NextRequest): string {
   const host = request.headers.get("x-forwarded-host") ?? request.headers.get("host") ?? "www.toolboxjp.com";
@@ -52,5 +54,25 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
     path: SHARE_COOKIE_PATH,
     maxAge: SHARE_COOKIE_MAX_AGE,
   });
+
+  // 流入元の計測（件数と記事slugだけ。トークンは渡さない）。失敗してもリダイレクトは止めない
+  if (!isBotUa(request.headers.get("user-agent"))) {
+    const q = request.nextUrl.searchParams;
+    const campaign = cleanValue(q.get("utm_campaign"));
+    try {
+      const { error } = await goodsAdminClient().rpc("mochico_count_visit", { p_kind: "share", p_campaign: campaign });
+      if (error) console.error("[mochico-visit] rpc failed", error.code);
+    } catch {
+      console.error("[mochico-visit] unexpected failure");
+    }
+    if (!request.cookies.get(SRC_COOKIE)) {
+      res.cookies.set(SRC_COOKIE, encodeSrc("share", q.get("utm_source") ?? "", campaign), {
+        sameSite: "lax",
+        secure: request.nextUrl.protocol === "https:",
+        path: SRC_COOKIE_PATH,
+        maxAge: SRC_COOKIE_MAX_AGE,
+      });
+    }
+  }
   return res;
 }
