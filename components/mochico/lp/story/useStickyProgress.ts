@@ -15,6 +15,20 @@ export const span = (p: number, a: number, b: number) => clamp01((p - a) / (b - 
 export const easeInOut = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 export const easeOut = (t: number) => 1 - Math.pow(1 - t, 3);
 
+/** 同じ値は書き込まないスタイル書き込み（iPhone で毎フレームのスタイル再計算を避ける） */
+export function makePut() {
+  const cache = new WeakMap<HTMLElement, Record<string, string>>();
+  return (el: HTMLElement, prop: string, val: string) => {
+    let c = cache.get(el);
+    if (!c) cache.set(el, (c = {}));
+    if (c[prop] === val) return;
+    c[prop] = val;
+    el.style.setProperty(prop, val);
+  };
+}
+export const r3 = (v: number) => Math.round(v * 1000) / 1000;
+export const r1 = (v: number) => Math.round(v * 10) / 10;
+
 /** JS より先に「動きあり」の初期配置にするインラインスクリプト（4秒で演出が始まらなければ静的に戻す） */
 export const MOTION_BOOT_SCRIPT = `(function(){try{var r=document.currentScript.parentNode;if(window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;r.setAttribute("data-motion","on");setTimeout(function(){if(r.getAttribute("data-ready")!=="true")r.setAttribute("data-motion","static")},4000)}catch(e){}})();`;
 
@@ -43,10 +57,10 @@ export function useStickyProgress(rootRef: RefObject<HTMLElement | null>, setup:
     let frame = 0;
     let alive = true;
 
+    let stickyTop = 0;
     const progress = () => {
       if (pin <= 0) return 0;
       const top = track.getBoundingClientRect().top;
-      const stickyTop = parseFloat(getComputedStyle(stage).top) || 0;
       return clamp01((stickyTop - top) / pin);
     };
     const render = () => {
@@ -63,6 +77,7 @@ export function useStickyProgress(rootRef: RefObject<HTMLElement | null>, setup:
     const measure = () => {
       if (!alive) return;
       scene.measure(stage);
+      stickyTop = parseFloat(getComputedStyle(stage).top) || 0;
       pin = track.offsetHeight - stage.offsetHeight;
       lastP = -1;
       render();

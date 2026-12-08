@@ -135,6 +135,23 @@ export function GoodsStory({ cta, secondary }: { cta: ReactNode; secondary?: Rea
     const copies = q<HTMLElement>("[data-copy]");
     const flyers = q<HTMLElement>("[data-flyer]");
     const thumbs = q<HTMLElement>("[data-thumb]");
+    const fills = q<HTMLElement>("[data-fill]");
+    const slots = q<HTMLElement>("[data-slot]");
+    const shadows = q<HTMLElement>("[data-shadow]");
+    const bobs = q<HTMLElement>("[data-bob]");
+    const revealEls = Array.from(grid.querySelectorAll<HTMLElement>("[data-reveal-el]"));
+    const flying = flyers.map(() => false);
+    // 同じ値は書き込まない（iPhone で毎フレームのスタイル再計算を避ける）
+    const cache = new WeakMap<HTMLElement, Record<string, string>>();
+    const put = (el: HTMLElement, prop: string, val: string) => {
+      let c = cache.get(el);
+      if (!c) cache.set(el, (c = {}));
+      if (c[prop] === val) return;
+      c[prop] = val;
+      el.style.setProperty(prop, val);
+    };
+    const r3 = (v: number) => Math.round(v * 1000) / 1000;
+    const r1 = (v: number) => Math.round(v * 10) / 10;
 
     const screens = q<HTMLElement>("[data-screen]");
     type Layout = {
@@ -152,22 +169,35 @@ export function GoodsStory({ cta, secondary }: { cta: ReactNode; secondary?: Rea
     let lastP = -1e9;
     let landed: boolean | null = null;
     let frame = 0;
+    let stickyTop = 0;
+    let phoneK = 1;
+    const layout = root.querySelector<HTMLElement>("[data-layout]")!;
 
     const measure = () => {
       const mobile = stage.clientWidth < 768;
       // 測る前に演出の変形を外す（素の位置を基準にする）
       phone.style.transform = "none";
       flyers.forEach((f) => (f.style.transform = "none"));
+      // 書き込みの記録を消す（測り直し後はすべて書き直す）
+      [phone, deep, grid, ...flyers, ...copies, ...fills, ...slots, ...shadows, ...revealEls, ...screens].forEach((el) => cache.delete(el));
       const st = stage.getBoundingClientRect();
       // スマホ：Scene 01 では見出しの下にあるスマホを、Scene 02 で見出しのすぐ下まで上げる
       let phoneDy = 0;
+      // 見えている高さ（アドレスバー・タブバーが出ていても見える範囲）に、スマホ全体が収まる倍率
+      const visibleH = layout.offsetHeight;
+      let k = 1;
       if (mobile) {
         const head = Math.max(...copies.slice(1).map((c) => c.offsetHeight));
         const copyTop = copies[1].getBoundingClientRect().top - st.top;
         const top = phone.getBoundingClientRect().top - st.top;
         phoneDy = Math.min(0, copyTop + head + 18 - top);
+        k = Math.min(1, (visibleH - (copyTop + head + 18) - 14) / phone.offsetHeight);
+      } else {
+        k = Math.min(1, (visibleH - 36) / phone.offsetHeight);
       }
-      phone.style.transform = `translate3d(0, ${phoneDy}px, 0)`;
+      phoneK = Math.max(0.55, Math.round(k * 1000) / 1000);
+      phone.style.transformOrigin = mobile ? "50% 0" : "50% 50%";
+      phone.style.transform = `translate3d(0, ${phoneDy}px, 0) scale(${phoneK})`;
       const fly = flyers.map((f, i) => {
         const t = thumbs[i].getBoundingClientRect();
         // 浮遊グッズの大きさを着地先のカードとぴったり同じにする
@@ -181,7 +211,9 @@ export function GoodsStory({ cta, secondary }: { cta: ReactNode; secondary?: Rea
         };
       });
       const pin = root.offsetHeight - stage.offsetHeight;
-      const svh = (stage.offsetHeight + (parseFloat(getComputedStyle(stage).top) || 0)) / 100;
+      stickyTop = parseFloat(getComputedStyle(stage).top) || 0;
+      // 1svh の px は「固定して通過する距離」から逆算する（CSS の 420svh / 400svh と同じ値）
+      const svh = pin / (mobile ? RUN.introM + RUN.hold + RUN.screen * SCREENS.length : RUN.introD + RUN.hold + RUN.screen * SCREENS.length);
       const intro = (mobile ? RUN.introM : RUN.introD) * svh;
       L = { mobile, phoneDy, pin, fly, svh, intro, sStart: intro + RUN.hold * svh, sLen: RUN.screen * svh };
       lastP = -1e9;
@@ -192,7 +224,6 @@ export function GoodsStory({ cta, secondary }: { cta: ReactNode; secondary?: Rea
     const progress = () => {
       if (!L || L.pin <= 0) return 0;
       const top = root.getBoundingClientRect().top;
-      const stickyTop = parseFloat(getComputedStyle(stage).top) || 0;
       return clamp01((stickyTop - top) / L.pin);
     };
 
@@ -217,8 +248,8 @@ export function GoodsStory({ cta, secondary }: { cta: ReactNode; secondary?: Rea
       const cs = SCREENS.map((_, k) => inOf(k) * outOf(k + 1));
       [c1, c2, c3, ...cs].forEach((o, i) => {
         const el = copies[i];
-        el.style.opacity = String(o);
-        el.style.transform = `translate3d(0, ${(1 - o) * (i === 0 ? -18 : 18)}px, 0)`;
+        put(el, "opacity", String(r3(o)));
+        put(el, "transform", `translate3d(0, ${r1((1 - o) * (i === 0 ? -18 : 18))}px, 0)`);
         // 見えていない見出しのボタン・リンクは押せない・フォーカスできないようにする
         const hidden = o < 0.05;
         if ((el.dataset.hidden === "true") !== hidden) {
@@ -229,11 +260,11 @@ export function GoodsStory({ cta, secondary }: { cta: ReactNode; secondary?: Rea
       });
 
       // 背景：アイボリー → 深い紫
-      deep.style.opacity = String(easeInOut(span(p, T.deep[0], T.deep[1])));
+      put(deep, "opacity", String(r3(easeInOut(span(p, T.deep[0], T.deep[1])))));
 
       // スマホの位置（スマホ幅のみ上へ移動）
       const ph = easeInOut(span(p, T.phone[0], T.phone[1]));
-      phone.style.transform = `translate3d(0, ${L.phoneDy * ph}px, 0)`;
+      put(phone, "transform", `translate3d(0, ${r1(L.phoneDy * ph)}px, 0) scale(${phoneK})`);
 
       // グッズ：傾いて浮遊 → 近づきながら傾き・大きさが整う → カードに収まる
       L.fly.forEach((f, i) => {
@@ -245,9 +276,23 @@ export function GoodsStory({ cta, secondary }: { cta: ReactNode; secondary?: Rea
         const rot = TILT[i] * (1 - t);
         const sc = f.s0 + (1 - f.s0) * t;
         const el = flyers[i];
-        el.style.transform = `translate3d(${x}px, ${y}px, 0) rotate(${rot}deg) scale(${sc})`;
-        el.style.setProperty("--amp", String(1 - t));
-        thumbs[i].style.setProperty("--fill", String(t));
+        put(el, "transform", `translate3d(${r1(x)}px, ${r1(y)}px, 0) rotate(${r1(rot)}deg) scale(${r3(sc)})`);
+        put(shadows[i], "opacity", String(r3((1 - t) * 0.9)));
+        put(fills[i], "opacity", String(r3(t)));
+        put(slots[i], "opacity", String(r3(1 - t)));
+        // 動き出したら上下のゆれを止める（今の位置から短く戻す。ゆれは GPU だけで動く固定の動き）
+        const isFlying = t > 0;
+        if (isFlying !== flying[i]) {
+          flying[i] = isFlying;
+          const b = bobs[i];
+          if (isFlying) {
+            const from = getComputedStyle(b).transform;
+            b.style.animation = "none";
+            if (from && from !== "none") b.animate([{ transform: from }, { transform: "none" }], { duration: 320, easing: "ease-out" });
+          } else {
+            b.style.animation = "";
+          }
+        }
       });
 
       const isLanded = p >= T.land;
@@ -257,14 +302,30 @@ export function GoodsStory({ cta, secondary }: { cta: ReactNode; secondary?: Rea
         // 着地前のカードはタップ・フォーカスの対象にしない（透明なカードがタップを奪わない）
         grid.style.pointerEvents = isLanded ? "" : "none";
       }
-      grid.style.setProperty("--reveal", String(easeOut(span(p, T.reveal[0], T.reveal[1]))));
+      const rv = r3(easeOut(span(p, T.reveal[0], T.reveal[1])));
+      revealEls.forEach((el) => put(el, "opacity", String(rv)));
 
       // 画面の切り替え（--v: 0〜1。出方は CSS が layer の種類ごとに決める）
       // 絞り込みは「前の一覧が消えてから、絞り込んだ一覧が出る」（2つの一覧を重ねない）
-      grid.style.opacity = String(1 - Math.min(1, raw[0] * 2));
+      put(grid, "opacity", String(r3(1 - Math.min(1, raw[0] * 2))));
       screens.forEach((el, k) => {
-        el.style.setProperty("--v", String(sc[k]));
-        el.style.visibility = sc[k] > 0.001 ? "visible" : "hidden";
+        const v = sc[k];
+        put(el, "visibility", v > 0.001 ? "visible" : "hidden");
+        const kind = SCREENS[k].anim;
+        if (kind === "fade") {
+          const g = el.querySelector<HTMLElement>("[data-lgrid]");
+          if (g) {
+            put(g, "opacity", String(r3(Math.min(1, Math.max(0, v * 2 - 1)))));
+            put(g, "transform", `translate3d(0, ${r1((1 - v) * 10)}px, 0)`);
+          }
+        } else if (kind === "up") {
+          const dim = el.querySelector<HTMLElement>("[data-dim]");
+          const sheet = el.querySelector<HTMLElement>("[data-sheet]");
+          if (dim) put(dim, "opacity", String(r3(v)));
+          if (sheet) put(sheet, "transform", `translate3d(0, ${r1((1 - v) * 105)}%, 0)`);
+        } else {
+          put(el, "transform", `translate3d(${r1((1 - v) * 100)}%, 0, 0)`);
+        }
       });
       // 実画面が出ている間は、下のデモのカードを押せない・フォーカスできないようにする
       const covered = sc[0] > 0.02;
@@ -284,7 +345,6 @@ export function GoodsStory({ cta, secondary }: { cta: ReactNode; secondary?: Rea
       if (!L || landed) return;
       if (!(e.target as HTMLElement).closest("[data-grid]")) return;
       const top = window.scrollY + root.getBoundingClientRect().top;
-      const stickyTop = parseFloat(getComputedStyle(stage).top) || 0;
       window.scrollTo({ top: top - stickyTop + L.intro * 0.96, behavior: "auto" });
     };
 
@@ -349,7 +409,7 @@ export function GoodsStory({ cta, secondary }: { cta: ReactNode; secondary?: Rea
         <div className={s.deep} data-deep="" aria-hidden="true" />
         <div className={s.glow} aria-hidden="true" />
 
-        <div className={s.layout}>
+        <div className={s.layout} data-layout="">
           {/* ---------- 見出し（3場面分。HTML として常に読める） ---------- */}
           <div className={s.copyCol}>
             <div className={`${s.copy} ${s.copy1}`} data-copy="">
@@ -467,15 +527,17 @@ export function GoodsStory({ cta, secondary }: { cta: ReactNode; secondary?: Rea
                           onClick={() => toggle(g.id)}
                         >
                           <span className={`${s.thumb} ${s[`tone-${g.tone}`]}`} data-thumb="">
+                            <span className={s.fill} data-fill="" aria-hidden="true" />
+                            <span className={s.slot} data-slot="" aria-hidden="true" />
                             <span className={s.thumbArt}>
                               <GoodsArt kind={g.art} id={`c-${g.id}`} />
                             </span>
-                            <span className={s.badge}>
+                            <span className={s.badge} data-reveal-el="">
                               {on ? <Check size={11} strokeWidth={3.5} aria-hidden="true" /> : <i aria-hidden="true" />}
                               {on ? "取得済み" : "未取得"}
                             </span>
                           </span>
-                          <span className={s.meta}>
+                          <span className={s.meta} data-reveal-el="">
                             <span className={s.name}>{g.name}</span>
                             <span className={s.price}>{yen(g.price)}</span>
                           </span>
@@ -498,7 +560,8 @@ export function GoodsStory({ cta, secondary }: { cta: ReactNode; secondary?: Rea
         <div className={s.flyLayer} aria-hidden="true">
           {GOODS.map((g, i) => (
             <span key={g.id} className={`${s.flyer} ${s[`f${i}`]}`} data-flyer="">
-              <span className={s.flyInner}>
+              <span className={s.flyShadow} data-shadow="" />
+              <span className={s.flyInner} data-bob="">
                 <GoodsArt kind={g.art} id={`f-${g.id}`} />
               </span>
             </span>

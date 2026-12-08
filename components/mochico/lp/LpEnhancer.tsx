@@ -23,6 +23,16 @@ export function LpEnhancer({ rootId }: { rootId: string }) {
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     root.dataset.enhanced = "true";
 
+    // iPhone でのカクつき対策：スクロール演出の上にあるサイトのヘッダーのぼかし（backdrop-filter）を、
+    // このページの間だけ止めて不透明にする（ぼかしは下の絵が動くたびに毎フレーム描き直しになる）
+    const header = document.querySelector<HTMLElement>("body header");
+    const prevHeader = header ? { bf: header.style.backdropFilter, wbf: header.style.getPropertyValue("-webkit-backdrop-filter"), bg: header.style.background } : null;
+    if (header) {
+      header.style.backdropFilter = "none";
+      header.style.setProperty("-webkit-backdrop-filter", "none");
+      header.style.background = "rgba(255, 255, 255, 0.97)";
+    }
+
     // ---------- reveal ----------
     const revealIO = new IntersectionObserver(
       (entries) => {
@@ -126,6 +136,11 @@ export function LpEnhancer({ rootId }: { rootId: string }) {
     wake();
 
     return () => {
+      if (header && prevHeader) {
+        header.style.backdropFilter = prevHeader.bf;
+        header.style.setProperty("-webkit-backdrop-filter", prevHeader.wbf);
+        header.style.background = prevHeader.bg;
+      }
       revealIO.disconnect();
       mascotIO.disconnect();
       sectionIO.disconnect();
