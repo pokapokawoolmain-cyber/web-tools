@@ -1772,6 +1772,20 @@
   --heroMuted: #e8f5fc;
   background: #f7fbfe;
 }
+/* 櫻坂46 BACKS LIVE!!：夜の港の紺と桜色 */
+.themeSakura {
+  --accent: #c2477a;
+  --accentInk: #8f2f58;
+  --lav: #fdf0f5;
+  --lavDeep: #f5c6d8;
+  --heroBg: linear-gradient(160deg, #1b1830 0%, #3d2a4f 45%, #b8547f 80%, #f2b8cc 100%);
+  --glow1: #ffd3e2;
+  --glow2: #ffffff;
+  --glow3: #b9a5ff;
+  --markHi: rgba(245, 198, 216, 0.7);
+  --heroMuted: #fbeef3;
+  background: #fffafc;
+}
 /* ND⁵⁺：年越しの夜空と初日の出の金色 */
 .themeNaniwa {
   --accent: #c8102e;
