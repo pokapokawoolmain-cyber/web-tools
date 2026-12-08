@@ -5,6 +5,7 @@
 import type { Metadata } from "next";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { MochicoLanding } from "@/components/mochico/lp/MochicoLanding";
+import { AcquisitionBeacon } from "@/components/mochico/AcquisitionBeacon";
 import { BRAND, FAQ } from "@/lib/mochico/content";
 
 const CANONICAL = "https://www.toolboxjp.com/mochico";
@@ -91,6 +92,7 @@ export default function MochicoPage() {
           },
         ]}
       />
+      <AcquisitionBeacon entry="lp" />
       <MochicoLanding />
     </>
   );

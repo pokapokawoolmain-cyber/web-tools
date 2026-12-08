@@ -7,6 +7,7 @@ import { sendGAEvent } from "@next/third-parties/google";
 import { ArrowRight, Check, ExternalLink } from "lucide-react";
 import { MascotSvg } from "@/lib/mochico/icon-render";
 import { sumPrice, type GoodsTemplate } from "@/lib/mochico/templates";
+import { AcquisitionBeacon, currentCampaign, sendVisit } from "@/components/mochico/AcquisitionBeacon";
 
 const yen = (n: number) => `¥${n.toLocaleString("ja-JP")}`;
 const formatDate = (iso: string) => {
@@ -41,6 +42,7 @@ export function TemplatePicker({ template: t }: { template: GoodsTemplate }) {
     });
 
   const onStart = () => {
+    sendVisit("template_start", currentCampaign());
     try {
       sendGAEvent("event", "mochico_template_start", { template_id: t.id, item_count: chosen.length, transport_type: "beacon" });
     } catch {
@@ -50,6 +52,7 @@ export function TemplatePicker({ template: t }: { template: GoodsTemplate }) {
 
   return (
     <div className="min-h-screen bg-[#fbf9ff] text-[#1b1430]">
+      <AcquisitionBeacon entry="template" />
       <div className="mx-auto max-w-2xl px-4 pt-8 pb-40">
         <header className="space-y-3">
           <p className="flex items-center gap-2 text-[13px] font-bold text-[#5a2fd2]">

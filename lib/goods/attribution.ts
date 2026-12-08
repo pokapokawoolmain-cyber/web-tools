@@ -1,0 +1,35 @@
+// ============================================================
+// 流入元の計測（ACOS のファネル用）。共通の定義（サーバー・クライアント共用）
+//
+//   * 訪問: 紹介ページ・テンプレートページ・共有リンクを開いた回数と、ボタンの押下を «件数だけ» 数える
+//     （日付 × 種類 × 記事slug）。個人・端末・IP・共有トークンは記録しない。
+//   * 登録の流入元: 最初に来たページの種類と utm_source / utm_campaign を Cookie（mochico_src・30日）に
+//     入れておき、ログイン直後に «登録して24時間以内の人だけ» 1回記録して Cookie を消す（middleware）。
+//   定義の正は supabase-goods/supabase/migrations/20261208000000_mochico_acquisition.sql
+// ============================================================
+export const SRC_COOKIE = "mochico_src";
+export const SRC_COOKIE_PATH = "/mochico";
+export const SRC_COOKIE_MAX_AGE = 60 * 60 * 24 * 30;
+
+export type Entry = "lp" | "template" | "share";
+export type VisitKind = Entry | "template_start" | "share_cta";
+/** ブラウザから送ってよい種類（share は共有リンクの入口でサーバーが数える） */
+export const BEACON_KINDS: readonly VisitKind[] = ["lp", "template", "template_start", "share_cta"];
+
+const VALUE_RE = /^[A-Za-z0-9_-]{0,64}$/;
+export const cleanValue = (v: string | null | undefined): string => (v && VALUE_RE.test(v) ? v : "");
+
+export function encodeSrc(entry: Entry, source: string, campaign: string): string {
+  return [entry, cleanValue(source), cleanValue(campaign)].join(".");
+}
+
+export function decodeSrc(raw: string | undefined | null): { entry: Entry; source: string; campaign: string } | null {
+  if (!raw) return null;
+  const [entry, source = "", campaign = ""] = raw.split(".");
+  if (entry !== "lp" && entry !== "template" && entry !== "share") return null;
+  return { entry, source: cleanValue(source), campaign: cleanValue(campaign) };
+}
+
+/** 計測から外すアクセス（クローラー・リンクプレビュー・監視） */
+export const isBotUa = (ua: string | null | undefined): boolean =>
+  !ua || /bot|crawl|spider|slurp|preview|facebookexternalhit|embedly|headless|lighthouse|monitor|curl|wget|python|node-fetch|axios/i.test(ua);

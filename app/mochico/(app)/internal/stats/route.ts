@@ -29,13 +29,19 @@ export async function GET(request: NextRequest) {
   const pFrom = from && DATE_RE.test(from) ? from : null;
 
   try {
-    const { data, error } = await goodsAdminClient().rpc("mochico_dashboard_stats", { p_from: pFrom });
+    const admin = goodsAdminClient();
+    const [{ data, error }, acq] = await Promise.all([
+      admin.rpc("mochico_dashboard_stats", { p_from: pFrom }),
+      // 流入元（migration 20261208000000）。未適用・失敗でも本体の集計は返す（acquisition: null）
+      admin.rpc("mochico_acquisition_stats", { p_from: pFrom }),
+    ]);
     if (error || !data) {
       // エラー本文は返さない・記録しない（クエリ内容を外へ出さない）。コードだけ残す。
       console.error("[mochico-stats] rpc failed", error?.code ?? "no_data");
       return NextResponse.json({ ok: false }, { status: 502, headers: NO_STORE });
     }
-    return NextResponse.json({ ok: true, stats: data }, { headers: NO_STORE });
+    if (acq.error) console.error("[mochico-stats] acquisition rpc failed", acq.error.code);
+    return NextResponse.json({ ok: true, stats: data, acquisition: acq.error ? null : (acq.data ?? null) }, { headers: NO_STORE });
   } catch {
     console.error("[mochico-stats] unexpected failure");
     return NextResponse.json({ ok: false }, { status: 500, headers: NO_STORE });

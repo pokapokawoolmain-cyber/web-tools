@@ -15,6 +15,7 @@ import { cn } from "@/lib/utils";
 import { ImageFallback } from "./ImageFallback";
 import type { SharedCatalog, SharedGoods } from "@/lib/goods/share";
 import { catalogTotal } from "@/lib/goods/share-total";
+import { sendVisit } from "@/components/mochico/AcquisitionBeacon";
 
 export type ShareRelation =
   | { kind: "anonymous" }
@@ -121,17 +122,23 @@ export function ShareCatalogView({ catalog, relation, autoJoin }: { catalog: Sha
   );
 }
 
+/** ボタンからの追加（ログイン後の自動追加とは分けて数える） */
+function clickJoin(onJoin: () => void) {
+  sendVisit("share_cta");
+  onJoin();
+}
+
 /** 上部の「このリストで記録する」導線。下の固定バーと同じ動作で、参加済み・作成者には出さない */
 function TopJoin({ relation, state, onJoin }: { relation: ShareRelation; state: JoinState; onJoin: () => void }) {
   if (relation.kind === "owner" || relation.kind === "member" || state === "unavailable") return null;
   const label = "このリストで自分の持ち物を記録する（無料）";
   return relation.kind === "anonymous" ? (
-    <Link href={`/mochico/login?next=${encodeURIComponent("/mochico/s/view?join=1")}`} className={`${btn.primary} mt-3 w-full sm:w-auto`}>
+    <Link href={`/mochico/login?next=${encodeURIComponent("/mochico/s/view?join=1")}`} onClick={() => sendVisit("share_cta")} className={`${btn.primary} mt-3 w-full sm:w-auto`}>
       <Plus className="h-4 w-4" aria-hidden="true" />
       {label}
     </Link>
   ) : (
-    <button type="button" onClick={onJoin} disabled={state === "pending"} className={`${btn.primary} mt-3 w-full sm:w-auto`}>
+    <button type="button" onClick={() => clickJoin(onJoin)} disabled={state === "pending"} className={`${btn.primary} mt-3 w-full sm:w-auto`}>
       {state === "pending" ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" /> : <Plus className="h-4 w-4" aria-hidden="true" />}
       {state === "pending" ? "追加しています…" : label}
     </button>
@@ -202,12 +209,12 @@ function JoinBar({ relation, state, onJoin }: { relation: ShareRelation; state: 
           </p>
         )}
         {relation.kind === "anonymous" ? (
-          <Link href={`/mochico/login?next=${encodeURIComponent("/mochico/s/view?join=1")}`} className={`${btn.primary} w-full`}>
+          <Link href={`/mochico/login?next=${encodeURIComponent("/mochico/s/view?join=1")}`} onClick={() => sendVisit("share_cta")} className={`${btn.primary} w-full`}>
             <Plus className="h-4 w-4" aria-hidden="true" />
             ログインして自分の管理に追加
           </Link>
         ) : (
-          <button type="button" onClick={onJoin} disabled={state === "pending"} className={`${btn.primary} w-full`}>
+          <button type="button" onClick={() => clickJoin(onJoin)} disabled={state === "pending"} className={`${btn.primary} w-full`}>
             {state === "pending" ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" /> : <Plus className="h-4 w-4" aria-hidden="true" />}
             {state === "pending" ? "追加しています…" : "自分の管理に追加"}
           </button>
