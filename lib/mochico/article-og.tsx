@@ -9,7 +9,7 @@ export const MOCHICO_OG_SIZE = { width: 1200, height: 630 };
 const FOOT = "ToolBoxJP ブログ ｜ Mochico ガイド";
 
 /** Google Fonts の取得はビルド時にまれに失敗するので、少し待って数回やり直す */
-async function loadFont(text: string, weight: number): Promise<ArrayBuffer | null> {
+export async function loadFont(text: string, weight: number): Promise<ArrayBuffer | null> {
   for (let attempt = 0; attempt < 4; attempt++) {
     const font = await loadFontOnce(text, weight);
     if (font) return font;
