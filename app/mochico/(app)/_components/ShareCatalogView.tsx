@@ -14,6 +14,7 @@ import { btn } from "@/lib/goods/ui";
 import { cn } from "@/lib/utils";
 import { ImageFallback } from "./ImageFallback";
 import type { SharedCatalog, SharedGoods } from "@/lib/goods/share";
+import { catalogTotal } from "@/lib/goods/share-total";
 
 export type ShareRelation =
   | { kind: "anonymous" }
@@ -30,6 +31,7 @@ export function ShareCatalogView({ catalog, relation, autoJoin }: { catalog: Sha
   const inFlight = useRef(false);
   const { event, goods } = catalog;
   const date = formatEventDate(event.startDate, event.endDate);
+  const sum = catalogTotal(goods);
 
   const join = useCallback(async () => {
     // 連打・二重送信でも1回だけ送る（DB 側でも UNIQUE で重複しない）
@@ -73,6 +75,20 @@ export function ShareCatalogView({ catalog, relation, autoJoin }: { catalog: Sha
         </div>
       )}
       <h1 className="mt-3 text-xl font-bold leading-snug text-slate-900 sm:text-2xl dark:text-white">{event.title}</h1>
+      {sum.priced > 0 && (
+        <div className="mt-3 rounded-2xl border border-pink-200 bg-pink-50 px-4 py-3 dark:border-pink-900/60 dark:bg-pink-950/40">
+          <p className="text-sm font-bold text-pink-800 dark:text-pink-200">
+            グッズ全<span className="tabular-nums">{goods.length}</span>点を1つずつ買うと
+          </p>
+          <p className="mt-0.5 text-3xl font-extrabold tabular-nums tracking-tight text-slate-900 dark:text-white">
+            合計 {formatPrice(sum.total)}
+          </p>
+          {sum.unpriced > 0 && (
+            <p className="mt-1 text-xs text-slate-600 dark:text-slate-400">価格が登録されていない{sum.unpriced}点は合計に含みません。</p>
+          )}
+        </div>
+      )}
+      <TopJoin relation={relation} state={joinState} onJoin={join} />
       {date && (
         <p className="mt-1 flex items-center gap-1 text-sm text-slate-600 dark:text-slate-400">
           <CalendarDays className="h-4 w-4" aria-hidden="true" />
@@ -102,6 +118,23 @@ export function ShareCatalogView({ catalog, relation, autoJoin }: { catalog: Sha
       <JoinBar relation={relation} state={joinState} onJoin={join} />
       <ShareDetailSheet item={detail} onClose={() => setDetail(null)} />
     </div>
+  );
+}
+
+/** 上部の「このリストで記録する」導線。下の固定バーと同じ動作で、参加済み・作成者には出さない */
+function TopJoin({ relation, state, onJoin }: { relation: ShareRelation; state: JoinState; onJoin: () => void }) {
+  if (relation.kind === "owner" || relation.kind === "member" || state === "unavailable") return null;
+  const label = "このリストで自分の持ち物を記録する（無料）";
+  return relation.kind === "anonymous" ? (
+    <Link href={`/mochico/login?next=${encodeURIComponent("/mochico/s/view?join=1")}`} className={`${btn.primary} mt-3 w-full sm:w-auto`}>
+      <Plus className="h-4 w-4" aria-hidden="true" />
+      {label}
+    </Link>
+  ) : (
+    <button type="button" onClick={onJoin} disabled={state === "pending"} className={`${btn.primary} mt-3 w-full sm:w-auto`}>
+      {state === "pending" ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" /> : <Plus className="h-4 w-4" aria-hidden="true" />}
+      {state === "pending" ? "追加しています…" : label}
+    </button>
   );
 }
 
