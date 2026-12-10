@@ -80,6 +80,7 @@ export const BLOG_ICONS: Record<string, BlogIcon> = {
   "le-sserafim-pureflow-kyocera-goods": { icon: Waves, color: "#38bdf8" },
   "txt-steal-the-wind-fukuoka-goods": { icon: Wind, color: "#93c5fd" },
   "hinatazaka46-hinakuri-2026-goods": { icon: Sun, color: "#7dd3fc" },
+  "sakurazaka46-16th-backs-live-goods": { icon: Flower2, color: "#f5a3c0" },
   "kis-my-ft2-fan-is-kyocera-goods": { icon: Heart, color: "#f43f5e" },
   "naniwa-danshi-nd5-plus-countdown-goods": { icon: PartyPopper, color: "#facc15" },
   "milk-shakariki-revolution-aichi-goods": { icon: Milk, color: "#f9a8d4" },
