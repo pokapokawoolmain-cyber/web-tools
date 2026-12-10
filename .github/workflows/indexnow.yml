@@ -1,0 +1,49 @@
+# ============================================================
+# IndexNow：本番（toolboxjp.com）の公開が終わったら、変わったページだけを
+# Bing・Yahoo! などへ知らせる。
+#
+# きっかけ: Vercel の本番デプロイ成功（toolbox-jp プロジェクト）
+#   ※ 同じリポジトリの「web-tools」プロジェクトの本番は toolboxjp.com ではないので対象外
+# 送るもの: 直前のコミットからの差分で変わったページ（sitemap.xml に載っているものだけ）
+# 手動実行: URL を空白区切りで入れると、そのページだけ送る
+# ============================================================
+name: indexnow
+
+on:
+  deployment_status:
+  workflow_dispatch:
+    inputs:
+      urls:
+        description: "送る URL（空白区切り）"
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: indexnow-${{ github.event.deployment.sha || github.run_id }}
+  cancel-in-progress: false
+
+jobs:
+  submit:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.deployment_status.state == 'success' &&
+       github.event.deployment.environment == 'Production – toolbox-jp')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: ${{ github.event.deployment.sha || github.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: 変わったページを送る
+        if: github.event_name == 'deployment_status'
+        run: node scripts/indexnow.mjs --changed "${{ github.event.deployment.sha }}^1" "${{ github.event.deployment.sha }}"
+      - name: 指定した URL を送る
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          URLS: ${{ github.event.inputs.urls }}
+        run: node scripts/indexnow.mjs $URLS
