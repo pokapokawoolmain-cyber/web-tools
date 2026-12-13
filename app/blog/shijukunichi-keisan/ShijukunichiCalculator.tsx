@@ -1,6 +1,6 @@
 "use client";
 
-// 記事内の小さな計算機：命日を入れると四十九日・その前の土日・数え方の違い・注意点を出す
+// 記事内の小さな計算機：命日を入れると初七日・四十九日・その前の土日・注意点を出す
 import { useState } from "react";
 import Link from "next/link";
 import { CalendarDays } from "lucide-react";
@@ -14,7 +14,7 @@ export function ShijukunichiCalculator() {
     <div className="not-prose my-6 rounded-2xl border border-slate-200 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-900 p-5">
       <label htmlFor="shijukunichi-death" className="flex items-center gap-2 text-[15px] font-bold text-slate-900 dark:text-white">
         <CalendarDays className="w-5 h-5 text-slate-500" aria-hidden />
-        命日を入れると、四十九日がすぐ分かります
+        命日を入れると、初七日と四十九日がすぐ分かります
       </label>
       <input
         id="shijukunichi-death"
@@ -32,7 +32,11 @@ export function ShijukunichiCalculator() {
               <dd className="text-[20px] font-bold text-slate-900 dark:text-white mt-0.5">{formatJpDate(plan.day49)}</dd>
             </div>
             <div className="rounded-xl bg-white dark:bg-zinc-950 border border-slate-200 dark:border-zinc-700 p-4">
-              <dt className="text-[12px] text-slate-500 dark:text-zinc-400">その日以前の土曜・日曜（法要を前倒しする場合の候補）</dt>
+              <dt className="text-[12px] text-slate-500 dark:text-zinc-400">初七日（命日を1日目として7日目。葬儀の日に繰り上げて行うことも多い）</dt>
+              <dd className="font-semibold text-slate-800 dark:text-zinc-100 mt-0.5">{formatJpDate(plan.day7)}</dd>
+            </div>
+            <div className="rounded-xl bg-white dark:bg-zinc-950 border border-slate-200 dark:border-zinc-700 p-4">
+              <dt className="text-[12px] text-slate-500 dark:text-zinc-400">四十九日以前の土曜・日曜（法要を前倒しする場合の候補）</dt>
               <dd className="font-semibold text-slate-800 dark:text-zinc-100 mt-0.5">
                 {formatJpDate(plan.weekendBefore.sat, false)}・{formatJpDate(plan.weekendBefore.sun, false)}
               </dd>

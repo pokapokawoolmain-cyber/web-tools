@@ -1,7 +1,7 @@
 // ============================================================
-// 四十九日の計算（純関数。記事の計算機と早見表で使う）
+// 四十九日・初七日の計算（純関数。記事の計算機と早見表で使う）
 //
-// - 命日を1日目と数える（四十九日 = 命日 + 48日）。法要日程計算ツールと同じ数え方
+// - 命日を1日目と数える（初七日 = 命日 + 6日、四十九日 = 命日 + 48日）。法要日程計算ツールと同じ数え方
 // - 日付は "YYYY-MM-DD" の文字列で受け渡し、時差の影響を受けないよう UTC で計算する
 // ============================================================
 
@@ -24,6 +24,8 @@ export function formatJpDate(d: Date, withYear = true) {
 }
 
 export interface MemorialPlan {
+  /** 初七日（命日を1日目として7日目 = 命日 + 6日） */
+  day7: Date;
   /** 四十九日（命日を1日目） */
   day49: Date;
   /** 四十九日当日かそれより前で、いちばん近い土曜・日曜 */
@@ -48,6 +50,7 @@ export function memorialPlan(deathYmd: string): MemorialPlan | null {
   const m = day49.getUTCMonth() + 1;
   const d = day49.getUTCDate();
   return {
+    day7: addDays(death, 6),
     day49,
     weekendBefore: { sat, sun },
     spansThreeMonths: monthsApart >= 2,

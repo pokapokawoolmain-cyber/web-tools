@@ -12,7 +12,7 @@ export const metadata: Metadata = generateMeta({
   title: post.title,
   description: post.description,
   path: `/blog/${post.slug}`,
-  keywords: ["49日 計算", "四十九日 計算 自動", "四十九日 数え方", "四十九日 いつ", "四十九日 関西 数え方", "四十九日 前倒し", "三月越し"],
+  keywords: ["49日 計算", "四十九日 計算 自動", "四十九日 数え方", "初七日 数え方", "初七日 いつ", "四十九日 いつ", "四十九日 関西 数え方", "四十九日 前倒し", "三月越し"],
   type: "article",
 });
 
@@ -20,6 +20,7 @@ export const metadata: Metadata = generateMeta({
 const TABLE_MONTHS: [number, number][] = [
   [2026, 11],
   [2026, 12],
+  [2027, 1],
 ];
 
 const STEPS: [string, string][] = [
@@ -33,6 +34,7 @@ const STEPS: [string, string][] = [
 const SOURCES: { href: string; label: string }[] = [
   { href: "https://meetsmore.com/services/funeral/media/148830", label: "ミツモア「四十九日とはどんな法要？」（亡くなった日を1日目として数える・前倒しが望ましい）" },
   { href: "https://gentosha-go.com/articles/-/58080", label: "幻冬舎ゴールドオンライン「四十九日法要までに済ませておきたい8つのこと」（命日を1日目と数える）" },
+  { href: "https://www.alsok.co.jp/person/recommend/2294/", label: "ALSOK「初七日法要はいつ執り行う？」（命日を1日目として7日目・繰り上げ／繰り込み初七日）" },
   { href: "https://allabout.co.jp/gm/gc/71872/", label: "All About「忌明けとは？四十九日法要の迎え方」（忌明け・納骨・三月越しを避けて早めに行う例）" },
 ];
 
@@ -60,6 +62,14 @@ export default function Page() {
         ただし、数え方や習わしは地域や宗派、お寺の考え方によって違うことがあります。迷ったら、法要をお願いするお寺に「何日が四十九日にあたりますか」と聞くのがいちばん確実です。
       </p>
 
+      <h2>初七日の数え方</h2>
+      <p>
+        初七日（しょなのか）も、<strong>命日を1日目として数えて7日目</strong>です。日付で言うと「命日の6日後」。たとえば7月1日に亡くなった場合は7月7日、11月1日なら11月7日が初七日です。上の計算機でも、四十九日とあわせて表示しています。
+      </p>
+      <p>
+        最近は、葬儀の日に初七日の法要をあわせて行うことが多くなっています。火葬のあとに行う「繰り上げ初七日」と、葬儀・告別式に続けて行う「繰り込み初七日」があります。親族が何度も集まらずに済む一方、地域やお寺によっては行わないこともあるため、葬儀社やお寺に確認しておきましょう。
+      </p>
+
       <h2>法要の日をずらすときの考え方</h2>
       <p>
         四十九日が平日にあたる場合は、参列する人が集まりやすい土日に法要を行うことがよくあります。このとき、<strong>四十九日より前の日にずらす（前倒し）</strong>のが一般的で、後ろにずらすのは避けるという考え方もあります。上の計算機では、四十九日当日かそれより前の土曜・日曜を出しています。
@@ -78,7 +88,7 @@ export default function Page() {
         11月中旬が命日だと、四十九日が年末年始にかかります（例：11月14日が命日なら1月1日）。年末年始はお寺や会場、親族の予定が限られるため、日程の相談を早めに始めると安心です。
       </p>
 
-      <h2>2026年11月・12月が命日の場合の早見表</h2>
+      <h2>2026年11月〜2027年1月が命日の場合の早見表</h2>
       <p>命日を1日目と数えた場合の四十九日です。「三月越し」の欄は、命日の月から数えて3か月目にかかる日です。</p>
       {TABLE_MONTHS.map(([y, m]) => (
         <details key={`${y}-${m}`} className="my-3 rounded-xl border border-slate-200 dark:border-zinc-700 not-prose">
@@ -149,7 +159,7 @@ export default function Page() {
           </li>
         ))}
       </ul>
-      <p className="text-[12px] text-slate-500 dark:text-zinc-400">確認日：2026年11月13日。法要の数え方や習わしは地域・宗派・お寺によって異なります。</p>
+      <p className="text-[12px] text-slate-500 dark:text-zinc-400">確認日：2026年12月14日。法要の数え方や習わしは地域・宗派・お寺によって異なります。</p>
     </BlogLayout>
   );
 }
