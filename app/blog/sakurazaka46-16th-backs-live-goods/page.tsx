@@ -140,7 +140,7 @@ export default function Page() {
           ]}
         />
       }
-      unofficialNote="この記事は、櫻坂46 公式サイトのお知らせ（会場販売・通信販売・一般発売・配信）と櫻坂46 OFFICIAL GOODS STORE をもとに ToolBoxJP 編集部がまとめた非公式のガイドです。出演者・主催者とは関係ありません。出かける前に必ず公式の最新情報を確認してください（2026年12月8日時点）。"
+      unofficialNote="この記事は、櫻坂46 公式サイトのお知らせ（会場販売・通信販売・一般発売・配信）と櫻坂46 OFFICIAL GOODS STORE をもとに ToolBoxJP 編集部がまとめた非公式のガイドです。出演者・主催者とは関係ありません。出かける前に必ず公式の最新情報を確認してください（2026年12月14日時点）。"
     >
       <p>
         櫻坂46 の16枚目シングル「愛MUST BE」の BACKS メンバー14人によるライブ「16th Single BACKS LIVE!!」。<strong>12月15日(火)・16日(水)に横浜のぴあアリーナMM</strong>で開かれます。
@@ -276,7 +276,10 @@ export default function Page() {
           <strong>QOくん：</strong>当日公開される QR コードからスマホで欲しいものを選んでおけるしくみ。決済の機能はありません。売り切れの情報も QOくんのサイトで出ます。
         </li>
         <li>自分で列を作ること、深夜から並ぶこと、会場の中や周りでのトレードは禁止です。</li>
-        <li>整理券や「会場受取」の案内は、12/8 時点のお知らせには<strong>書かれていません</strong>。</li>
+        <li>整理券や「会場受取」の案内は、12/14 時点のお知らせには<strong>書かれていません</strong>。</li>
+        <li>
+          <strong>ガチャガチャも出店：</strong>UNI&apos;S ON AIR コラボのアイテムが当たるガチャガチャが、両日 <strong>11:00〜19:00</strong> に出ます（12/11 のお知らせ）。
+        </li>
       </ul>
       <Card kind="caution" label="平日の昼に買える人は早めに">
         <p>2日とも平日で、開場は 17:30。仕事帰りに寄る人が多い夕方は混みやすいと考えられます。昼に行けない人は、次の通販も選択肢に入れておきましょう。</p>
@@ -321,6 +324,10 @@ export default function Page() {
         </li>
         <li>電子チケットは顔写真の登録が必要です。手荷物検査と金属探知検査があります。</li>
         <li>3歳以上はチケットが必要です。</li>
+        <li>
+          <strong>大きな荷物は持ち込めません。</strong>バックパック・キャリーバッグなど座席に置けない荷物は禁止で、荷物の預かりもありません。会場の外のコインロッカーも当日は使えないことがあります（12/10 の入場の注意事項）。
+        </li>
+        <li>再入場はできません。ペンライトは長さ 26.5cm 以下だけ持ち込めます。会場のトイレは少ないので、駅などで先に済ませるよう案内されています。</li>
       </ul>
       <Checklist
         title="16th BACKS LIVE!! の持ち物"
@@ -330,6 +337,7 @@ export default function Page() {
           { must: true, text: "スマホ（電子チケット・QOくん）と充電", why: "QOくんで欲しいものを先に選べる" },
           { text: "ペンライト（箱推し・個別推しメン）と予備の電池" },
           { text: "推しメンマフラータオル" },
+          { text: "小さめのバッグ", why: "大きな荷物は持ち込めず、預かりもない" },
           { text: "エコバッグ" },
           { text: "防寒着", why: "12月の横浜・みなとみらいは海風で冷える" },
         ]}
@@ -350,6 +358,8 @@ export default function Page() {
       <Sources
         items={[
           { href: "https://sakurazaka46.com/s/s46/news/detail/G00251", label: "櫻坂46 公式サイト「16th Single BACKS LIVE!! 会場販売のお知らせ」（販売時間・支払い・QOくん・その他お取り扱い商品）2026年12月8日確認" },
+          { href: "https://sakurazaka46.com/s/s46/news/detail/G00252", label: "櫻坂46 公式サイト「16th Single BACKS LIVE!! にてガチャガチャの出店が決定！」（2026年12月11日）" },
+          { href: "https://sakurazaka46.com/s/s46/news/detail/E00714", label: "櫻坂46 公式サイト「ぴあアリーナMM公演入場に関する注意事項」（2026年12月10日・荷物・再入場・ペンライトの長さ・本人確認）" },
           { href: "https://sakurazaka46.com/s/s46/news/detail/G00250", label: "櫻坂46 公式サイト「通信販売のお知らせ」（12/8 18:00 開始）2026年12月8日確認" },
           { href: "https://store.plusmember.jp/sakurazaka46/", label: "櫻坂46 OFFICIAL GOODS STORE（BACKS LIVE カテゴリの商品と価格）2026年12月8日確認" },
           { href: "https://sakurazaka46.com/s/s46/news/detail/E00709", label: "櫻坂46 公式サイト「一般発売のお知らせ」（日程・料金・本人確認）2026年12月8日確認" },

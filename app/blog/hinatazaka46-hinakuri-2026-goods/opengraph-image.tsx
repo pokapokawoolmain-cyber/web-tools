@@ -9,7 +9,7 @@ export const contentType = "image/png";
 export default function OpengraphImage() {
   return renderMochicoArticleOg({
     kicker: "推し活ガイド｜日向坂46",
-    title: "ひなくり2026 代々木のグッズ",
-    subLines: ["価格一覧・会場受取・", "森本茉莉 考案グッズ"],
+    title: "ひなくり2026 愛知のグッズ",
+    subLines: ["会場販売は12:00から・", "会場受取は12/20まで"],
   });
 }
