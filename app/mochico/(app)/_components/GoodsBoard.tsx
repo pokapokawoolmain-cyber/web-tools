@@ -32,6 +32,8 @@ import { ProgressBorder } from "./ProgressBorder";
 import { ScheduleLine, useNow } from "./ScheduleInfo";
 import { effectiveSchedule, EMPTY_SCHEDULE, hasReservation, isScheduleEmpty } from "@/lib/goods/schedule";
 import { useToast } from "./Toast";
+import { PurchasePlanner } from "./PurchasePlanner";
+import { sendVisit } from "@/components/mochico/AcquisitionBeacon";
 import { useOnline } from "./useOnline";
 
 /** この件数以上のイベントで検索・並び替えを表示する（少ないイベントは従来どおりの画面） */
@@ -43,12 +45,14 @@ interface Props {
   goods: GoodsItem[];
   categories: GoodsCategory[];
   initialQuantities: Quantities;
+  /** 自分の「購入予定」に入れたグッズの id（オフライン表示では空） */
+  initialPlans?: string[];
   isOwner: boolean;
   /** オフライン時にキャッシュから表示している場合 true（書き込み不可） */
   fromCache?: boolean;
 }
 
-export function GoodsBoard({ userId, event, goods, categories, initialQuantities, isOwner, fromCache = false }: Props) {
+export function GoodsBoard({ userId, event, goods, categories, initialQuantities, initialPlans, isOwner, fromCache = false }: Props) {
   const toast = useToast();
   const online = useOnline();
   const readOnly = fromCache || !online;
@@ -67,6 +71,16 @@ export function GoodsBoard({ userId, event, goods, categories, initialQuantities
   const [detailId, setDetailId] = useState<string | null>(null);
   const [editCategories, setEditCategories] = useState(false);
   const [popId, setPopId] = useState<string | null>(null);
+  const [plans, setPlans] = useState<Set<string>>(() => new Set(initialPlans ?? []));
+  const plansKey = (initialPlans ?? []).join(",");
+  useEffect(() => {
+    setPlans(new Set(plansKey ? plansKey.split(",") : []));
+  }, [plansKey]);
+
+  // イベント画面を開いた回数（件数だけ。lib/goods/attribution.ts）
+  useEffect(() => {
+    if (!fromCache) sendVisit("event_view");
+  }, [fromCache, event.id]);
 
   // サーバーから新しいデータが来たら同期（router.refresh 後など）。送信中の対象は希望値を保つ
   useEffect(() => {
@@ -87,7 +101,7 @@ export function GoodsBoard({ userId, event, goods, categories, initialQuantities
   useEffect(() => {
     Promise.all([loadUiState<OwnFilter>(uiKey), loadUiState<{ sort?: SortKey; category?: string }>(viewKey)]).then(([f, v]) => {
       if (touched.current) return;
-      if (f === "all" || f === "owned" || f === "unowned") setOwn(f);
+      if (f === "all" || f === "owned" || f === "unowned" || f === "planned") setOwn(f);
       if (v?.sort && v.sort in SORT_LABELS) setSort(v.sort);
       if (v?.category && (v.category === "all" || v.category === "none" || categories.some((c) => c.id === v.category))) setCategory(v.category);
     });
@@ -120,8 +134,8 @@ export function GoodsBoard({ userId, event, goods, categories, initialQuantities
   );
   const activeSort: SortKey = sort === "deadline" && !anyReservation ? "registered" : sort;
   const visible = useMemo(
-    () => queryGoods(goods, quantities, { text: deferredText, own, category, sort: activeSort, sticky, eventSchedule, now }),
-    [goods, quantities, deferredText, own, category, activeSort, sticky, eventSchedule, now]
+    () => queryGoods(goods, quantities, { text: deferredText, own: own === "planned" && plans.size === 0 ? "all" : own, category, sort: activeSort, sticky, eventSchedule, now, plans }),
+    [goods, quantities, deferredText, own, category, activeSort, sticky, eventSchedule, now, plans]
   );
   const categoryCounts = useMemo(() => {
     const m: Record<string, number> = {};
@@ -199,6 +213,34 @@ export function GoodsBoard({ userId, event, goods, categories, initialQuantities
     return true;
   }, [fromCache, readOnly, toast]);
 
+  // 購入予定（purchase_plans）: その場で保存。失敗したら元に戻す
+  const togglePlan = useCallback(
+    async (item: GoodsItem, on: boolean) => {
+      if (guardReadOnly()) return;
+      setPlans((s) => {
+        const n = new Set(s);
+        if (on) n.add(item.id);
+        else n.delete(item.id);
+        return n;
+      });
+      if (own === "planned") setSticky((s) => new Set(s).add(item.id));
+      const client = goodsBrowserClient();
+      const { error } = on
+        ? await client.from("purchase_plans").upsert({ user_id: userId, goods_id: item.id }, { onConflict: "user_id,goods_id", ignoreDuplicates: true })
+        : await client.from("purchase_plans").delete().eq("user_id", userId).eq("goods_id", item.id);
+      if (error) {
+        setPlans((s) => {
+          const n = new Set(s);
+          if (on) n.delete(item.id);
+          else n.add(item.id);
+          return n;
+        });
+        toast.show(navigator.onLine ? `「${item.name}」の購入予定を保存できませんでした。もう一度お試しください。` : "オフラインのため保存できませんでした。", { tone: "error" });
+      }
+    },
+    [guardReadOnly, own, toast, userId]
+  );
+
   const tap = useCallback(
     async (item: GoodsItem) => {
       // ランダム商品と2個以上の商品は、タップで数を変えずにシートを開く（誤操作で減らさない）
@@ -231,10 +273,13 @@ export function GoodsBoard({ userId, event, goods, categories, initialQuantities
     [guardReadOnly, own, write]
   );
 
+  const scopedPlanned = scoped.filter((g) => plans.has(g.id)).length;
   const tabs: { key: OwnFilter; label: string; count: number }[] = [
     { key: "all", label: "すべて", count: scoped.length },
+    ...(plans.size > 0 ? [{ key: "planned" as const, label: "予定", count: scopedPlanned }] : []),
     { key: "unowned", label: "未取得", count: scoped.length - scopedOwned },
-    { key: "owned", label: "取得済み", count: scopedOwned },
+    // 4つ並ぶときは 320px 幅に収めるため「取得済」と短くする
+    { key: "owned", label: plans.size > 0 ? "取得済" : "取得済み", count: scopedOwned },
   ];
   const showSearch = total >= SEARCH_MIN_GOODS || text !== "";
   const showCategories = total > 0 && (categories.length > 0 || (isOwner && !fromCache));
@@ -250,6 +295,9 @@ export function GoodsBoard({ userId, event, goods, categories, initialQuantities
 
   return (
     <>
+      {/* 当日までのチェック（購入予定・必要な金額・次にやること・公式ページ・カレンダー） */}
+      <PurchasePlanner event={event} goods={goods} quantities={quantities} plans={plans} now={now} readOnly={readOnly} onTogglePlan={togglePlan} />
+
       {/* 進捗（イベント全体） */}
       <section aria-label="取得状況" className="mt-5 rounded-2xl border border-slate-200 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-900">
         <div className="flex items-end justify-between gap-3">
@@ -349,7 +397,7 @@ export function GoodsBoard({ userId, event, goods, categories, initialQuantities
           背景は不透明にして、下を流れるカテゴリや商品が透けて重なって見えないようにする（ぼかしも使わない） */}
       {total > 0 && (
         <div className="sticky top-[calc(var(--goods-top)+var(--goods-safe-top)+var(--goods-subnav-h))] z-20 -mx-4 mt-3 flex items-center gap-1.5 bg-slate-50 px-4 py-2 min-[360px]:gap-2 dark:bg-zinc-950">
-          <div role="tablist" aria-label="表示の絞り込み" className="grid min-w-0 flex-1 grid-cols-3 gap-1 rounded-xl bg-slate-200/70 p-1 dark:bg-zinc-800/80">
+          <div role="tablist" aria-label="表示の絞り込み" className={cn("grid min-w-0 flex-1 gap-1 rounded-xl bg-slate-200/70 p-1 dark:bg-zinc-800/80", tabs.length === 4 ? "grid-cols-[repeat(4,auto)]" : "grid-cols-3")}>
             {tabs.map((t) => {
               const active = own === t.key;
               return (
@@ -361,12 +409,14 @@ export function GoodsBoard({ userId, event, goods, categories, initialQuantities
                   onClick={() => changeOwn(t.key)}
                   className={cn(
                     // 320px 幅でも「取得済み 999」が折り返さないよう、狭い画面では文字と間隔を少し詰める
-                    "flex min-h-10 min-w-0 items-center justify-center gap-1 whitespace-nowrap rounded-lg px-0.5 text-[13px] font-bold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 min-[360px]:gap-1.5 min-[360px]:text-sm",
+                    "flex min-h-10 min-w-0 items-center justify-center whitespace-nowrap rounded-lg px-0.5 font-bold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500",
+                    // 4つ（購入予定あり）のときは 320px でも重ならないよう、文字と間隔をさらに詰める
+                    tabs.length === 4 ? "gap-0.5 text-xs min-[400px]:gap-1 min-[400px]:text-[13px]" : "gap-1 text-[13px] min-[360px]:gap-1.5 min-[360px]:text-sm",
                     active ? "bg-white text-slate-900 shadow-sm dark:bg-zinc-950 dark:text-white" : "text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
                   )}
                 >
                   {t.label}
-                  <span className={cn("rounded-full px-1 text-xs tabular-nums min-[360px]:px-1.5", active ? "bg-slate-100 dark:bg-zinc-800" : "")}>{t.count}</span>
+                  <span className={cn("rounded-full px-1 text-xs tabular-nums", tabs.length === 3 && "min-[360px]:px-1.5", active ? "bg-slate-100 dark:bg-zinc-800" : "")}>{t.count}</span>
                 </button>
               );
             })}
@@ -424,13 +474,13 @@ export function GoodsBoard({ userId, event, goods, categories, initialQuantities
               </button>
             </>
           ) : (
-            <p className="text-sm text-slate-500 dark:text-slate-400">{own === "owned" ? "取得済みのグッズはまだありません。" : "未取得のグッズはありません。すべて取得済みです！"}</p>
+            <p className="text-sm text-slate-500 dark:text-slate-400">{own === "owned" ? "取得済みのグッズはまだありません。" : own === "planned" ? "購入予定のグッズはありません。" : "未取得のグッズはありません。すべて取得済みです！"}</p>
           )}
         </div>
       ) : (
         <ul className="mt-2 grid grid-cols-2 gap-2.5 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
           {visible.map((g) => (
-            <GoodsCard key={g.id} item={g} quantities={quantities} pop={popId === g.id} disabled={readOnly} onTap={() => tap(g)} onInfo={() => setDetailId(g.id)} />
+            <GoodsCard key={g.id} item={g} quantities={quantities} planned={plans.has(g.id)} pop={popId === g.id} disabled={readOnly} onTap={() => tap(g)} onInfo={() => setDetailId(g.id)} />
           ))}
         </ul>
       )}
@@ -476,6 +526,7 @@ function CategoryChip({ active, onClick, label, count }: { active: boolean; onCl
 function GoodsCard({
   item,
   quantities,
+  planned,
   pop,
   disabled,
   onTap,
@@ -483,6 +534,8 @@ function GoodsCard({
 }: {
   item: GoodsItem;
   quantities: Quantities;
+  /** 自分の「購入予定」に入っている */
+  planned: boolean;
   pop: boolean;
   disabled: boolean;
   onTap: () => void;
@@ -502,7 +555,7 @@ function GoodsCard({
     ? `${item.name}、${formatPrice(item.price)}、ランダム全${kinds}種のうち${ownedKinds}種取得${qty > 0 ? `・合計${qty}個` : ""}。タップで絵柄ごとの所持数を表示`
     : qty >= 2
       ? `${item.name}、${formatPrice(item.price)}、取得済み${qty}個。タップで数量を変更`
-      : `${item.name}、${formatPrice(item.price)}、${owned ? "取得済み" : "未取得"}。タップで${owned ? "未取得" : "取得済み"}に切り替え`;
+      : `${item.name}、${formatPrice(item.price)}、${owned ? "取得済み" : planned ? "未取得・購入予定" : "未取得"}。タップで${owned ? "未取得" : "取得済み"}に切り替え`;
 
   return (
     <li className="relative">
@@ -556,6 +609,10 @@ function GoodsCard({
               <span className="h-3.5 w-3.5 rounded-full border-2 border-slate-400 dark:border-zinc-500" aria-hidden="true" />
               未取得
             </span>
+          )}
+          {/* 購入予定（まだ取得していないものだけ。取得したら「取得済み」が優先） */}
+          {planned && !owned && (
+            <span className="absolute bottom-1.5 right-1.5 rounded-full bg-violet-600 px-2 py-0.5 text-[11px] font-bold text-white shadow-sm">購入予定</span>
           )}
           {/* 数量（2個以上、またはランダムで合計がある場合だけ。カードの情報量を増やしすぎない） */}
           {(qty >= 2 || (random && qty > 0)) && (

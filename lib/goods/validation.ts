@@ -17,6 +17,8 @@ export interface EventInput {
   description: string;
   startDate: string;
   endDate: string;
+  /** 公式の販売ページ（任意・https のみ） */
+  officialUrl?: string;
 }
 
 export function validateEvent(v: EventInput): FieldErrors {
@@ -26,6 +28,7 @@ export function validateEvent(v: EventInput): FieldErrors {
   else if (title.length > LIMITS.eventTitle) e.title = `イベント名は${LIMITS.eventTitle}文字以内で入力してください`;
   if (v.description.length > LIMITS.eventDescription) e.description = `概要は${LIMITS.eventDescription}文字以内で入力してください`;
   if (v.startDate && v.endDate && v.endDate < v.startDate) e.endDate = "終了日は開始日以降の日付にしてください";
+  if (v.officialUrl && normalizeOfficialUrl(v.officialUrl) === undefined) e.officialUrl = "https:// から始まるURLを入力してください（500文字まで）";
   return e;
 }
 
@@ -81,4 +84,17 @@ export function friendlyDbError(err: { code?: string; message?: string; hint?: s
   if (err.code === "23514") return "入力内容に誤りがあります。文字数や日付を確認してください。";
   if (err.message && /fetch|network|Failed to fetch/i.test(err.message)) return "通信できませんでした。電波の良い場所でもう一度お試しください。";
   return "処理に失敗しました。時間をおいてもう一度お試しください。";
+}
+
+/** 公式の販売ページのURL。空は null、不正（https 以外・空白入り・500文字超）は undefined */
+export function normalizeOfficialUrl(raw: string): string | null | undefined {
+  const v = raw.trim();
+  if (v === "") return null;
+  if (v.length > 500 || !/^https:\/\/[^\s]+$/.test(v)) return undefined;
+  try {
+    const u = new URL(v);
+    return u.protocol === "https:" && u.hostname.includes(".") ? v : undefined;
+  } catch {
+    return undefined;
+  }
 }

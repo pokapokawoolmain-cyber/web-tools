@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { Loader2 } from "lucide-react";
 import { goodsBrowserClient } from "@/lib/goods/supabase/browser";
 import { removeImages, uploadProcessedImage } from "@/lib/goods/image/storage";
-import { LIMITS, friendlyDbError, validateEvent, type FieldErrors } from "@/lib/goods/validation";
+import { LIMITS, friendlyDbError, normalizeOfficialUrl, validateEvent, type FieldErrors } from "@/lib/goods/validation";
 import type { GoodsEvent } from "@/lib/goods/types";
 import { btn, field } from "@/lib/goods/ui";
 import { ImagePicker, type ImageChange } from "./ImagePicker";
@@ -21,6 +21,7 @@ export function EventForm({ event }: { event?: GoodsEvent }) {
   const online = useOnline();
   const [title, setTitle] = useState(event?.title ?? "");
   const [description, setDescription] = useState(event?.description ?? "");
+  const [officialUrl, setOfficialUrl] = useState(event?.officialUrl ?? "");
   const [startDate, setStartDate] = useState(event?.startDate ?? "");
   const [endDate, setEndDate] = useState(event?.endDate ?? "");
   const [cover, setCover] = useState<ImageChange>({ kind: "keep" });
@@ -34,7 +35,7 @@ export function EventForm({ event }: { event?: GoodsEvent }) {
 
   async function onSubmit(e: React.FormEvent) {
     e.preventDefault();
-    const errs = validateEvent({ title, description, startDate, endDate });
+    const errs = validateEvent({ title, description, startDate, endDate, officialUrl });
     if (!isReservationOrderValid(schedule)) errs.schedule = "予約締切は予約開始より後の日時にしてください";
     setErrors(errs);
     if (Object.keys(errs).length > 0) {
@@ -50,6 +51,7 @@ export function EventForm({ event }: { event?: GoodsEvent }) {
       start_date: startDate || null,
       end_date: endDate || null,
       ...scheduleToRow(schedule),
+      official_url: normalizeOfficialUrl(officialUrl) ?? null,
     };
 
     try {
@@ -199,6 +201,32 @@ export function EventForm({ event }: { event?: GoodsEvent }) {
           placeholder="会場、物販の時間、メモなど"
         />
         {errors.description && <p className={field.error}>{errors.description}</p>}
+      </div>
+
+      <div>
+        <label htmlFor="ev-officialUrl" className={field.label}>
+          公式の販売ページ<span className="ml-1 text-xs font-normal text-slate-500">（任意）</span>
+        </label>
+        <input
+          id="ev-officialUrl"
+          type="url"
+          inputMode="url"
+          autoComplete="off"
+          value={officialUrl}
+          onChange={(e) => {
+            setOfficialUrl(e.target.value);
+            clearError("officialUrl");
+          }}
+          maxLength={500}
+          aria-invalid={!!errors.officialUrl}
+          aria-describedby="ev-officialUrl-help"
+          className={field.input}
+          placeholder="https://"
+        />
+        <p id="ev-officialUrl-help" className="mt-1 text-xs text-slate-500 dark:text-slate-400">
+          グッズの公式通販・物販のお知らせなど。イベント画面に「公式の販売ページ」として表示されます。
+        </p>
+        {errors.officialUrl && <p className={field.error}>{errors.officialUrl}</p>}
       </div>
 
       <ImagePicker label="カバー画像" currentUrl={event?.coverUrl ?? null} value={cover} onChange={setCover} aspect="wide" disabled={saving} />
