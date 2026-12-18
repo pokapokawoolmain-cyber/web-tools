@@ -28,7 +28,7 @@ create table public.purchase_plans (
 create index purchase_plans_goods_idx on public.purchase_plans (goods_id);
 
 alter table public.purchase_plans enable row level security;
-revoke all on table public.purchase_plans from anon;
+revoke all on table public.purchase_plans from anon, authenticated;
 grant select, insert, delete on public.purchase_plans to authenticated;
 
 create policy purchase_plans_select_own on public.purchase_plans
