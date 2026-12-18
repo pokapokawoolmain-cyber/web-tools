@@ -6,12 +6,13 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { PdfToExcel } from "./PdfToExcel";
 
 export const metadata: Metadata = generateMeta({
-  title: "PDFをExcelに変換【無料】表・文字を.xlsxに抽出｜ブラウザ完結・登録不要",
+  title: "PDFをExcelに変換【無料・メール不要・登録不要】表をxlsxに書き出し",
   description:
-    "PDFの表や文字を読み取ってExcel（.xlsx）に変換。請求書・明細・名簿などの表をスプレッドシートに書き出せます。処理はすべてブラウザ内で完結し、ファイルはサーバーに送信されません。無料・登録不要・スマホ対応。",
+    "PDFの表や文字を読み取ってExcel（.xlsx）に変換。メールアドレスの入力も登録も不要で、その場でダウンロードできます。請求書・明細・名簿などの表をスプレッドシートに。処理はブラウザ内で完結し、ファイルはサーバーに送信されません。",
   path: "/tools/pdf-to-excel",
   keywords: [
     "pdf excel 変換",
+    "pdf excel変換 オンライン無料 メール不要",
     "pdf エクセル 変換 無料",
     "pdf 表 excel 変換",
     "pdf xlsx 変換",
