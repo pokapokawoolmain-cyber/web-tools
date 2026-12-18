@@ -36,7 +36,8 @@ export interface StarterList {
 type CatalogSummary = { title: string; startDate: string | null; endDate: string | null; count: number; total: number; coverPath: string | null } | null;
 
 /** 記事で公開している共有リスト → その記事（app/blog/<slug>） */
-const LIVE_LIST_ARTICLES: Record<keyof typeof LIVE_LISTS, string> = {
+/** 記事がまだないリストは載せない（カードに「記事を読む」を出さない） */
+const LIVE_LIST_ARTICLES: Partial<Record<keyof typeof LIVE_LISTS, string>> = {
   numberi: "number-i-no3-tour-goods",
   enhypen: "enhypen-blood-saga-tokyo-dome-goods",
   mga: "mrs-green-apple-shadows-kobe-goods",
@@ -51,6 +52,7 @@ const LIVE_LIST_ARTICLES: Record<keyof typeof LIVE_LISTS, string> = {
   kismy: "kis-my-ft2-fan-is-kyocera-goods",
   hinata: "hinatazaka46-hinakuri-2026-goods",
   naniwa: "naniwa-danshi-nd5-plus-countdown-goods",
+  bump: "bump-of-chicken-ratio-clavis-goods",
 };
 
 const loadCatalogSummary = unstable_cache(
@@ -120,7 +122,7 @@ export async function getStarterLists(now: number = Date.now(), limit?: number):
           href: withCampaign(`/mochico/s/${token}`),
           thumbUrl: null,
           coverPath: s.coverPath,
-          articleHref: `/blog/${LIVE_LIST_ARTICLES[key as keyof typeof LIVE_LISTS]}`,
+          articleHref: LIVE_LIST_ARTICLES[key as keyof typeof LIVE_LISTS] ? `/blog/${LIVE_LIST_ARTICLES[key as keyof typeof LIVE_LISTS]}` : null,
         };
       } catch {
         return null; // 1件の失敗で画面全体を止めない

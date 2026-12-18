@@ -45,6 +45,8 @@ export const MOCHICO_ARTICLE_PATHS = [
   "/blog/aichi-sky-expo-guide",
   "/blog/hinatazaka46-hinakuri-2026-goods",
   "/blog/sakurazaka46-16th-backs-live-goods",
+  "/blog/bump-of-chicken-ratio-clavis-goods",
+  "/blog/ig-arena-guide",
   "/blog/kis-my-ft2-fan-is-kyocera-goods",
   "/blog/naniwa-danshi-nd5-plus-countdown-goods",
   "/blog/yoyogi-national-gymnasium-guide",

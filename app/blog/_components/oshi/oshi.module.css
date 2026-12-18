@@ -1835,3 +1835,71 @@
 .venueBasics th[scope="row"] {
   white-space: nowrap;
 }
+
+/* 会場の地図（OpenStreetMap 埋め込み・VenueMap.tsx） */
+.mapFigure {
+  margin: 20px 0;
+}
+.mapFrame {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: 16px;
+  border: 1px solid var(--lavDeep, #e4dcff);
+  background: #eef2f5;
+}
+.mapFrame iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+.mapFigure figcaption {
+  margin-top: 6px;
+  font-size: 12px;
+  line-height: 1.7;
+  color: #5b5670;
+}
+.mapFigure figcaption a {
+  color: var(--accentInk, #5b3cc4);
+  font-weight: 700;
+}
+.mapCredit {
+  display: block;
+  font-size: 11px;
+  color: #77728a;
+}
+.mapCredit a {
+  font-weight: 400 !important;
+}
+
+/* BUMP OF CHICKEN Ratio Clavis：ツアーサイトの青緑と、鍵の紫・星の金 */
+.themeBump {
+  --accent: #0f8f88;
+  --accentInk: #3a2a6e;
+  --lav: #eaf7f5;
+  --lavDeep: #b9e3de;
+  --heroBg: radial-gradient(120% 90% at 80% 10%, #2bb8ad 0%, #128f88 38%, #1d4f6e 72%, #241c4d 100%);
+  --glow1: #e9c46a;
+  --glow2: #2bb8ad;
+  --glow3: #6b4fc8;
+  --markHi: rgba(255, 228, 140, 0.65);
+  --heroMuted: #e6fbf8;
+  background: #f7fcfb;
+}
+
+/* IGアリーナ（会場ガイド）：名城公園の緑と、夜のアリーナの紺 */
+.themeIgArena {
+  --accent: #2f7d4f;
+  --accentInk: #1f4f34;
+  --lav: #eef7f0;
+  --lavDeep: #c6e6cf;
+  --heroBg: linear-gradient(155deg, #10233a 0%, #1f4f6e 45%, #2f7d4f 85%, #8fd19e 100%);
+  --glow1: #8fd19e;
+  --glow2: #2f7d4f;
+  --glow3: #3f86c7;
+  --markHi: rgba(198, 230, 207, 0.8);
+  --heroMuted: #ecf8ef;
+  background: #fbfdfb;
+}
