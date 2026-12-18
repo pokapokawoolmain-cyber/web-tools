@@ -3,6 +3,7 @@ import "server-only";
 // 登録直後の「人気のリストから始める」に出す候補（E: 登録直後の活性化）
 //   * テンプレート（lib/mochico/templates.ts）: 自分のリストとしてコピーして作る
 //   * 記事で公開している共有リスト（app/blog/_components/oshi/live-lists.ts）: 参加して自分の取得状況をつける
+//   * 記事のない共有リスト（lib/mochico/featured-lists.ts）: 同じく参加
 //   開催日はテンプレートの値と、共有リストの元イベントに登録された値だけを使う（推測で埋めない）。
 //   開催日が無いもの・終わったもの・共有リンクが止まっているものは出さない。
 //   共有リストの読み込みは1時間キャッシュ（新規ユーザーの空の画面でだけ使う）
@@ -15,6 +16,7 @@ import { IN_APP_CAMPAIGN } from "@/lib/goods/attribution";
 import { GOODS_BUCKET } from "@/lib/goods/env";
 import { GOODS_TEMPLATES } from "./templates";
 import { LIVE_LISTS } from "@/app/blog/_components/oshi/live-lists";
+import { FEATURED_LISTS } from "./featured-lists";
 
 export interface StarterList {
   /** 表示用のキー（トークンは含めない） */
@@ -108,10 +110,17 @@ export async function getStarterLists(now: number = Date.now(), limit?: number):
     });
   }
 
+  const sources: { key: string; listUrl: string | null; articleSlug?: string }[] = [
+    ...Object.entries(LIVE_LISTS).map(([key, l]) => ({ key, listUrl: l.listUrl, articleSlug: LIVE_LIST_ARTICLES[key as keyof typeof LIVE_LISTS] })),
+    ...FEATURED_LISTS,
+  ];
+  const seen = new Set<string>();
   const shared = await Promise.all(
-    Object.entries(LIVE_LISTS).map(async ([key, l]) => {
+    sources.map(async ({ key, listUrl, articleSlug }) => {
+      const l = { listUrl };
       const token = l.listUrl?.match(/\/mochico\/s\/([^/?#]+)/)?.[1];
-      if (!token || !isShareTokenFormat(token)) return null;
+      if (!token || !isShareTokenFormat(token) || seen.has(token)) return null;
+      seen.add(token);
       try {
         const s = await loadCatalogSummary(token);
         if (!s) return null;
@@ -126,7 +135,7 @@ export async function getStarterLists(now: number = Date.now(), limit?: number):
           href: withCampaign(`/mochico/s/${token}`),
           thumbUrl: null,
           coverPath: s.coverPath,
-          articleHref: LIVE_LIST_ARTICLES[key as keyof typeof LIVE_LISTS] ? `/blog/${LIVE_LIST_ARTICLES[key as keyof typeof LIVE_LISTS]}` : null,
+          articleHref: articleSlug ? `/blog/${articleSlug}` : null,
         };
       } catch {
         return null; // 1件の失敗で画面全体を止めない
