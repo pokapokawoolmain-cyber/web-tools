@@ -15,7 +15,7 @@ import { sendGAEvent } from "@next/third-parties/google";
 // ============================================================
 
 /** hero = ファーストビュー / final = ページ末尾の CTA */
-export type MochicoCtaPlacement = "hero" | "final";
+export type MochicoCtaPlacement = "hero" | "final" | "dock";
 
 export const MOCHICO_EVENT_REGISTRY = {
   mochico_cta_click: {

@@ -5,8 +5,8 @@
 //   中の柄は Mochico のドット絵（sprite.ts と同じ形・輪郭はぼかさない）
 //   どれも viewBox 0 0 100 100・背景は透明。浮遊中のグッズとカード内のグッズは同じ絵を使う。
 // ============================================================
-import { BODY, EYES_OPEN, rowRuns } from "../../sprite";
-import { MASCOT_PALETTES, type MascotColor } from "../../palette";
+import { BODY, EYES_OPEN, rowRuns } from "../sprite";
+import { MASCOT_PALETTES, type MascotColor } from "../palette";
 
 export type GoodsArtKind = "badge" | "stand" | "light" | "card" | "towel" | "key";
 
