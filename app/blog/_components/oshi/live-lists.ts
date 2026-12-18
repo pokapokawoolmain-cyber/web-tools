@@ -541,6 +541,11 @@ export const LIVE_LISTS: Record<"enhypen" | "snowman" | "mga" | "numberi" | "yoa
       { name: "IMAGE PICKET", price: 1300 },
       { name: "ID CARD SET", price: 1500 },
       { name: "SHIRT", price: 7500 },
+      { name: "ILLIT OFFICIAL LIGHT STICK", price: 6500 },
+      { name: "DEARLIT MINI CARD", price: 300 },
+      { name: "MUFFLER TOWEL", price: 2500 },
+      { name: "S/S T-SHIRT", price: 6500 },
+      { name: "ACRYLIC PHOTO STAND", price: 3200 },
     ],
   },
   starto: {

@@ -191,9 +191,6 @@ export default function Page() {
           <strong>購入数の上限</strong>（1回の会計）：各5点まで。LIGHT STICK は1点、PHOTO CAN BADGE・LOCAL KEY HOLDER (CHIBA)・DEARLIT LOCAL KEYRING は10点まで。
         </li>
       </ul>
-      <Card kind="memo" label="Mochico のリストについて">
-        <p>Mochico の「みんなのリスト」は 12/18 時点の事前予約の15点で作っています。会場で増えた LIGHT STICK・DEARLIT MINI CARD・MUFFLER TOWEL・S/S T-SHIRT・ACRYLIC PHOTO STAND は、上の予算計算に入っています。</p>
-      </Card>
 
       <H2 id="buy" num={3}>
         会場での買い方（SMART ORDER・支払い・特典）
