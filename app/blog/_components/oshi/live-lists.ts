@@ -194,9 +194,9 @@ export const LIVE_LISTS: Record<"enhypen" | "snowman" | "mga" | "numberi" | "yoa
     tour: "2026 LE SSERAFIM TOUR 'PUREFLOW' IN KYOCERA DOME OSAKA",
     listUrl: "https://www.toolboxjp.com/mochico/s/qvLGcFuiMU_amC2ID80vWLFo0rmRF7jh9o8kYajTaLY",
     items: [
-      { name: "PHOTO CARD", price: 600 },
+      { name: "PHOTO CARD", price: 600, random: true },
       { name: "PHOTO CARD 10SET", price: 6000 },
-      { name: "INSTANT PHOTO CARD", price: 600 },
+      { name: "INSTANT PHOTO CARD", price: 600, random: true },
       { name: "IMAGE PICKET", price: 1300 },
       { name: "ACRYLIC STAND", price: 1800 },
       { name: "PHOTO CAN BADGE", price: 600 },

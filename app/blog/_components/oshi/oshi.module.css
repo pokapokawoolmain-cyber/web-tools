@@ -1937,3 +1937,71 @@
   --heroMuted: #eaf3fb;
   background: #fbfdff;
 }
+
+/* &TEAM「Mark on You」：公式ラインナップのワインレッドとクリーム、筆記体のロゴ */
+.themeAndteam {
+  --accent: #7a1f2b;
+  --accentInk: #4a121a;
+  --lav: #fbf3ee;
+  --lavDeep: #ead3c8;
+  --heroBg: linear-gradient(165deg, #2a0b10 0%, #4a1a22 45%, #7a1f2b 80%, #a4554f 100%);
+  --glow1: #f4e3d3;
+  --glow2: #a4554f;
+  --glow3: #d8b4a0;
+  --markHi: rgba(244, 227, 211, 0.55);
+  --heroMuted: #f6e9e0;
+  background: #fdf9f6;
+}
+.themeAndteam .h1 {
+  font-family: "Didot", "Bodoni 72", "Times New Roman", "Hiragino Mincho ProN", serif;
+}
+
+/* ILLIT「PRESS START♥ ENCORE」：ゲーム画面のピンクとドット文字 */
+.themeIllit {
+  --accent: #e0447e;
+  --accentInk: #8a1d4b;
+  --lav: #fff0f6;
+  --lavDeep: #ffc9de;
+  --heroBg: linear-gradient(180deg, #f48bb3 0%, #ee6fa0 55%, #c94f86 100%);
+  --glow1: #ffe1ee;
+  --glow2: #ffffff;
+  --glow3: #d9c2ff;
+  --markHi: rgba(255, 255, 255, 0.45);
+  --heroMuted: #fff3f8;
+  background: #fffafc;
+}
+.themeIllit .h1 {
+  font-family: "Courier New", ui-monospace, "Hiragino Kaku Gothic ProN", monospace;
+  letter-spacing: 0.04em;
+  text-shadow: 3px 3px 0 #8a1d4b;
+}
+
+/* STARTO COUNTDOWN：年越しの夜空と金色の紙吹雪 */
+.themeStarto {
+  --accent: #b8860b;
+  --accentInk: #1c2554;
+  --lav: #f5f3ea;
+  --lavDeep: #e5dcb8;
+  --heroBg: radial-gradient(120% 90% at 50% 0%, #3a4a9a 0%, #1c2554 45%, #0b0f26 100%);
+  --glow1: #f5d76e;
+  --glow2: #ffffff;
+  --glow3: #c0c8ff;
+  --markHi: rgba(245, 215, 110, 0.5);
+  --heroMuted: #e9ecff;
+  background: #fcfbf6;
+}
+
+/* LaLa arena TOKYO-BAY（会場ガイド）：東京湾の青と、白いアリーナ */
+.themeLala {
+  --accent: #0a7bbf;
+  --accentInk: #0b4d78;
+  --lav: #eef7fc;
+  --lavDeep: #c5e3f4;
+  --heroBg: linear-gradient(160deg, #06345a 0%, #0a7bbf 60%, #7fd0f0 100%);
+  --glow1: #bfe8fa;
+  --glow2: #0a7bbf;
+  --glow3: #ffffff;
+  --markHi: rgba(191, 232, 250, 0.6);
+  --heroMuted: #eaf6fc;
+  background: #fbfdff;
+}
