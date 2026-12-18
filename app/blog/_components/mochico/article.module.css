@@ -1,6 +1,6 @@
 /* ============================================================
    Mochico 関連記事（ToolBoxJP ブログ内）のライトテーマ
-   - 色は Mochico LP（components/mochico/lp/lp.module.css）と同じ値を使う。新しいブランド色は作らない
+   - 色は Mochico LP（components/mochico/lp/landing.module.css）と同じ値を使う。新しいブランド色は作らない
    - 文字色は白・淡色背景で WCAG AA 以上（--ink 15:1 / --ink2 9:1 / --muted 5.3:1 / --accentInk 6.4:1）
    - 本文 16px 以上・行間 1.9・1行の長さは約 36〜40 字に制限
    - アニメーションなし（JS も使わない）
