@@ -15,6 +15,8 @@ export type Entry = "lp" | "template" | "share";
 export type VisitKind = Entry | "template_start" | "share_cta" | "event_view" | "official_link" | "calendar_add" | "plan_open";
 /** ブラウザから送ってよい種類（share は共有リンクの入口でサーバーが数える） */
 export const BEACON_KINDS: readonly VisitKind[] = ["lp", "template", "template_start", "share_cta", "event_view", "official_link", "calendar_add", "plan_open"];
+/** アプリ内（登録直後の「人気のリストから始める」）から開いたときの utm_campaign。流入元（登録のきっかけ）としては記録しない */
+export const IN_APP_CAMPAIGN = "app-start";
 /** 「開いた回数」の種類。同じタブで同じページを何度開いても1回だけ送る（再読み込み・戻るで水増ししない） */
 export const VIEW_KINDS: readonly VisitKind[] = ["lp", "template", "event_view"];
 
