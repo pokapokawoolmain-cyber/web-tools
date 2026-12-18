@@ -30,6 +30,14 @@ export const WORKFLOW_EVENT_REGISTRY = {
     northStarEligible: false,
     version: 1,
   },
+  workflow_entry_click: {
+    eventName: "workflow_entry_click",
+    category: "engagement",
+    description: "既存の画像ツールの処理完了後の案内から、ワークスペースへ移動した。source_tool_id は案内を出したツール。",
+    service: "toolbox",
+    northStarEligible: false,
+    version: 1,
+  },
   workflow_rerun: {
     eventName: "workflow_rerun",
     category: "engagement",
@@ -62,4 +70,8 @@ export function trackRecipeApplied(workflow: WorkflowId, recipeCount: number): v
 
 export function trackRerun(workflow: WorkflowId, kind: "same_settings" | "same_files"): void {
   send("workflow_rerun", { workflow, rerun_kind: kind });
+}
+
+export function trackWorkflowEntry(workflow: WorkflowId, sourceToolId: string): void {
+  send("workflow_entry_click", { workflow, source_tool_id: sourceToolId });
 }
