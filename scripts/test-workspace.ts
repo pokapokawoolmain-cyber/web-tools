@@ -21,6 +21,7 @@ import {
 import {
   MAX_RECIPES, cleanRecipeName, describeSteps, parseRecipes, removeRecipe, sanitizeOptions, upsertRecipe, type SavedRecipe,
 } from "../lib/workspace/recipes";
+import { isToolboxPrivatePath } from "../lib/analytics/private-paths";
 
 let passed = 0;
 function test(name: string, fn: () => void) {
@@ -410,6 +411,12 @@ test("PDFにまとめるときは JPG で書き出すと表示する（実際の
   assert.equal(describeSteps({ ...DEFAULT_JOB_OPTIONS, format: "webp" }, "pdf", 2)[0].label, "JPGで書き出す");
   assert.equal(describeSteps({ ...DEFAULT_JOB_OPTIONS, format: "png" }, "pdf", 2)[0].label, "PNGで書き出す");
   assert.equal(describeSteps(DEFAULT_JOB_OPTIONS, "files", 2).at(-1)!.label, "ZIPにまとめて保存");
+});
+
+console.log("GA4 を止めるページ");
+test("注文ページと運用画面だけが対象。似た名前の公開ページは対象外", () => {
+  for (const p of ["/orders/abc123", "/orders/abc123/requirements", "/orders", "/pro/ops", "/pro/ops/"]) assert.ok(isToolboxPrivatePath(p), p);
+  for (const p of ["/", "/ordersx", "/pro/image-pro", "/pro/opsx", "/services/ec-csv-monthly-close", "/blog/orders"]) assert.ok(!isToolboxPrivatePath(p), p);
 });
 
 console.log(`\n${passed} passed`);

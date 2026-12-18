@@ -4,6 +4,7 @@ import { Upload, Download, X, AlertCircle } from "lucide-react";
 import { SliderInput } from "@/components/ui/SliderInput";
 import { trackToolStarted, trackToolCompleted, trackToolFailed } from "@/lib/analytics/track";
 import { InternalToolBanner } from "@/components/revenue/InternalToolBanner";
+import { WorkspaceNextStep } from "@/components/tools/WorkspaceNextStep";
 
 type CompressedImage = {
   originalFile: File;
@@ -329,6 +330,8 @@ export function ImageCompressor() {
           ))}
         </div>
       )}
+
+      {results.length > 0 && <WorkspaceNextStep toolId="image-compress" />}
 
       {results.length >= 2 && <InternalToolBanner toolId="image-compress" />}
 

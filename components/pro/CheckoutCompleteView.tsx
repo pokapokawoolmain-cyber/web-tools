@@ -166,9 +166,10 @@ export function CheckoutCompleteView() {
           </div>
         </section>
 
-        <Link href={`${orderPath}/requirements`} className={`${PRIMARY_BUTTON} w-full sm:w-auto`}>
+        {/* 注文ページは GA4 を止めるため、全体を読み込み直す通常のリンクにする（lib/analytics/private-paths.ts） */}
+        <a href={`${orderPath}/requirements`} className={`${PRIMARY_BUTTON} w-full sm:w-auto`}>
           内容の記入へ進む
-        </Link>
+        </a>
         <p className={`mt-3 text-[13px] ${TEXT.muted}`}>
           いますぐでなくてもかまいません。上のURLから、あとで再開できます。
         </p>
