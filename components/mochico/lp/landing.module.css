@@ -194,7 +194,8 @@
   color: var(--muted);
 }
 .h1 {
-  font-size: clamp(42px, 5.4vw, 78px);
+  /* 2列のとき「買ったら、タップ。」（9文字・折り返しなし）が左の列に収まる大きさ */
+  font-size: clamp(40px, 4.2vw, 58px);
   font-weight: 900;
   letter-spacing: -0.02em;
   line-height: 1.12;
@@ -1268,6 +1269,9 @@
   }
   .steps {
     grid-template-columns: 1fr;
+  }
+  .h1 {
+    font-size: clamp(40px, 8vw, 64px);
   }
   .hint {
     left: 0;
