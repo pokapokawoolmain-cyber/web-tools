@@ -5,9 +5,9 @@ import { getMyEvents, requireUser } from "@/lib/goods/data";
 import { btn } from "@/lib/goods/ui";
 import { cn } from "@/lib/utils";
 import { EventList } from "../_components/EventList";
-import { StateMessage } from "../_components/StateMessage";
+import { StarterLists } from "../_components/StarterLists";
+import { getStarterLists } from "@/lib/mochico/starter-lists";
 import { HomeScreenPrompt } from "../_components/HomeScreenPrompt";
-import { AppMascot } from "@/components/mochico/MascotColorContext";
 
 
 export const metadata: Metadata = { title: "マイイベント" };
@@ -17,19 +17,14 @@ export default async function MyEventsPage() {
   const events = await getMyEvents(supabase);
 
   if (events.length === 0) {
+    // 登録直後: ゼロから作ることを必須にせず、人気のリストから始められるようにする（読み込みに失敗しても作成ボタンは出す）
+    const lists = await getStarterLists().catch(() => []);
     return (
       <>
         <div className="mx-auto max-w-6xl px-4 pt-6">
           <HomeScreenPrompt userId={user.id} />
         </div>
-        <StateMessage
-        plainIcon
-        icon={<AppMascot size={72} state="peek" />}
-        title="最初のイベントを作りましょう"
-        action={{ href: "/mochico/events/new", label: "イベントを作成" }}
-      >
-        ライブやイベントを作って、グッズの写真と価格を登録すると、取得状況を一覧で管理できます。
-        </StateMessage>
+        <StarterLists lists={lists} />
       </>
     );
   }

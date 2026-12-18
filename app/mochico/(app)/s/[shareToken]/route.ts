@@ -13,7 +13,7 @@ import type { NextRequest } from "next/server";
 import { redirectTo } from "@/lib/goods/http";
 import { SHARE_COOKIE, SHARE_COOKIE_MAX_AGE, SHARE_COOKIE_PATH, getSharedCatalog, isShareTokenFormat } from "@/lib/goods/share";
 import { isLinkPreviewBot, sharePreviewHtml } from "@/lib/goods/share-preview";
-import { SRC_COOKIE, SRC_COOKIE_MAX_AGE, SRC_COOKIE_PATH, cleanValue, encodeSrc, isBotUa } from "@/lib/goods/attribution";
+import { IN_APP_CAMPAIGN, SRC_COOKIE, SRC_COOKIE_MAX_AGE, SRC_COOKIE_PATH, cleanValue, encodeSrc, isBotUa } from "@/lib/goods/attribution";
 import { goodsAdminClient } from "@/lib/goods/supabase/admin";
 
 function publicOrigin(request: NextRequest): string {
@@ -65,7 +65,8 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
     } catch {
       console.error("[mochico-visit] unexpected failure");
     }
-    if (!request.cookies.get(SRC_COOKIE)) {
+    // アプリ内の「人気のリストから始める」から来た場合は、登録のきっかけとして記録しない
+    if (campaign !== IN_APP_CAMPAIGN && !request.cookies.get(SRC_COOKIE)) {
       res.cookies.set(SRC_COOKIE, encodeSrc("share", q.get("utm_source") ?? "", campaign), {
         sameSite: "lax",
         secure: request.nextUrl.protocol === "https:",
