@@ -4,9 +4,10 @@
 //   * 読み込みは遅延（loading="lazy"）。Cookie を使う広告・追跡は含まれない
 import s from "./oshi.module.css";
 
-export function VenueMap({ name, lat, lon, zoom = 0.006, caption }: { name: string; lat: number; lon: number; zoom?: number; caption?: string }) {
+/** marker=false: 会場の正確な位置が地図データで確かめられないとき（範囲だけ見せる） */
+export function VenueMap({ name, lat, lon, zoom = 0.006, caption, marker = true }: { name: string; lat: number; lon: number; zoom?: number; caption?: string; marker?: boolean }) {
   const bbox = [lon - zoom * 1.6, lat - zoom, lon + zoom * 1.6, lat + zoom].map((n) => n.toFixed(5)).join(",");
-  const src = `https://www.openstreetmap.org/export/embed.html?bbox=${bbox}&layer=mapnik&marker=${lat.toFixed(5)},${lon.toFixed(5)}`;
+  const src = `https://www.openstreetmap.org/export/embed.html?bbox=${bbox}&layer=mapnik${marker ? `&marker=${lat.toFixed(5)},${lon.toFixed(5)}` : ""}`;
   const big = `https://www.openstreetmap.org/?mlat=${lat.toFixed(5)}&mlon=${lon.toFixed(5)}#map=17/${lat.toFixed(5)}/${lon.toFixed(5)}`;
   const gmap = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(name)}`;
   return (

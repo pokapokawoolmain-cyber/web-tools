@@ -53,6 +53,7 @@ const LIVE_LIST_ARTICLES: Partial<Record<keyof typeof LIVE_LISTS, string>> = {
   hinata: "hinatazaka46-hinakuri-2026-goods",
   naniwa: "naniwa-danshi-nd5-plus-countdown-goods",
   bump: "bump-of-chicken-ratio-clavis-goods",
+  niziu: "niziu-fes-2026-goods",
 };
 
 const loadCatalogSummary = unstable_cache(

@@ -227,7 +227,7 @@ export default function Page() {
           { num: <>8,800<small>円</small></>, label: "スタンドB ステージサイド指定" },
         ]}
       />
-      <p className={s.tableNote}>行けなくなったときは、公式チケットトレード（tixplus）に出品できます。</p>
+      <p className={s.tableNote}>行けなくなったときは、公式チケットトレードに出品できます（詳しくはツアーページ）。</p>
 
       <H2 id="goods" num={2}>
         会場グッズ全26種の価格と予算計算
@@ -274,7 +274,7 @@ export default function Page() {
           <strong>いちばん高いのは</strong> 30th Logo Half Zip Hoodie（12,000円）。次が Mini CD Key Ring Set（8,000円）です。
         </li>
         <li>
-          <strong>ランダムは2つ</strong>：Mini CD Key Ring と NICOLE Mini Figure Collection（各800円）。全部そろえたい人向けに Mini CD Key Ring にはセット（8,000円）があります。
+          <strong>ランダムは2つ</strong>：Mini CD Key Ring と NICOLE Mini Figure Collection（各800円）。Mini CD Key Ring にはセット商品（8,000円）もあります（内容は商品ページで確認してください）。
         </li>
         <li>
           <strong>30th Anniversary Sticker Sheet は年代で3種</strong>（1996-2005／2006-2015／2016-2027・各700円）。3枚入りの Sticker Set（2,000円）とは別の商品です。
@@ -449,7 +449,7 @@ export default function Page() {
           { must: true, text: "エコバッグ", why: "売場で袋は配られない" },
           { text: "Ratio Clavis Tour Sports Towel や Bangle（当日に身につけるなら先に買う）" },
           { text: "モバイルバッテリー", why: "整理券の呼び出しをこまめに確認する" },
-          { text: "防寒着", why: "1〜2月のドーム公演は、物販や入場の待ち時間が屋外になる" },
+          { text: "防寒着", why: "冬の物販や入場は屋外で待つことがある" },
         ]}
       />
 

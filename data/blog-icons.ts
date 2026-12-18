@@ -81,6 +81,8 @@ export const BLOG_ICONS: Record<string, BlogIcon> = {
   "le-sserafim-pureflow-kyocera-goods": { icon: Waves, color: "#38bdf8" },
   "txt-steal-the-wind-fukuoka-goods": { icon: Wind, color: "#93c5fd" },
   "hinatazaka46-hinakuri-2026-goods": { icon: Sun, color: "#7dd3fc" },
+  "niziu-fes-2026-goods": { icon: Flower2, color: "#9fb6d6" },
+  "kitakyushu-messe-guide": { icon: MapPin, color: VENUE },
   "bump-of-chicken-ratio-clavis-goods": { icon: KeyRound, color: "#0f8f88" },
   "ig-arena-guide": { icon: MapPin, color: VENUE },
   "sakurazaka46-16th-backs-live-goods": { icon: Flower2, color: "#f5a3c0" },
