@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Plus } from "lucide-react";
+import { Plus, Users } from "lucide-react";
 import { getMyEvents, requireUser } from "@/lib/goods/data";
 import { btn } from "@/lib/goods/ui";
 import { cn } from "@/lib/utils";
@@ -18,7 +18,7 @@ export default async function MyEventsPage() {
 
   if (events.length === 0) {
     // 登録直後: ゼロから作ることを必須にせず、人気のリストから始められるようにする（読み込みに失敗しても作成ボタンは出す）
-    const lists = await getStarterLists().catch(() => []);
+    const lists = await getStarterLists(Date.now(), 6).catch(() => []);
     return (
       <>
         <div className="mx-auto max-w-6xl px-4 pt-6">
@@ -39,6 +39,15 @@ export default async function MyEventsPage() {
           イベントを作成
         </Link>
       </div>
+
+      <Link
+        href="/mochico/lists"
+        className="mb-4 flex min-h-12 items-center gap-2 rounded-2xl bg-violet-50 px-4 text-sm font-bold text-violet-800 ring-1 ring-violet-100 hover:bg-violet-100 dark:bg-violet-950/40 dark:text-violet-200 dark:ring-violet-900"
+      >
+        <Users className="h-4 w-4 shrink-0" aria-hidden="true" />
+        <span className="flex-1">みんなのリストから追加する</span>
+        <span aria-hidden="true">→</span>
+      </Link>
 
       <EventList events={events} />
 

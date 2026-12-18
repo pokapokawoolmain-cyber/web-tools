@@ -1,12 +1,13 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { LayoutGrid, Settings } from "lucide-react";
+import { LayoutGrid, Settings, Users } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { AppMascot } from "@/components/mochico/MascotColorContext";
 
 const items = [
   { href: "/mochico/events", label: "マイイベント", icon: LayoutGrid, match: (p: string) => p.startsWith("/mochico/events") },
+  { href: "/mochico/lists", label: "みんなのリスト", icon: Users, match: (p: string) => p.startsWith("/mochico/lists") },
   { href: "/mochico/settings", label: "設定", icon: Settings, match: (p: string) => p.startsWith("/mochico/settings") },
 ];
 

@@ -12,6 +12,7 @@ import { goodsAdminClient } from "@/lib/goods/supabase/admin";
 import { isShareTokenFormat } from "@/lib/goods/share";
 import { jstToday } from "@/lib/goods/schedule";
 import { IN_APP_CAMPAIGN } from "@/lib/goods/attribution";
+import { GOODS_BUCKET } from "@/lib/goods/env";
 import { GOODS_TEMPLATES } from "./templates";
 import { LIVE_LISTS } from "@/app/blog/_components/oshi/live-lists";
 
@@ -22,30 +23,53 @@ export interface StarterList {
   title: string;
   startDate: string | null;
   endDate: string | null;
-  /** 価格のあるグッズの数と合計（記事の「全◯点・合計◯円」と同じ計算） */
+  /** グッズの数（全部）と、価格のあるものの合計（共有ページの「全◯点を1つずつ買うと合計」と同じ） */
   count: number;
   total: number;
   href: string;
+  /** カバー画像（共有リストの元イベントに登録されたもの。署名付き・1時間）。テンプレートは画像なし */
+  thumbUrl: string | null;
+  /** 関連するブログ記事 */
+  articleHref: string | null;
 }
 
-type CatalogSummary = { title: string; startDate: string | null; endDate: string | null; count: number; total: number } | null;
+type CatalogSummary = { title: string; startDate: string | null; endDate: string | null; count: number; total: number; coverPath: string | null } | null;
+
+/** 記事で公開している共有リスト → その記事（app/blog/<slug>） */
+const LIVE_LIST_ARTICLES: Record<keyof typeof LIVE_LISTS, string> = {
+  numberi: "number-i-no3-tour-goods",
+  enhypen: "enhypen-blood-saga-tokyo-dome-goods",
+  mga: "mrs-green-apple-shadows-kobe-goods",
+  snowman: "snowman-all-suite-fukuoka-goods",
+  yoasobi: "yoasobi-superplanet-tokyo-dome-goods",
+  bigbang: "bigbang-xx-cosmos-japan-goods",
+  lesserafim: "le-sserafim-pureflow-kyocera-goods",
+  kawaiilab: "kawaii-lab-live-goods",
+  milk: "milk-shakariki-revolution-aichi-goods",
+  jump: "hey-say-jump-juliet-fukuoka-goods",
+  txt: "txt-steal-the-wind-fukuoka-goods",
+  kismy: "kis-my-ft2-fan-is-kyocera-goods",
+  hinata: "hinatazaka46-hinakuri-2026-goods",
+  naniwa: "naniwa-danshi-nd5-plus-countdown-goods",
+};
 
 const loadCatalogSummary = unstable_cache(
   async (token: string): Promise<CatalogSummary> => {
     const { data, error } = await goodsAdminClient().rpc("goods_get_shared_catalog", { p_token: token });
     if (error || !data) return null;
-    const res = data as { status: string; event?: { title: string; start_date: string | null; end_date: string | null }; goods?: { price: number | null }[] };
+    const res = data as { status: string; event?: { title: string; start_date: string | null; end_date: string | null; cover_path: string | null }; goods?: { price: number | null }[] };
     if (res.status !== "ok" || !res.event) return null;
     const priced = (res.goods ?? []).filter((g) => g.price !== null);
     return {
       title: res.event.title,
       startDate: res.event.start_date,
       endDate: res.event.end_date,
-      count: priced.length,
+      count: (res.goods ?? []).length,
       total: priced.reduce((a, g) => a + (g.price ?? 0), 0),
+      coverPath: res.event.cover_path ?? null,
     };
   },
-  ["mochico-starter-catalog-v1"],
+  ["mochico-starter-catalog-v3"],
   { revalidate: 3600 }
 );
 
@@ -57,9 +81,10 @@ export function isUpcoming(startDate: string | null, endDate: string | null, tod
   return !!last && last >= today;
 }
 
-export async function getStarterLists(now: number = Date.now(), limit = 6): Promise<StarterList[]> {
+/** limit を省くとすべて（みんなのリスト） */
+export async function getStarterLists(now: number = Date.now(), limit?: number): Promise<StarterList[]> {
   const today = jstToday(now);
-  const out: StarterList[] = [];
+  const out: (StarterList & { coverPath?: string | null })[] = [];
 
   for (const t of GOODS_TEMPLATES) {
     const priced = t.items.filter((i) => i.price !== null);
@@ -69,9 +94,11 @@ export async function getStarterLists(now: number = Date.now(), limit = 6): Prom
       title: t.eventTitle,
       startDate: t.startDate ?? null,
       endDate: t.endDate ?? null,
-      count: priced.length,
+      count: t.items.length,
       total: priced.reduce((a, i) => a + (i.price ?? 0), 0),
       href: withCampaign(`/mochico/templates/${t.id}`),
+      thumbUrl: null,
+      articleHref: t.articleHref ?? null,
     });
   }
 
@@ -82,7 +109,19 @@ export async function getStarterLists(now: number = Date.now(), limit = 6): Prom
       try {
         const s = await loadCatalogSummary(token);
         if (!s) return null;
-        return { key: `s:${key}`, kind: "join" as const, title: s.title, startDate: s.startDate, endDate: s.endDate, count: s.count, total: s.total, href: withCampaign(`/mochico/s/${token}`) };
+        return {
+          key: `s:${key}`,
+          kind: "join" as const,
+          title: s.title,
+          startDate: s.startDate,
+          endDate: s.endDate,
+          count: s.count,
+          total: s.total,
+          href: withCampaign(`/mochico/s/${token}`),
+          thumbUrl: null,
+          coverPath: s.coverPath,
+          articleHref: `/blog/${LIVE_LIST_ARTICLES[key as keyof typeof LIVE_LISTS]}`,
+        };
       } catch {
         return null; // 1件の失敗で画面全体を止めない
       }
@@ -90,8 +129,21 @@ export async function getStarterLists(now: number = Date.now(), limit = 6): Prom
   );
   for (const s of shared) if (s) out.push(s);
 
-  return out
+  const picked = out
     .filter((l) => l.count > 0 && isUpcoming(l.startDate, l.endDate, today))
     .sort((a, b) => (a.endDate ?? a.startDate ?? "").localeCompare(b.endDate ?? b.startDate ?? "") || a.title.localeCompare(b.title, "ja"))
-    .slice(0, limit);
+    .slice(0, limit ?? out.length);
+
+  // カバー画像は表示する分だけ、1回の呼び出しでまとめて署名する（キャッシュには署名URLを入れない＝期限切れを出さない）
+  const paths = [...new Set(picked.map((l) => l.coverPath).filter((p): p is string => !!p))];
+  const signed = new Map<string, string>();
+  if (paths.length) {
+    try {
+      const { data } = await goodsAdminClient().storage.from(GOODS_BUCKET).createSignedUrls(paths, 60 * 60);
+      for (const u of data ?? []) if (u.path && u.signedUrl && !u.error) signed.set(u.path, u.signedUrl);
+    } catch {
+      // 画像が無くても一覧は出す
+    }
+  }
+  return picked.map(({ coverPath, ...l }) => ({ ...l, thumbUrl: coverPath ? (signed.get(coverPath) ?? null) : null }));
 }
