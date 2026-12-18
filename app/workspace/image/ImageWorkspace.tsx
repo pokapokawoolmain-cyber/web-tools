@@ -7,7 +7,7 @@
 // ============================================================
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
-  AlertCircle, CheckCircle2, Download, FileArchive, FileText, ImagePlus, Loader2, RotateCcw, Settings2, ShieldCheck, Square, X,
+  AlertCircle, BookmarkPlus, CheckCircle2, Download, FileArchive, FileText, ImagePlus, ListOrdered, Loader2, Repeat, RotateCcw, Settings2, ShieldCheck, Square, Trash2, X,
 } from "lucide-react";
 import { sniffFile, kindFromName, KIND_LABEL, type FileKind } from "@/lib/workspace/sniff";
 import {
@@ -19,6 +19,35 @@ import { ImageEngine, type EngineOutcome } from "@/lib/workspace/image-engine";
 import type { ImageJobErrorCode, ImageJobResult } from "@/lib/workspace/image-core";
 import { saveBlob, toPdf, toZip } from "@/lib/workspace/export";
 import { takeHandOff } from "@/lib/workspace/handoff";
+import {
+  MAX_RECIPES, MAX_RECIPE_NAME, RECIPE_STORAGE_KEY, cleanRecipeName, describeSteps, newRecipeId, parseRecipes, removeRecipe, summarizeRecipe, upsertRecipe,
+  type SavedRecipe,
+} from "@/lib/workspace/recipes";
+import { trackToolCompleted, trackToolFailed, trackToolStarted } from "@/lib/analytics/track";
+import { trackRecipeApplied, trackRecipeSaved, trackRerun } from "@/lib/analytics/workflow";
+import { InternalToolBanner } from "@/components/revenue/InternalToolBanner";
+
+const TOOL = { toolId: "workspace-image", toolCategory: "image", toolName: "画像ワークスペース" } as const;
+/** ブラウザがそのまま表示できる元画像（HEIC は表示できないため比較を出さない） */
+const PREVIEWABLE: FileKind[] = ["jpeg", "png", "webp", "gif", "bmp", "avif"];
+
+function loadRecipes(): SavedRecipe[] {
+  try {
+    return parseRecipes(window.localStorage.getItem(RECIPE_STORAGE_KEY));
+  } catch {
+    return [];
+  }
+}
+
+/** 保存できたら true（プライベートモードや容量不足では false） */
+function storeRecipes(list: SavedRecipe[]): boolean {
+  try {
+    window.localStorage.setItem(RECIPE_STORAGE_KEY, JSON.stringify(list));
+    return true;
+  } catch {
+    return false;
+  }
+}
 
 type Status = "ready" | "rejected" | "processing" | "done" | "failed" | "cancelled";
 
@@ -84,16 +113,53 @@ export function ImageWorkspace() {
   const [notice, setNotice] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
   const [support, setSupport] = useState<{ webp: boolean; avif: boolean }>({ webp: true, avif: false });
+  const [recipes, setRecipes] = useState<SavedRecipe[]>([]);
+  const [recipeName, setRecipeName] = useState("");
+  const [recipeMsg, setRecipeMsg] = useState<{ ok: boolean; text: string } | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const engineRef = useRef<ImageEngine | null>(null);
   const nextId = useRef(1);
 
   useEffect(() => {
     void Promise.all([canEncode("image/webp"), canEncode("image/avif")]).then(([webp, avif]) => setSupport({ webp, avif }));
+    setRecipes(loadRecipes());
   }, []);
 
   const accepted = useMemo(() => entries.filter((e) => e.status !== "rejected"), [entries]);
   const doneCount = entries.filter((e) => e.status === "done" || e.status === "failed" || e.status === "cancelled").length;
+
+  const purposeIdRef = useRef("");
+  useEffect(() => { purposeIdRef.current = purposeId; }, [purposeId]);
+
+  const applyRecipe = (r: SavedRecipe) => {
+    setPurposeId(`recipe:${r.id}`);
+    setOpts(r.options);
+    setOutput(r.output);
+    trackRecipeApplied("image", recipes.length);
+  };
+
+  const saveRecipe = () => {
+    const name = cleanRecipeName(recipeName);
+    if (!name) { setRecipeMsg({ ok: false, text: "手順の名前を入れてください。" }); return; }
+    const existing = recipes.find((r) => r.name === name);
+    const recipe: SavedRecipe = { id: existing?.id ?? newRecipeId(Date.now(), Math.random()), name, options: opts, output, savedAt: Date.now() };
+    const next = upsertRecipe(recipes, recipe);
+    if (!storeRecipes(next)) {
+      setRecipeMsg({ ok: false, text: "このブラウザでは保存できませんでした（プライベートブラウズなど）。" });
+      return;
+    }
+    setRecipes(next);
+    setPurposeId(`recipe:${recipe.id}`);
+    setRecipeMsg({ ok: true, text: existing ? `「${name}」を上書きしました。次回は画像を入れてこの手順を選ぶだけです。` : `「${name}」を保存しました。次回は画像を入れてこの手順を選ぶだけです。` });
+    trackRecipeSaved("image", next.length);
+  };
+
+  const deleteRecipe = (id: string) => {
+    const next = removeRecipe(recipes, id);
+    storeRecipes(next);
+    setRecipes(next);
+    if (purposeId === `recipe:${id}`) setPurposeId("custom");
+  };
 
   const applyPurpose = useCallback((s: Suggestion | undefined) => {
     if (!s) return;
@@ -136,7 +202,8 @@ export function ImageWorkspace() {
       const ok = next.filter((e) => e.status !== "rejected");
       const s = suggest(ok.map((e) => ({ kind: e.kind, bytes: e.file.size, width: e.width, height: e.height, hasAlpha: e.hasAlpha })));
       setSuggestions(s);
-      applyPurpose(s[0]);
+      // 保存した手順を選んでから画像を入れた場合は、その手順を優先する
+      if (!purposeIdRef.current.startsWith("recipe:")) applyPurpose(s[0]);
       setPhase(ok.length ? "ready" : "empty");
       return next;
     });
@@ -168,10 +235,16 @@ export function ImageWorkspace() {
     // PDF にまとめるときは JPG（透過のある画像は PNG）で書き出す
     const jobOpts: ImageJobOptions = output === "pdf" && opts.format !== "png" ? { ...opts, format: "jpeg" } : opts;
     setPhase("running");
+    setRecipeMsg(null);
     setEntries((prev) => prev.map((e) => (e.status === "ready" ? { ...e, status: "processing", reason: undefined } : e)));
+    const startedAt = trackToolStarted(TOOL);
+    let okCount = 0;
+    let failCount = 0;
     const engine = new ImageEngine();
     engineRef.current = engine;
     const onDone = (o: EngineOutcome) => {
+      if (o.ok) okCount += 1;
+      else if (o.code !== "cancelled") failCount += 1;
       setEntries((prev) => prev.map((e) => {
         if (e.id !== o.id) return e;
         if (o.ok) return { ...e, status: "done", result: { ...o.result, name: outputName(e.file.name, o.result.format) } };
@@ -181,6 +254,35 @@ export function ImageWorkspace() {
     await engine.run(targets.map((e) => ({ id: e.id, file: e.file, kind: e.kind, hasAlpha: e.hasAlpha })), jobOpts, onDone);
     engineRef.current = null;
     setPhase("finished");
+    if (okCount > 0) trackToolCompleted({ ...TOOL, completionType: "processed", durationMs: Date.now() - startedAt, itemCount: okCount });
+    else if (failCount > 0) trackToolFailed({ ...TOOL, errorStage: "convert" });
+    if (!recipeName) setRecipeName(defaultRecipeName());
+  };
+
+  /** 保存名の初期値（選んだ目的の名前。細かく設定したときは空） */
+  const defaultRecipeName = () => {
+    if (purposeId.startsWith("recipe:")) return recipes.find((r) => `recipe:${r.id}` === purposeId)?.name ?? "";
+    const s = suggestions.find((x) => x.purpose.id === purposeId);
+    return s ? s.purpose.label.slice(0, MAX_RECIPE_NAME) : "";
+  };
+
+  /** 同じ設定のまま、別の画像を入れ直す */
+  const rerunWithNewFiles = () => {
+    engineRef.current?.cancel();
+    setEntries([]);
+    setPhase("empty");
+    setNotice(null);
+    setRecipeMsg(null);
+    trackRerun("image", "same_settings");
+    inputRef.current?.click();
+  };
+
+  /** 同じ画像のまま、設定を変えてやり直す */
+  const rerunSameFiles = () => {
+    setEntries((prev) => prev.map((e) => (e.status === "done" || e.status === "failed" || e.status === "cancelled" ? { ...e, status: "ready", result: undefined, reason: undefined } : e)));
+    setPhase("ready");
+    setRecipeMsg(null);
+    trackRerun("image", "same_files");
   };
 
   const cancel = () => engineRef.current?.cancel();
@@ -217,6 +319,8 @@ export function ImageWorkspace() {
     setOpts(DEFAULT_JOB_OPTIONS);
     setPhase("empty");
     setNotice(null);
+    setRecipeMsg(null);
+    setRecipeName("");
   };
 
   const removeEntry = (id: number) => setEntries((prev) => {
@@ -234,6 +338,20 @@ export function ImageWorkspace() {
   const totalAfter = results.reduce((s, r) => s + r.entry.result!.blob.size, 0);
   const running = phase === "running";
   const processingTotal = entries.filter((e) => e.status !== "rejected" && e.status !== "ready").length;
+  const steps = describeSteps(opts, output, accepted.length);
+
+  // 仕上がりの確認（最初の1枚の前後）
+  const compare = results.find((r) => PREVIEWABLE.includes(r.entry.kind)) ?? null;
+  const [compareUrls, setCompareUrls] = useState<{ before: string; after: string } | null>(null);
+  const compareId = compare?.entry.id ?? null;
+  useEffect(() => {
+    if (!compare) { setCompareUrls(null); return; }
+    const before = URL.createObjectURL(compare.entry.file);
+    const after = URL.createObjectURL(compare.entry.result!.blob);
+    setCompareUrls({ before, after });
+    return () => { URL.revokeObjectURL(before); URL.revokeObjectURL(after); };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [compareId]);
 
   return (
     <div className="space-y-6">
@@ -278,6 +396,23 @@ export function ImageWorkspace() {
         onChange={(e) => { if (e.target.files) void addFiles(e.target.files); e.target.value = ""; }}
       />
 
+      {phase === "empty" && recipes.length > 0 && (
+        <section aria-labelledby="recipes-start-heading" className="space-y-2">
+          <h2 id="recipes-start-heading" className="text-[14px] font-bold text-slate-900 dark:text-white flex items-center gap-1.5">
+            <Repeat className="w-4 h-4 text-blue-600 dark:text-blue-400" aria-hidden />保存した手順で始める
+          </h2>
+          <div className="grid gap-2">
+            {recipes.map((r) => (
+              <button key={r.id} type="button" onClick={() => { applyRecipe(r); inputRef.current?.click(); }}
+                className="text-left rounded-xl border border-slate-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 hover:border-blue-300 p-3.5 min-h-[44px] focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500">
+                <span className="block text-[14px] font-semibold text-slate-800 dark:text-zinc-100">{r.name}</span>
+                <span className="block text-[12px] text-slate-500 dark:text-zinc-400 mt-0.5">{summarizeRecipe(r)}</span>
+              </button>
+            ))}
+          </div>
+        </section>
+      )}
+
       {notice && (
         <p role="alert" className="rounded-xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800 p-3.5 text-[13px] text-amber-800 dark:text-amber-300 flex gap-2">
           <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" aria-hidden />{notice}
@@ -289,6 +424,27 @@ export function ImageWorkspace() {
         <section aria-labelledby="purpose-heading" className="space-y-3">
           <h2 id="purpose-heading" className="text-[15px] font-bold text-slate-900 dark:text-white">何をしたいですか？</h2>
           <div role="radiogroup" aria-labelledby="purpose-heading" className="grid gap-2">
+            {recipes.map((r) => {
+              const active = purposeId === `recipe:${r.id}`;
+              return (
+                <div key={r.id} className={`flex items-stretch rounded-xl border transition-colors ${
+                  active ? "border-blue-500 bg-blue-50 dark:bg-blue-950/40" : "border-slate-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 hover:border-slate-300 dark:hover:border-zinc-600"
+                }`}>
+                  <button type="button" role="radio" aria-checked={active} disabled={running} onClick={() => applyRecipe(r)}
+                    className="flex-1 min-w-0 text-left p-3.5 min-h-[44px] rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500">
+                    <span className="flex items-center gap-2">
+                      <span className={`text-[14px] font-semibold truncate ${active ? "text-blue-700 dark:text-blue-300" : "text-slate-800 dark:text-zinc-100"}`}>{r.name}</span>
+                      <span className="shrink-0 text-[11px] font-semibold px-2 py-0.5 rounded-full border border-blue-300 dark:border-blue-700 text-blue-700 dark:text-blue-300">保存した手順</span>
+                    </span>
+                    <span className="block text-[12px] text-slate-500 dark:text-zinc-400 mt-0.5">{summarizeRecipe(r)}</span>
+                  </button>
+                  <button type="button" onClick={() => deleteRecipe(r.id)} disabled={running} aria-label={`保存した手順「${r.name}」を削除`}
+                    className="shrink-0 px-3 min-w-[44px] inline-flex items-center justify-center rounded-r-xl text-slate-400 hover:text-red-600 disabled:opacity-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500">
+                    <Trash2 className="w-4 h-4" aria-hidden />
+                  </button>
+                </div>
+              );
+            })}
             {suggestions.map((s, i) => {
               const active = s.purpose.id === purposeId;
               return (
@@ -397,6 +553,25 @@ export function ImageWorkspace() {
         </section>
       )}
 
+      {/* 処理の順番 */}
+      {accepted.length > 0 && phase !== "finished" && (
+        <section aria-labelledby="steps-heading" className="rounded-xl border border-slate-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 p-4">
+          <h2 id="steps-heading" className="text-[13px] font-bold text-slate-700 dark:text-zinc-200 flex items-center gap-1.5 mb-2">
+            <ListOrdered className="w-4 h-4" aria-hidden />この順で{accepted.length}枚を処理します
+          </h2>
+          <ol className="flex flex-wrap items-center gap-x-1.5 gap-y-2 text-[13px]">
+            {steps.map((st, i) => (
+              <li key={st.key} className="flex items-center gap-1.5">
+                {i > 0 && <span aria-hidden className="text-slate-300 dark:text-zinc-600">→</span>}
+                <span className="inline-flex items-center gap-1.5 rounded-lg bg-slate-100 dark:bg-zinc-800 px-2.5 py-1 text-slate-700 dark:text-zinc-200">
+                  <span className="text-[11px] font-bold text-blue-600 dark:text-blue-400 tabular-nums">{i + 1}</span>{st.label}
+                </span>
+              </li>
+            ))}
+          </ol>
+        </section>
+      )}
+
       {/* 実行・進捗 */}
       {accepted.length > 0 && phase !== "finished" && (
         <div className="flex flex-wrap items-center gap-3">
@@ -449,14 +624,65 @@ export function ImageWorkspace() {
                 <SaveButton icon={<Download className="w-4 h-4" aria-hidden />} label="画像を保存" onClick={() => saveAll("files")} busy={saving} primary />
               )}
               {output !== "pdf" && <SaveButton icon={<FileText className="w-4 h-4" aria-hidden />} label="1つのPDFにまとめて保存" onClick={() => saveAll("pdf")} busy={saving} />}
-              <button type="button" onClick={reset}
-                className="inline-flex items-center gap-1.5 px-4 py-2.5 min-h-[44px] rounded-xl text-slate-500 dark:text-zinc-400 text-[14px] hover:text-slate-700">
-                <RotateCcw className="w-4 h-4" aria-hidden />別の画像で始める
-              </button>
             </div>
           )}
+
+          {compare && compareUrls && (
+            <figure className="space-y-2">
+              <figcaption className="text-[12px] text-slate-500 dark:text-zinc-400">仕上がりの確認（{compare.name}）</figcaption>
+              <div className="grid grid-cols-2 gap-2">
+                {([["処理前", compareUrls.before, `${compare.entry.width ?? "?"}×${compare.entry.height ?? "?"}・${formatBytes(compare.entry.file.size)}`],
+                  ["処理後", compareUrls.after, `${compare.entry.result!.width}×${compare.entry.result!.height}・${formatBytes(compare.entry.result!.blob.size)}`]] as const).map(([label, url, meta]) => (
+                  <div key={label} className="min-w-0 rounded-lg border border-slate-200 dark:border-zinc-700 overflow-hidden">
+                    <div className="aspect-square max-w-full bg-[repeating-conic-gradient(#e2e8f0_0%_25%,#fff_0%_50%)] dark:bg-[repeating-conic-gradient(#27272a_0%_25%,#18181b_0%_50%)] bg-[length:16px_16px] flex items-center justify-center">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img src={url} alt={`${label}の画像`} className="max-w-full max-h-full object-contain" />
+                    </div>
+                    <p className="px-2 py-1.5 text-[11px] text-slate-600 dark:text-zinc-300 tabular-nums"><strong>{label}</strong> {meta}</p>
+                  </div>
+                ))}
+              </div>
+            </figure>
+          )}
+
+          {/* 手順の保存 */}
+          {results.length > 0 && (
+            <div className="rounded-xl bg-slate-50 dark:bg-zinc-800/60 p-3.5 space-y-2">
+              <label htmlFor="ws-recipe-name" className="flex items-center gap-1.5 text-[13px] font-semibold text-slate-800 dark:text-zinc-100">
+                <BookmarkPlus className="w-4 h-4 text-blue-600 dark:text-blue-400" aria-hidden />この手順を保存して、次回は選ぶだけにする
+              </label>
+              <div className="flex flex-col sm:flex-row gap-2">
+                <input id="ws-recipe-name" type="text" value={recipeName} maxLength={MAX_RECIPE_NAME} placeholder="例：メルカリ出品用・週報の写真"
+                  onChange={(e) => setRecipeName(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter") saveRecipe(); }}
+                  className="flex-1 min-w-0 px-3 py-2 min-h-[44px] rounded-lg border border-slate-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 text-[14px]" />
+                <button type="button" onClick={saveRecipe}
+                  className="inline-flex items-center justify-center gap-1.5 px-4 py-2 min-h-[44px] rounded-lg border border-blue-600 text-blue-700 dark:text-blue-300 dark:border-blue-500 text-[14px] font-semibold hover:bg-blue-50 dark:hover:bg-blue-950/40 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500">
+                  手順を保存
+                </button>
+              </div>
+              <p className="text-[11px] text-slate-500 dark:text-zinc-400">保存されるのは設定だけで、画像は保存しません。保存先はこのブラウザの中です（{MAX_RECIPES}件まで）。</p>
+              {recipeMsg && <p role="status" className={`text-[12px] ${recipeMsg.ok ? "text-emerald-700 dark:text-emerald-400" : "text-red-600 dark:text-red-400"}`}>{recipeMsg.text}</p>}
+            </div>
+          )}
+
+          <div className="flex flex-wrap gap-2">
+            <button type="button" onClick={rerunWithNewFiles}
+              className="inline-flex items-center gap-1.5 px-4 py-2.5 min-h-[44px] rounded-xl border border-slate-300 dark:border-zinc-600 text-slate-700 dark:text-zinc-200 text-[14px] hover:bg-slate-50 dark:hover:bg-zinc-800">
+              <Repeat className="w-4 h-4" aria-hidden />同じ設定で別の画像を処理
+            </button>
+            <button type="button" onClick={rerunSameFiles}
+              className="inline-flex items-center gap-1.5 px-4 py-2.5 min-h-[44px] rounded-xl text-slate-500 dark:text-zinc-400 text-[14px] hover:text-slate-700">
+              <Settings2 className="w-4 h-4" aria-hidden />設定を変えてやり直す
+            </button>
+            <button type="button" onClick={reset}
+              className="inline-flex items-center gap-1.5 px-4 py-2.5 min-h-[44px] rounded-xl text-slate-500 dark:text-zinc-400 text-[14px] hover:text-slate-700">
+              <RotateCcw className="w-4 h-4" aria-hidden />最初から
+            </button>
+          </div>
         </section>
       )}
+
+      {phase === "finished" && results.length >= 5 && <InternalToolBanner toolId={TOOL.toolId} />}
 
       {/* ファイル一覧 */}
       {entries.length > 0 && (

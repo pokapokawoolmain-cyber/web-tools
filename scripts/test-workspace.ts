@@ -18,6 +18,9 @@ import { GOODS_TEMPLATES, getTemplate, parsePick, sumPrice } from "../lib/mochic
 import {
   initialPages, movePage, parseRanges, pdfOutputName, removePages, rotatePages, sniffPdf, splitGroups, suggestPdf,
 } from "../lib/workspace/pdf-plan";
+import {
+  MAX_RECIPES, cleanRecipeName, describeSteps, parseRecipes, removeRecipe, sanitizeOptions, upsertRecipe, type SavedRecipe,
+} from "../lib/workspace/recipes";
 
 let passed = 0;
 function test(name: string, fn: () => void) {
@@ -353,6 +356,60 @@ console.log("Mochico 共有ページ");
 test("合計金額は価格のある商品の単純合計、価格なしは別に数える", () => {
   assert.deepEqual(catalogTotal([{ price: 15000 }, { price: 700 }, { price: null }]), { total: 15700, priced: 2, unpriced: 1 });
   assert.deepEqual(catalogTotal([]), { total: 0, priced: 0, unpriced: 0 });
+});
+
+console.log("画像ワークスペース：保存した手順");
+const rec = (id: string, name: string, patch: Partial<SavedRecipe> = {}): SavedRecipe => ({ id, name, options: DEFAULT_JOB_OPTIONS, output: "zip", savedAt: 1, ...patch });
+test("壊れた保存データ（JSONでない・配列でない・null）は空の一覧になる", () => {
+  for (const t of [null, "", "{", "123", '{"a":1}', "null"]) assert.deepEqual(parseRecipes(t), []);
+});
+test("不正な値は既定に戻し、範囲外は丸める", () => {
+  const o = sanitizeOptions({ resize: { mode: "long", value: 999999 }, aspect: { ratio: "2:1", fit: "x" }, format: "exe", quality: 500, targetBytes: -5, background: "red" });
+  assert.deepEqual(o, { resize: { mode: "long", value: 12000 }, aspect: { ratio: "none", fit: "pad" }, format: "keep", quality: 100, targetBytes: 0, background: "#ffffff" });
+  assert.equal(sanitizeOptions({ resize: { mode: "percent", value: "50" } }).resize.value, 50, "数値でない値は既定値");
+  assert.equal(sanitizeOptions({ resize: { mode: "none", value: 800 } }).resize.value, 0);
+});
+test("名前は制御文字を除いて30文字まで。空は保存しない", () => {
+  assert.equal(cleanRecipeName("  出品用\u0000\n  "), "出品用");
+  assert.equal(cleanRecipeName("あ".repeat(40))!.length, 30);
+  assert.equal(cleanRecipeName("   "), null);
+  assert.equal(cleanRecipeName(42), null);
+});
+test("id が不正・名前なし・重複 id の項目は読み飛ばし、上限件数で打ち切る", () => {
+  const raw = [rec("ok-1", "A"), { ...rec("ok-1", "B") }, { ...rec("<script>", "C") }, { id: "ok-2" }, ...Array.from({ length: 20 }, (_, i) => rec(`n-${i}`, `N${i}`))];
+  const list = parseRecipes(JSON.stringify(raw));
+  assert.equal(list[0].name, "A");
+  assert.ok(!list.some((r) => r.name === "B" || r.name === "C"));
+  assert.equal(list.length, MAX_RECIPES);
+});
+test("同じ名前で保存すると上書きして先頭へ。11件目で一番古いものが落ちる", () => {
+  let list: SavedRecipe[] = [];
+  for (let i = 0; i < MAX_RECIPES; i += 1) list = upsertRecipe(list, rec(`r-${i}`, `手順${i}`));
+  list = upsertRecipe(list, rec("r-x", "手順3", { output: "pdf" }));
+  assert.equal(list.length, MAX_RECIPES);
+  assert.equal(list[0].output, "pdf");
+  assert.equal(list.filter((r) => r.name === "手順3").length, 1);
+  list = upsertRecipe(list, rec("r-new", "新しい手順"));
+  assert.equal(list.length, MAX_RECIPES);
+  assert.ok(!list.some((r) => r.name === "手順0"), "一番古いものが落ちる");
+  assert.equal(removeRecipe(list, "r-new").length, MAX_RECIPES - 1);
+});
+test("保存して読み直すと同じ手順に戻る（往復）", () => {
+  const r = rec("r-1", "週報", { options: { ...DEFAULT_JOB_OPTIONS, resize: { mode: "long", value: 1600 }, format: "webp", targetBytes: 500 * 1024 } });
+  assert.deepEqual(parseRecipes(JSON.stringify([r])), [r]);
+});
+test("処理の順番：縦横比 → 大きさ → 形式 → 軽くする → 保存。変えない項目は出さない", () => {
+  const steps = describeSteps({ ...DEFAULT_JOB_OPTIONS, aspect: { ratio: "1:1", fit: "pad" }, resize: { mode: "long", value: 1600 }, format: "webp", targetBytes: 500 * 1024 }, "zip", 3);
+  assert.deepEqual(steps.map((s) => s.key), ["aspect", "resize", "format", "compress", "save"]);
+  assert.equal(steps[1].label, "長い辺を1,600pxに");
+  assert.equal(steps[3].label, "1枚500KB以内まで軽くする");
+  const plain = describeSteps(DEFAULT_JOB_OPTIONS, "files", 1);
+  assert.deepEqual(plain.map((s) => s.label), ["形式はそのまま", "画質85で軽くする", "画像のまま保存"]);
+});
+test("PDFにまとめるときは JPG で書き出すと表示する（実際の処理と同じ規則）", () => {
+  assert.equal(describeSteps({ ...DEFAULT_JOB_OPTIONS, format: "webp" }, "pdf", 2)[0].label, "JPGで書き出す");
+  assert.equal(describeSteps({ ...DEFAULT_JOB_OPTIONS, format: "png" }, "pdf", 2)[0].label, "PNGで書き出す");
+  assert.equal(describeSteps(DEFAULT_JOB_OPTIONS, "files", 2).at(-1)!.label, "ZIPにまとめて保存");
 });
 
 console.log(`\n${passed} passed`);
