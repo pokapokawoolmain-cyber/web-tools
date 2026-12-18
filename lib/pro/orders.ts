@@ -5,7 +5,7 @@
 // 状態遷移の可否・受注枠の確認・冪等性の担保をこの層へ集約する。
 // ============================================================
 import { PRODUCT_ID, PRODUCT_VERSION } from "./product";
-import { evaluateSalesGate } from "./capacity";
+import { evaluateSalesGate, productionLaunchBlockers } from "./capacity";
 import { getStore } from "./store";
 import { newAccessToken, newOrderId } from "./ids";
 import {
@@ -32,6 +32,10 @@ export class OrderError extends Error {
 
 /** 現在の受注枠の状況を返す。LP・診断・Checkoutが同じ関数を見る。 */
 export async function currentSalesGate() {
+  // 本番で販売の設定（PRO_STORE=supabase など）が揃っていないときは、ストアに触れずに
+  // 「準備中」を返す。設定が無いまま fs ストアを読むと Vercel では例外になり、
+  // 商品ページ・診断ページが 500 になる（2026-12-18 に本番で発生を確認）。
+  if (productionLaunchBlockers().length > 0) return evaluateSalesGate(0);
   const store = getStore();
   const active = await store.countOrdersByStatus(ACTIVE_ORDER_STATUSES);
   return evaluateSalesGate(active);
