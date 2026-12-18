@@ -2,11 +2,16 @@
 // 紹介ページ・テンプレートページを開いたことを数え、最初に来た入口を Cookie に残す（lib/goods/attribution.ts）
 //   送るのは種類と utm_campaign（記事slug）だけ
 import { useEffect } from "react";
-import { SRC_COOKIE, SRC_COOKIE_MAX_AGE, SRC_COOKIE_PATH, cleanValue, encodeSrc, type Entry, type VisitKind } from "@/lib/goods/attribution";
+import { SRC_COOKIE, SRC_COOKIE_MAX_AGE, SRC_COOKIE_PATH, VIEW_KINDS, cleanValue, encodeSrc, type Entry, type VisitKind } from "@/lib/goods/attribution";
 
 /** 件数を1つ送る（ページ遷移中でも届くよう sendBeacon。失敗しても何もしない） */
 export function sendVisit(kind: VisitKind, campaign = ""): void {
   try {
+    if (VIEW_KINDS.includes(kind)) {
+      const key = `mochico_v:${kind}:${location.pathname}`;
+      if (sessionStorage.getItem(key)) return;
+      sessionStorage.setItem(key, "1");
+    }
     const body = new URLSearchParams({ k: kind, c: cleanValue(campaign) });
     if (!navigator.sendBeacon?.("/mochico/v", body)) {
       void fetch("/mochico/v", { method: "POST", body, keepalive: true }).catch(() => {});

@@ -12,9 +12,11 @@ export const SRC_COOKIE_PATH = "/mochico";
 export const SRC_COOKIE_MAX_AGE = 60 * 60 * 24 * 30;
 
 export type Entry = "lp" | "template" | "share";
-export type VisitKind = Entry | "template_start" | "share_cta";
+export type VisitKind = Entry | "template_start" | "share_cta" | "event_view" | "official_link" | "calendar_add" | "plan_open";
 /** ブラウザから送ってよい種類（share は共有リンクの入口でサーバーが数える） */
-export const BEACON_KINDS: readonly VisitKind[] = ["lp", "template", "template_start", "share_cta"];
+export const BEACON_KINDS: readonly VisitKind[] = ["lp", "template", "template_start", "share_cta", "event_view", "official_link", "calendar_add", "plan_open"];
+/** 「開いた回数」の種類。同じタブで同じページを何度開いても1回だけ送る（再読み込み・戻るで水増ししない） */
+export const VIEW_KINDS: readonly VisitKind[] = ["lp", "template", "event_view"];
 
 const VALUE_RE = /^[A-Za-z0-9_-]{0,64}$/;
 export const cleanValue = (v: string | null | undefined): string => (v && VALUE_RE.test(v) ? v : "");

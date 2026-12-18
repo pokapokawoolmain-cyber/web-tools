@@ -51,6 +51,7 @@ export default async function EventDetailPage({
         goods={detail.goods}
         categories={detail.categories}
         initialQuantities={detail.quantities}
+        initialPlans={detail.plans}
         isOwner={detail.isOwner}
       />
       {!detail.isOwner && (

@@ -8,8 +8,19 @@ import { goodsAdminClient } from "@/lib/goods/supabase/admin";
 export const runtime = "nodejs";
 const NO_CONTENT = () => new Response(null, { status: 204, headers: { "Cache-Control": "no-store", "X-Robots-Tag": "noindex" } });
 
+/**
+ * ブラウザのページからの送信だけを数える。
+ *   Origin が同じサイト（無い送信は数えない）、Sec-Fetch-Site がある場合は same-origin。
+ *   2026-12-08 にスクリプトからの直接送信と見られる大量の件数（紹介ページ 1日2万件）があったための条件
+ */
+function fromOurPage(request: NextRequest): boolean {
+  if (!request.headers.get("origin") || !isSameOrigin(request)) return false;
+  const site = request.headers.get("sec-fetch-site");
+  return site === null || site === "same-origin";
+}
+
 export async function POST(request: NextRequest) {
-  if (!isSameOrigin(request) || isBotUa(request.headers.get("user-agent"))) return NO_CONTENT();
+  if (!fromOurPage(request) || isBotUa(request.headers.get("user-agent"))) return NO_CONTENT();
   let kind = "";
   let campaign = "";
   try {

@@ -19,6 +19,8 @@ export interface GoodsEvent {
   preserved: boolean;
   /** 予約・販売スケジュール（開催日 startDate / endDate とは別）。未設定の項目は null */
   schedule: Schedule;
+  /** 公式の販売ページ（https のみ）。未設定・古いオフライン保存は null / undefined */
+  officialUrl?: string | null;
 }
 
 /** 商品の種類。ランダム商品は絵柄（variant）ごとに数量を持つ */
