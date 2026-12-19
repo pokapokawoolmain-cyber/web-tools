@@ -6,7 +6,7 @@ import "server-only";
 //   * 記事のない共有リスト（lib/mochico/featured-lists.ts）: 同じく参加
 //   開催日はテンプレートの値と、共有リストの元イベントに登録された値だけを使う（推測で埋めない）。
 //   開催日が無いもの・終わったもの・共有リンクが止まっているものは出さない。
-//   共有リストの読み込みは1時間キャッシュ（新規ユーザーの空の画面でだけ使う）
+//   共有リストの読み込みは10分キャッシュ（カバー画像・点数の変更は最大10分で反映）
 // ============================================================
 import { unstable_cache } from "next/cache";
 import { goodsAdminClient } from "@/lib/goods/supabase/admin";
@@ -77,8 +77,9 @@ const loadCatalogSummary = unstable_cache(
       coverPath: res.event.cover_path ?? null,
     };
   },
-  ["mochico-starter-catalog-v3"],
-  { revalidate: 3600 }
+  ["mochico-starter-catalog-v4"],
+  // カバー画像や点数の変更を早めに反映する（10分）
+  { revalidate: 600 }
 );
 
 const withCampaign = (href: string) => `${href}${href.includes("?") ? "&" : "?"}utm_source=app&utm_campaign=${IN_APP_CAMPAIGN}`;
