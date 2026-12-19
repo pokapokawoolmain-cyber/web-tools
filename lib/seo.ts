@@ -42,6 +42,12 @@ function faviconFor(path: string): string | undefined {
   return undefined;
 }
 
+/** /blog/<slug> ならその記事のシェア画像のパスを返す */
+export function blogOgImagePath(path: string): string | undefined {
+  const m = path.match(/^\/blog\/([a-z0-9-]+)\/?$/);
+  return m ? `/api/og/blog/${m[1]}` : undefined;
+}
+
 type GenerateMetaOptions = {
   title: string;
   description: string;
@@ -57,11 +63,13 @@ export function generateMeta({
   description,
   path = "/",
   keywords = [],
-  ogImage = "/og-default.png",
+  ogImage,
   noIndex = false,
   type = "website",
 }: GenerateMetaOptions): Metadata {
   const url = `${siteUrl}${path}`;
+  // ブログ記事は記事ごとのシェア画像（タイトル入り）を使う。専用の opengraph-image.tsx がある記事はそちらが優先される
+  ogImage ??= blogOgImagePath(path) ?? "/og-default.png";
   const fullTitle = `${title} | ${siteName}`;
   const ogImageUrl = ogImage.startsWith("http") ? ogImage : `${siteUrl}${ogImage}`;
   const favicon = faviconFor(path);
