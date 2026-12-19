@@ -1,0 +1,15 @@
+// 記事の OG 画像（Mochico ガイド記事共通のデザイン。lib/mochico/article-og.tsx）
+import { getBlogPost } from "@/data/blog-posts";
+import { MOCHICO_OG_SIZE, renderMochicoArticleOg } from "@/lib/mochico/article-og";
+
+export const alt = getBlogPost("uverworld-abunai-tour-2026-goods")!.title;
+export const size = MOCHICO_OG_SIZE;
+export const contentType = "image/png";
+
+export default function OpengraphImage() {
+  return renderMochicoArticleOg({
+    kicker: "推し活ガイド｜UVERworld",
+    title: "危ない TOUR グッズと物販整理券",
+    subLines: ["横浜・武道館・福岡の販売時間", "LINE整理券・限定アイテム"],
+  });
+}
