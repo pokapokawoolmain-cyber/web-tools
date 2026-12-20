@@ -17,6 +17,7 @@ import {
 import { SignatureScroll } from "@/components/sns-starter-kit/SignatureScroll";
 import { ReservationForm } from "@/components/sns-starter-kit/ReservationForm";
 import { LpEnhancer } from "@/components/sns-starter-kit/LpEnhancer";
+import { AdFreeGuard } from "@/components/analytics/AdFreeGuard";
 import { Phrase } from "@/components/sns-starter-kit/Phrase";
 import { Ja } from "@/components/sns-starter-kit/Ja";
 import s from "@/components/sns-starter-kit/lp.module.css";
@@ -123,6 +124,7 @@ export default function SnsStarterKitPage() {
       )}
 
       <LpEnhancer rootId="sns-kit" />
+      <AdFreeGuard />
     </div>
   );
 }
