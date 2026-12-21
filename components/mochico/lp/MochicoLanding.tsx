@@ -11,7 +11,7 @@ import { BRAND, FAQ } from "@/lib/mochico/content";
 import { BLOG_POSTS } from "@/data/blog-posts";
 import { Mascot } from "../Mascot";
 import { GoodsArt, type GoodsArtKind } from "./GoodsArt";
-import { AdFreeGuard } from "./AdFreeGuard";
+import { AdFreeGuard } from "@/components/analytics/AdFreeGuard";
 import { BadgeDemo, CountdownDemo, FilterDemo, HeroDemo, PlannerDemo, ShareDemo } from "./Demos";
 import { LpMotion } from "./LpMotion";
 import { CtaLink } from "./CtaLink";

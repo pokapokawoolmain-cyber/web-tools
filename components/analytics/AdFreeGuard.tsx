@@ -1,6 +1,6 @@
 "use client";
 // ============================================================
-// Mochico 紹介ページ（/mochico）を広告なしに保つ
+// 広告を出さない公開ページ（Mochico 紹介ページ /mochico、SNS Starter Kit /sns-starter-kit 配下）を広告なしに保つ
 //   直接開いた場合は <head> の PrivateAppGuard が自動広告を止める（ここでは何もしない）。
 //   サイト内リンク（クライアント遷移）で来た場合は、前のページで動き始めた自動広告が
 //   止まらず本文に広告が差し込まれることがあるので、1回だけ再読み込みして開き直す。
@@ -12,6 +12,9 @@
 // ============================================================
 import { useEffect } from "react";
 import { MOCHICO_AD_FREE_PATH_RE } from "@/lib/mochico/private-paths";
+import { TOOLBOX_AD_FREE_PATH_RE } from "@/lib/analytics/private-paths";
+
+const isAdFreePath = (p: string) => MOCHICO_AD_FREE_PATH_RE.test(p) || TOOLBOX_AD_FREE_PATH_RE.test(p);
 
 type AdsQueue = { loaded?: boolean };
 const KEY = "mochico-adfree-reload";
@@ -19,11 +22,11 @@ const COOLDOWN_MS = 30_000;
 
 export function AdFreeGuard() {
   useEffect(() => {
-    // 最初に読み込んだ URL が /mochico なら、<head> で広告は止まっている
+    // 最初に読み込んだ URL が広告を止めるページなら、<head> で広告は止まっている
     const nav = performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming | undefined;
     let loadedHere = true;
     try {
-      if (nav?.name) loadedHere = MOCHICO_AD_FREE_PATH_RE.test(new URL(nav.name).pathname);
+      if (nav?.name) loadedHere = isAdFreePath(new URL(nav.name).pathname);
     } catch {
       loadedHere = true;
     }

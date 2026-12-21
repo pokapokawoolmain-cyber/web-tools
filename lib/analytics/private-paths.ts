@@ -11,3 +11,10 @@
 export const TOOLBOX_PRIVATE_PATH_RE = /^\/(orders|pro\/ops)(\/|$)/;
 
 export const isToolboxPrivatePath = (pathname: string) => TOOLBOX_PRIVATE_PATH_RE.test(pathname);
+
+// ============================================================
+// 広告（AdSense 自動広告）だけを止める ToolBox の商品ページ（GA4 の計測は続ける）
+//   /sns-starter-kit 配下 … 販売ページ。本文の言葉が広告の札に変わったり、画面下に広告の帯が出ると、
+//   商品の機能やボタンに見え、購入を検討している人をよそへ送り出してしまう（2026-12-20）。
+// ============================================================
+export const TOOLBOX_AD_FREE_PATH_RE = /^\/sns-starter-kit(\/|$)/;
