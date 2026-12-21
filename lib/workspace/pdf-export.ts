@@ -9,7 +9,7 @@
 import type { PDFDocument } from "pdf-lib";
 import { openPdfDocument } from "@/lib/pdfjs";
 import type { PageItem } from "./pdf-plan";
-import { sniffPdf } from "./pdf-plan";
+import { clampRenderScale, sniffPdf } from "./pdf-plan";
 
 type PdfjsDoc = Awaited<ReturnType<typeof openPdfDocument>>;
 
@@ -91,6 +91,7 @@ export async function buildPdf(sources: LoadedPdf[], group: PageItem[]): Promise
 
 export type ImageFormat = "jpeg" | "png";
 
+
 /** 1ページを画像にする。dpi は解像度（72 = 原寸） */
 export async function renderPageImage(
   source: LoadedPdf,
@@ -98,7 +99,9 @@ export async function renderPageImage(
   opts: { format: ImageFormat; dpi: number; quality: number },
 ): Promise<{ blob: Blob; width: number; height: number }> {
   const page = await source.view.getPage(item.pageIndex + 1);
-  const viewport = page.getViewport({ scale: opts.dpi / 72, rotation: (page.rotate + item.rotation) % 360 });
+  const rotation = (page.rotate + item.rotation) % 360;
+  const base = page.getViewport({ scale: 1, rotation });
+  const viewport = page.getViewport({ scale: clampRenderScale(base.width, base.height, opts.dpi / 72), rotation });
   const canvas = document.createElement("canvas");
   canvas.width = Math.floor(viewport.width);
   canvas.height = Math.floor(viewport.height);
