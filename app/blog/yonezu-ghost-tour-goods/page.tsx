@@ -52,12 +52,13 @@ export const metadata = mochicoArticleMeta(post, [
 const TOC: TocItem[] = [
   { id: "lineup", label: "グッズ全20アイテムと価格" },
   { id: "budget", label: "予算はいくら？3つのモデルコース" },
-  { id: "ways", label: "買い方：受注生産（12/20締切）・事後通販（12/24〜）／会場販売は終了" },
+  { id: "ways", label: "買い方：事後通販（12/24 19時〜）／受注生産・会場販売は終了" },
   { id: "schedule", label: "記録：会場別の物販時間と整理券の配布日" },
   { id: "nagano", label: "会場物販の様子と、通販で買う人へ" },
   { id: "rules", label: "購入制限・支払い方法・ガチャのルール" },
   { id: "day", label: "通販で買う前に決めておくこと" },
   { id: "after", label: "買ったあとにやっておきたいこと" },
+  { id: "world", label: "ワールドツアー（12/26 台北〜2/28 アムステルダム）" },
   { id: "links", label: "公式情報へのリンク" },
 ];
 
@@ -138,7 +139,7 @@ function tourStatus(now: Date) {
 /** もちのひとこと（次の公演と整理券の状況に合わせて変える） */
 function nextTicketMessage(now: Date): string {
   const { nextIndex, nextTicketIndex } = tourStatus(now);
-  if (nextIndex === -1) return "国内ツアーはすべて終わったよ。グッズは公式ONLINE STOREの受注生産（12/20(日) 23:59まで）と、事後通販（12/24(木) 19:00〜・在庫販売）で買えるよ！";
+  if (nextIndex === -1) return "国内ツアーはすべて終わったよ。受注生産も12/20で締め切り。これから買えるのは12/24(木) 19:00からの事後通販（在庫販売）だよ！";
   const next = STOPS[nextIndex];
   if (nextTicketIndex === nextIndex) {
     return `次は${next.city}公演（${next.date}）。整理券は${next.ticketLabel}に配布だよ。スマホのリマインダーに「20時 整理券」って入れておこう！`;
@@ -214,7 +215,6 @@ function TourRoute() {
 
 export default function Page() {
   const now = new Date();
-  const orderOpen = now <= new Date(ONLINE[1].end);
   return (
     <OshiArticleLayout
       post={post}
@@ -224,8 +224,8 @@ export default function Page() {
           <mark>全20アイテム</mark>と物販攻略
         </>
       }
-      heroLead="国内公演は終了。いま買えるのは公式ONLINE STOREの受注生産（12/20(日) 23:59締切）と、12/24(木) 19:00からの事後通販（在庫限り）です。全20アイテムの価格、購入制限、送料、受注と事後通販の違いを公式の発表をもとにまとめました。"
-      stickers={["ライブ物販", "GHOST", "価格一覧つき", orderOpen ? "受注生産 受付中" : "事後通販 12/24〜"]}
+      heroLead="国内公演は終了し、受注生産も12/20で締め切られました。これから買えるのは12/24(木) 19:00からの公式ONLINE STOREの事後通販（在庫限り）です。12/26 からのワールドツアーの日程も追記しました。全20アイテムの価格、購入制限、送料、受注と事後通販の違いを公式の発表をもとにまとめました。"
+      stickers={["ライブ物販", "GHOST", "価格一覧つき", "事後通販 12/24〜"]}
       unofficialNote="この記事は、公式サイトの発表をもとにToolBoxJP編集部がまとめた非公式のガイドです。米津玄師さん・REISSUE RECORDSとは関係ありません。販売時間や在庫は変わることがあるので、出かける前に必ず公式の最新情報を確認してください（2026年12月19日更新）。"
     >
       <p>
@@ -246,18 +246,13 @@ export default function Page() {
 
       <Tldr
         items={[
-          orderOpen ? (
-            <>
-              <strong>公式ONLINE STOREの受注生産（2次）は12/20(日) 23:59締切</strong>。全アイテムが対象で、届くのは2027年2月下旬から
-            </>
-          ) : (
-            <>受注生産は12/20(日) 23:59で締め切りました</>
-          ),
+          <>受注生産は1次・2次とも締め切られました（2次は12/20(日) 23:59まで）</>,
           <>
             <strong>12/24(木) 19:00から事後通販（在庫販売）</strong>。受注生産より早く届くが、なくなり次第終了で全商品があるとは限らない
           </>,
           <>1アイテム1人3点まで（ガチャは6点まで）。送料は1回の注文ごとに全国一律900円</>,
           <>国内公演（全14公演）は12/17の横浜で終了。会場物販・会場受け取りも終了しました</>,
+          <>ワールドツアーは 12/26・27 の台北ドームから 2027/2/28 のアムステルダムまで、11都市15公演</>,
         ]}
       />
 
@@ -534,17 +529,17 @@ export default function Page() {
           <strong>タオルやリストバンドのような小物は売り切れにくい</strong>という声があります（今回のツアーのラインナップでも同じとは限りません）。
         </li>
         <li>
-          <strong>ツアー後の通販</strong>は、前回はワールドツアーのあとしばらくしてから始まったという声がありました。今回はツアー中の11月26日から受注生産が始まり、12月24日には事後通販も予定されています。
+          <strong>ツアー後の通販</strong>は、前回はワールドツアーのあとしばらくしてから始まったという声がありました。今回はツアー中の11月26日から受注生産が始まり（12/20で終了）、12月24日(木)19:00から事後通販が始まります。
         </li>
       </ul>
       <Card kind="memo" label="公式も「早い時間に品切れ」と発表">
         <p>
-          公式ONLINE STOREのお知らせ（11/26）では、会場物販に想定を大きく上回る人が集まり、多くの商品が早い時間に品切れになったと説明されています。国内公演が終わったいま、会場で買えなかったものは<strong>受注生産（12/20(日) 23:59締切）で注文するのが確実</strong>です。
+          公式ONLINE STOREのお知らせ（11/26）では、会場物販に想定を大きく上回る人が集まり、多くの商品が早い時間に品切れになったと説明されています。受注生産は 12/20(日) 23:59 で締め切られたので、会場で買えなかったものは <strong>12/24(木) 19:00 からの事後通販（在庫限り）</strong>で探すことになります。
         </p>
       </Card>
       <Card kind="point" label="会場で買えなかった人へ">
         <p>
-          「絶対に欲しい」ものは、12/20(日) 23:59までに受注生産で注文しておくのが確実です。受注生産は全アイテムが対象で、注文した数だけ作られます。12/24(木) 19:00からの事後通販は早く届く代わりに在庫限りで、欲しい商品が残っているとは限りません。
+          受注生産（全アイテム対象）は 12/20(日) 23:59 で締め切られました。これから買えるのは 12/24(木) 19:00 からの事後通販だけです。在庫限りで、すべての商品があるわけではありません。欲しいものを先に決めて、始まったらすぐ注文しましょう。
         </p>
       </Card>
 
@@ -599,23 +594,15 @@ export default function Page() {
       <p>記事内の公式情報をもとに、通販で失敗しないための順番をまとめました。</p>
       <ol>
         <li>
-          <strong>12/20(日) 23:59までに：</strong>「絶対に欲しいもの」は受注生産で注文。全アイテムが対象です。届くのは2027年2月下旬からです。
-        </li>
-        <li>
           <strong>まとめて1回で注文：</strong>送料は1回の注文ごとに全国一律900円。分けると、そのたびに送料がかかります。
         </li>
         <li>
           <strong>サイズは注文前に確認：</strong>注文後のキャンセル・内容変更・返品・交換はできません。
         </li>
         <li>
-          <strong>12/24(木) 19:00から：</strong>事後通販で残りを探す。在庫は注文を完了した時点で確保され、カートに入れただけでは確保されません。
+          <strong>12/24(木) 19:00から：</strong>事後通販で注文する。在庫は注文を完了した時点で確保され、カートに入れただけでは確保されません。受注生産（12/20締切）はもう注文できません。
         </li>
       </ol>
-      <Card kind="caution" label="受注生産と事後通販を同じ注文に入れない">
-        <p>
-          届く時期が違う商品を同じ注文に入れると、全部そろってからまとめて発送されます。早く欲しい事後通販の商品は、受注生産とは分けて注文しましょう。
-        </p>
-      </Card>
       <p>
         これからほかのライブに遠征する人は「
         <Link href="/blog/live-ensei-checklist">ライブ遠征の持ち物チェックリスト</Link>
@@ -633,7 +620,7 @@ export default function Page() {
         買ったあとにやっておきたいこと
       </H2>
       <p>
-        会場で買ったもの、受注生産で注文したもの、事後通販で狙うものを分けてメモしておくと、二重に注文するのを防げます。受注生産は届くまで2か月ほどあるので、「何を注文したか」を残しておくのがおすすめです。
+        会場で買ったもの、受注生産で注文したもの、事後通販で狙うものを分けてメモしておくと、二重に注文するのを防げます。受注生産の商品は1次が2027年1月下旬から、2次が2月下旬から届く予定なので、「何を注文したか」を残しておくのがおすすめです。
       </p>
       <Bubble>
         ガチャは何が出たかを残しておくと、ダブりを交換に出すときに便利だよ。写真つきだとさらに分かりやすい！
@@ -659,7 +646,49 @@ export default function Page() {
         </p>
       </MochicoNudge>
 
-      <H2 id="links" num={9}>
+      <H2 id="world" num={9}>
+        ワールドツアー（12/26 台北〜2/28 アムステルダム）
+      </H2>
+      <p>
+        国内ツアーのあとは「KENSHI YONEZU 2026-2027 WORLD TOUR / GHOST」。アジア・北米・ヨーロッパの<strong>11都市・15公演</strong>で、全公演がドームかアリーナです（10/22 にシンガポール 1/30 の追加公演が決まり、14公演から15公演になりました）。
+      </p>
+      <div className={s.tableWrap} role="region" aria-label="ワールドツアーの日程" tabIndex={0}>
+        <table className={s.table}>
+          <thead>
+            <tr>
+              <th scope="col">日にち</th>
+              <th scope="col">都市</th>
+              <th scope="col">会場</th>
+            </tr>
+          </thead>
+          <tbody>
+            {[
+              ["2026/12/26(土)・27(日)", "台北", "TAIPEI DOME"],
+              ["2027/1/14(木)・16(土)・17(日)", "ソウル", "INSPIRE ARENA"],
+              ["1/29(金)・30(土)", "シンガポール", "SINGAPORE INDOOR STADIUM"],
+              ["2/4(木)", "オークランド（米国）", "OAKLAND ARENA"],
+              ["2/6(土)", "ロサンゼルス", "THE KIA FORUM"],
+              ["2/9(火)", "メキシコシティ", "SPORTS PALACE"],
+              ["2/12(金)", "ニューアーク", "PRUDENTIAL CENTER"],
+              ["2/14(日)", "トロント", "SCOTIABANK ARENA"],
+              ["2/24(水)", "ロンドン", "THE O2 ARENA"],
+              ["2/26(金)", "パリ", "ACCOR ARENA"],
+              ["2/28(日)", "アムステルダム", "ZIGGO DOME"],
+            ].map(([d, c, v]) => (
+              <tr key={d + c}>
+                <th scope="row">{d}</th>
+                <td>{c}</td>
+                <td>{v}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p className={s.tableNote}>
+        出典：米津玄師 official site「REISSUE RECORDS」の「KENSHI YONEZU 2026-2027 WORLD TOUR / GHOST」（2026年12月22日確認）。開演時間・チケット・現地のグッズ販売は、公式が「各地のプロモーター公式サイトで確認」と案内しています（この記事では未確認）。
+      </p>
+
+      <H2 id="links" num={10}>
         公式情報へのリンク
       </H2>
       <p>グッズの写真やサイズ、最新のお知らせは公式で確認できます。</p>
@@ -681,7 +710,7 @@ export default function Page() {
           { href: "https://ticket.kenshiyonezu.jp/pages/2026_ticketcaution", label: "KENSHI YONEZU TICKET「注意事項」（本人確認・撮影禁止など）" },
           { href: "https://natalie.mu/music/news/696163", label: "音楽ナタリー「米津玄師ツアー『GHOST』グッズ リイシューねこちゃん、とんがりくん、ティースくんが大集合」" },
           { href: "https://www.thefirsttimes.jp/news/0000910204/", label: "THE FIRST TIMES「『米津玄師 2026 TOUR / GHOST』グッズビジュアル公開」" },
-          { href: "https://www.thefirsttimes.jp/news/0000900081/", label: "THE FIRST TIMES「米津玄師、自身最大規模のワールドツアー『GHOST』開催決定」" },
+          { href: "https://reissuerecords.net/2026/10/22/kenshi-yonezu-2026-2027-world-tour-ghost/", label: "米津玄師 official site「REISSUE RECORDS」「KENSHI YONEZU 2026-2027 WORLD TOUR / GHOST」（10.22 Update）2026年12月22日確認" },
           { href: "https://news.yahoo.co.jp/articles/9df15bb56b74aff470e7dbb2fb2381a32aafde6e", label: "音楽ナタリー「ブックフェア『米津玄師と文学』紀伊國屋書店横浜店で」" },
           { href: "https://search.yahoo.co.jp/realtime/search?p=%E7%B1%B3%E6%B4%A5%20%E7%89%A9%E8%B2%A9%20%E9%95%B7%E9%87%8E", label: "Yahoo!リアルタイム検索「米津 物販 長野」（長野公演の物販についての投稿）" },
           { href: "https://detail.chiebukuro.yahoo.co.jp/qa/question_detail/q10332502760", label: "Yahoo!知恵袋「米津玄師さんの2026TOUR_GHOSTのグッズについて」" },
