@@ -9,23 +9,28 @@ import { MochicoLanding } from "@/components/mochico/lp/MochicoLanding";
 import { AcquisitionBeacon } from "@/components/mochico/AcquisitionBeacon";
 import { BRAND } from "@/lib/mochico/content";
 import { LP_DICT } from "@/lib/mochico/i18n/lp";
-import { LOCALES, LOCALE_HREFLANG, LOCALE_HTML_LANG, LOCALE_OG, LOCALE_PARAM, withLang, type Locale } from "@/lib/mochico/i18n/locales";
+import { COUNTRY_LP_PATH, LOCALES, LOCALE_HREFLANG, LOCALE_HTML_LANG, LOCALE_OG, LOCALE_PARAM, withLang, type Locale } from "@/lib/mochico/i18n/locales";
 
 const ORIGIN = "https://www.toolboxjp.com";
 const BASE = `${ORIGIN}/mochico`;
 
-export const lpUrl = (l: Locale) => withLang(BASE, l);
+/** その言語の紹介ページの URL（国別ページがあればそちら） */
+export const lpUrl = (l: Locale) => (COUNTRY_LP_PATH[l] ? `${ORIGIN}${COUNTRY_LP_PATH[l]}` : withLang(BASE, l));
+
+/** 検索エンジンに各言語版を知らせる hreflang（全言語版で同じ内容にする） */
+export function lpLanguages(): Record<string, string> {
+  return { ...Object.fromEntries(LOCALES.map((l) => [LOCALE_HREFLANG[l], lpUrl(l)])), "x-default": BASE };
+}
+
 const ogImageUrl = (l: Locale) => (l === "ja" ? "/mochico/opengraph-image" : `/mochico/l/${LOCALE_PARAM[l]}/og`);
 
 export function lpMetadata(locale: Locale): Metadata {
   const t = LP_DICT[locale].brand;
   const image = { url: ogImageUrl(locale), width: 1200, height: 630, alt: t.ogAlt, type: "image/png" };
-  const languages: Record<string, string> = Object.fromEntries(LOCALES.map((l) => [LOCALE_HREFLANG[l], lpUrl(l)]));
-  languages["x-default"] = BASE;
   return {
     title: { absolute: t.title },
     description: t.description,
-    alternates: { canonical: lpUrl(locale), languages },
+    alternates: { canonical: lpUrl(locale), languages: lpLanguages() },
     robots: { index: true, follow: true },
     openGraph: {
       type: "website",

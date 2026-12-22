@@ -52,6 +52,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${siteUrl}/sns-starter-kit/guide`, lastModified: new Date("2026-11-08"), changeFrequency: "monthly", priority: 0.8 },
     // Mochico 公開 LP（アプリ本体・共有URLは載せない）
     { url: `${siteUrl}/mochico`, lastModified: new Date("2026-10-26"), changeFrequency: "weekly", priority: 0.8 },
+    // 国別の紹介ページ（台湾）
+    { url: `${siteUrl}/mochico/tw`, lastModified: new Date("2026-12-23"), changeFrequency: "daily", priority: 0.8 },
     // 業界特化ページ
     { url: `${siteUrl}/industry/construction`, lastModified: new Date("2026-06-20"), changeFrequency: "monthly", priority: 0.88 },
     { url: `${siteUrl}/industry/restaurant`, lastModified: new Date("2026-06-25"), changeFrequency: "monthly", priority: 0.88 },

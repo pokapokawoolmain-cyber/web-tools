@@ -14,8 +14,8 @@ import { sendGAEvent } from "@next/third-parties/google";
 // 同じファイルを触らないため）。統合時に EVENT_REGISTRY へ寄せてよい。
 // ============================================================
 
-/** hero = ファーストビュー / final = ページ末尾の CTA */
-export type MochicoCtaPlacement = "hero" | "final" | "dock";
+/** hero = ファーストビュー / final = ページ末尾の CTA。tw_* は台湾版の紹介ページの「清單」ボタン（/mochico/tw/list へのリンク） */
+export type MochicoCtaPlacement = "hero" | "final" | "dock" | "tw_board" | "tw_final" | "tw_dock";
 
 export const MOCHICO_EVENT_REGISTRY = {
   mochico_cta_click: {

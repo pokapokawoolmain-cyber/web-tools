@@ -73,6 +73,12 @@ export function parseAcceptLanguage(header: string | null | undefined): string[]
     .map((x) => x.tag);
 }
 
+/**
+ * 国別の紹介ページがある言語。その言語の紹介ページはここの URL を正とし、/mochico?lang=… はここへ移す（middleware）。
+ * 韓国版・英語版を作ったら足す（同時に /mochico/l/<lang> の生成対象から外れる）
+ */
+export const COUNTRY_LP_PATH: Partial<Record<Locale, string>> = { "zh-TW": "/mochico/tw" };
+
 /** path に ?lang= を付けた URL（日本語は付けない） */
 export function withLang(path: string, locale: Locale): string {
   if (locale === "ja") return path;
