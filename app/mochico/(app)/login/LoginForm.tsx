@@ -7,6 +7,7 @@ import { useRouter } from "next/navigation";
 import { Loader2, Mail } from "lucide-react";
 import { goodsBrowserClient } from "@/lib/goods/supabase/browser";
 import { btn, field } from "@/lib/goods/ui";
+import { useT } from "@/lib/mochico/i18n/client";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const RESEND_WAIT = 60;
@@ -20,6 +21,7 @@ export function LoginForm({ next, googleEnabled }: { next: string; googleEnabled
   const [error, setError] = useState<string | null>(null);
   const [cooldown, setCooldown] = useState(0);
   const codeRef = useRef<HTMLInputElement>(null);
+  const t = useT().login;
 
   useEffect(() => {
     if (cooldown <= 0) return;
@@ -38,7 +40,7 @@ export function LoginForm({ next, googleEnabled }: { next: string; googleEnabled
     setError(null);
     const addr = email.trim();
     if (!EMAIL_RE.test(addr)) {
-      setError("メールアドレスの形式を確認してください。");
+      setError(t.emailInvalid);
       return;
     }
     setBusy(true);
@@ -50,8 +52,8 @@ export function LoginForm({ next, googleEnabled }: { next: string; googleEnabled
     if (err) {
       setError(
         err.status === 429
-          ? "短時間に送信しすぎました。しばらく待ってからお試しください。"
-          : "コードを送信できませんでした。通信環境を確認して、もう一度お試しください。"
+          ? t.tooMany
+          : t.sendFailed
       );
       return;
     }
@@ -64,14 +66,14 @@ export function LoginForm({ next, googleEnabled }: { next: string; googleEnabled
     setError(null);
     const token = code.replace(/\D/g, "");
     if (token.length !== 6) {
-      setError("6桁のコードを入力してください。");
+      setError(t.codeLength);
       return;
     }
     setBusy(true);
     const { error: err } = await goodsBrowserClient().auth.verifyOtp({ email: email.trim(), token, type: "email" });
     if (err) {
       setBusy(false);
-      setError("コードが正しくないか、期限切れです。もう一度お試しください。");
+      setError(t.codeWrong);
       return;
     }
     router.replace(next);
@@ -87,7 +89,7 @@ export function LoginForm({ next, googleEnabled }: { next: string; googleEnabled
     });
     if (err) {
       setBusy(false);
-      setError("Googleログインを開始できませんでした。メールでのログインをお試しください。");
+      setError(t.googleFailed);
     }
   }
 
@@ -103,7 +105,7 @@ export function LoginForm({ next, googleEnabled }: { next: string; googleEnabled
         <form onSubmit={sendCode} noValidate className="space-y-4">
           <div>
             <label htmlFor="email" className={field.label}>
-              メールアドレス
+              {t.email}
             </label>
             <input
               id="email"
@@ -119,17 +121,20 @@ export function LoginForm({ next, googleEnabled }: { next: string; googleEnabled
           </div>
           <button type="submit" disabled={busy} className={`${btn.primary} w-full`}>
             {busy ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" /> : <Mail className="h-4 w-4" aria-hidden="true" />}
-            ログインコードを送る
+            {t.sendCode}
           </button>
         </form>
       ) : (
         <form onSubmit={verify} noValidate className="space-y-4">
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300">
-            <span className="font-bold">{email}</span> に6桁のコードを送りました。メールに記載のリンクからもログインできます。
+            {t.codeSent[0]}
+            <span className="font-bold">{email}</span>
+            {t.codeSent[1]}
           </p>
+          {t.emailJaNote && <p className="rounded-xl bg-amber-50 px-3 py-2 text-xs leading-relaxed text-amber-800 dark:bg-amber-950/40 dark:text-amber-200">{t.emailJaNote}</p>}
           <div>
             <label htmlFor="code" className={field.label}>
-              ログインコード
+              {t.code}
             </label>
             <input
               ref={codeRef}
@@ -146,14 +151,14 @@ export function LoginForm({ next, googleEnabled }: { next: string; googleEnabled
           </div>
           <button type="submit" disabled={busy} className={`${btn.primary} w-full`}>
             {busy && <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />}
-            ログイン
+            {t.login}
           </button>
           <div className="flex flex-wrap items-center justify-between gap-2 text-sm">
             <button type="button" onClick={() => setStep("email")} className={btn.ghost}>
-              メールアドレスを変更
+              {t.changeEmail}
             </button>
             <button type="button" disabled={cooldown > 0 || busy} onClick={() => sendCode()} className={`${btn.ghost} disabled:opacity-50`}>
-              {cooldown > 0 ? `再送信（${cooldown}秒）` : "コードを再送信"}
+              {cooldown > 0 ? t.resendIn(cooldown) : t.resend}
             </button>
           </div>
         </form>
@@ -163,7 +168,7 @@ export function LoginForm({ next, googleEnabled }: { next: string; googleEnabled
         <>
           <div className="flex items-center gap-3 text-xs text-slate-500 dark:text-slate-400" aria-hidden="true">
             <span className="h-px flex-1 bg-slate-200 dark:bg-zinc-800" />
-            または
+            {t.or}
             <span className="h-px flex-1 bg-slate-200 dark:bg-zinc-800" />
           </div>
           <button type="button" onClick={google} disabled={busy} className={`${btn.secondary} w-full`}>
@@ -173,13 +178,13 @@ export function LoginForm({ next, googleEnabled }: { next: string; googleEnabled
               <path fill="#FBBC05" d="M5.84 14.1A6.6 6.6 0 0 1 5.5 12c0-.73.13-1.44.34-2.1V7.06H2.18A11 11 0 0 0 1 12c0 1.78.43 3.45 1.18 4.94l3.66-2.84z" />
               <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1A11 11 0 0 0 2.18 7.06l3.66 2.84C6.71 7.31 9.14 5.38 12 5.38z" />
             </svg>
-            Googleでログイン
+            {t.google}
           </button>
         </>
       )}
 
       <p className="text-xs leading-relaxed text-slate-500 dark:text-slate-400">
-        ログインすると、メールアドレスと登録したイベント・グッズ・取得状況が保存されます。取得状況はあなた本人以外には表示されません。
+        {t.dataNote}
       </p>
     </div>
   );

@@ -14,6 +14,9 @@ import { Check, Lock } from "lucide-react";
 import { Mascot } from "../Mascot";
 import { GoodsArt, type GoodsArtKind } from "./GoodsArt";
 import s from "./landing.module.css";
+import { fill, LP_DICT, type DemoDict } from "@/lib/mochico/i18n/lp";
+
+const JA = LP_DICT.ja.demos;
 
 const yen = (n: number) => `¥${n.toLocaleString("ja-JP")}`;
 const TONE: Record<GoodsArtKind, string> = {
@@ -59,17 +62,17 @@ function useVisibleInterval(ref: RefObject<HTMLElement | null>, ms: number, fn: 
 }
 
 /* ============================================================ HERO */
-const HERO_GOODS: { id: GoodsArtKind; name: string; price: number }[] = [
-  { id: "badge", name: "ランダム缶バッジ", price: 500 },
-  { id: "stand", name: "アクリルスタンド", price: 2000 },
-  { id: "light", name: "ペンライト", price: 3800 },
-  { id: "card", name: "トレカ", price: 700 },
-  { id: "towel", name: "マフラータオル", price: 2500 },
-  { id: "key", name: "アクキー", price: 1200 },
+const HERO_GOODS: { id: GoodsArtKind; price: number }[] = [
+  { id: "badge", price: 500 },
+  { id: "stand", price: 2000 },
+  { id: "light", price: 3800 },
+  { id: "card", price: 700 },
+  { id: "towel", price: 2500 },
+  { id: "key", price: 1200 },
 ];
 const SPARKS = ["+1", "♥", "✦", "★", "♪"];
 
-export function HeroDemo() {
+export function HeroDemo({ t = JA }: { t?: DemoDict }) {
   const [owned, setOwned] = useState<Set<string>>(() => new Set(["light", "towel"]));
   const [filter, setFilter] = useState<"all" | "no" | "yes">("all");
   const [touched, setTouched] = useState(false);
@@ -132,25 +135,23 @@ export function HeroDemo() {
           Mochico
         </div>
         <p className={s.phTitle}>
-          Mochico Live 2026<span className={s.demoChip}>デモ</span>
+          Mochico Live 2026<span className={s.demoChip}>{t.demo}</span>
         </p>
         <div className={s.prog}>
           <div className={s.progTop}>
-            <span aria-live="polite">
-              <b>{n}</b> / {HERO_GOODS.length} 取得
-            </span>
+            <span aria-live="polite">{fill(t.progress, { n, total: HERO_GOODS.length })}</span>
             <span className={s.pct}>{pct}%</span>
           </div>
           <div className={s.bar} aria-hidden="true">
             <i style={{ width: `${pct}%` }} />
           </div>
         </div>
-        <div className={s.chips} role="group" aria-label="絞り込み">
+        <div className={s.chips} role="group" aria-label={t.filter}>
           {(
             [
-              ["all", "すべて"],
-              ["no", `未取得 ${HERO_GOODS.length - n}`],
-              ["yes", `取得済み ${n}`],
+              ["all", t.all],
+              ["no", `${t.notYet} ${HERO_GOODS.length - n}`],
+              ["yes", `${t.got} ${n}`],
             ] as const
           ).map(([k, label]) => (
             <button key={k} type="button" className={s.chip} aria-pressed={filter === k} onClick={() => setFilter(k)}>
@@ -161,6 +162,7 @@ export function HeroDemo() {
         <div className={s.grid}>
           {HERO_GOODS.map((g) => {
             const on = owned.has(g.id);
+            const name = t.goods[g.id];
             if ((filter === "no" && on) || (filter === "yes" && !on)) return null;
             return (
               <button
@@ -168,13 +170,13 @@ export function HeroDemo() {
                 type="button"
                 className={`${s.g} ${on ? s.on : ""}`}
                 aria-pressed={on}
-                aria-label={`${g.name}（${on ? "取得済み" : "未取得"}）`}
+                aria-label={`${name} (${on ? t.got : t.notYet})`}
                 onClick={(e) => toggle(g.id, e.currentTarget)}
               >
                 <span className={s.art} style={{ background: TONE[g.id] }} aria-hidden="true">
                   <GoodsArt kind={g.id} id={`hero-${g.id}`} />
                 </span>
-                <span className={s.nm}>{g.name}</span>
+                <span className={s.nm}>{name}</span>
                 <span className={s.pr}>{yen(g.price)}</span>
                 <span className={s.ck} aria-hidden="true">
                   <Check size={14} strokeWidth={4} />
@@ -185,33 +187,33 @@ export function HeroDemo() {
         </div>
       </div>
       <span className={`${s.hint} ${touched ? s.hintGone : ""}`} aria-hidden="true">
-        グッズをタップしてみて
+        {t.hint}
       </span>
       <span className={`${s.done} ${complete ? s.doneShow : ""}`} aria-hidden={!complete}>
-        コンプリート！
+        {t.complete}
       </span>
     </div>
   );
 }
 
 /* ============================================================ 01 絞り込み */
-const FILTER_ROWS: { id: GoodsArtKind; name: string; cat: string; owned: boolean }[] = [
-  { id: "light", name: "ペンライト", cat: "ライト", owned: true },
-  { id: "towel", name: "マフラータオル", cat: "タオル", owned: false },
-  { id: "stand", name: "アクリルスタンド", cat: "アクスタ", owned: false },
-  { id: "card", name: "トレカ", cat: "ランダム", owned: true },
-  { id: "key", name: "アクキー", cat: "アクキー", owned: true },
+const FILTER_ROWS: { id: GoodsArtKind; cat: keyof DemoDict["cats"]; owned: boolean }[] = [
+  { id: "light", cat: "light", owned: true },
+  { id: "towel", cat: "towel", owned: false },
+  { id: "stand", cat: "stand", owned: false },
+  { id: "card", cat: "random", owned: true },
+  { id: "key", cat: "key", owned: true },
 ];
 
-export function FilterDemo() {
+export function FilterDemo({ t = JA }: { t?: DemoDict }) {
   const ref = useRef<HTMLDivElement>(null);
   const [onlyNo, setOnlyNo] = useState(false);
   useVisibleInterval(ref, 2400, () => setOnlyNo((v) => !v));
   return (
     <div className={s.mini} ref={ref}>
       <div className={s.chips} style={{ margin: "0 0 8px" }} aria-hidden="true">
-        <span className={`${s.chip} ${onlyNo ? "" : s.chipOn}`}>すべて</span>
-        <span className={`${s.chip} ${onlyNo ? s.chipOn : ""}`}>未取得</span>
+        <span className={`${s.chip} ${onlyNo ? "" : s.chipOn}`}>{t.all}</span>
+        <span className={`${s.chip} ${onlyNo ? s.chipOn : ""}`}>{t.notYet}</span>
       </div>
       {FILTER_ROWS.map((r) => (
         <div key={r.id} className={`${s.row} ${onlyNo && r.owned ? s.rowOut : ""}`}>
@@ -219,10 +221,10 @@ export function FilterDemo() {
             <GoodsArt kind={r.id} id={`filter-${r.id}`} />
           </span>
           <span>
-            <b>{r.name}</b>
-            <small>{r.cat}</small>
+            <b>{t.goods[r.id]}</b>
+            <small>{t.cats[r.cat]}</small>
           </span>
-          <span className={`${s.st} ${r.owned ? "" : s.stNo}`}>{r.owned ? "持ってる" : "まだ"}</span>
+          <span className={`${s.st} ${r.owned ? "" : s.stNo}`}>{r.owned ? t.owned : t.notOwned}</span>
         </div>
       ))}
     </div>
@@ -232,7 +234,7 @@ export function FilterDemo() {
 /* ============================================================ 02 ランダムグッズ */
 const BADGE_COLORS = ["#f472b6", "#a78bfa", "#38bdf8", "#34d399", "#fbbf24", "#fb923c"];
 
-export function BadgeDemo() {
+export function BadgeDemo({ t = JA }: { t?: DemoDict }) {
   const [qty, setQty] = useState([2, 0, 1, 0, 1, 0]);
   const rate = Math.round((qty.filter(Boolean).length / qty.length) * 100);
   const change = (i: number, d: number) => setQty((q) => q.map((v, j) => (j === i ? Math.max(0, Math.min(9999, v + d)) : v)));
@@ -245,11 +247,11 @@ export function BadgeDemo() {
               {i + 1}
             </span>
             <div className={s.cnt}>
-              <button type="button" aria-label={`絵柄${i + 1}を1つ減らす`} onClick={() => change(i, -1)}>
+              <button type="button" aria-label={fill(t.dec, { n: i + 1 })} onClick={() => change(i, -1)}>
                 −
               </button>
-              <span aria-label={`絵柄${i + 1}の所持数`}>{v}</span>
-              <button type="button" aria-label={`絵柄${i + 1}を1つ増やす`} onClick={() => change(i, 1)}>
+              <span aria-label={fill(t.qty, { n: i + 1 })}>{v}</span>
+              <button type="button" aria-label={fill(t.inc, { n: i + 1 })} onClick={() => change(i, 1)}>
                 ＋
               </button>
             </div>
@@ -257,7 +259,7 @@ export function BadgeDemo() {
         ))}
       </div>
       <div className={s.rate}>
-        <span>取得率（そろった絵柄の割合）</span>
+        <span>{t.rate}</span>
         <span aria-live="polite">
           <b>{rate}</b>%
         </span>
@@ -269,7 +271,7 @@ export function BadgeDemo() {
 /* ============================================================ 03 締切までの残り */
 const START_LEFT = (3 * 24 + 12) * 3600 + 40 * 60;
 
-export function CountdownDemo() {
+export function CountdownDemo({ t = JA }: { t?: DemoDict }) {
   const ref = useRef<HTMLDivElement>(null);
   const [left, setLeft] = useState(START_LEFT);
   useVisibleInterval(ref, 900, () => setLeft((v) => (v > 3600 ? v - 60 : START_LEFT)));
@@ -278,32 +280,32 @@ export function CountdownDemo() {
   const m = Math.floor((left % 3600) / 60);
   return (
     <div className={s.mini} ref={ref}>
-      <div className={s.count} aria-label={`予約締切まで あと${d}日${h}時間${m}分（デモ）`} role="img">
+      <div className={s.count} aria-label={fill(t.countdownAria, { d, h, m })} role="img">
         <div>
           <b>{d}</b>
-          <small>日</small>
+          <small>{t.d}</small>
         </div>
         <div>
           <b>{h}</b>
-          <small>時間</small>
+          <small>{t.h}</small>
         </div>
         <div>
           <b>{String(m).padStart(2, "0")}</b>
-          <small>分</small>
+          <small>{t.m}</small>
         </div>
       </div>
       <ul className={s.tl}>
         <li>
-          <span>予約開始</span>
-          <span>受付中</span>
+          <span>{t.reserveStart}</span>
+          <span>{t.open}</span>
         </li>
         <li className={s.next}>
-          <span>予約締切</span>
-          <span>あと{d}日</span>
+          <span>{t.reserveEnd}</span>
+          <span>{fill(t.left, { d })}</span>
         </li>
         <li>
-          <span>販売開始</span>
-          <span>会場で</span>
+          <span>{t.saleStart}</span>
+          <span>{t.atVenue}</span>
         </li>
       </ul>
     </div>
@@ -311,21 +313,21 @@ export function CountdownDemo() {
 }
 
 /* ============================================================ 共有 */
-const SHARE_GOODS: { id: GoodsArtKind; name: string }[] = [
-  { id: "light", name: "ペンライト" },
-  { id: "towel", name: "タオル" },
-  { id: "stand", name: "アクスタ" },
-  { id: "badge", name: "缶バッジ" },
-  { id: "card", name: "トレカ" },
-  { id: "key", name: "アクキー" },
+const SHARE_GOODS: { id: GoodsArtKind; name: (t: DemoDict) => string }[] = [
+  { id: "light", name: (t) => t.goods.light },
+  { id: "towel", name: (t) => t.goods.towelShort },
+  { id: "stand", name: (t) => t.goods.standShort },
+  { id: "badge", name: (t) => t.goods.badgeShort },
+  { id: "card", name: (t) => t.goods.card },
+  { id: "key", name: (t) => t.goods.key },
 ];
 const SHARE_USERS = [
-  { label: "Aさん", color: "#a78bfa", owned: ["light", "stand", "key"] },
-  { label: "Bさん", color: "#22d3ee", owned: ["light", "towel", "badge", "card", "key"] },
-  { label: "Cさん", color: "#f472b6", owned: ["badge"] },
+  { color: "#a78bfa", owned: ["light", "stand", "key"] },
+  { color: "#22d3ee", owned: ["light", "towel", "badge", "card", "key"] },
+  { color: "#f472b6", owned: ["badge"] },
 ];
 
-export function ShareDemo() {
+export function ShareDemo({ t = JA }: { t?: DemoDict }) {
   const ref = useRef<HTMLDivElement>(null);
   const [user, setUser] = useState(0);
   const [picked, setPicked] = useState(false);
@@ -333,12 +335,13 @@ export function ShareDemo() {
     if (!picked) setUser((u) => (u + 1) % SHARE_USERS.length);
   });
   const u = SHARE_USERS[user];
+  const uLabel = t.users[user];
   return (
     <div ref={ref}>
-      <div className={s.who} role="group" aria-label="だれの画面か">
+      <div className={s.who} role="group" aria-label={t.who}>
         {SHARE_USERS.map((x, i) => (
           <button
-            key={x.label}
+            key={x.color}
             type="button"
             aria-pressed={i === user}
             onClick={() => {
@@ -347,12 +350,12 @@ export function ShareDemo() {
             }}
           >
             <i style={{ background: x.color }} aria-hidden="true" />
-            {x.label}の画面
+            {fill(t.screen, { name: t.users[i] })}
           </button>
         ))}
       </div>
       <div className={s.shGrid}>
-        <ul className={s.list6} aria-label={`${u.label}の画面：同じリストで、持っているのは${u.owned.length}点`} style={{ listStyle: "none", margin: 0, padding: 0 }}>
+        <ul className={s.list6} aria-label={fill(t.listAria, { name: uLabel, n: u.owned.length })} style={{ listStyle: "none", margin: 0, padding: 0 }}>
           {SHARE_GOODS.map((g) => {
             const on = u.owned.includes(g.id);
             return (
@@ -361,31 +364,31 @@ export function ShareDemo() {
                   <GoodsArt kind={g.id} id={`share-${g.id}`} />
                 </span>
                 <span>
-                  {g.name}
-                  <span className="sr-only">{on ? "（持ってる）" : ""}</span>
+                  {g.name(t)}
+                  <span className="sr-only">{on ? ` (${t.owned})` : ""}</span>
                 </span>
               </li>
             );
           })}
         </ul>
         <div className={s.lock} data-reveal="">
-          <h3>相手に見えないもの</h3>
+          <h3>{t.hiddenTitle}</h3>
           <ul>
             <li>
               <Lock size={18} color="#f472b6" strokeWidth={3} aria-hidden="true" />
-              あなたの「持ってる」「持ってない」
+              {t.hidden[0]}
             </li>
             <li>
               <Lock size={18} color="#f472b6" strokeWidth={3} aria-hidden="true" />
-              リストを作った人にも見えません
+              {t.hidden[1]}
             </li>
             <li>
               <Check size={18} color="#c9b8ff" strokeWidth={3} aria-hidden="true" />
-              共有されるのは、グッズの写真・名前・価格などの一覧だけ
+              {t.hidden[2]}
             </li>
             <li>
               <Check size={18} color="#c9b8ff" strokeWidth={3} aria-hidden="true" />
-              作った人がグッズを追加・修正すると、共有した人のリストにも反映
+              {t.hidden[3]}
             </li>
           </ul>
         </div>
@@ -395,15 +398,15 @@ export function ShareDemo() {
 }
 
 /* ============================================================ 購入予定 */
-const PLAN: { id: GoodsArtKind; name: string; price: number | null }[] = [
-  { id: "light", name: "ペンライト", price: 3800 },
-  { id: "towel", name: "マフラータオル", price: 2500 },
-  { id: "stand", name: "アクリルスタンド", price: 2000 },
-  { id: "badge", name: "ランダム缶バッジ ×3", price: 1500 },
-  { id: "key", name: "会場限定アクキー", price: null },
+const PLAN: { id: GoodsArtKind; name: (t: DemoDict) => string; price: number | null }[] = [
+  { id: "light", name: (t) => t.goods.light, price: 3800 },
+  { id: "towel", name: (t) => t.goods.towel, price: 2500 },
+  { id: "stand", name: (t) => t.goods.stand, price: 2000 },
+  { id: "badge", name: (t) => t.goods.badge3, price: 1500 },
+  { id: "key", name: (t) => t.goods.venueKey, price: null },
 ];
 
-export function PlannerDemo() {
+export function PlannerDemo({ t = JA }: { t?: DemoDict }) {
   const [pick, setPick] = useState<Set<string>>(() => new Set(["light", "towel"]));
   const reduced = useReducedMotion();
   let sum = 0;
@@ -439,15 +442,15 @@ export function PlannerDemo() {
     <div className={s.pl} data-reveal="">
       <div className={s.plSum}>
         <div>
-          <small>購入予定の合計</small>
+          <small>{t.planTotal}</small>
           <b aria-hidden="true">{yen(shown)}</b>
           <span className="sr-only" aria-live="polite">
-            購入予定の合計 {yen(sum)}
+            {t.planTotal} {yen(sum)}
           </span>
         </div>
         <div className={s.pts}>
-          {pick.size}点
-          {na > 0 && <small style={{ display: "block" }}>（価格未登録{na}点）</small>}
+          {fill(t.points, { n: pick.size })}
+          {na > 0 && <small style={{ display: "block" }}>{fill(t.unpriced, { n: na })}</small>}
         </div>
       </div>
       {PLAN.map((p) => (
@@ -471,8 +474,8 @@ export function PlannerDemo() {
           <span className={s.ic} style={{ width: 36, height: 36, background: TONE[p.id] }} aria-hidden="true">
             <GoodsArt kind={p.id} id={`plan-${p.id}`} />
           </span>
-          <b>{p.name}</b>
-          <span className={`${s.yen} ${p.price == null ? s.yenNa : ""}`}>{p.price == null ? "価格未登録" : yen(p.price)}</span>
+          <b>{p.name(t)}</b>
+          <span className={`${s.yen} ${p.price == null ? s.yenNa : ""}`}>{p.price == null ? t.na : yen(p.price)}</span>
         </button>
       ))}
     </div>

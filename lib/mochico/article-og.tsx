@@ -9,19 +9,20 @@ export const MOCHICO_OG_SIZE = { width: 1200, height: 630 };
 const FOOT = "ToolBoxJP ブログ ｜ Mochico ガイド";
 
 /** Google Fonts の取得はビルド時にまれに失敗するので、少し待って数回やり直す */
-export async function loadFont(text: string, weight: number): Promise<ArrayBuffer | null> {
+/** family は Google Fonts の名前（既定は Noto Sans JP。繁体字は Noto Sans TC、韓国語は Noto Sans KR） */
+export async function loadFont(text: string, weight: number, family = "Noto Sans JP"): Promise<ArrayBuffer | null> {
   for (let attempt = 0; attempt < 4; attempt++) {
-    const font = await loadFontOnce(text, weight);
+    const font = await loadFontOnce(text, weight, family);
     if (font) return font;
     await new Promise((r) => setTimeout(r, 400 * (attempt + 1)));
   }
   return null;
 }
 
-async function loadFontOnce(text: string, weight: number): Promise<ArrayBuffer | null> {
+async function loadFontOnce(text: string, weight: number, family: string): Promise<ArrayBuffer | null> {
   try {
     const css = await fetch(
-      `https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@${weight}&text=${encodeURIComponent(text)}`,
+      `https://fonts.googleapis.com/css2?family=${family.replace(/ /g, "+")}:wght@${weight}&text=${encodeURIComponent(text)}`,
       {
         headers: {
           // satori は woff/ttf を要求するため、旧 Safari の UA で取得する（Mochico LP の OG と同じ方式）

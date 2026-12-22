@@ -73,6 +73,10 @@
 .nw {
   white-space: nowrap;
 }
+/* 日本語以外は語の区切りで折り返せるので、まとまり単位の改行禁止をやめる（韓国語・英語が画面からはみ出すのを防ぐ） */
+.lp:not(:lang(ja)) .nw {
+  white-space: normal;
+}
 .lead {
   color: var(--ink2);
   font-size: clamp(16px, 1.6vw, 18px);

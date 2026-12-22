@@ -4,15 +4,24 @@ import { usePathname } from "next/navigation";
 import { LayoutGrid, Settings, Users } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { AppMascot } from "@/components/mochico/MascotColorContext";
+import { LangSwitcher } from "@/components/mochico/LangSwitcher";
+import { useLocale, useT } from "@/lib/mochico/i18n/client";
+import type { AppDict } from "@/lib/mochico/i18n/dict";
 
 const items = [
-  { href: "/mochico/events", label: "マイイベント", icon: LayoutGrid, match: (p: string) => p.startsWith("/mochico/events") },
-  { href: "/mochico/lists", label: "みんなのリスト", icon: Users, match: (p: string) => p.startsWith("/mochico/lists") },
-  { href: "/mochico/settings", label: "設定", icon: Settings, match: (p: string) => p.startsWith("/mochico/settings") },
-];
+  { href: "/mochico/events", key: "events", icon: LayoutGrid, match: (p: string) => p.startsWith("/mochico/events") },
+  { href: "/mochico/lists", key: "lists", icon: Users, match: (p: string) => p.startsWith("/mochico/lists") },
+  { href: "/mochico/settings", key: "settings", icon: Settings, match: (p: string) => p.startsWith("/mochico/settings") },
+] as const satisfies readonly { href: string; key: keyof AppDict["nav"]; icon: unknown; match: (p: string) => boolean }[];
+
+/** 言語の切替を出す画面（共有ページ・ログイン・みんなのリスト。ほかの画面はまだ日本語のみ） */
+const LANG_PATHS = ["/mochico/s/", "/mochico/login", "/mochico/lists"];
 
 export function GoodsSubNav() {
   const pathname = usePathname() ?? "";
+  const t = useT();
+  const locale = useLocale();
+  const showLang = LANG_PATHS.some((p) => pathname.startsWith(p));
   const hideNav = pathname.startsWith("/mochico/login") || pathname.startsWith("/mochico/s/") || pathname === "/mochico/app";
   return (
     <div className="goods-sticky-blur sticky top-[var(--goods-top)] z-30 border-b pt-[var(--goods-safe-top)] border-slate-200 bg-white/90 backdrop-blur dark:border-zinc-800 dark:bg-zinc-950/90">
@@ -27,9 +36,10 @@ export function GoodsSubNav() {
           <span className="font-extrabold tracking-tight">Mochico</span>
         </Link>
         {!hideNav && (
-          <nav aria-label="Mochicoメニュー" className="flex items-center gap-1">
-            {items.map(({ href, label, icon: Icon, match }) => {
+          <nav aria-label={t.nav.menu} className="flex items-center gap-1">
+            {items.map(({ href, key, icon: Icon, match }) => {
               const active = match(pathname);
+              const label = t.nav[key];
               return (
                 <Link
                   key={href}
@@ -51,6 +61,11 @@ export function GoodsSubNav() {
           </nav>
         )}
       </div>
+      {showLang && (
+        <div className="mx-auto flex max-w-6xl justify-end px-4 pb-2">
+          <LangSwitcher current={locale} />
+        </div>
+      )}
     </div>
   );
 }

@@ -9,18 +9,23 @@ import { btn } from "@/lib/goods/ui";
 import { cn } from "@/lib/utils";
 import { CopyJoinGuide, StarterListGrid } from "../_components/StarterLists";
 import { AppMascot } from "@/components/mochico/MascotColorContext";
+import { getRequestLocale } from "@/lib/mochico/i18n/server";
+import { appDict } from "@/lib/mochico/i18n/dict";
 
-export const metadata: Metadata = { title: "みんなのリスト" };
+export async function generateMetadata(): Promise<Metadata> {
+  return { title: appDict(await getRequestLocale()).lists.title };
+}
 
 export default async function PublicListsPage() {
   await requireUser("/mochico/lists");
   const lists = await getStarterLists().catch(() => []);
+  const t = appDict(await getRequestLocale()).lists;
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-6">
-      <h1 className="text-xl font-bold text-slate-900 dark:text-white">みんなのリスト</h1>
+      <h1 className="text-xl font-bold text-slate-900 dark:text-white">{t.title}</h1>
       <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
-        記事で紹介しているイベントのグッズリストです。選ぶと自分の管理に追加され、すぐに「持ってる」をチェックできます。開催が近い順に並んでいます。
+        {t.lead}
       </p>
 
       <div className="mt-4">
@@ -31,7 +36,7 @@ export default async function PublicListsPage() {
             <span aria-hidden="true">
               <AppMascot size={56} state="peek" />
             </span>
-            <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">いま公開中のリストはありません。</p>
+            <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">{t.empty}</p>
           </div>
         )}
       </div>
@@ -41,13 +46,13 @@ export default async function PublicListsPage() {
       </div>
 
       <div className="mt-6 text-center">
-        <p className="text-sm text-slate-600 dark:text-slate-400">行きたいイベントが無いときは</p>
+        <p className="text-sm text-slate-600 dark:text-slate-400">{t.noEvent}</p>
         <Link href="/mochico/events/new" className={cn(btn.primary, "mt-2")}>
           <Plus className="h-4 w-4" aria-hidden="true" />
-          ゼロからイベントを作る
+          {t.createFromScratch}
         </Link>
       </div>
-      <p className="mt-6 text-[11px] leading-relaxed text-slate-500 dark:text-slate-400">価格は各公式サイトで確認したものです。終わったイベントは表示されません。</p>
+      <p className="mt-6 text-[11px] leading-relaxed text-slate-500 dark:text-slate-400">{t.footnote}</p>
     </div>
   );
 }
