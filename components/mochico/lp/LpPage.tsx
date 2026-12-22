@@ -17,15 +17,24 @@ const BASE = `${ORIGIN}/mochico`;
 export const lpUrl = (l: Locale) => withLang(BASE, l);
 const ogImageUrl = (l: Locale) => (l === "ja" ? "/mochico/opengraph-image" : `/mochico/l/${LOCALE_PARAM[l]}/og`);
 
+/**
+ * hreflang の組（紹介ページ全言語で同じものを出す）。
+ *   台湾（zh-TW）は台湾向けの国別ページ、?lang=zh-tw は地域を問わない繁体字版（zh-Hant）として分ける
+ */
+export function lpLanguages(): Record<string, string> {
+  const languages: Record<string, string> = Object.fromEntries(LOCALES.map((l) => [l === "zh-TW" ? "zh-Hant" : LOCALE_HREFLANG[l], lpUrl(l)]));
+  languages["zh-TW"] = `${ORIGIN}/mochico/tw`;
+  languages["x-default"] = BASE;
+  return languages;
+}
+
 export function lpMetadata(locale: Locale): Metadata {
   const t = LP_DICT[locale].brand;
   const image = { url: ogImageUrl(locale), width: 1200, height: 630, alt: t.ogAlt, type: "image/png" };
-  const languages: Record<string, string> = Object.fromEntries(LOCALES.map((l) => [LOCALE_HREFLANG[l], lpUrl(l)]));
-  languages["x-default"] = BASE;
   return {
     title: { absolute: t.title },
     description: t.description,
-    alternates: { canonical: lpUrl(locale), languages },
+    alternates: { canonical: lpUrl(locale), languages: lpLanguages() },
     robots: { index: true, follow: true },
     openGraph: {
       type: "website",
