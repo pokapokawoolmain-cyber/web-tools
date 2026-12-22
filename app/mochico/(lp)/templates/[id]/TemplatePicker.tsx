@@ -41,6 +41,18 @@ const TEXT = {
     start: "存成我的清單",
     empty: "先選想買的周邊",
   },
+  en: {
+    label: "Mochico merch list",
+    checked: (d: string) => `Official prices, checked ${d} at the`,
+    checkedAfter: "",
+    choose: "Tick what you want.",
+    allOff: "Clear all",
+    allOn: "Select all",
+    selected: (n: number) => `${n} selected, pre-order`,
+    total: "Total",
+    start: "Save as my list",
+    empty: "Pick something first",
+  },
 };
 
 /** locale・fx は国別ページ（/mochico/tw/list）から使うときだけ渡す。渡さなければ日本語・円だけ */
@@ -61,6 +73,10 @@ export function TemplatePicker({ template: t, locale = "ja", fx }: { template: G
 
   const chosen = [...picked].sort((a, b) => a - b);
   const total = sumPrice(chosen.map((i) => t.items[i]));
+  // 海外公演は、公式の現地価格（予約・会場）をそのまま見せる
+  const local = t.local;
+  const money = (n: number) => `${local?.symbol}${n.toLocaleString("en-US")}`;
+  const localSum = (list: number[]) => money(chosen.reduce((s, i) => s + list[i], 0));
   const startHref = `/mochico/events/new/template/${t.id}?pick=${chosen.join(",")}${locale === "ja" ? "" : `&lang=${locale.toLowerCase()}`}`;
 
   const toggle = (i: number) =>
@@ -161,10 +177,11 @@ export function TemplatePicker({ template: t, locale = "ja", fx }: { template: G
                           </span>
                           <span className="min-w-0 flex-1">
                             <span className="block text-[14px] font-semibold leading-snug">{it.name}</span>
-                            {it.note && <span className="block text-[12px] text-[#625b7c]">{it.note}</span>}
+                            {it.note && !local && <span className="block text-[12px] text-[#625b7c]">{it.note}</span>}
                           </span>
-                          <span className="shrink-0 text-[14px] font-bold tabular-nums">
-                            {it.price != null ? yen(it.price) : "—"}
+                          <span className={`shrink-0 text-[14px] font-bold tabular-nums ${local ? "text-end" : ""}`}>
+                            {local ? money(local.prices[i]) : it.price != null ? yen(it.price) : "—"}
+                            {local && <span className="block text-end text-[12px] font-semibold text-[#625b7c]">{money(local.boothPrices[i])} at booth</span>}
                             {fx && it.price != null && <span className="block text-end text-[12px] font-semibold text-[#625b7c]">{formatFx(it.price, fx)}</span>}
                           </span>
                         </label>
@@ -183,8 +200,9 @@ export function TemplatePicker({ template: t, locale = "ja", fx }: { template: G
         <div className="mx-auto flex max-w-2xl items-center gap-3 px-4 py-3">
           <div className="min-w-0 flex-1" aria-live="polite">
             <p className="text-[12px] text-[#625b7c]">{x.selected(chosen.length)}</p>
-            <p className="text-[20px] font-black tabular-nums">{fx ? formatFx(total, fx) : `${x.total} ${yen(total)}`}</p>
+            <p className="text-[20px] font-black tabular-nums">{local ? localSum(local.prices) : fx ? formatFx(total, fx) : `${x.total} ${yen(total)}`}</p>
             {fx && <p className="text-[12px] text-[#625b7c]">{x.total} {yen(total)}</p>}
+            {local && <p className="text-[12px] text-[#625b7c]">{localSum(local.boothPrices)} at the booth</p>}
           </div>
           {chosen.length > 0 ? (
             <Link
