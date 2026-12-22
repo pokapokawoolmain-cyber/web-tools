@@ -53,6 +53,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // Mochico 公開 LP（アプリ本体・共有URLは載せない）
     { url: `${siteUrl}/mochico`, lastModified: new Date("2026-10-26"), changeFrequency: "weekly", priority: 0.8 },
     { url: `${siteUrl}/mochico/tw`, lastModified: new Date("2026-12-23"), changeFrequency: "weekly", priority: 0.8 },
+    { url: `${siteUrl}/mochico/sg`, lastModified: new Date("2026-12-23"), changeFrequency: "weekly", priority: 0.8 },
     // 業界特化ページ
     { url: `${siteUrl}/industry/construction`, lastModified: new Date("2026-06-20"), changeFrequency: "monthly", priority: 0.88 },
     { url: `${siteUrl}/industry/restaurant`, lastModified: new Date("2026-06-25"), changeFrequency: "monthly", priority: 0.88 },

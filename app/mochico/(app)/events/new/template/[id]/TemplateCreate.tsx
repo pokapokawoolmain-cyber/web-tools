@@ -20,6 +20,9 @@ export function TemplateCreate({ templateId, picked }: { templateId: string; pic
   const [error, setError] = useState<string | null>(null);
   const t = getTemplate(templateId)!;
   const items = picked.map((i) => t.items[i]);
+  // 海外公演のテンプレートは英語で見せる。保存する価格は円の目安、公式の現地価格はグッズの説明に入る
+  const local = t.local;
+  const localTotal = local ? `${local.symbol}${picked.reduce((n, i) => n + local.prices[i], 0).toLocaleString("en-US")}` : "";
   const categories = [...new Set(items.map((it) => it.category))];
 
   async function create() {
@@ -33,7 +36,9 @@ export function TemplateCreate({ templateId, picked }: { templateId: string; pic
         .from("events")
         .insert({
           title: t.eventTitle,
-          description: `ToolBoxJPのテンプレートから作成（価格は${t.checkedAt.replaceAll("-", "/")}時点の公式情報・税込）`,
+          description: local
+            ? `Made from a ToolBoxJP template. Yen prices are estimates. The official ${local.symbol} prices (checked ${t.checkedAt}) are in each item’s notes.`
+            : `ToolBoxJPのテンプレートから作成（価格は${t.checkedAt.replaceAll("-", "/")}時点の公式情報・税込）`,
           start_date: t.startDate ?? null,
           end_date: t.endDate ?? null,
         })
@@ -69,7 +74,7 @@ export function TemplateCreate({ templateId, picked }: { templateId: string; pic
     } catch (err) {
       // 作りかけのイベントを残さない（グッズ・カテゴリはイベントと一緒に見えなくなる）
       if (eventId) await supabase.from("events").update({ deleted_at: new Date().toISOString() }).eq("id", eventId);
-      setError(friendlyDbError(err as { code?: string; message?: string }));
+      setError(local ? "Couldn’t create the list. Please try again." : friendlyDbError(err as { code?: string; message?: string }));
       setSaving(false);
     }
   }
@@ -77,20 +82,22 @@ export function TemplateCreate({ templateId, picked }: { templateId: string; pic
   return (
     <div className="space-y-5">
       <div className="rounded-2xl border border-slate-200 bg-white p-4 dark:border-zinc-700 dark:bg-zinc-900">
-        <p className="text-[13px] text-slate-500 dark:text-slate-400">作成するリスト</p>
+        <p className="text-[13px] text-slate-500 dark:text-slate-400">{local ? "Your new list" : "作成するリスト"}</p>
         <p className="mt-0.5 text-lg font-bold">{t.eventTitle}</p>
         <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">
-          {items.length}点・{categories.length}カテゴリ・合計 {yen(sumPrice(items))}
+          {local ? `${items.length} items, ${localTotal} on pre-order` : `${items.length}点・${categories.length}カテゴリ・合計 ${yen(sumPrice(items))}`}
         </p>
         <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">
-          作ったあとは、グッズの追加・削除、写真の登録、持っているかどうかの記録を自由にできます。価格は{t.checkedAt.replaceAll("-", "/")}時点の公式情報です。
+          {local
+            ? "You can add or remove items and mark what you’ve got. Saved lists count in yen, so totals there are estimates. The official S$ prices stay in each item’s notes."
+            : `作ったあとは、グッズの追加・削除、写真の登録、持っているかどうかの記録を自由にできます。価格は${t.checkedAt.replaceAll("-", "/")}時点の公式情報です。`}
         </p>
       </div>
       <ul className="max-h-72 overflow-y-auto rounded-xl border border-slate-200 text-sm dark:border-zinc-700">
         {items.map((it, i) => (
           <li key={i} className="flex justify-between gap-3 border-b border-slate-100 px-3 py-2 last:border-b-0 dark:border-zinc-800">
             <span className="min-w-0">{it.name}</span>
-            <span className="shrink-0 tabular-nums text-slate-600 dark:text-slate-300">{it.price != null ? yen(it.price) : "—"}</span>
+            <span className="shrink-0 tabular-nums text-slate-600 dark:text-slate-300">{local ? `${local.symbol}${local.prices[picked[i]]}` : it.price != null ? yen(it.price) : "—"}</span>
           </li>
         ))}
       </ul>
@@ -101,7 +108,7 @@ export function TemplateCreate({ templateId, picked }: { templateId: string; pic
       )}
       <button type="button" onClick={create} disabled={saving || !online || items.length === 0} className={`${btn.primary} w-full`}>
         {saving && <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />}
-        このリストを作成する
+        {local ? "Create this list" : "このリストを作成する"}
       </button>
     </div>
   );
