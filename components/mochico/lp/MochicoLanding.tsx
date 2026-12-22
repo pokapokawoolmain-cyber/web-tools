@@ -7,7 +7,10 @@
 // ============================================================
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { BRAND, FAQ } from "@/lib/mochico/content";
+import { BRAND } from "@/lib/mochico/content";
+import { LP_DICT } from "@/lib/mochico/i18n/lp";
+import { LOCALE_HTML_LANG, type Locale } from "@/lib/mochico/i18n/locales";
+import { LangSuggest, LangSwitcher } from "../LangSwitcher";
 import { BLOG_POSTS } from "@/data/blog-posts";
 import { Mascot } from "../Mascot";
 import { GoodsArt, type GoodsArtKind } from "./GoodsArt";
@@ -21,8 +24,6 @@ const ROOT_ID = "mochico-lp";
 /** ToolBoxJP ブログの Mochico ガイド記事（app/blog/_components/mochico と同じカテゴリ） */
 const GUIDES = BLOG_POSTS.filter((p) => p.category === "推し活・グッズ管理");
 
-const MARQUEE_1 = ["物販の列で", "通販の注文前に", "缶バッジの集まり具合", "友達とリスト共有", "締切まであと何日", "ホーム画面に追加"];
-const MARQUEE_2 = ["買ったら、タップ", "持ってるものは、自分だけ", "重複買いしない", "写真つきで一覧", "いくら持っていくか先に分かる"];
 
 /** 最後の面でまわりに浮かぶグッズ（位置は % ） */
 const ORBIT: { kind: GoodsArtKind; x: number; y: number }[] = [
@@ -34,10 +35,10 @@ const ORBIT: { kind: GoodsArtKind; x: number; y: number }[] = [
   { kind: "key", x: 78, y: 84 },
 ];
 
-function PrimaryCta({ placement }: { placement: "hero" | "final" }) {
+function PrimaryCta({ placement, label }: { placement: "hero" | "final"; label: string }) {
   return (
     <CtaLink placement={placement} className={s.cta}>
-      Mochicoをはじめる
+      {label}
       <ArrowRight size={20} strokeWidth={3} aria-hidden="true" />
     </CtaLink>
   );
@@ -56,214 +57,173 @@ function Marquee({ words, alt }: { words: string[]; alt?: boolean }) {
   );
 }
 
-export function MochicoLanding() {
+/** locale を省くと日本語（/mochico）。ほかの言語は /mochico?lang=… （middleware が /mochico/l/<lang> を返す） */
+export function MochicoLanding({ locale = "ja" }: { locale?: Locale }) {
+  const t = LP_DICT[locale];
+  const ja = locale === "ja";
   return (
-    <div id={ROOT_ID} className={s.lp}>
+    <div id={ROOT_ID} className={s.lp} lang={LOCALE_HTML_LANG[locale]}>
+      <LangSuggest current={locale} basePath="/mochico" />
       {/* ---------- ヒーロー：最初の画面で触れる ---------- */}
-      <section className={s.hero} aria-labelledby="mochico-hero-title" data-hero="" data-name="グッズを記録">
+      <section className={s.hero} aria-labelledby="mochico-hero-title" data-hero="" data-name={t.names.hero}>
         <div className={`${s.wrap} ${s.hgrid}`}>
           <div>
             <div className={`${s.brand} ${s.rise}`}>
               <Mascot size={40} float={false} />
-              Mochico <small>{BRAND.kana}</small>
+              Mochico {ja && <small>{BRAND.kana}</small>}
             </div>
+            <LangSwitcher current={locale} basePath="/mochico" tone="lp" className={`${s.rise} mb-3`} />
             <span className={`${s.tag} ${s.rise}`} style={{ animationDelay: ".08s" }}>
-              推しグッズ管理アプリ
+              {t.tag}
             </span>
             <h1 id="mochico-hero-title" className={`${s.h1} ${s.rise}`} style={{ animationDelay: ".16s" }}>
               <span>
-                買ったら、<em className={s.mark}>タップ。</em>
+                {t.h1[0]}
+                <em className={s.mark}>{t.h1[1]}</em>
               </span>
-              <span>それだけ。</span>
+              <span>{t.h1[2]}</span>
             </h1>
             <p className={`${s.lead} ${s.rise}`} style={{ animationDelay: ".24s" }}>
-              ライブ・イベントのグッズを写真つきで一覧に。持っているものはタップで記録。物販の列でも、通販の前でも、もう迷わない。
+              {t.lead}
             </p>
             <div className={`${s.ctaRow} ${s.rise}`} style={{ animationDelay: ".32s" }}>
-              <PrimaryCta placement="hero" />
+              <PrimaryCta placement="hero" label={t.cta} />
               <a href="#scenes" className={s.ghost}>
-                使い方を見る
+                {t.howTo}
               </a>
             </div>
             <ul className={`${s.facts} ${s.rise}`} style={{ animationDelay: ".4s" }}>
-              <li>アプリのダウンロード不要</li>
-              <li>メールに届くコードでログイン</li>
-              <li>iPhone・Android・パソコン</li>
+              {t.facts.map((f) => (
+                <li key={f}>{f}</li>
+              ))}
             </ul>
           </div>
           <div className={s.rise} style={{ animationDelay: ".2s" }}>
-            <HeroDemo />
+            <HeroDemo t={t.demos} />
           </div>
         </div>
       </section>
 
       <div className={s.mqs} aria-hidden="true">
-        <Marquee words={MARQUEE_1} />
-        <Marquee words={MARQUEE_2} alt />
+        <Marquee words={t.marquee1} />
+        <Marquee words={t.marquee2} alt />
       </div>
 
       {/* ---------- こんな場面で ---------- */}
-      <section id="scenes" className={s.band} aria-labelledby="scenes-title" data-name="こんな場面で">
+      <section id="scenes" className={s.band} aria-labelledby="scenes-title" data-name={t.names.scenes}>
         <div className={s.wrap}>
           <header data-reveal="">
-            <span className={s.tag}>こんな場面で</span>
+            <span className={s.tag}>{t.scenes.tag}</span>
             <h2 id="scenes-title" className={s.h2}>
-              <span className={s.nw}>買い忘れも、</span>
-              <span className={s.nw}>重複買いも、</span>
-              <span className={s.nw}>もうしない。</span>
+              {t.scenes.h2.map((w) => (
+                <span key={w} className={s.nw}>
+                  {w}
+                </span>
+              ))}
             </h2>
-            <p className={s.note}>画面はデモです。</p>
+            <p className={s.note}>{t.scenes.note}</p>
           </header>
           <div className={s.scenes}>
-            <article className={s.scene} data-reveal="">
-              <div className={s.sceneText}>
-                <span className={s.no} aria-hidden="true">
-                  01
-                </span>
-                <span className={s.tag}>物販の列で</span>
-                <h3>
-                  まだ持っていないものだけ、
-                  <br />
-                  さっと確認。
-                </h3>
-                <p>「未取得」で絞り込めば、買うべきグッズだけが残ります。片手で操作できるから、長い列でも慌てません。</p>
-              </div>
-              <div className={s.panel} style={{ background: "var(--lav)" }}>
-                <FilterDemo />
-              </div>
-            </article>
-            <article className={s.scene} data-reveal="">
-              <div className={s.sceneText}>
-                <span className={s.no} aria-hidden="true">
-                  02
-                </span>
-                <span className={s.tag}>ランダムグッズに</span>
-                <h3>
-                  缶バッジもトレカも、
-                  <br />
-                  絵柄ごとに何個あるか。
-                </h3>
-                <p>ランダム商品は絵柄ごとに所持数を記録。そろった割合もすぐ分かるので、あと何種類かがひと目で分かります。＋と−を押してみてください。</p>
-              </div>
-              <div className={s.panel} style={{ background: "var(--pink)" }}>
-                <BadgeDemo />
-              </div>
-            </article>
-            <article className={s.scene} data-reveal="">
-              <div className={s.sceneText}>
-                <span className={s.no} aria-hidden="true">
-                  03
-                </span>
-                <span className={s.tag}>予約と販売の日程</span>
-                <h3>
-                  締切まで、
-                  <br />
-                  あと何日か。
-                </h3>
-                <p>予約開始・予約締切・販売開始を登録しておけば、締切までの残りを表示。「気づいたら締切が過ぎていた」を防ぎます。</p>
-              </div>
-              <div className={s.panel} style={{ background: "var(--sky)" }}>
-                <CountdownDemo />
-              </div>
-            </article>
+            {t.scenes.items.map((it, i) => (
+              <article key={it.tag} className={s.scene} data-reveal="">
+                <div className={s.sceneText}>
+                  <span className={s.no} aria-hidden="true">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <span className={s.tag}>{it.tag}</span>
+                  <h3>
+                    {it.h3[0]}
+                    <br />
+                    {it.h3[1]}
+                  </h3>
+                  <p>{it.p}</p>
+                </div>
+                <div className={s.panel} style={{ background: ["var(--lav)", "var(--pink)", "var(--sky)"][i] }}>
+                  {i === 0 ? <FilterDemo t={t.demos} /> : i === 1 ? <BadgeDemo t={t.demos} /> : <CountdownDemo t={t.demos} />}
+                </div>
+              </article>
+            ))}
           </div>
         </div>
       </section>
 
       {/* ---------- 友達と共有 ---------- */}
-      <section className={`${s.band} ${s.share}`} aria-labelledby="share-title" data-name="友達と共有">
+      <section className={`${s.band} ${s.share}`} aria-labelledby="share-title" data-name={t.names.share}>
         <div className={s.wrap}>
           <header data-reveal="">
-            <span className={s.tag}>友達と共有</span>
+            <span className={s.tag}>{t.share.tag}</span>
             <h2 id="share-title" className={s.h2}>
-              <span className={s.nw}>リストはみんなで。</span>
+              <span className={s.nw}>{t.share.h2[0]}</span>
               <br />
-              <span className={s.nw}>持ってるものは、</span>
-              <span className={s.nw}>自分だけ。</span>
+              <span className={s.nw}>{t.share.h2[1]}</span>
+              <span className={s.nw}>{t.share.h2[2]}</span>
             </h2>
-            <p className={s.lead}>
-              共有URLを送れば、友達も同じグッズ一覧を使えます。でも「持ってる」のチェックは一人ひとり別々。名前を押して、同じリストの見え方を比べてみてください。
-            </p>
+            <p className={s.lead}>{t.share.lead}</p>
           </header>
-          <ShareDemo />
+          <ShareDemo t={t.demos} />
         </div>
       </section>
 
       {/* ---------- 当日までのチェック ---------- */}
-      <section className={s.band} aria-labelledby="plan-title" data-name="当日までのチェック">
+      <section className={s.band} aria-labelledby="plan-title" data-name={t.names.plan}>
         <div className={`${s.wrap} ${s.planGrid}`}>
           <div data-reveal="">
-            <span className={s.tag}>当日までのチェック</span>
+            <span className={s.tag}>{t.plan.tag}</span>
             <h2 id="plan-title" className={`${s.h2} ${s.h2m}`}>
-              <span className={s.nw}>いくら持っていけば</span>
+              <span className={s.nw}>{t.plan.h2[0]}</span>
               <br />
-              <span className={s.nw}>いいか、先に分かる。</span>
+              <span className={s.nw}>{t.plan.h2[1]}</span>
             </h2>
-            <p className={s.lead}>
-              買う予定のグッズを選ぶと、必要な金額と点数をその場で合計。価格がまだ分からないグッズは合計に入れず、「価格未登録」として分けて表示します。
-            </p>
-            <p className={s.note}>開催までの日数や、カレンダーへの追加もここから。</p>
+            <p className={s.lead}>{t.plan.lead}</p>
+            <p className={s.note}>{t.plan.note}</p>
           </div>
-          <PlannerDemo />
+          <PlannerDemo t={t.demos} />
         </div>
       </section>
 
       {/* ---------- はじめ方 ---------- */}
-      <section id="how" className={`${s.band} ${s.start}`} aria-labelledby="how-title" data-name="はじめ方">
+      <section id="how" className={`${s.band} ${s.start}`} aria-labelledby="how-title" data-name={t.names.how}>
         <div className={s.wrap}>
           <header data-reveal="">
-            <span className={s.tag}>はじめ方</span>
+            <span className={s.tag}>{t.how.tag}</span>
             <h2 id="how-title" className={s.h2}>
-              <span className={s.nw}>ゼロから作らなくても、</span>
+              <span className={s.nw}>{t.how.h2[0]}</span>
               <br />
-              <span className={s.nw}>始められる。</span>
+              <span className={s.nw}>{t.how.h2[1]}</span>
             </h2>
-            <p className={s.lead}>「みんなのリスト」には、グッズがすでに入ったリストがあります。使い方は2通り。</p>
+            <p className={s.lead}>{t.how.lead}</p>
           </header>
           <div className={s.two}>
-            <div className={s.opt} data-reveal="">
-              <span className={s.k}>コピーして使う</span>
-              <h3>自分専用のリストに</h3>
-              <p>新しいリストを自分のものとして作ります。</p>
-              <ul>
-                <li>グッズの追加・削除・価格の修正が自由</li>
-                <li>元のリストがあとで更新されても反映されない</li>
-                <li>やめるときはリストを削除</li>
-              </ul>
-            </div>
-            <div className={s.opt} data-reveal="">
-              <span className={`${s.k} ${s.kJoin}`}>参加して使う</span>
-              <h3>公式のリストに参加</h3>
-              <p>Mochico 公式アカウントのリストを一緒に使います。</p>
-              <ul>
-                <li>価格の訂正や追加グッズが自動で反映</li>
-                <li>グッズの追加・修正はできない</li>
-                <li>やめるときはリストから抜けるだけ</li>
-              </ul>
-            </div>
+            {[t.how.copy, t.how.join].map((o, i) => (
+              <div key={o.k} className={s.opt} data-reveal="">
+                <span className={i === 0 ? s.k : `${s.k} ${s.kJoin}`}>{o.k}</span>
+                <h3>{o.h3}</h3>
+                <p>{o.p}</p>
+                <ul>
+                  {o.li.map((li) => (
+                    <li key={li}>{li}</li>
+                  ))}
+                </ul>
+              </div>
+            ))}
           </div>
           <p className={s.note} data-reveal="">
-            どちらも「持ってる」のチェックと購入予定が使えて、あなたのチェックは他の人には見えません。
+            {t.how.note}
           </p>
           <ol className={s.steps}>
-            <li className={s.step} data-reveal="">
-              <h3>ブラウザで開く</h3>
-              <p>アプリのダウンロードは不要。ホーム画面に追加すれば、次からアイコンで開けます。</p>
-            </li>
-            <li className={s.step} data-reveal="">
-              <h3>メールのコードでログイン</h3>
-              <p>届いた6桁のコードを入れるだけ。パスワードを覚える必要はありません。</p>
-            </li>
-            <li className={s.step} data-reveal="">
-              <h3>グッズを並べて、タップ</h3>
-              <p>写真を撮って登録するか、みんなのリストから選んで、買ったらタップ。</p>
-            </li>
+            {t.how.steps.map((st) => (
+              <li key={st.h3} className={s.step} data-reveal="">
+                <h3>{st.h3}</h3>
+                <p>{st.p}</p>
+              </li>
+            ))}
           </ol>
         </div>
       </section>
 
       {/* ---------- ガイド記事（ToolBoxJP ブログ） ---------- */}
-      {GUIDES.length > 0 && (
+      {/* ガイド記事は日本語のみなので、日本語版だけに出す */}
+      {ja && GUIDES.length > 0 && (
         <section className={s.band} aria-labelledby="guides-title" data-name="ガイド記事">
           <div className={s.wrap}>
             <header data-reveal="">
@@ -291,16 +251,16 @@ export function MochicoLanding() {
       )}
 
       {/* ---------- FAQ（構造化データと同じ文面） ---------- */}
-      <section className={`${s.band} ${s.start}`} aria-labelledby="faq-title" data-name="よくある質問">
+      <section className={`${s.band} ${s.start}`} aria-labelledby="faq-title" data-name={t.names.faq}>
         <div className={s.wrap}>
           <header data-reveal="">
-            <span className={s.tag}>よくある質問</span>
+            <span className={s.tag}>{t.faqTag}</span>
             <h2 id="faq-title" className={`${s.h2} ${s.h2m}`}>
-              Mochicoについての質問
+              {t.faqTitle}
             </h2>
           </header>
           <div className={s.faq}>
-            {FAQ.map((f) => (
+            {t.faq.map((f) => (
               <details key={f.q}>
                 <summary>{f.q}</summary>
                 <p>{f.a}</p>
@@ -311,7 +271,7 @@ export function MochicoLanding() {
       </section>
 
       {/* ---------- 最後の CTA ---------- */}
-      <section className={s.final} aria-labelledby="final-title" data-final="" data-name="はじめる">
+      <section className={s.final} aria-labelledby="final-title" data-final="" data-name={t.names.final}>
         <div className={s.orbit} aria-hidden="true">
           {ORBIT.map((o, i) => (
             <span key={o.kind} style={{ left: `${o.x}%`, top: `${o.y}%`, animationDelay: `${-i * 1.1}s`, ["--rot" as string]: i % 2 ? "8deg" : "-8deg" }}>
@@ -324,22 +284,27 @@ export function MochicoLanding() {
             <Mascot size={108} />
           </div>
           <h2 id="final-title" className={s.h2}>
-            <span className={s.nw}>次の推し活から、</span>
+            <span className={s.nw}>{t.final.h2[0]}</span>
             <br />
-            <span className={s.nw}>モチコと。</span>
+            <span className={s.nw}>{t.final.h2[1]}</span>
           </h2>
-          <p className={s.lead}>{BRAND.catch}</p>
-          <PrimaryCta placement="final" />
+          <p className={s.lead}>{t.brand.catch}</p>
+          <PrimaryCta placement="final" label={t.cta} />
           <p className={s.legal}>
-            Mochicoは ToolBoxJP が提供するサービスです。
+            {t.final.legal}
             <br />
-            <a href="/mochico/terms">利用規約</a>
-            <a href="/mochico/privacy">プライバシーポリシー</a>
+            <a href="/mochico/terms" hrefLang="ja">
+              {t.final.terms}
+            </a>
+            <a href="/mochico/privacy" hrefLang="ja">
+              {t.final.privacy}
+            </a>
+            {t.final.legalNote && <small>{t.final.legalNote}</small>}
           </p>
         </div>
       </section>
 
-      <LpMotion rootId={ROOT_ID} />
+      <LpMotion rootId={ROOT_ID} labels={t.dock} />
       <AdFreeGuard />
     </div>
   );

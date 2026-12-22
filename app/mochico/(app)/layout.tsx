@@ -19,6 +19,11 @@ import "./goods.css";
 import { getSessionUser } from "@/lib/goods/data";
 import { MascotColorProvider } from "@/components/mochico/MascotColorContext";
 import { DEFAULT_MASCOT_COLOR, isMascotColor } from "@/components/mochico/palette";
+import { getRequestLocale } from "@/lib/mochico/i18n/server";
+import { I18nProvider } from "@/lib/mochico/i18n/client";
+import { appDict } from "@/lib/mochico/i18n/dict";
+import { LOCALE_HTML_LANG } from "@/lib/mochico/i18n/locales";
+import { getFx } from "@/lib/mochico/i18n/fx";
 
 export const dynamic = "force-dynamic";
 
@@ -49,13 +54,17 @@ export const viewport: Viewport = {
 };
 
 export default async function GoodsLayout({ children }: { children: React.ReactNode }) {
+  const locale = await getRequestLocale();
   if (!isGoodsConfigured()) {
+    const t = appDict(locale).common;
     return (
-      <StateMessage icon={<Wrench className="h-7 w-7" />} title="Mochicoは準備中です">
-        もうしばらくお待ちください。
+      <StateMessage icon={<Wrench className="h-7 w-7" />} title={t.preparing}>
+        {t.preparingBody}
       </StateMessage>
     );
   }
+  // 現地通貨の目安（日本語では取らない。失敗しても円だけで表示を続ける）
+  const fx = await getFx(locale);
   // キャラクターの色（本人の設定のみ。未ログイン・取得失敗時は公式色）
   let mascotColor = DEFAULT_MASCOT_COLOR;
   try {
@@ -68,11 +77,12 @@ export default async function GoodsLayout({ children }: { children: React.ReactN
     /* 見た目の設定なので、失敗しても既定色で表示を続ける */
   }
   return (
+    <I18nProvider locale={locale} fx={fx}>
     <MascotColorProvider initial={mascotColor}>
       <ToastProvider>
         {/* overflow-x-clip: 横のはみ出しでページ全体が横に広がるのを防ぐ（clip はスクロール領域を作らないので縦スクロール・sticky に影響しない）。
             下の余白は iPhone のホームバー分、左右は横向き時のノッチ分も確保する */}
-        <div className="min-h-[70vh] overflow-x-clip bg-slate-50 pb-[calc(6rem+env(safe-area-inset-bottom))] pl-[env(safe-area-inset-left)] pr-[env(safe-area-inset-right)] dark:bg-zinc-950">
+        <div lang={LOCALE_HTML_LANG[locale]} className="min-h-[70vh] overflow-x-clip bg-slate-50 pb-[calc(6rem+env(safe-area-inset-bottom))] pl-[env(safe-area-inset-left)] pr-[env(safe-area-inset-right)] dark:bg-zinc-950">
           <PwaBootstrap />
           <ModalScrollLock />
           <GoodsSubNav />
@@ -81,5 +91,6 @@ export default async function GoodsLayout({ children }: { children: React.ReactN
         </div>
       </ToastProvider>
     </MascotColorProvider>
+    </I18nProvider>
   );
 }
