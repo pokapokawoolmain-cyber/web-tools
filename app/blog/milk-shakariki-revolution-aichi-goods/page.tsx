@@ -26,6 +26,8 @@ const list = LIVE_LISTS.milk;
 const listHref = list.listUrl ?? "/mochico";
 
 export const metadata = mochicoArticleMeta(post, [
+  "M!LK 大阪城ホール グッズ",
+  "M!LK 大阪 物販 整理券",
   "M!LK 愛知 グッズ",
   "シャカリキレボリューション グッズ",
   "シャカレボ グッズ 値段",
@@ -36,9 +38,11 @@ export const metadata = mochicoArticleMeta(post, [
 ]);
 
 const TOC: TocItem[] = [
-  { id: "schedule", label: "愛知公演の日程とツアー全体" },
+  { id: "schedule", label: "大阪城ホール公演の日程とツアー全体" },
+  { id: "osaka", label: "大阪の会場販売の時間と LINE 整理券" },
   { id: "goods", label: "グッズ全18アイテムと予算計算" },
-  { id: "pickup", label: "愛知だけの「事前購入・会場受取」（申込終了）" },
+  { id: "capsule", label: "会員限定のカプセルトイ（大阪）" },
+  { id: "pickup", label: "【終了】愛知の「事前購入・会場受取」" },
   { id: "light", label: "ペンライト「ミルクラスタル スティック 3」とうちわのルール" },
   { id: "entry", label: "入場の本人確認と、持ち込めないもの" },
 ];
@@ -98,34 +102,36 @@ export default function Page() {
       theme="milk"
       heading={
         <>
-          M!LK「シャカリキレボリューション」<mark>愛知公演</mark>のグッズガイド
+          M!LK「シャカリキレボリューション」<mark>大阪公演</mark>のグッズガイド
         </>
       }
-      heroLead="M!LK 史上最大規模のアリーナツアー、愛知公演（12/12・12/13・Aichi Sky Expo）は終了しました。次は 12/25(金)・26(土) の大阪城ホール、そして 2027年1/15〜17 の横浜アリーナ。大阪のカプセルトイの整理券は 12/11 から受付中です（12/14 確認）。"
-      stickers={["シャカレボ", "愛知は終了", "全18アイテム", "次は大阪 12/25・26"]}
+      heroLead="M!LK 史上最大規模のアリーナツアー、次は 12/25(金)・26(土) の大阪城ホール。グッズは屋外の物販ブースで、先行販売は 25日 11:30〜・26日 9:30〜（予定）。LINE の物販整理券、キャッシュレスのみの支払い、購入制限、大阪限定のご当地ステッカーまで、M!LK 公式のお知らせだけでまとめました。"
+      stickers={["シャカレボ", "大阪城ホール", "LINE整理券", "キャッシュレスのみ"]}
       heroExtra={
         <LiveCountdown
           shows={[
-            { label: "12/12(土) 愛知の開演", start: "2026-12-12T17:00:00+09:00" },
-            { label: "12/13(日) 1部の開演", start: "2026-12-13T12:30:00+09:00" },
-            { label: "12/13(日) 2部の開演", start: "2026-12-13T17:30:00+09:00" },
+            { label: "12/25(金) 大阪の開演", start: "2026-12-25T17:00:00+09:00" },
+            { label: "12/26(土) 1部の開演", start: "2026-12-26T12:30:00+09:00" },
+            { label: "12/26(土) 2部の開演", start: "2026-12-26T17:30:00+09:00" },
           ]}
         />
       }
-      unofficialNote="この記事は、M!LK 公式サイト（スターダストプロモーション）のツアー特設ページ・お知らせなどの公式発表をもとに ToolBoxJP 編集部がまとめた非公式のガイドです。出演者・主催者とは関係ありません。愛知の当日の会場販売は「後日お知らせ」です。出かける前に必ず公式の最新情報を確認してください（2026年11月29日時点）。"
+      unofficialNote="この記事は、M!LK 公式サイト（スターダストプロモーション）のツアー特設ページ・お知らせなどの公式発表をもとに ToolBoxJP 編集部がまとめた非公式のガイドです。出演者・主催者とは関係ありません。出かける前に必ず公式の最新情報を確認してください（2026年12月22日時点）。"
     >
       <p>
-        M!LK の「M!LK ARENA TOUR 2026-2027「シャカリキレボリューション」」は、全6会場19公演・約16万人を動員する、グループ史上最大規模のアリーナツアー。福岡・宮城・神奈川と回り、<strong>12月12日(土)・13日(日)に愛知の Aichi Sky Expo ホールA</strong>へやってきます。
+        M!LK の「M!LK ARENA TOUR 2026-2027「シャカリキレボリューション」」は、全6会場19公演・約16万人を動員する、グループ史上最大規模のアリーナツアー。福岡・宮城・神奈川・愛知と回り、<strong>12月25日(金)・26日(土)は大阪城ホール</strong>。ファイナルは 2027年1月15日〜17日の横浜アリーナです。
       </p>
       <p>
-        愛知公演の<span className={s.hl}>「事前購入・会場受取」の申し込みは 11/29(日) 23:50 で終了</span>しました。申し込んだ人は、当日ホールBで受け取ります。当日の会場販売は、時間・方法とも<strong>12/4 時点で未発表</strong>（発表され次第更新します）。事前購入の残りだけになる可能性もあります。
+        大阪公演のグッズは<span className={s.hl}>全ラインナップを会場で販売</span>（会場受取で完売した商品はないと公式が案内）。ただし<strong>先行販売は、その日のチケットと LINE の物販整理券を持つ本人だけ</strong>が対象で、<strong>支払いはキャッシュレスのみ</strong>です。会場の中にはグッズ売り場がないので、入場前に買います。
       </p>
 
       <Tldr
         items={[
-          <>愛知公演（12/12・12/13）は終了。<strong>次は大阪城ホール 12/25(金) 17:00開演・12/26(土) 1部 12:30・2部 17:30開演</strong>、その次は横浜アリーナ（2027年1/15〜17）</>,
-          <>大阪のカプセルトイ（1回700円・5回まで・キャッシュレスのみ）は Bitfan Pass アプリの整理券制で、12/11 21:00 から受付中。大阪の会場販売の時間は 12/14 時点で未発表</>,
-          <>事前購入・会場受取は 11/29 で申込終了。受取はホールBで、当日のチケットを持つ本人だけ。会場販売は未発表（12/4 確認）</>,
+          <>大阪城ホール：12/25(金) 開場16:00・開演17:00、12/26(土) 1部 11:30／12:30・2部 16:30／17:30</>,
+          <>先行販売（予定）は 12/25 が 11:30〜15:30、12/26 が 9:30〜16:00。終演後も列が途切れるまで販売</>,
+          <>LINE の物販整理券は 12/18(金) 18:30 から先着。整理券を持つ人全員の呼び出しが終わったら、整理券なしでも買える予定</>,
+          <>支払いはクレジットカード・PayPay／d払い／au PAY・交通系ICのみ（現金不可・併用不可）</>,
+          <>会員限定カプセルトイ（1回700円）は Bitfan Pass の整理券制。大阪分はまだ空き枠あり（12/21 公式更新）</>,
           <>持ち込めるうちわは「シャカレボうちわ」だけ。光るものは M!LK 公式ペンライトのみ</>,
         ]}
       />
@@ -135,9 +141,9 @@ export default function Page() {
       <Toc items={TOC} />
 
       <H2 id="schedule" num={1}>
-        愛知公演の日程とツアー全体
+        大阪城ホール公演の日程とツアー全体
       </H2>
-      <div className={s.tableWrap} role="region" aria-label="愛知公演の日程" tabIndex={0}>
+      <div className={s.tableWrap} role="region" aria-label="大阪公演の日程" tabIndex={0}>
         <table className={s.table}>
           <thead>
             <tr>
@@ -148,17 +154,17 @@ export default function Page() {
           </thead>
           <tbody>
             <tr>
-              <th scope="row">12/12(土)</th>
+              <th scope="row">12/25(金)</th>
               <td>16:00</td>
               <td>17:00</td>
             </tr>
             <tr>
-              <th scope="row">12/13(日) 1部</th>
+              <th scope="row">12/26(土) 1部</th>
               <td>11:30</td>
               <td>12:30</td>
             </tr>
             <tr>
-              <th scope="row">12/13(日) 2部</th>
+              <th scope="row">12/26(土) 2部</th>
               <td>16:30</td>
               <td>17:30</td>
             </tr>
@@ -169,25 +175,70 @@ export default function Page() {
         items={[
           { num: <>11,500<small>円</small></>, label: "指定席・ファミリー席・着席指定席（税込）" },
           { num: <>19<small>公演</small></>, label: "全6会場（約16万人）" },
-          { num: <>12/25・26</>, label: "次は大阪城ホール" },
+          { num: <>12/25・26</>, label: "大阪城ホール" },
           { num: <>1/15〜17</>, label: "ファイナルは横浜アリーナ" },
         ]}
       />
       <p>
-        会場の Aichi Sky Expo は中部国際空港（セントレア）のとなり。行き方や帰りの電車は「<Link href="/blog/aichi-sky-expo-guide">Aichi Sky Expo 完全ガイド</Link>」で解説しています。大阪公演の会場は「<Link href="/blog/osaka-jo-hall-guide">大阪城ホール完全ガイド</Link>」へ。
+        大阪城ホールへの行き方や帰りの混雑は「<Link href="/blog/osaka-jo-hall-guide">大阪城ホール完全ガイド</Link>」で解説しています。
       </p>
 
-      <H2 id="goods" num={2}>
+      <H2 id="osaka" num={2}>
+        大阪の会場販売の時間と LINE 整理券
+      </H2>
+      <div className={s.tableWrap} role="region" aria-label="大阪の会場販売の時間" tabIndex={0}>
+        <table className={s.table}>
+          <thead>
+            <tr>
+              <th scope="col">日にち</th>
+              <th scope="col">先行販売（予定）</th>
+              <th scope="col">終演後</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">12/25(金)</th>
+              <td>11:30〜15:30</td>
+              <td>列が途切れ次第終了</td>
+            </tr>
+            <tr>
+              <th scope="row">12/26(土)</th>
+              <td>9:30〜16:00</td>
+              <td>列が途切れ次第終了</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p className={s.tableNote}>出典：M!LK 公式サイト「【12/25(金)、26(土) 大阪・大阪城ホール公演】会場販売＆整理券配布のお知らせ」（2026年12月17日）。販売時間は予告なく変わることがあります。</p>
+      <ul>
+        <li>
+          <strong>場所</strong>：屋外の物販ブース。入場後の会場内にはグッズ売り場がありません。
+        </li>
+        <li>
+          <strong>先行販売を使えるのは、その日のチケットと整理券を持つ本人だけ</strong>。入口でチケットを確認されます。整理券を持つ人全員の呼び出しが終わったら、整理券がない人も買える予定です（レジの状況で案内できない場合あり）。
+        </li>
+        <li>
+          <strong>LINE の物販整理券</strong>：「【公式】M!LK整理券」の LINE アカウントで、12/18(金) 18:30 から先着で受付（配布枚数に達したら終了。キャンセルが出ることもある）。各日1人1枚・無料。未就学児は保護者1人と一緒に入れます。呼び出しの順番になると LINE に通知が来て、QR コードを係員に見せます。呼び出しに遅れたら列の最後尾に並びます。
+        </li>
+        <li>
+          <strong>支払い</strong>：キャッシュレスのみ。クレジットカード（一括のみ）、QR コード決済（PayPay・d払い・au PAY）、交通系IC。売場でのチャージや支払い方法の併用はできません。通信障害のときだけ現金をお願いされることがあります。
+        </li>
+        <li>
+          <strong>大阪の新商品</strong>：シャカレボご当地ステッカー〈12/25,26 大阪ver.〉（300円・全5種ランダム・1会計10点まで）。ショッパー（300円）、すたぴぃのめぴぃるしちゃーむ（500円）、すたぴぃのシール（600円）も一緒に買えます。
+        </li>
+      </ul>
+
+      <H2 id="goods" num={3}>
         グッズ全18アイテムと予算計算
       </H2>
       <p>
-        欲しいものに<strong>チェックを入れると合計がその場で出ます</strong>。「シャカレボご当地ステッカー」は愛知ver.（全5種ランダム）で、愛知公演だけの販売です。
+        欲しいものに<strong>チェックを入れると合計がその場で出ます</strong>。リストの「シャカレボご当地ステッカー」は愛知ver.（全5種ランダム）です。大阪公演では〈大阪ver.〉（全5種ランダム・300円）が売られます。
       </p>
       <GoodsBudget items={list.items} listHref={listHref} campaign="milk-shakariki-revolution-aichi-goods" />
-      <p className={s.tableNote}>価格は公式の「愛知 事前購入・会場受取」のお知らせ（税込）をもとに作成した Mochico のリストの内容です。メンバー別・色別の商品があります。</p>
+      <p className={s.tableNote}>Mochico のリストの内容です（税込）。価格は大阪公演の会場販売のお知らせと同じです。メンバー別・色別の商品があります。</p>
       <div className={s.tableWrap} role="region" aria-label="主な購入制限" tabIndex={0}>
         <table className={s.table}>
-          <caption>主な購入制限（愛知 事前購入のお知らせより）</caption>
+          <caption>主な購入制限（大阪公演の会場販売のお知らせより。当日変わることがあります）</caption>
           <tbody>
             <tr>
               <th scope="row">生写真セット（66杯目・67杯目）</th>
@@ -202,8 +253,8 @@ export default function Page() {
               <td>各メンバー合計2点まで</td>
             </tr>
             <tr>
-              <th scope="row">ミルクラスタル スティック 3</th>
-              <td>2点まで</td>
+              <th scope="row">ミルクラスタル スティック 3・シャカレボミラー</th>
+              <td>1会計3点まで</td>
             </tr>
             <tr>
               <th scope="row">そのほか多く</th>
@@ -214,9 +265,20 @@ export default function Page() {
       </div>
       <Bubble>生写真とランダムトレカは推しが出るまで…になりがち。Mochicoのリストに参加すれば、ランダムグッズは絵柄ごとに何枚持っているか残せるよ。</Bubble>
 
-      <H2 id="pickup" num={3}>
-        愛知だけの「事前購入・会場受取」（申込終了）
+      <H2 id="capsule" num={4}>
+        会員限定のカプセルトイ（大阪）
       </H2>
+      <ul>
+        <li>「カプセルレボリューション」は全21種のランダム、1回700円（税込）。<strong>買えるのは、その公演のチケットとカプセルトイの整理券を持つ PREMIUM MILK 会員だけ</strong>。1人5回まで。</li>
+        <li>整理券は Bitfan Pass アプリで、大阪分は 12/11(金) 21:00 に受付開始。<strong>12/21 の公式更新で「まだ申し込める枠がある」</strong>と案内されています。12/25 は 11:00〜17:00、12/26 は 9:30〜17:30 の1時間ごとの枠（取得後の変更・キャンセル不可）。</li>
+        <li>会場のブースのレジで専用コインを買って回します（1会計5枚まで・当日のみ有効）。支払いはキャッシュレスのみ（交通系ICは PiTaPa を除く）。</li>
+        <li>ツアー後に事後受注通販が予定されています。横浜アリーナ分の整理券は 12/22(火) 21:00 から受付です。</li>
+      </ul>
+
+      <H2 id="pickup" num={5}>
+        【終了】愛知の「事前購入・会場受取」
+      </H2>
+      <p>愛知公演（12/12・13）で行われた事前購入・会場受取の記録です。大阪公演の会場受取は、公式の会場販売のお知らせで「会場受取での完売商品はない」「当日販売の開始時間は会場受取と異なる」とだけ触れられています。</p>
       <Figure caption="編集部作成。受取の時間枠は公式のお知らせによります（12/12 は9枠、12/13 は14枠）。">
         <PickupSlots />
       </Figure>
@@ -234,21 +296,10 @@ export default function Page() {
           <strong>受け取れなかったら：</strong>後日配送（送料と手数料で 1,980円・沖縄と離島は 3,080円）。決済後のキャンセル・変更はできません。
         </li>
       </ul>
-      <Card kind="caution" label="当日の会場販売は「残り」だけかも">
-        <p>公式は、会場販売は事前購入の在庫のあとに残ったものだけを売り、完売や少数の場合は会場販売がないこともあると案内しています。当日の販売時間・方法は 12/4 時点で未発表です。</p>
-      </Card>
-      <h3>会場のカプセルトイ「カプセルレボリューション」</h3>
-      <p>11/29 のお知らせで、愛知公演のカプセルトイの案内が出ています。</p>
-      <ul>
-        <li>全21種のランダム、1回700円（税込）。<strong>買えるのは、その公演のチケットと整理券を持つ PREMIUM MILK 会員だけ</strong>。1人5回まで</li>
-        <li>会場ブースのレジで専用コインを買って回す（1会計5枚まで・当日のみ有効）</li>
-        <li><strong>支払いはキャッシュレスのみ（現金不可）</strong>：クレジットカード（一括のみ）、交通系IC（PiTaPa除く）、PayPay・d払い・au PAY。併用・売場でのチャージは不可</li>
-        <li>整理券は Bitfan Pass アプリで、11/30(月) 21:00 から受付（1人1枚・各日1枚まで）。残りがあるかはアプリで確認を</li>
-      </ul>
 
       <ArticleAd />
 
-      <H2 id="light" num={4}>
+      <H2 id="light" num={6}>
         ペンライト「ミルクラスタル スティック 3」とうちわのルール
       </H2>
       <ul>
@@ -262,7 +313,7 @@ export default function Page() {
         </li>
       </ul>
 
-      <H2 id="entry" num={5}>
+      <H2 id="entry" num={7}>
         入場の本人確認と、持ち込めないもの
       </H2>
       <ul>
@@ -272,15 +323,15 @@ export default function Page() {
         <li>撮影・録音・録画は禁止。入り待ち・出待ち、プレゼントも控えるよう案内されています。</li>
       </ul>
       <Checklist
-        title="シャカレボ 愛知の持ち物"
+        title="シャカレボ 大阪の持ち物"
         icon="🥛"
         items={[
           { must: true, text: "電子チケット（EBiDAN OFFICIAL APP）と顔写真付き身分証の原本" },
-          { must: true, text: "会場受取の QR コード（マイページで表示）", why: "スクショは使えない" },
+          { must: true, text: "LINE の物販整理券", why: "先行販売はチケットと整理券を持つ本人だけ" },
+          { must: true, text: "クレジットカード・PayPay など・交通系IC（残高を確認）", why: "現金は使えない" },
           { text: "ミルクラスタル スティック 3 と新品の単4マンガン電池3本", why: "会場で電池は売っていない" },
           { text: "シャカレボうちわ（1人1枚）" },
-          { text: "100円玉", why: "Aichi Sky Expo のロッカーは100円硬貨・現金のみ" },
-          { text: "防寒着", why: "海辺の空港島。12月は風が冷たい" },
+          { text: "防寒着", why: "物販ブースは屋外" },
         ]}
       />
       <MochicoListCard items={list.items} campaign="milk-shakariki-revolution-aichi-goods" placement="footer" href={list.listUrl} tour="M!LK「シャカリキレボリューション」" goodsCount={list.items.length} note="受け取ったグッズや、生写真・トレカの絵柄をMochicoのリストに残しておくと、大阪・横浜公演で交換に出すダブりがすぐ分かります。" />
@@ -288,13 +339,15 @@ export default function Page() {
       <OfficialLinks
         items={[
           { href: "https://sd-milk.com/pages/shakarikirevolution", title: "シャカリキレボリューション 特設ページ", icon: "🥛" },
-          { href: "https://sd-milk.com/contents/1132253", title: "愛知 事前購入・会場受取のお知らせ", icon: "🛍️" },
-          { href: "https://store.plusmember.jp/stardustch_preorder/", title: "スタダ便 会場受取", icon: "📦" },
+          { href: "https://sd-milk.com/contents/1138842", title: "大阪公演 会場販売＆整理券配布のお知らせ", icon: "🛍️" },
+          { href: "https://sd-milk.com/contents/1111850", title: "カプセルトイ 整理券のお知らせ", icon: "🎁" },
         ]}
       />
       <Sources
         items={[
           { href: "https://sd-milk.com/pages/shakarikirevolution", label: "M!LK OFFICIAL SITE「シャカリキレボリューション」特設ページ（日程・チケット・本人確認・禁止事項）" },
+          { href: "https://sd-milk.com/contents/1138842", label: "M!LK OFFICIAL SITE「【12/25(金)、26(土) 大阪・大阪城ホール公演】会場販売＆整理券配布のお知らせ」（2026年12月17日）2026年12月22日確認" },
+          { href: "https://sd-milk.com/contents/1111850", label: "M!LK OFFICIAL SITE「【12/21更新】カプセルトイ 受付のお知らせ」2026年12月22日確認" },
           { href: "https://sd-milk.com/contents/1132253", label: "M!LK OFFICIAL SITE「愛知公演 事前購入・会場受取」（ラインナップ・価格・購入制限・受取時間・ペンライト）" },
           { href: "https://sd-milk.com/contents/1046046", label: "M!LK OFFICIAL SITE「ARENA TOUR 2026-2027 開催決定」" },
           { href: "https://www.sundayfolk.com/liveinfo/529qwui", label: "サンデーフォークプロモーション「M!LK 愛知公演」（席種・入場条件）" },
