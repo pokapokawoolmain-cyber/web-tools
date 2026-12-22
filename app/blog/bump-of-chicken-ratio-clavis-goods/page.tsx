@@ -269,6 +269,9 @@ export default function Page() {
           </tbody>
         </table>
       </div>
+      <p className={s.tableNote}>
+        公式ショップでは「30th Anniversary Sticker Sheet」が年代別の3商品（各700円）として並んでいるため、この記事では3種として数えています（2026年12月22日確認）。Mochico のリストではこの3種を1つにまとめているので、リストの表示は29点・147,600円で、記事より2点・1,400円少なくなります。
+      </p>
       <ul>
         <li>
           <strong>いちばん高いのは</strong> 30th Logo Half Zip Hoodie（12,000円）。次が Mini CD Key Ring Set（8,000円）です。
