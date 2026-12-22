@@ -1,12 +1,13 @@
 "use client";
 
 // テンプレートのグッズを選んで、合計金額を見ながら「このリストで始める」へ進む画面
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { sendGAEvent } from "@next/third-parties/google";
 import { ArrowRight, Check, ExternalLink } from "lucide-react";
 import { MascotSvg } from "@/lib/mochico/icon-render";
-import { sumPrice, type GoodsTemplate } from "@/lib/mochico/templates";
+import { parsePick, sumPrice, type GoodsTemplate } from "@/lib/mochico/templates";
+import { formatFx, fxRateLabel, FX_SOURCE_URL, type FxInfo } from "@/lib/mochico/i18n/fx";
 import { AcquisitionBeacon, currentCampaign, sendVisit } from "@/components/mochico/AcquisitionBeacon";
 
 const yen = (n: number) => `¥${n.toLocaleString("ja-JP")}`;
@@ -15,8 +16,43 @@ const formatDate = (iso: string) => {
   return `${y}年${m}月${d}日`;
 };
 
-export function TemplatePicker({ template: t }: { template: GoodsTemplate }) {
+const TEXT = {
+  ja: {
+    label: "Mochico のグッズ テンプレート",
+    checked: (d: string) => `価格は${formatDate(d)}に`,
+    checkedAfter: "で確認したものです（税込）。",
+    choose: "欲しい作品・グッズを選んでください。作品名の「すべて選ぶ」でまとめて選べます。",
+    allOff: "すべて外す",
+    allOn: "すべて選ぶ",
+    selected: (n: number) => `${n}点を選択中`,
+    total: "合計",
+    start: "このリストで始める",
+    empty: "グッズを選んでください",
+  },
+  "zh-TW": {
+    label: "Mochico 周邊清單",
+    checked: (d: string) => `日圓含稅定價，${d.replace(/-/g, "/")} 於`,
+    checkedAfter: "確認。",
+    choose: "選擇你想買的周邊。",
+    allOff: "全部取消",
+    allOn: "全選",
+    selected: (n: number) => `已選 ${n} 款`,
+    total: "合計",
+    start: "存成我的清單",
+    empty: "先選想買的周邊",
+  },
+};
+
+/** locale・fx は国別ページ（/mochico/tw/list）から使うときだけ渡す。渡さなければ日本語・円だけ */
+export function TemplatePicker({ template: t, locale = "ja", fx }: { template: GoodsTemplate; locale?: keyof typeof TEXT; fx?: FxInfo }) {
+  const x = TEXT[locale];
   const [picked, setPicked] = useState<Set<number>>(() => new Set(t.selectAll ? t.items.map((_, i) => i) : []));
+  // 国別の紹介ページで選んだもの（?pick=）を引き継ぐ
+  useEffect(() => {
+    if (locale === "ja") return;
+    const pick = parsePick(new URLSearchParams(window.location.search).get("pick") ?? undefined, t.items.length);
+    if (pick) setPicked(new Set(pick));
+  }, [locale, t.items.length]);
   const groups = useMemo(() => {
     const map = new Map<string, number[]>();
     t.items.forEach((it, i) => map.set(it.category, [...(map.get(it.category) ?? []), i]));
@@ -25,7 +61,7 @@ export function TemplatePicker({ template: t }: { template: GoodsTemplate }) {
 
   const chosen = [...picked].sort((a, b) => a - b);
   const total = sumPrice(chosen.map((i) => t.items[i]));
-  const startHref = `/mochico/events/new/template/${t.id}?pick=${chosen.join(",")}`;
+  const startHref = `/mochico/events/new/template/${t.id}?pick=${chosen.join(",")}${locale === "ja" ? "" : `&lang=${locale.toLowerCase()}`}`;
 
   const toggle = (i: number) =>
     setPicked((prev) => {
@@ -57,18 +93,28 @@ export function TemplatePicker({ template: t }: { template: GoodsTemplate }) {
         <header className="space-y-3">
           <p className="flex items-center gap-2 text-[13px] font-bold text-[#5a2fd2]">
             <MascotSvg size={22} />
-            Mochico のグッズ テンプレート
+            {x.label}
           </p>
           <h1 className="text-[24px] sm:text-[28px] font-black leading-snug">{t.title}</h1>
           <p className="text-[15px] leading-relaxed text-[#3e3756]">{t.lead}</p>
           <p className="text-[12px] text-[#625b7c]">
-            価格は{formatDate(t.checkedAt)}に{" "}
+            {x.checked(t.checkedAt)}{" "}
             <a href={t.source.url} target="_blank" rel="noopener noreferrer" className="underline inline-flex items-center gap-0.5">
               {t.source.label}
               <ExternalLink className="w-3 h-3" aria-hidden />
             </a>{" "}
-            で確認したものです（税込）。{t.coverage}
+            {x.checkedAfter}
+            {t.coverage}
           </p>
+          {fx && (
+            <p className="text-[12px] text-[#625b7c]">
+              台幣是約略金額，{fxRateLabel(fx)}（{fx.date.replace(/-/g, "/")}，
+              <a href={FX_SOURCE_URL} target="_blank" rel="noopener noreferrer" className="underline">
+                ExchangeRate-API
+              </a>
+              ）。
+            </p>
+          )}
           {t.articleHref && (
             <p className="text-[13px]">
               <Link href={t.articleHref} className="text-[#5a2fd2] underline">
@@ -79,7 +125,7 @@ export function TemplatePicker({ template: t }: { template: GoodsTemplate }) {
         </header>
 
         {!t.selectAll && (
-          <p className="mt-6 rounded-xl bg-[#efe9ff] px-4 py-3 text-[14px]">欲しい作品・グッズを選んでください。作品名の「すべて選ぶ」でまとめて選べます。</p>
+          <p className="mt-6 rounded-xl bg-[#efe9ff] px-4 py-3 text-[14px]">{x.choose}</p>
         )}
 
         <div className="mt-6 space-y-5">
@@ -94,7 +140,7 @@ export function TemplatePicker({ template: t }: { template: GoodsTemplate }) {
                     onClick={() => setGroup(idx, !allOn)}
                     className="min-h-[40px] rounded-full border border-[#ddd2ff] px-3 text-[12px] font-bold text-[#5a2fd2]"
                   >
-                    {allOn ? "すべて外す" : "すべて選ぶ"}
+                    {allOn ? x.allOff : x.allOn}
                   </button>
                 </div>
                 <ul>
@@ -117,7 +163,10 @@ export function TemplatePicker({ template: t }: { template: GoodsTemplate }) {
                             <span className="block text-[14px] font-semibold leading-snug">{it.name}</span>
                             {it.note && <span className="block text-[12px] text-[#625b7c]">{it.note}</span>}
                           </span>
-                          <span className="shrink-0 text-[14px] font-bold tabular-nums">{it.price != null ? yen(it.price) : "—"}</span>
+                          <span className="shrink-0 text-[14px] font-bold tabular-nums">
+                            {it.price != null ? yen(it.price) : "—"}
+                            {fx && it.price != null && <span className="block text-end text-[12px] font-semibold text-[#625b7c]">{formatFx(it.price, fx)}</span>}
+                          </span>
                         </label>
                       </li>
                     );
@@ -133,8 +182,9 @@ export function TemplatePicker({ template: t }: { template: GoodsTemplate }) {
       <div className="fixed inset-x-0 bottom-0 border-t border-[#ebe6f6] bg-white/95 backdrop-blur" style={{ paddingBottom: "env(safe-area-inset-bottom, 0px)" }}>
         <div className="mx-auto flex max-w-2xl items-center gap-3 px-4 py-3">
           <div className="min-w-0 flex-1" aria-live="polite">
-            <p className="text-[12px] text-[#625b7c]">{chosen.length}点を選択中</p>
-            <p className="text-[20px] font-black tabular-nums">合計 {yen(total)}</p>
+            <p className="text-[12px] text-[#625b7c]">{x.selected(chosen.length)}</p>
+            <p className="text-[20px] font-black tabular-nums">{fx ? formatFx(total, fx) : `${x.total} ${yen(total)}`}</p>
+            {fx && <p className="text-[12px] text-[#625b7c]">{x.total} {yen(total)}</p>}
           </div>
           {chosen.length > 0 ? (
             <Link
@@ -142,11 +192,11 @@ export function TemplatePicker({ template: t }: { template: GoodsTemplate }) {
               onClick={onStart}
               className="inline-flex min-h-[48px] items-center gap-1.5 rounded-xl bg-[#7c4dff] px-5 text-[15px] font-bold text-white hover:bg-[#5a2fd2]"
             >
-              このリストで始める
+              {x.start}
               <ArrowRight className="h-4 w-4" aria-hidden />
             </Link>
           ) : (
-            <span className="inline-flex min-h-[48px] items-center rounded-xl bg-[#ebe6f6] px-5 text-[14px] font-bold text-[#625b7c]">グッズを選んでください</span>
+            <span className="inline-flex min-h-[48px] items-center rounded-xl bg-[#ebe6f6] px-5 text-[14px] font-bold text-[#625b7c]">{x.empty}</span>
           )}
         </div>
       </div>

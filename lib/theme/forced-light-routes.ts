@@ -7,7 +7,8 @@
 // ============================================================
 
 // /services/ec-csv-monthly-close・/orders は Product #01（月次CSV）の顧客向け画面（社内用 /pro/ops は対象外）
-const FORCED_LIGHT_PREFIXES = ["/sns-starter-kit", "/mochico/templates", "/services/ec-csv-monthly-close", "/orders"];
+// /mochico/l は /mochico?lang=… の内部の書き換え先（ここに無いと、サーバーとブラウザでヘッダーの表示が食い違う）
+const FORCED_LIGHT_PREFIXES = ["/sns-starter-kit", "/mochico/templates", "/mochico/tw", "/mochico/l", "/services/ec-csv-monthly-close", "/orders"];
 /** Mochico 関連記事（ToolBoxJP ブログ内だが Mochico の白基調で表示する）。記事を増やしたらここに足す */
 export const MOCHICO_ARTICLE_PATHS = [
   "/blog/oshi-goods-management",
