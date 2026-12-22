@@ -2005,3 +2005,103 @@
   --heroMuted: #eaf6fc;
   background: #fbfdff;
 }
+
+/* UVERworld「危ない」TOUR：黒と警告の赤 */
+.themeUver {
+  --accent: #d62828;
+  --accentInk: #1a1a1a;
+  --lav: #f7f4f2;
+  --lavDeep: #e6d6d2;
+  --heroBg: linear-gradient(160deg, #050505 0%, #1d1d1d 55%, #5a0d0d 100%);
+  --glow1: #ff4d4d;
+  --glow2: #ffd166;
+  --glow3: #ffffff;
+  --markHi: rgba(214, 40, 40, 0.45);
+  --heroMuted: #f2e9e7;
+  background: #faf8f7;
+}
+.themeUver .h1 {
+  letter-spacing: 0.02em;
+  font-weight: 900;
+}
+
+/* 福山雅治 冬の大感謝祭：超新星の金と冬の夜空 */
+.themeFukuyama {
+  --accent: #b88a1b;
+  --accentInk: #1e2a44;
+  --lav: #f7f5ee;
+  --lavDeep: #e9dfbf;
+  --heroBg: radial-gradient(110% 90% at 70% 10%, #f6d77a 0%, #a87b1c 18%, #243458 52%, #0e1529 100%);
+  --glow1: #ffe9a8;
+  --glow2: #ffffff;
+  --glow3: #f2c14e;
+  --markHi: rgba(246, 215, 122, 0.45);
+  --heroMuted: #f3efe2;
+  background: #fbfaf6;
+}
+.themeFukuyama .h1 {
+  font-family: "Hiragino Mincho ProN", "Yu Mincho", serif;
+}
+
+/* Travis Japan「Jewelry Basket」：宝石箱のピンクとゴールド */
+.themeTravis {
+  --accent: #c2477a;
+  --accentInk: #5a1f3a;
+  --lav: #fff4f8;
+  --lavDeep: #f6d4e2;
+  --heroBg: linear-gradient(150deg, #ffd6e6 0%, #f2a7c4 35%, #c2477a 75%, #8f2f58 100%);
+  --glow1: #fff6d6;
+  --glow2: #ffffff;
+  --glow3: #e8c15a;
+  --markHi: rgba(255, 246, 214, 0.6);
+  --heroMuted: #fff5f9;
+  background: #fffafc;
+}
+
+/* BE:FIRST 5th Anniversary DOME TOUR：黒とイエロー */
+.themeBefirst {
+  --accent: #e3b800;
+  --accentInk: #141414;
+  --lav: #fbf9ef;
+  --lavDeep: #efe6b5;
+  --heroBg: linear-gradient(165deg, #0c0c0c 0%, #1f1f1f 55%, #3a3300 100%);
+  --glow1: #ffe14d;
+  --glow2: #ffffff;
+  --glow3: #ffd000;
+  --markHi: rgba(255, 225, 77, 0.5);
+  --heroMuted: #f3f0e0;
+  background: #fcfbf6;
+}
+.themeBefirst .h1 {
+  letter-spacing: 0.03em;
+}
+
+/* ＝LOVE 東京ドーム：パステルピンクと白 */
+.themeEqual {
+  --accent: #e8679a;
+  --accentInk: #7d2a4d;
+  --lav: #fff3f8;
+  --lavDeep: #fcd3e4;
+  --heroBg: linear-gradient(180deg, #f7a8c8 0%, #e8679a 55%, #c94a80 100%);
+  --glow1: #ffffff;
+  --glow2: #ffe9a8;
+  --glow3: #c8e7ff;
+  --markHi: rgba(255, 255, 255, 0.45);
+  --heroMuted: #fff3f8;
+  background: #fffafc;
+}
+
+/* Ado 歌ってみたツアー：深い青とバラの赤 */
+.themeAdo {
+  --accent: #2b4fd8;
+  --accentInk: #0d1a4a;
+  --lav: #f2f5ff;
+  --lavDeep: #cfd9ff;
+  --heroBg: linear-gradient(160deg, #060b26 0%, #13256e 50%, #2b4fd8 82%, #b3245a 100%);
+  --glow1: #7fa0ff;
+  --glow2: #ff5a8a;
+  --glow3: #ffffff;
+  --markHi: rgba(127, 160, 255, 0.45);
+  --heroMuted: #e9eeff;
+  background: #f9faff;
+}

@@ -59,6 +59,12 @@ const LIVE_LIST_ARTICLES: Partial<Record<keyof typeof LIVE_LISTS, string>> = {
   andteam: "andteam-mark-on-you-goods",
   illit: "illit-press-start-encore-goods",
   starto: "starto-countdown-2026-goods",
+  uverworld: "uverworld-abunai-tour-2026-goods",
+  fukuyama: "fukuyama-kanshasai-2026-goods",
+  travisjapan: "travis-japan-jewelry-basket-goods",
+  befirst: "befirst-dome-tour-2027-goods",
+  equallove: "equal-love-tokyo-dome-goods",
+  ado: "ado-utattemita-tour-2027-goods",
 };
 
 const loadCatalogSummary = unstable_cache(
