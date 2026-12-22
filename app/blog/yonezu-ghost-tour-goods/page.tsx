@@ -50,7 +50,7 @@ export const metadata = mochicoArticleMeta(post, [
 ]);
 
 const TOC: TocItem[] = [
-  { id: "lineup", label: "グッズ全20アイテムと価格" },
+  { id: "lineup", label: "グッズ全21アイテムと価格" },
   { id: "budget", label: "予算はいくら？3つのモデルコース" },
   { id: "ways", label: "買い方：事後通販（12/24 19時〜）／受注生産・会場販売は終了" },
   { id: "schedule", label: "記録：会場別の物販時間と整理券の配布日" },
@@ -73,6 +73,7 @@ const GROUPS: { title: string; items: Item[] }[] = [
       { name: "GHOST ゲームシャツ", color: "BLACK / WHITE", price: 7800 },
       { name: "IRIS OUT - T", color: "WASHED BLACK", price: 5500 },
       { name: "JANE DOE - T", color: "WASHED BLACK", price: 5500 },
+      { name: "GHOST WORLD TOUR TEE", color: "BLACK", price: 5500, note: "12/24〜通販で数量限定" },
       { name: "ボルゾイ T", color: "OFF WHITE", price: 5000 },
     ],
   },
@@ -221,10 +222,10 @@ export default function Page() {
       heading={
         <>
           米津玄師「GHOST」ツアーグッズ
-          <mark>全20アイテム</mark>と物販攻略
+          <mark>全21アイテム</mark>と物販攻略
         </>
       }
-      heroLead="国内公演は終了し、受注生産も12/20で締め切られました。これから買えるのは12/24(木) 19:00からの公式ONLINE STOREの事後通販（在庫限り）です。12/26 からのワールドツアーの日程も追記しました。全20アイテムの価格、購入制限、送料、受注と事後通販の違いを公式の発表をもとにまとめました。"
+      heroLead="国内公演は終了し、受注生産も12/20で締め切られました。これから買えるのは12/24(木) 19:00からの公式ONLINE STOREの事後通販（在庫限り）です。12/26 からのワールドツアーの日程も追記しました。全21アイテム（12/22発表の「GHOST WORLD TOUR TEE」を含む）の価格、購入制限、送料、受注と事後通販の違いを公式の発表をもとにまとめました。"
       stickers={["ライブ物販", "GHOST", "価格一覧つき", "事後通販 12/24〜"]}
       unofficialNote="この記事は、公式サイトの発表をもとにToolBoxJP編集部がまとめた非公式のガイドです。米津玄師さん・REISSUE RECORDSとは関係ありません。販売時間や在庫は変わることがあるので、出かける前に必ず公式の最新情報を確認してください（2026年12月19日更新）。"
     >
@@ -232,7 +233,7 @@ export default function Page() {
         11月6日・7日の長野ビッグハット公演で幕を開けた「米津玄師 2026 TOUR / GHOST」。全国6都市14公演のアリーナツアーは、12/17(木)の横浜・K-Arena Yokohama 公演で<strong>国内公演をすべて終えました</strong>。会場物販と会場受け取りも終わり、ここからグッズを買えるのは公式ONLINE STOREだけです。<strong>受注生産（2次）は12/20(日) 23:59で締め切り</strong>、そのあとは<strong>12/24(木) 19:00から事後通販（在庫販売）</strong>が始まります。12月26日からは、アジア・北米・ヨーロッパの11都市を回るワールドツアーも控えています。
       </p>
       <p>
-        今回のツアーグッズは、米津さん描き下ろしのビジュアルを使ったアパレルから、リイシューねこちゃん・とんがりくん・ティースくんのキャラクターグッズ、ガチャガチャまで<span className={s.hl}>全20アイテム</span>。公式のグッズページには価格・購入制限・支払い方法が細かく載っていますが、情報量が多いので、通販で注文する前に押さえておきたいところを整理しました。
+        今回のツアーグッズは、米津さん描き下ろしのビジュアルを使ったアパレルから、リイシューねこちゃん・とんがりくん・ティースくんのキャラクターグッズ、ガチャガチャまで<span className={s.hl}>全21アイテム</span>（12/22にワールドツアー会場で売る「GHOST WORLD TOUR TEE」が加わりました）。公式のグッズページには価格・購入制限・支払い方法が細かく載っていますが、情報量が多いので、通販で注文する前に押さえておきたいところを整理しました。
       </p>
 
       <Stats
@@ -259,7 +260,7 @@ export default function Page() {
       <Toc items={TOC} />
 
       <H2 id="lineup" num={1}>
-        グッズ全20アイテムと価格
+        グッズ全21アイテムと価格
       </H2>
       <p>
         公式のグッズページに載っているラインナップを、種類ごとに並べ直しました。価格は公式ページの表記どおりです。サイズ展開は、公式ページやアプリで確認してください。
@@ -299,7 +300,13 @@ export default function Page() {
           </tbody>
         </table>
       </div>
-      <p className={s.tableNote}>出典：REISSUE RECORDS「GOODS / GHOST」。色違いは「各」同じ価格です。</p>
+      <p className={s.tableNote}>出典：REISSUE RECORDS「GOODS / GHOST」（2026年12月23日確認）。色違いは「各」同じ価格です。</p>
+
+      <Card kind="memo" label="12/22発表：GHOST WORLD TOUR TEE">
+        <p>
+          ワールドツアーの会場で売る「<strong>GHOST WORLD TOUR TEE</strong>」（BLACK・{yen(5500)}・M／L／XL）が、<strong>12/24(木) 19:00から公式ONLINE STOREで数量限定</strong>で買えます（なくなり次第終了）。国内ツアーの会場では売られていなかった商品です。ワールドツアー会場のそのほかの商品は、公式に案内がないためこの記事では扱っていません。
+        </p>
+      </Card>
 
       <Card kind="memo" label="ショッピングバッグのプレゼント">
         <p>
@@ -445,7 +452,7 @@ export default function Page() {
       </Card>
       <h3>④ ツアー事後通販（在庫販売）で買う（12/24 19:00〜）</h3>
       <p>
-        12月24日(木)19:00からは、会場販売で残った在庫を売る<strong>事後通販</strong>が始まります。受注生産と同じ商品ですが、在庫から送るので<strong>受注生産より早く届きます</strong>（12月下旬から順次発送、発送まで2〜4週間ほど）。ただし数量に限りがあり、全商品がそろうわけではありません。在庫は注文を完了した時点で確保されるので、カートに入れただけでは安心できない点に注意しましょう。
+        12月24日(木)19:00からは、会場販売で残った在庫を売る<strong>事後通販</strong>が始まります。受注生産と同じ商品ですが、在庫から送るので<strong>受注生産より早く届きます</strong>（12月下旬から順次発送、発送まで2〜4週間ほど）。ただし数量に限りがあり、全商品がそろうわけではありません。同じ日時から、12/22に発表された「GHOST WORLD TOUR TEE」（{yen(5500)}・M／L／XL）も数量限定で販売されます。在庫は注文を完了した時点で確保されるので、カートに入れただけでは安心できない点に注意しましょう。
       </p>
       <Bubble>{onlineMessage(now)}</Bubble>
 
@@ -637,7 +644,7 @@ export default function Page() {
       />
       <p>
         <Link href={withUtm(TEMPLATE_HREF, "yonezu-ghost-tour-goods", "footer")} className={s.hl}>
-          この20アイテムで自分の買う物リストを作る（Mochico・無料）
+          この21アイテムで自分の買う物リストを作る（Mochico・無料）
         </Link>
       </p>
       <MochicoNudge title="買ったグッズを、写真つきの一覧にしておくなら" campaign="yonezu-ghost-tour-goods">
@@ -685,7 +692,7 @@ export default function Page() {
         </table>
       </div>
       <p className={s.tableNote}>
-        出典：米津玄師 official site「REISSUE RECORDS」の「KENSHI YONEZU 2026-2027 WORLD TOUR / GHOST」（2026年12月22日確認）。開演時間・チケット・現地のグッズ販売は、公式が「各地のプロモーター公式サイトで確認」と案内しています（この記事では未確認）。
+        出典：米津玄師 official site「REISSUE RECORDS」の「KENSHI YONEZU 2026-2027 WORLD TOUR / GHOST」（2026年12月22日確認）。開演時間・チケット・現地のグッズ販売は、公式が「各地のプロモーター公式サイトで確認」と案内しています（この記事では未確認）。ワールドツアー会場で売る「GHOST WORLD TOUR TEE」は、12/24(木) 19:00から公式ONLINE STOREでも数量限定で販売されます（REISSUE RECORDS「GOODS / GHOST」、2026年12月23日確認）。
       </p>
 
       <H2 id="links" num={10}>

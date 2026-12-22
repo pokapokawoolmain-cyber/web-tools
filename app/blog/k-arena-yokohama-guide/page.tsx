@@ -559,7 +559,7 @@ export default function Page() {
       </ul>
       <p>
         グッズの価格や長野公演の様子は「
-        <Link href="/blog/yonezu-ghost-tour-goods">米津玄師「GHOST」ツアーグッズ全20アイテムと物販攻略</Link>
+        <Link href="/blog/yonezu-ghost-tour-goods">米津玄師「GHOST」ツアーグッズ全21アイテムと物販攻略</Link>
         」で詳しくまとめています。
       </p>
 
