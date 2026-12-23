@@ -168,9 +168,9 @@ test("FLOW 12: B は A のイベントを編集できない", async () => {
   await expect(pageB.getByRole("link", { name: "イベントを編集" })).toHaveCount(0);
   await expect(pageB.getByRole("link", { name: /グッズ追加/ })).toHaveCount(0);
   await pageB.goto(`${eventPath}/edit`);
-  await expect(pageB.getByText("編集する権限がありません")).toBeVisible();
+  await expect(pageB.locator("#main-content").getByText("編集する権限がありません")).toBeVisible();
   await pageB.goto(`${eventPath}/items/new`);
-  await expect(pageB.getByText("編集する権限がありません")).toBeVisible();
+  await expect(pageB.locator("#main-content").getByText("編集する権限がありません")).toBeVisible();
 });
 
 test("FLOW 8: A がリンクを失効 → 新規アクセスは拒否、B の既存リストは使える", async ({ browser }) => {
@@ -207,7 +207,7 @@ test("FLOW 9: 期限切れリンクは拒否される", async ({ browser }) => {
   const ctx = await newMobileContext(browser);
   const page = await ctx.newPage();
   await page.goto(`/mochico/s/${expiredToken}`);
-  await expect(page.getByText("この共有リンクは期限切れです")).toBeVisible();
+  await expect(page.locator("#main-content").getByText("この共有リンクは期限切れです")).toBeVisible();
   await page.goto("/mochico/s/" + "Q".repeat(43));
   await expect(page.locator("#main-content").getByText("この共有リンクは利用できません")).toBeVisible();
   await page.goto("/mochico/s/" + eventId); // event UUID では開けない
@@ -243,7 +243,7 @@ test("FLOW 10: 「自分の管理に追加」を連打しても membership は1�
   expect(count).toBe(1);
   // 追加済みで共有URLを開き直すと「追加済み」表示
   await page.goto(newUrl);
-  await expect(page.getByText("マイイベントに追加済みです")).toBeVisible();
+  await expect(page.locator("#main-content").getByText("マイイベントに追加済みです")).toBeVisible();
   await ctx.close();
 });
 
@@ -271,7 +271,7 @@ test("CACHE: 同じ端末でユーザーが切り替わっても、オフライ�
   docker("stop supabase_rest_toolboxjp-goods");
   try {
     await page.goto(eventPath);
-    await expect(page.getByText("閲覧のみ")).toBeVisible({ timeout: 20_000 });
+    await expect(page.locator("#main-content").getByText("閲覧のみ")).toBeVisible({ timeout: 20_000 });
     // 最新のスナップショット（A）ではなく、ログイン中の B 本人のものが出る
     expect(await progress()).toBe(bProgress);
   } finally {

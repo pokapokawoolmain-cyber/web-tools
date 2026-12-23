@@ -109,12 +109,12 @@ test("B: A のイベント・編集画面にアクセスできない（存在も
   await login(page, userB);
   const path = new URL(eventUrl).pathname;
   await page.goto(path);
-  await expect(page.getByText("ページが見つかりません")).toBeVisible();
+  await expect(page.locator("#main-content").getByText("ページが見つかりません")).toBeVisible();
   await expect(page.getByRole("progressbar")).toHaveCount(0);
   await page.goto(`${path}/edit`);
-  await expect(page.getByText("ページが見つかりません")).toBeVisible();
+  await expect(page.locator("#main-content").getByText("ページが見つかりません")).toBeVisible();
   await page.goto(`${path}/items/new`);
-  await expect(page.getByText("ページが見つかりません")).toBeVisible();
+  await expect(page.locator("#main-content").getByText("ページが見つかりません")).toBeVisible();
 });
 
 test("PC幅: グリッドが5列で表示される", async ({ page }, info) => {
