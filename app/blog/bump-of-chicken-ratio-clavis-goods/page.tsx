@@ -269,6 +269,9 @@ export default function Page() {
           </tbody>
         </table>
       </div>
+      <p className={s.tableNote}>
+        公式ショップでは「30th Anniversary Sticker Sheet」が年代別の3商品（各700円）として並んでいるため、この記事でも Mochico のリストでも3種として数えています（2026年12月23日確認）。リストは通販限定の5アイテムも入れて全31点・149,000円です。
+      </p>
       <ul>
         <li>
           <strong>いちばん高いのは</strong> 30th Logo Half Zip Hoodie（12,000円）。次が Mini CD Key Ring Set（8,000円）です。
@@ -457,7 +460,7 @@ export default function Page() {
         <p>Mochico（モチコ）は、買ったグッズを公演ごとに記録できる無料のツールです。ランダムのキーリングやフィギュアの種類、ダブりがすぐ分かります。</p>
       </MochicoNudge>
 
-      <MochicoListCard items={list.items} campaign={CAMPAIGN} placement="footer" href={list.listUrl} tour={TOUR} goodsCount={list.items.length} note="通販限定の5アイテムも入った全29点のリストです。愛知で買ったものを記録しておくと、京セラドーム・東京ドームの前に、持っていないものだけを確認できます。" />
+      <MochicoListCard items={list.items} campaign={CAMPAIGN} placement="footer" href={list.listUrl} tour={TOUR} goodsCount={list.items.length} note="通販限定の5アイテムも入った全31点のリストです。愛知で買ったものを記録しておくと、京セラドーム・東京ドームの前に、持っていないものだけを確認できます。" />
 
       <OfficialLinks
         items={[

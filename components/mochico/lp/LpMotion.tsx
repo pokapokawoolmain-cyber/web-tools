@@ -11,7 +11,7 @@ import { Mascot } from "../Mascot";
 import { CtaLink } from "./CtaLink";
 import s from "./landing.module.css";
 
-export function LpMotion({ rootId }: { rootId: string }) {
+export function LpMotion({ rootId, labels = { now: "いま見ているところ", start: "はじめる" } }: { rootId: string; labels?: { now: string; start: string } }) {
   const [show, setShow] = useState(false);
   const [label, setLabel] = useState("");
   const dockRef = useRef<HTMLDivElement>(null);
@@ -84,11 +84,11 @@ export function LpMotion({ rootId }: { rootId: string }) {
     <div ref={dockRef} className={s.dock} data-show={show} aria-hidden={!show} inert={!show}>
       <Mascot size={36} float={false} />
       <span className={s.dockLbl}>
-        <small>いま見ているところ</small>
+        <small>{labels.now}</small>
         {label}
       </span>
       <CtaLink placement="dock" className={s.dockCta}>
-        はじめる
+        {labels.start}
       </CtaLink>
     </div>
   );

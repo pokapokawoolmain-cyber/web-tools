@@ -1,0 +1,32 @@
+/* 海外向けブログだけの追加の見た目（本体は ../oshi/oshi.module.css を使う） */
+.root { min-height: 100vh; background: #fff; }
+.tw { font-family: "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif; }
+.kr { font-family: "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif; word-break: keep-all; overflow-wrap: anywhere; }
+.kr table { overflow-wrap: break-word; }
+.en { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+.bar { position: relative; z-index: 2; background: #fff; border-bottom: 1px solid #ebe6f6; }
+.bar > div { max-width: 780px; margin: 0 auto; padding: 8px 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.brand { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-weight: 800; font-size: 18px; color: #1b1430; text-decoration: none; }
+.barLink { display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; font-weight: 700; color: #5a2fd2; text-decoration: none; }
+.barLink:hover, .foot a:hover { text-decoration: underline; }
+.note { display: block; font-size: 13px; font-weight: 500; color: #625b7c; line-height: 1.5; }
+.local { display: block; font-size: 13px; font-weight: 500; color: #625b7c; text-align: right; }
+.sumLocal { margin-left: 8px; font-size: 14px; }
+.clear { min-height: 44px; padding: 0 16px; border: 1px solid currentColor; border-radius: 999px; background: transparent; color: inherit; font: inherit; font-size: 14px; cursor: pointer; }
+.fx { font-size: 13px; color: #625b7c; line-height: 1.7; }
+.foot { background: #1b1430; color: #e9e4f7; font-size: 14px; line-height: 1.8; }
+.foot > div { max-width: 780px; margin: 0 auto; padding: 32px 20px 40px; }
+.foot nav { display: flex; flex-wrap: wrap; gap: 0 20px; }
+.foot a { display: inline-flex; align-items: center; min-height: 44px; color: #fff; text-decoration: none; }
+.foot p { margin: 12px 0 0; }
+.hub { max-width: 780px; margin: 0 auto; padding: 36px 20px 64px; }
+.hub h1 { font-size: clamp(26px, 6.4vw, 38px); line-height: 1.35; font-weight: 800; color: #1b1430; text-wrap: balance; }
+.hub > p { margin-top: 14px; font-size: 16px; line-height: 1.9; color: #3e3756; }
+.hub h2 { margin: 36px 0 12px; font-size: 20px; font-weight: 800; color: #1b1430; }
+.hub ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.hub li a { display: block; padding: 18px; border: 1px solid #ebe6f6; border-radius: 16px; background: #fff; color: #1b1430; text-decoration: none; }
+.hub li a:hover { border-color: #7c4dff; }
+.hub li b { display: block; font-size: 17px; line-height: 1.55; }
+.hub li span { display: block; margin-top: 6px; font-size: 14px; line-height: 1.75; color: #625b7c; }
+/* 4列の価格表がスマホ幅に収まるように、セルの左右だけ詰める */
+@media (max-width: 480px) { .root table th, .root table td { padding-inline: 8px; } }

@@ -4,7 +4,7 @@
 //   記事の内容と重なるため、検索には載せない（noindex）
 // ============================================================
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { GOODS_TEMPLATES, getTemplate } from "@/lib/mochico/templates";
 import { TemplatePicker } from "./TemplatePicker";
 
@@ -25,5 +25,6 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
 export default async function TemplatePage({ params }: { params: Promise<{ id: string }> }) {
   const t = getTemplate((await params).id);
   if (!t) notFound();
+  if (t.local) redirect(t.local.listPath);
   return <TemplatePicker template={t} />;
 }

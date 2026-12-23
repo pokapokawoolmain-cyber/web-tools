@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import type { BlogPost } from "@/data/blog-posts";
 import { generateMeta } from "@/lib/seo";
 
-export function mochicoArticleMeta(post: BlogPost, keywords: string[]): Metadata {
+export function mochicoArticleMeta(post: BlogPost, keywords: string[], /** 海外版がある記事の hreflang（lib/overseas/alternates.ts） */ languages?: Record<string, string>): Metadata {
   const base = generateMeta({
     title: post.title,
     description: post.description,
@@ -14,6 +14,7 @@ export function mochicoArticleMeta(post: BlogPost, keywords: string[]): Metadata
   });
   return {
     ...base,
+    ...(languages ? { alternates: { ...base.alternates, languages } } : {}),
     openGraph: {
       ...base.openGraph,
       type: "article",

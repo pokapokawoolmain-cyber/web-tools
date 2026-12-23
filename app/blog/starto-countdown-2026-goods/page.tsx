@@ -39,7 +39,7 @@ export const metadata = mochicoArticleMeta(post, [
   "ファミクラストア カウコン",
 ]);
 
-/** 公式の発表（STARTO ENTERTAINMENT の公演ページ、2026年12月19日確認・税込）。種類違いは1つとして数える */
+/** 公式の発表（STARTO ENTERTAINMENT の公演ページ、2026年12月22日確認・税込）。種類違いは1つとして数える */
 const GOODS: BudgetItem[] = [
   { name: "Greetingうちわ（14種）", price: 800 },
   { name: "Greetingミニうちわ（4種）※東京国際フォーラム・ファミクラストア限定", price: 600 },
@@ -75,11 +75,12 @@ export default function Page() {
         <LiveCountdown
           shows={[
             { label: "ファミクラストア オンライン 受付開始", start: "2026-12-29T10:00:00+09:00" },
+            { label: "12/31 東京ドーム 開演", start: "2026-12-31T21:45:00+09:00" },
             { label: "2027年まで", start: "2027-01-01T00:00:00+09:00" },
           ]}
         />
       }
-      unofficialNote="この記事は、STARTO ENTERTAINMENT 公式サイトの公演ページをもとに ToolBoxJP 編集部がまとめた非公式のガイドです。アーティスト・主催者とは関係ありません。開場・開演時間や放送・配信は 12/19 時点で公演ページに書かれていないため載せていません。必ず公式の最新情報を確認してください（2026年12月19日時点）。"
+      unofficialNote="この記事は、STARTO ENTERTAINMENT 公式サイトの公演ページをもとに ToolBoxJP 編集部がまとめた非公式のガイドです。アーティスト・主催者とは関係ありません。放送・配信は公演ページに書かれていないため載せていません。必ず公式の最新情報を確認してください（2026年12月22日時点）。"
     >
       <p>
         毎年恒例のカウントダウンコンサート。今年は「<strong>COUNTDOWN CONCERT 2026-2027 STARTO to WORLD</strong>」として、12月31日に東京ドームで開かれます。
@@ -89,7 +90,9 @@ export default function Page() {
         items={[
           <>司会は櫻井翔さん。出演は NEWS・Hey! Say! JUMP・Kis-My-Ft2・Snow Man・SixTONES など13組</>,
           <>グッズは6品目・全36種。1種類ずつ買うと合計 8,300円</>,
-          <>会場販売（東京ドーム・東京国際フォーラム）は入場整理券が必要。チケットを持つ人は 12/21〜、全員は 12/24〜申込（予定）</>,
+          <>東京ドームの開演は 21:45。深夜0時を超えるため、<strong>入場は18歳以上だけ</strong>（保護者同伴でも18歳未満は入れない）</>,
+          <>会場販売は入場整理券（MERCH MARKET Goods App・先着）が必要。チケットを持つ人は 12/21(月) 19:00〜、チケットがない人は東京国際フォーラムだけ 12/24(木) 19:00〜</>,
+          <>販売時間：東京ドーム 12/31 10:00-20:00、東京国際フォーラム ホールE1 12/29・30 10:00-20:00、12/31 10:00-18:00</>,
           <>買えるのは1商品2点まで（Zessei だけ5点まで）。ミニうちわと Zessei は東京国際フォーラムとファミクラストア限定</>,
           <>ファミクラストア オンラインは 12/29(火) 10:00〜2027/1/31(日) 23:59</>,
         ]}
@@ -120,7 +123,14 @@ export default function Page() {
           { num: <>36<small>種</small></>, label: "グッズ（6品目の種類違いを合計）" },
         ]}
       />
-      <p className={s.tableNote}>会員チケットの抽選受付（12/1〜12/3）は終了しています。開場・開演時間は 12/19 時点で公演ページに記載がありません。</p>
+      <p className={s.tableNote}>会員チケットの抽選受付（12/1〜12/3）は終了しています。</p>
+      <Card kind="caution" label="開演時間と年齢制限（公式の SCHEDULE より）">
+        <ul>
+          <li>東京ドームの開演は <strong>12/31(木) 21:45</strong>（21:45〜22:15 は COUNTDOWN ジュニアライブ）。開場時間は公演ページに書かれていません（グッズ欄に「開場は開演の2時間前を予定」とあります）。</li>
+          <li>深夜0時を超えて行う公演のため、東京都の条例により<strong>入場は18歳以上に限られ、18歳未満は保護者同伴でも入れません</strong>。</li>
+          <li>なにわ男子は中継での出演です。KEY TO LIT の佐々木大光さんは療養中のため出演未定とされています。出演者は変わることがあります。</li>
+        </ul>
+      </Card>
 
       <H2 id="goods" num={2}>
         グッズ6品目・全36種の価格
@@ -178,11 +188,35 @@ export default function Page() {
           </tbody>
         </table>
       </div>
-      <Card kind="caution" label="入場整理券の申込（予定）">
-        <p>
-          公演チケットを持っている人（代表者・同行者）は <strong>12/21(月)〜</strong>、すべての人は <strong>12/24(木)〜</strong> 申し込める予定です。グッズアプリも使えると案内されています。くわしい手順は公演ページで確認してください。
-        </p>
-      </Card>
+      <div className={s.tableWrap} role="region" aria-label="入場整理券の申込期間と販売時間" tabIndex={0}>
+        <table className={s.table}>
+          <thead>
+            <tr>
+              <th scope="col">販売場所</th>
+              <th scope="col">整理券の申込</th>
+              <th scope="col">販売時間</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">東京ドーム</th>
+              <td>チケットを持つ人（区分1）：12/21(月) 19:00〜</td>
+              <td>12/31(木・祝) 10:00-20:00</td>
+            </tr>
+            <tr>
+              <th scope="row">東京国際フォーラム ホールE1</th>
+              <td>区分1：12/21(月) 19:00〜12/23(水) 23:59<br />チケットがない人（区分2）：12/24(木) 19:00〜</td>
+              <td>12/29(火)・30(水) 10:00-20:00<br />12/31(木・祝) 10:00-18:00</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <ul>
+        <li>整理券は専用アプリ「MERCH MARKET Goods App」で申し込みます（会員登録が必要）。<strong>先着順</strong>で、受付期間内でも定員に達したら終わります。</li>
+        <li>チケットを持つ人（区分1）は、ファミリークラブ会員サイトの「申込確認」ページから認証してアプリで申し込みます（入金後に申込ボタンが出ます）。代表者・同行者それぞれが申し込みます。</li>
+        <li>整理券は1人1枚、各会場の販売日で1回だけ。小学生以下は保護者の同伴が必要です（保護者の整理券は不要ですが、買えるのは整理券を持つ人だけ）。</li>
+        <li>なにわ男子の Greetingうちわ・チケット風カードは、12/31 の京セラドーム公演の物販会場でも売られます（詳細はなにわ男子のページで「決まり次第お知らせ」）。</li>
+      </ul>
 
       <H2 id="online" num={4}>
         ファミクラストア オンライン（12/29〜1/31）
@@ -224,7 +258,7 @@ export default function Page() {
       />
       <Sources
         items={[
-          { href: "https://starto.jp/s/p/live/10631", label: "STARTO ENTERTAINMENT 公式サイト「COUNTDOWN CONCERT 2026-2027 STARTO to WORLD」（出演者・司会・チケット・グッズ・販売方法）2026年12月19日確認" },
+          { href: "https://starto.jp/s/p/live/10631", label: "STARTO ENTERTAINMENT 公式サイト「COUNTDOWN CONCERT 2026-2027 STARTO to WORLD」（出演者・司会・チケット・グッズ・販売方法）2026年12月22日確認" },
         ]}
       />
     </OshiArticleLayout>

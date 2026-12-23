@@ -5,11 +5,11 @@ import { ToolLayout } from "@/components/layout/ToolLayout";
 import { JsonLd } from "@/components/seo/JsonLd";
 
 export const metadata: Metadata = generateMeta({
-  title: "履歴書・職務経歴書 作成ツール【無料】ブラウザで入力してPDF保存｜登録不要",
-  description: "履歴書と職務経歴書をブラウザだけで作成できる無料ツール。JIS規格に準じたレイアウトで、入力内容はサーバーに送信されません。PDF保存してそのまま応募に使えます。スマホ対応。",
+  title: "職務経歴書 作成ツール【無料】入力するだけでPDF保存｜登録不要",
+  description: "職務要約・職歴・スキル・自己PRを入力するだけで、職務経歴書ができあがる無料ツール。PDF保存してそのまま応募に使えます。入力内容はサーバーに送信されません。登録不要・スマホ対応。",
   path: "/tools/resume-builder",
-  keywords: ["履歴書 作成 無料","職務経歴書 テンプレート","履歴書 PDF 作成","履歴書 ブラウザ 作成","履歴書 スマホ 作成 無料","職務経歴書 作成ツール","職務経歴書 ツール","職務経歴書 作成 無料"],
-  ogImage: `/api/og?${new URLSearchParams({ title: "履歴書・職務経歴書 作成ツール", icon: "📋", desc: "履歴書・職務経歴書をPDFで作成" }).toString()}`,
+  keywords: ["職務経歴書 テンプレート","職務経歴書 PDF 作成","職務経歴書 スマホ 作成","職務経歴書 作成ツール","職務経歴書 ツール","職務経歴書 作成 無料"],
+  ogImage: `/api/og?${new URLSearchParams({ title: "職務経歴書 作成ツール", icon: "📋", desc: "入力するだけで職務経歴書をPDFで作成" }).toString()}`,
 });
 
 const faqSchema = {

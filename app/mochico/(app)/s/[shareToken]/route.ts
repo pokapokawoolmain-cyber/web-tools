@@ -15,6 +15,7 @@ import { SHARE_COOKIE, SHARE_COOKIE_MAX_AGE, SHARE_COOKIE_PATH, getSharedCatalog
 import { isLinkPreviewBot, sharePreviewHtml } from "@/lib/goods/share-preview";
 import { IN_APP_CAMPAIGN, SRC_COOKIE, SRC_COOKIE_MAX_AGE, SRC_COOKIE_PATH, cleanValue, encodeSrc, isBotUa } from "@/lib/goods/attribution";
 import { goodsAdminClient } from "@/lib/goods/supabase/admin";
+import { LANG_PARAM, LOCALE_PARAM, parseLocale } from "@/lib/mochico/i18n/locales";
 
 function publicOrigin(request: NextRequest): string {
   const host = request.headers.get("x-forwarded-host") ?? request.headers.get("host") ?? "www.toolboxjp.com";
@@ -30,7 +31,10 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
     const catalog = valid ? await getSharedCatalog(shareToken) : null;
     const ok = catalog?.status === "ok" ? catalog : null;
     const base = `${publicOrigin(request)}/mochico/s/${valid ? shareToken : ""}`;
-    const html = sharePreviewHtml({ catalog: ok, pageUrl: base, imageUrl: ok ? `${base}/og` : null });
+    // ボットは Cookie・ブラウザ言語を持たないので、言語は URL の ?lang= だけで決める（無ければ日本語）
+    const locale = parseLocale(request.nextUrl.searchParams.get(LANG_PARAM)) ?? "ja";
+    const og = locale === "ja" ? `${base}/og` : `${base}/og?${LANG_PARAM}=${LOCALE_PARAM[locale]}`;
+    const html = sharePreviewHtml({ catalog: ok, pageUrl: base, imageUrl: ok ? og : null, locale });
     return new Response(html, {
       status: 200,
       headers: {

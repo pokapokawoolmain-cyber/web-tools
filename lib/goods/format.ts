@@ -1,11 +1,12 @@
-// 表示用フォーマット（サーバー・クライアント共用）
+// 表示用フォーマット（サーバー・クライアント共用）。l を省くと日本語
+import { appDict } from "@/lib/mochico/i18n/dict";
+import type { Locale } from "@/lib/mochico/i18n/locales";
 
-export function formatPrice(price: number | null): string {
-  if (price === null) return "価格未定";
+/** 価格は円のまま（現地通貨の目安は lib/mochico/i18n/fx.ts） */
+export function formatPrice(price: number | null, l: Locale = "ja"): string {
+  if (price === null) return appDict(l).common.priceTbd;
   return `¥${price.toLocaleString("ja-JP")}`;
 }
-
-const WEEK = ["日", "月", "火", "水", "木", "金", "土"];
 
 function parseDate(d: string): Date {
   // "YYYY-MM-DD" をローカル日付として扱う（UTC解釈による日付ずれを防ぐ）
@@ -13,18 +14,19 @@ function parseDate(d: string): Date {
   return new Date(y, m - 1, day);
 }
 
-function fmt(d: string, withYear: boolean): string {
+function fmt(d: string, withYear: boolean, l: Locale): string {
   const dt = parseDate(d);
-  const base = `${dt.getMonth() + 1}/${dt.getDate()}(${WEEK[dt.getDay()]})`;
+  const wd = appDict(l).common.weekdays[dt.getDay()];
+  const base = `${dt.getMonth() + 1}/${dt.getDate()}${l === "en" ? ` (${wd})` : `(${wd})`}`;
   return withYear ? `${dt.getFullYear()}/${base}` : base;
 }
 
-export function formatEventDate(start: string | null, end: string | null): string | null {
+export function formatEventDate(start: string | null, end: string | null, l: Locale = "ja"): string | null {
   if (!start && !end) return null;
-  if (start && (!end || end === start)) return fmt(start, true);
-  if (!start && end) return `〜${fmt(end, true)}`;
+  if (start && (!end || end === start)) return fmt(start, true, l);
+  if (!start && end) return `〜${fmt(end, true, l)}`;
   const sameYear = start!.slice(0, 4) === end!.slice(0, 4);
-  return `${fmt(start!, true)} 〜 ${fmt(end!, !sameYear)}`;
+  return `${fmt(start!, true, l)} 〜 ${fmt(end!, !sameYear, l)}`;
 }
 
 export function progressPercent(owned: number, total: number): number {

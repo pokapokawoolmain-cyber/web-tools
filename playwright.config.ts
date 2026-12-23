@@ -12,6 +12,8 @@ export const PORT = Number(process.env.GOODS_E2E_PORT ?? 3210);
 
 export default defineConfig({
   testDir: "./e2e",
+  // ワークスペースの E2E は playwright.workspace.config.ts で別に回す
+  testIgnore: ["**/workspace/**"],
   timeout: 90_000,
   fullyParallel: false,
   workers: 1,

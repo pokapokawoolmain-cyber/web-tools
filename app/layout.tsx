@@ -10,6 +10,7 @@ import { AnalyticsScript } from "@/components/analytics/AnalyticsScript";
 import { ThemeProvider } from "@/components/layout/ThemeProvider";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
+import { HideOnStandalone } from "@/components/layout/HideOnStandalone";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { AdScript } from "@/components/ads/AdScript";
 import "@/styles/globals.css";
@@ -119,13 +120,17 @@ export default function RootLayout({
             メインコンテンツへスキップ
           </a>
 
-          <Header />
+          <HideOnStandalone>
+            <Header />
+          </HideOnStandalone>
 
           <main id="main-content" className="min-h-screen">
             {children}
           </main>
 
-          <Footer />
+          <HideOnStandalone>
+            <Footer />
+          </HideOnStandalone>
         </ThemeProvider>
         <VercelAnalytics />
       </body>
