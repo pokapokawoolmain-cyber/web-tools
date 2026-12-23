@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { getBlogPost } from "@/data/blog-posts";
+import { clusterLanguages } from "@/lib/overseas/alternates";
 import { mochicoArticleMeta } from "../_components/mochico/meta";
 import {
   ArticleAd,
@@ -34,7 +35,7 @@ export const metadata = mochicoArticleMeta(post, [
   "YOASOBI グッズ 購入制限",
   "YOASOBI 東京ドーム 本人確認",
   "YOASOBI スーツケース 受注",
-]);
+], clusterLanguages("yoasobi-super-planet"));
 
 const TOC: TocItem[] = [
   { id: "schedule", label: "東京ドーム公演の日程とチケット" },
@@ -154,6 +155,10 @@ export default function Page() {
       />
       <p>
         ファミリーチケットは2〜4枚で申し込み（1枚だけは不可）、公演当日に4歳〜小学生以下の子どもと一緒の家族向け。代表者は18歳以上で、公演中は立ち上がれません。東京ドームの行き方・ゲート・ロッカーは「<Link href="/blog/tokyo-dome-guide">東京ドーム完全ガイド</Link>」で解説しています。
+      </p>
+
+      <p>
+        海外公演のグッズは、現地の言葉でまとめています：<Link href="/blog/tw/yoasobi-super-planet-taipei-goods" hrefLang="zh-TW">台北（繁體中文）</Link>、<Link href="/blog/en/yoasobi-super-planet-singapore-merch" hrefLang="en">シンガポール（English）</Link>、<Link href="/blog/kr/yoasobi-super-planet-goyang-goods" hrefLang="ko">高陽（한국어）</Link>。
       </p>
 
       <H2 id="goods" num={2}>

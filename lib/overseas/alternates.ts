@@ -1,0 +1,30 @@
+// 同じ公演を扱う各国版の対応表（hreflang）。日本語記事と海外版の両方から使い、必ず相互に張る
+const ORIGIN = "https://www.toolboxjp.com";
+
+const CLUSTERS: Record<string, Record<string, string>> = {
+  "yonezu-ghost": {
+    ja: "/blog/yonezu-ghost-tour-goods",
+    "zh-TW": "/blog/tw/yonezu-ghost-taipei-goods",
+    ko: "/blog/kr/yonezu-ghost-korea-goods",
+    en: "/blog/en/kenshi-yonezu-ghost-world-tour-merch",
+  },
+  "yoasobi-super-planet": {
+    ja: "/blog/yoasobi-superplanet-tokyo-dome-goods",
+    "zh-TW": "/blog/tw/yoasobi-super-planet-taipei-goods",
+    ko: "/blog/kr/yoasobi-super-planet-goyang-goods",
+    en: "/blog/en/yoasobi-super-planet-singapore-merch",
+  },
+};
+
+/** 言語コード → パス（ページ内の言語リンク用） */
+export const clusterPaths = (key: string | undefined): Record<string, string> => (key ? (CLUSTERS[key] ?? {}) : {});
+
+/** metadata.alternates.languages 用。どの言語にも当てはまらない人には英語版を出す */
+export function clusterLanguages(key: string | undefined): Record<string, string> | undefined {
+  const c = key ? CLUSTERS[key] : undefined;
+  if (!c) return undefined;
+  const out: Record<string, string> = {};
+  for (const [l, p] of Object.entries(c)) out[l] = `${ORIGIN}${p}`;
+  out["x-default"] = `${ORIGIN}${c.en}`;
+  return out;
+}

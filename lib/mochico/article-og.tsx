@@ -44,14 +44,19 @@ export async function renderMochicoArticleOg({
   kicker = "推し活・グッズ管理",
   title,
   subLines,
+  family = "Noto Sans JP",
+  foot = FOOT,
 }: {
   kicker?: string;
   /** 大きく出す見出し（1〜2行に収まる長さ） */
   title: string;
   /** 見出しの下の説明（行ごとに改行） */
   subLines: string[];
+  /** 書体（海外向けブログはその国の文字の Noto Sans） */
+  family?: string;
+  foot?: string;
 }) {
-  const [bold, regular] = await Promise.all([loadFont(title, 800), loadFont(kicker + subLines.join("") + FOOT, 500)]);
+  const [bold, regular] = await Promise.all([loadFont(title, 800, family), loadFont(kicker + subLines.join("") + foot, 500, family)]);
   const fonts = [
     ...(bold ? [{ name: "NotoJP", data: bold, weight: 800 as const, style: "normal" as const }] : []),
     ...(regular ? [{ name: "NotoJP", data: regular, weight: 500 as const, style: "normal" as const }] : []),
@@ -92,7 +97,7 @@ export async function renderMochicoArticleOg({
               <span key={l}>{l}</span>
             ))}
           </div>
-          <div style={{ marginTop: 52, fontSize: 22, fontWeight: 500, color: "#625b7c" }}>{FOOT}</div>
+          <div style={{ marginTop: 52, fontSize: 22, fontWeight: 500, color: "#625b7c" }}>{foot}</div>
         </div>
         <div
           style={{
