@@ -1,0 +1,81 @@
+// ============================================================
+// 共有ページで未ログインのままつける「持ってる／欲しい」
+//   この端末の localStorage にだけ置き、保存（ログイン → 参加）のときにサーバーへ渡す。
+//   キーは共有カタログの goods.key（sort_order + md5(id) の先頭8文字）。グッズの ID は持たない。
+// ============================================================
+import type { SharedGoods } from "./share";
+
+export type ShareCheck = "owned" | "want";
+export type ShareChecks = Record<string, ShareCheck>;
+
+const PREFIX = "mochico_share_checks:";
+/** 送る件数の上限（1リストのグッズ数として十分大きい値） */
+export const MAX_SHARE_CHECKS = 500;
+const KEY_RE = /^\d{1,6}-[0-9a-f]{8}$/;
+
+/** リストごとの保存場所。グッズのキーの並びから作る（同じリストなら同じ値） */
+export function checksStorageKey(goods: Pick<SharedGoods, "key">[]): string {
+  let h = 0;
+  for (const g of goods) for (let i = 0; i < g.key.length; i++) h = (Math.imul(h, 31) + g.key.charCodeAt(i)) | 0;
+  return PREFIX + (h >>> 0).toString(36) + "-" + goods.length;
+}
+
+/** 形の正しいものだけ残す（壊れた値・他人が書き換えた値でも安全に） */
+export function sanitizeChecks(v: unknown, validKeys?: Set<string>): ShareChecks {
+  const out: ShareChecks = {};
+  if (!v || typeof v !== "object" || Array.isArray(v)) return out;
+  let n = 0;
+  for (const [k, c] of Object.entries(v as Record<string, unknown>)) {
+    if (n >= MAX_SHARE_CHECKS) break;
+    if (!KEY_RE.test(k) || (c !== "owned" && c !== "want")) continue;
+    if (validKeys && !validKeys.has(k)) continue;
+    out[k] = c;
+    n++;
+  }
+  return out;
+}
+
+export function loadChecks(storageKey: string, validKeys: Set<string>): ShareChecks {
+  try {
+    const raw = window.localStorage.getItem(storageKey);
+    return raw ? sanitizeChecks(JSON.parse(raw), validKeys) : {};
+  } catch {
+    return {};
+  }
+}
+
+export function saveChecks(storageKey: string, checks: ShareChecks): void {
+  try {
+    if (Object.keys(checks).length === 0) window.localStorage.removeItem(storageKey);
+    else window.localStorage.setItem(storageKey, JSON.stringify(checks));
+  } catch {
+    // 保存できない（プライベートモード等）ときは、その画面の中だけで使えれば十分
+  }
+}
+
+export function clearChecks(storageKey: string): void {
+  try {
+    window.localStorage.removeItem(storageKey);
+  } catch {
+    /* noop */
+  }
+}
+
+/** 取得率と「欲しい」の合計 */
+export function summarizeChecks(goods: Pick<SharedGoods, "key" | "price">[], checks: ShareChecks) {
+  let owned = 0;
+  let want = 0;
+  let wantTotal = 0;
+  let wantUnpriced = 0;
+  for (const g of goods) {
+    const c = checks[g.key];
+    if (c === "owned") owned++;
+    else if (c === "want") {
+      want++;
+      if (g.price === null) wantUnpriced++;
+      else wantTotal += g.price;
+    }
+  }
+  const rate = goods.length > 0 ? Math.round((owned / goods.length) * 100) : 0;
+  return { owned, want, wantTotal, wantUnpriced, rate, total: goods.length };
+}
