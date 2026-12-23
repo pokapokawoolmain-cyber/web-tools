@@ -105,6 +105,7 @@ export const BLOG_ICONS: Record<string, BlogIcon> = {
   "king-gnu-kickoff-dome-goods": { icon: Users, color: "#8b5e34" },
   "voltaction-evolve-goods": { icon: Zap, color: "#e3b800" },
   "hololive-records-music-stage-2027-goods": { icon: Sparkles, color: "#38bdf8" },
+  "hololive-our-new-symphony-seoul-goods": { icon: Sparkles, color: "#0ea5e9" },
   "laposta-2027-jo1-goods": { icon: Users, color: "#b8860b" },
   "laposta-2027-ini-goods": { icon: Users, color: "#b8860b" },
   "laposta-2027-dxteen-goods": { icon: Users, color: "#b8860b" },
