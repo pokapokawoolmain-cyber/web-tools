@@ -1,7 +1,7 @@
 // ============================================================
 // モチコ 台湾版の紹介ページ（/mochico/tw）のデータ
 //   * 価格はテンプレート（lib/mochico/templates.ts）の公式の日本円価格を使い、ここには書かない
-//   * 台北会場の品目・価格・販売時間は主催者が未発表（2026-12-23 確認）。発表されるまで推測で書かない
+//   * 台北会場の販売時間・場所・予約は主催者（大鴻藝術）の Facebook 12/22・12/23 の投稿で確認。品目と価格は 12/24 19:00（台湾時間）に公開予定
 //   * 公演が変わったら、このファイルと TwLanding の文言を差し替える
 // ============================================================
 import { getTemplate, sumPrice, type GoodsTemplate } from "./templates";
@@ -11,6 +11,8 @@ import type { ArtKey } from "@/components/mochico/fan/GoodsStickers";
 export const TW_PATH = "/mochico/tw";
 export const TW_LIST_PATH = "/mochico/tw/list";
 export const TW_TEMPLATE_ID = "yonezu-ghost-2026";
+export const TW_NOTICE_URL = "https://www.facebook.com/bigart.tw";
+export const TW_PREORDER_URL = "https://merch.abigart.com/yk2026";
 
 /** テンプレートの items と同じ並び。公式の中国語名が無いキャラクター名は日本語のまま残す */
 const ZH: { name: string; art: ArtKey; note?: string }[] = [
@@ -56,7 +58,7 @@ export const TW_TEMPLATE: GoodsTemplate = {
   title: "米津玄師 GHOST 官方周邊清單",
   lead: `官方周邊 ${ZH.length} 款的名稱和日圓定價。選好想買的，就能直接變成你的清單。`,
   source: { label: "REISSUE RECORDS「GOODS / GHOST」", url: source.source.url },
-  coverage: "同款不同色算 1 款，滿額贈的購物袋不算在內。台北場的現場品項和價格，主辦單位還沒公布。",
+  coverage: "同款不同色算 1 款，滿額贈的購物袋不算在內。台北場的品項和價格，以主辦單位 12/24 19:00 公布的為準。",
   articleHref: undefined,
   items: source.items.map((it, i) => ({ ...it, name: ZH[i].name, note: ZH[i].note, category: ZH_CATEGORY[it.category] ?? it.category })),
 };
@@ -72,7 +74,7 @@ export const TW_META = {
 };
 
 export const TW_FAQ = (rateLabel: string, date: string): { q: string; a: string; fx?: true }[] => [
-  { q: "米津玄師台北場的周邊價格，會跟這裡一樣嗎？", a: "不一定。這裡是日本官網的日圓定價，再換算成台幣。台北場的現場價格還沒公布，公布後我們會更新。" },
+  { q: "米津玄師台北場的周邊價格，會跟這裡一樣嗎？", a: "不一定。這裡是日本官網的日圓定價，再換算成台幣。台北場的價格由主辦單位 12/24 19:00 公布，請看主辦單位的預購網站。" },
   { q: "台幣是怎麼換算的？", a: `用 ${date.replace(/-/g, "/")} 的匯率，${rateLabel}。不含刷卡手續費、運費和代購費。`, fx: true },
   { q: "一定要註冊嗎？", a: "看清單、算金額都不用。想把「已入手」存起來，再用信箱收驗證碼登入。" },
   { q: "別人看得到我買了什麼嗎？", a: "看不到。你分享出去的只有周邊和價格，入手狀況只有你自己知道。" },

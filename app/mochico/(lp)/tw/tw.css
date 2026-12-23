@@ -129,7 +129,7 @@
 :where(.mtw) .facts{margin-top:26px;display:grid;gap:18px}
 :where(.mtw) .facts dt{font:400 25px/1.2 var(--hand)}
 :where(.mtw) .facts dd{font-size:16px;margin-top:5px;font-weight:600}
-:where(.mtw) .facts a,:where(.mtw) .foot a,:where(.mtw) .faq a{text-underline-offset:4px;font-weight:700}
+:where(.mtw) .facts a,:where(.mtw) .foot a,:where(.mtw) .faq a{text-decoration:underline;text-underline-offset:4px;font-weight:700}
 
 /* 5. FAQ */
 :where(.mtw) .faq{background:#fff;padding:84px 0 60px}
@@ -172,7 +172,7 @@
 :where(.mtw) .wall li:last-child .t{margin:0;font-size:24px}
 :where(.mtw) .use li{grid-template-columns:1fr minmax(0,380px);padding:34px 0}
 :where(.mtw) .dates{grid-template-columns:1fr 1fr}
-:where(.mtw) .facts{grid-template-columns:repeat(3,1fr);gap:28px}
+:where(.mtw) .facts{grid-template-columns:repeat(2,1fr);gap:28px 48px}
 :where(.mtw) .hero .go{width:auto;justify-self:start}
 }
 @media(min-width:1000px){

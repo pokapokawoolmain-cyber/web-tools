@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { MascotSvg } from "@/lib/mochico/icon-render";
 import { fxRateLabel, FX_SOURCE_URL, formatFx, type FxInfo } from "@/lib/mochico/i18n/fx";
-import { TW_FAQ, TW_GOODS, TW_LIST_PATH, TW_PATH, TW_TOTAL_YEN } from "@/lib/mochico/fan-tw";
+import { TW_FAQ, TW_GOODS, TW_LIST_PATH, TW_NOTICE_URL, TW_PATH, TW_PREORDER_URL, TW_TOTAL_YEN } from "@/lib/mochico/fan-tw";
 import { GoodsSticker } from "./GoodsStickers";
 import { GachaCounter, TwBoard } from "./TwBoard";
 import { CtaTrack } from "./CtaTrack";
@@ -96,7 +96,7 @@ export function TwLanding({ fx }: { fx: FxInfo }) {
                 <path d="M10 3v13M4 10l6 6 6-6" />
               </svg>
             </a>
-            <p className="fine">台北場的現場品項和價格，主辦單位還沒公布（12/23 確認）。這裡先用日本官網的定價幫你算。</p>
+            <p className="fine">台北場的品項和價格，主辦單位 12/24 19:00 公布。這裡先用日本官網的定價幫你算。</p>
           </div>
         </div>
       </section>
@@ -152,7 +152,7 @@ export function TwLanding({ fx }: { fx: FxInfo }) {
         </div>
       </section>
 
-      <Tape items={["15:00 開放入場", "18:00 開演", "GHOST", "台北大巨蛋"]} />
+      <Tape items={["11:00 周邊開賣", "15:00 開放入場", "18:00 開演", "台北大巨蛋"]} />
 
       <section className="info">
         <div className="in">
@@ -168,15 +168,19 @@ export function TwLanding({ fx }: { fx: FxInfo }) {
           <dl className="facts">
             <div>
               <dt>現場周邊幾點開賣？</dt>
-              <dd>主辦單位還沒公布品項、價格和販售時間。出發前看一下<a href="https://yk2026.abigart.com/" target="_blank" rel="noopener">台北場官方網站</a>。</dd>
+              <dd>兩天都是 11:00～17:30，20:00～21:00 再賣一次，地點在松山文創園區 3 號倉庫。要先拿整理券才能進場買：12/25 10:00 起事前預約，或當天 11:00 起申請。</dd>
+            </div>
+            <div>
+              <dt>線上預購</dt>
+              <dd>12/24 20:00 到 12/25 18:00，在<a href={TW_PREORDER_URL} target="_blank" rel="noopener">主辦單位的預購網站</a>。品項和價格 12/24 19:00 公布。買完先預約時段，12/26、27 到松山文創園區 2 號倉庫領。</dd>
             </div>
             <div>
               <dt>巡演限定 T 恤</dt>
-              <dd>GHOST WORLD TOUR TEE，¥5,500。日本官方網路商店 12/24 台灣時間 18:00 開賣，數量有限。能不能寄到台灣，下單前請先跟官網確認。</dd>
+              <dd>GHOST WORLD TOUR TEE，¥5,500。日本官方網路商店 12/24 台灣時間 18:00 開賣，數量有限。只寄日本地址，要寄來台灣得另外找轉運。</dd>
             </div>
             <div>
               <dt>價格哪裡來的？</dt>
-              <dd>日圓定價來自<a href="https://reissuerecords.net/goods/" target="_blank" rel="noopener">米津玄師官方網站</a>，12/23 確認。同款不同色算 1 款，滿額贈的購物袋不算在內。</dd>
+              <dd>日圓定價來自<a href="https://reissuerecords.net/goods/" target="_blank" rel="noopener">米津玄師官方網站</a>，12/23 確認。同款不同色算 1 款，滿額贈的購物袋不算在內。台北場的時間和地點來自<a href={TW_NOTICE_URL} target="_blank" rel="noopener">大鴻藝術官方 Facebook</a>，實際以現場公告為準。</dd>
             </div>
           </dl>
         </div>
