@@ -70,6 +70,8 @@ export const MOCHICO_ARTICLE_PATHS = [
   "/blog/voltaction-evolve-goods",
   "/blog/hololive-records-music-stage-2027-goods",
   "/blog/hololive-our-new-symphony-seoul-goods",
+  "/blog/chiikawa-9090-popup-2027-goods",
+  "/blog/genshin-yukiguni-fantasia-popup-goods",
   "/blog/laposta-2027-jo1-goods",
   "/blog/laposta-2027-ini-goods",
   "/blog/laposta-2027-dxteen-goods",

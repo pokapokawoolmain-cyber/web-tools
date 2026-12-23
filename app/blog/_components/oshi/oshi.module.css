@@ -669,6 +669,8 @@
 /* ── 公式リンクカード ─────────────────────────── */
 .links {
   display: grid;
+  /* 長いドメインでも枠が画面からはみ出さないようにする */
+  grid-template-columns: minmax(0, 1fr);
   gap: 10px;
   margin: 1.2em 0 1.6em;
 }

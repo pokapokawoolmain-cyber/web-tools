@@ -75,6 +75,8 @@ const LIVE_LIST_ARTICLES: Partial<Record<keyof typeof LIVE_LISTS, string>> = {
   voltaction: "voltaction-evolve-goods",
   hololive: "hololive-records-music-stage-2027-goods",
   hololiveseoul: "hololive-our-new-symphony-seoul-goods",
+  chiikawa9090: "chiikawa-9090-popup-2027-goods",
+  genshin: "genshin-yukiguni-fantasia-popup-goods",
   lapostajo1: "laposta-2027-jo1-goods",
   lapostaini: "laposta-2027-ini-goods",
   lapostadxteen: "laposta-2027-dxteen-goods",
