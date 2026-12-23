@@ -7,7 +7,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import type { SgGoods } from "@/lib/mochico/templates-sg";
-import { trackMochicoCtaClick } from "@/lib/analytics/mochico";
+import { trackCountryPick, trackMochicoCtaClick } from "@/lib/analytics/mochico";
 
 type Mark = "" | "want" | "own";
 type Price = "pre" | "booth";
@@ -83,6 +83,7 @@ export function SgBoard({ goods, listPath }: { goods: SgGoods[]; listPath: strin
   };
   const put = (i: number, m: Mark) => setMarks((prev) => prev.map((v, j) => (j === i ? m : v)));
   const tap = (i: number) => {
+    trackCountryPick("sg");
     const on = marks[i] !== mode;
     put(i, on ? mode : "");
     if (!on) return;
@@ -90,6 +91,7 @@ export function SgBoard({ goods, listPath }: { goods: SgGoods[]; listPath: strin
     if (!still()) navigator.vibrate?.(12);
   };
   const all = () => {
+    trackCountryPick("sg");
     stop();
     if (still()) {
       setMarks(goods.map(() => mode));

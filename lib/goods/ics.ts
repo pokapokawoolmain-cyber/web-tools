@@ -4,6 +4,8 @@
 //   * 日時は日本時間で書く（TZID=Asia/Tokyo。VTIMEZONE を同梱）
 //   * 何も設定されていなければ null（ファイルを作らない）
 // ============================================================
+import { appTr } from "@/lib/mochico/i18n/app-tr";
+import type { Locale } from "@/lib/mochico/i18n/locales";
 import { normalizeTime, type Schedule } from "./schedule";
 
 interface IcsInput {
@@ -14,6 +16,8 @@ interface IcsInput {
   schedule: Schedule;
   /** イベント画面の URL（説明に入れる） */
   url: string;
+  /** 予定の名前に付ける「予約締切」などの言語。省くと日本語 */
+  locale?: Locale;
 }
 
 const esc = (s: string) => s.replace(/\\/g, "\\\\").replace(/;/g, "\;").replace(/,/g, "\\,").replace(/\r?\n/g, "\\n");
@@ -47,6 +51,7 @@ export function buildEventIcs(input: IcsInput, now = new Date()): string | null 
   const stamp = now.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
   const items: { uid: string; summary: string; lines: string[] }[] = [];
   const s = input.schedule;
+  const tr = appTr(input.locale ?? "ja");
 
   if (input.startDate) {
     items.push({
@@ -67,9 +72,9 @@ export function buildEventIcs(input: IcsInput, now = new Date()): string | null 
       : [`DTSTART;VALUE=DATE:${ymd(date)}`, `DTEND;VALUE=DATE:${ymd(nextDay(date))}`];
     items.push({ uid: key, summary: `【${label}】${input.title}`, lines });
   };
-  point("reserve-start", "予約開始", s.reserveStartDate, s.reserveStartTime);
-  point("reserve-end", "予約締切", s.reserveEndDate, s.reserveEndTime);
-  point("sale-start", "販売開始", s.saleStartDate, s.saleStartTime);
+  point("reserve-start", tr("予約開始"), s.reserveStartDate, s.reserveStartTime);
+  point("reserve-end", tr("予約締切"), s.reserveEndDate, s.reserveEndTime);
+  point("sale-start", tr("販売開始"), s.saleStartDate, s.saleStartTime);
   if (items.length === 0) return null;
 
   const lines = [
@@ -95,7 +100,7 @@ export function buildEventIcs(input: IcsInput, now = new Date()): string | null 
       `DTSTAMP:${stamp}`,
       ...it.lines,
       fold(`SUMMARY:${esc(it.summary)}`),
-      fold(`DESCRIPTION:${esc(`Mochico のリスト: ${input.url}`)}`),
+      fold(`DESCRIPTION:${esc(tr("Mochico のリスト: {url}", { url: input.url }))}`),
       fold(`URL:${input.url}`),
       "END:VEVENT"
     );

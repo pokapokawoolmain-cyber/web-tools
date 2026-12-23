@@ -21,7 +21,7 @@ export default async function KrListPage() {
     <>
       <AdFreeGuard />
       <div className="mkr"><KrHeader /></div>
-      <TemplatePicker template={KR_TEMPLATE} locale="ko" fx={fx} />
+      <TemplatePicker market="kr" template={KR_TEMPLATE} locale="ko" fx={fx} />
       <div className="mkr"><KrFooter /></div>
     </>
   );

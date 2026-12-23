@@ -2,6 +2,8 @@
 // 画面下部のトースト（Undo 付き）。スクリーンリーダーには aria-live で読み上げる。
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import { X } from "lucide-react";
+import { useLocale, useT } from "@/lib/mochico/i18n/client";
+import { LOCALE_HTML_LANG } from "@/lib/mochico/i18n/locales";
 
 interface ToastData {
   id: number;
@@ -46,6 +48,9 @@ export function ToastProvider({ children }: { children: ReactNode }) {
     });
   }, []);
 
+  const t = useT().common;
+  const locale = useLocale();
+
   useEffect(() => {
     if (!toast) return;
     timer.current = setTimeout(() => setToast(null), toast.duration);
@@ -70,7 +75,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
               toast.tone === "error" ? "bg-red-700 text-white" : "bg-slate-900 text-white dark:bg-zinc-100 dark:text-zinc-900"
             }`}
           >
-            <span className="flex-1 py-1.5">{toast.message}</span>
+            <span className="min-w-0 flex-1 py-1.5 [&:lang(ko)]:break-keep" lang={LOCALE_HTML_LANG[locale]}>{toast.message}</span>
             {toast.action && (
               <button
                 type="button"
@@ -86,7 +91,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
             <button
               type="button"
               onClick={dismiss}
-              aria-label="閉じる"
+              aria-label={t.close}
               className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl opacity-70 hover:bg-white/10 hover:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white dark:hover:bg-black/5"
             >
               <X className="h-4 w-4" aria-hidden="true" />

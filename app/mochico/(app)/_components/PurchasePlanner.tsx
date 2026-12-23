@@ -16,6 +16,8 @@ import { EMPTY_SCHEDULE } from "@/lib/goods/schedule";
 import type { GoodsEvent, GoodsItem, Quantities } from "@/lib/goods/types";
 import { cn } from "@/lib/utils";
 import { sendVisit } from "@/components/mochico/AcquisitionBeacon";
+import { useTr } from "@/lib/mochico/i18n/app-client";
+import { useLocale } from "@/lib/mochico/i18n/client";
 
 const yen = (n: number) => `¥${n.toLocaleString("ja-JP")}`;
 
@@ -31,13 +33,16 @@ interface Props {
 }
 
 export function PurchasePlanner({ event, goods, quantities, plans, now, readOnly, onTogglePlan }: Props) {
+  const tr = useTr();
+  const locale = useLocale();
   const [sheet, setSheet] = useState(false);
   const totals = useMemo(() => planTotals(goods, quantities, plans), [goods, quantities, plans]);
-  const live = liveCountdown(event.startDate, event.endDate, now);
-  const step = useMemo(() => nextStep(event.schedule ?? EMPTY_SCHEDULE, goods, quantities, plans, now), [event.schedule, goods, quantities, plans, now]);
+  const live = liveCountdown(event.startDate, event.endDate, now, locale);
+  const step = useMemo(() => nextStep(event.schedule ?? EMPTY_SCHEDULE, goods, quantities, plans, now, locale), [event.schedule, goods, quantities, plans, now, locale]);
   const ics = useMemo(
     () =>
       buildEventIcs({
+        locale,
         eventId: event.id,
         title: event.title,
         startDate: event.startDate,
@@ -45,7 +50,7 @@ export function PurchasePlanner({ event, goods, quantities, plans, now, readOnly
         schedule: event.schedule ?? EMPTY_SCHEDULE,
         url: typeof window === "undefined" ? `https://www.toolboxjp.com/mochico/events/${event.id}` : `${window.location.origin}/mochico/events/${event.id}`,
       }),
-    [event.id, event.title, event.startDate, event.endDate, event.schedule]
+    [event.id, event.title, event.startDate, event.endDate, event.schedule, locale]
   );
 
   if (goods.length === 0 && !live && !event.officialUrl && !ics) return null;
@@ -65,7 +70,7 @@ export function PurchasePlanner({ event, goods, quantities, plans, now, readOnly
   }
 
   return (
-    <section aria-label="当日までのチェック" className="mt-5 rounded-2xl border border-violet-200 bg-gradient-to-b from-violet-50 to-white p-4 dark:border-violet-900/60 dark:from-violet-950/40 dark:to-zinc-900">
+    <section aria-label={tr("当日までのチェック")} className="mt-5 rounded-2xl border border-violet-200 bg-gradient-to-b from-violet-50 to-white p-4 dark:border-violet-900/60 dark:from-violet-950/40 dark:to-zinc-900">
       {/* 開催までの日数と、次にやること */}
       <div className="flex flex-wrap items-center gap-2">
         {live && (
@@ -81,7 +86,7 @@ export function PurchasePlanner({ event, goods, quantities, plans, now, readOnly
       </div>
       {step && (
         <div className={cn("mt-3 rounded-xl px-3 py-2.5", step.tone === "urgent" ? "bg-amber-50 ring-1 ring-amber-200 dark:bg-amber-950/40 dark:ring-amber-900" : "bg-white ring-1 ring-violet-100 dark:bg-zinc-900 dark:ring-zinc-800")}>
-          <p className="text-[11px] font-bold text-violet-700 dark:text-violet-300">次にやること</p>
+          <p className="text-[11px] font-bold text-violet-700 dark:text-violet-300">{tr("次にやること")}</p>
           <p className={cn("mt-0.5 font-bold", step.tone === "urgent" ? "text-amber-900 dark:text-amber-200" : "text-slate-900 dark:text-white")}>
             {step.tone === "done" && <Check className="mr-1 inline h-4 w-4 text-pink-600" aria-hidden="true" />}
             {step.title}
@@ -94,19 +99,19 @@ export function PurchasePlanner({ event, goods, quantities, plans, now, readOnly
       {goods.length > 0 && (
         <dl className="mt-3 grid grid-cols-2 gap-2">
           <div className="rounded-xl bg-white px-3 py-2.5 ring-1 ring-violet-100 dark:bg-zinc-900 dark:ring-zinc-800">
-            <dt className="text-xs font-bold text-slate-600 dark:text-slate-400">これから買う</dt>
+            <dt className="text-xs font-bold text-slate-600 dark:text-slate-400">{tr("これから買う")}</dt>
             <dd className="mt-0.5">
               <span className="text-xl font-bold tabular-nums text-violet-700 dark:text-violet-300">{yen(totals.needYen)}</span>
-              <span className="ml-1 text-sm tabular-nums text-slate-600 dark:text-slate-400">{totals.toBuy}点</span>
-              {totals.toBuyUnpriced > 0 && <span className="block text-[11px] text-slate-500">価格未登録{totals.toBuyUnpriced}点は含みません</span>}
+              <span className="ml-1 text-sm tabular-nums text-slate-600 dark:text-slate-400">{tr("{n}点", { n: totals.toBuy })}</span>
+              {totals.toBuyUnpriced > 0 && <span className="block text-[11px] text-slate-500">{tr("価格未登録{n}点は含みません", { n: totals.toBuyUnpriced })}</span>}
             </dd>
           </div>
           <div className="rounded-xl bg-white px-3 py-2.5 ring-1 ring-violet-100 dark:bg-zinc-900 dark:ring-zinc-800">
-            <dt className="text-xs font-bold text-slate-600 dark:text-slate-400">購入済み</dt>
+            <dt className="text-xs font-bold text-slate-600 dark:text-slate-400">{tr("購入済み")}</dt>
             <dd className="mt-0.5">
               <span className="text-xl font-bold tabular-nums text-slate-900 dark:text-white">{yen(totals.spentYen)}</span>
-              <span className="ml-1 text-sm tabular-nums text-slate-600 dark:text-slate-400">{totals.owned}点</span>
-              {totals.ownedUnpriced > 0 && <span className="block text-[11px] text-slate-500">価格未登録{totals.ownedUnpriced}点は含みません</span>}
+              <span className="ml-1 text-sm tabular-nums text-slate-600 dark:text-slate-400">{tr("{n}点", { n: totals.owned })}</span>
+              {totals.ownedUnpriced > 0 && <span className="block text-[11px] text-slate-500">{tr("価格未登録{n}点は含みません", { n: totals.ownedUnpriced })}</span>}
             </dd>
           </div>
         </dl>
@@ -124,7 +129,7 @@ export function PurchasePlanner({ event, goods, quantities, plans, now, readOnly
             className="inline-flex min-h-11 items-center gap-1.5 rounded-xl bg-violet-600 px-4 text-sm font-bold text-white shadow-sm hover:bg-violet-700 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-violet-500/40"
           >
             <ListChecks className="h-4 w-4" aria-hidden="true" />
-            {totals.planned > 0 ? "購入予定を見直す" : "買うものを選ぶ"}
+            {totals.planned > 0 ? tr("購入予定を見直す") : tr("買うものを選ぶ")}
           </button>
         )}
         {event.officialUrl && (
@@ -136,7 +141,7 @@ export function PurchasePlanner({ event, goods, quantities, plans, now, readOnly
             className="inline-flex min-h-11 items-center gap-1.5 rounded-xl bg-white px-4 text-sm font-bold text-violet-700 ring-1 ring-violet-200 hover:bg-violet-50 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-violet-500/40 dark:bg-zinc-900 dark:text-violet-300 dark:ring-violet-900"
           >
             <ShoppingBag className="h-4 w-4" aria-hidden="true" />
-            公式の販売ページ
+            {tr("公式の販売ページ")}
             <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
           </a>
         )}
@@ -147,11 +152,11 @@ export function PurchasePlanner({ event, goods, quantities, plans, now, readOnly
             className="inline-flex min-h-11 items-center gap-1.5 rounded-xl bg-white px-4 text-sm font-bold text-slate-700 ring-1 ring-slate-200 hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-violet-500/40 dark:bg-zinc-900 dark:text-slate-200 dark:ring-zinc-700"
           >
             <CalendarPlus className="h-4 w-4" aria-hidden="true" />
-            カレンダーに追加
+            {tr("カレンダーに追加")}
           </button>
         )}
       </div>
-      {ics && <p className="mt-2 text-[11px] leading-relaxed text-slate-500 dark:text-slate-400">開催日と予約・販売の日時を、スマホのカレンダーに入れられます（通知はカレンダーの設定で）。</p>}
+      {ics && <p className="mt-2 text-[11px] leading-relaxed text-slate-500 dark:text-slate-400">{tr("開催日と予約・販売の日時を、スマホのカレンダーに入れられます（通知はカレンダーの設定で）。")}</p>}
 
       <PlanSheet open={sheet} goods={goods} quantities={quantities} plans={plans} readOnly={readOnly} onToggle={onTogglePlan} onClose={() => setSheet(false)} />
     </section>
@@ -176,6 +181,7 @@ function PlanSheet({
   onToggle: (item: GoodsItem, on: boolean) => void;
   onClose: () => void;
 }) {
+  const tr = useTr();
   const ref = useRef<HTMLDialogElement>(null);
   useEffect(() => {
     const d = ref.current;
@@ -205,25 +211,25 @@ function PlanSheet({
         <>
           <div className="flex items-center justify-between gap-2 border-b border-slate-100 px-4 py-3 dark:border-zinc-800">
             <h2 id="plan-sheet-title" className="font-bold">
-              買うものを選ぶ
+              {tr("買うものを選ぶ")}
             </h2>
-            <button type="button" onClick={onClose} aria-label="閉じる" className="flex h-10 w-10 items-center justify-center rounded-full hover:bg-slate-100 dark:hover:bg-zinc-800">
+            <button type="button" onClick={onClose} aria-label={tr("閉じる")} className="flex h-10 w-10 items-center justify-center rounded-full hover:bg-slate-100 dark:hover:bg-zinc-800">
               <X className="h-5 w-5" aria-hidden="true" />
             </button>
           </div>
           <div className="min-h-0 flex-1 overflow-y-auto px-2 py-2">
-            {readOnly && <p className="px-2 pb-2 text-sm text-amber-700 dark:text-amber-300">オフラインのため変更できません。</p>}
-            <PlanList title="未取得" items={rows.unowned} plans={plans} readOnly={readOnly} onToggle={onToggle} />
-            {rows.owned.length > 0 && <PlanList title="取得済み" items={rows.owned} plans={plans} readOnly={readOnly} onToggle={onToggle} muted />}
+            {readOnly && <p className="px-2 pb-2 text-sm text-amber-700 dark:text-amber-300">{tr("オフラインのため変更できません。")}</p>}
+            <PlanList title={tr("未取得")} items={rows.unowned} plans={plans} readOnly={readOnly} onToggle={onToggle} />
+            {rows.owned.length > 0 && <PlanList title={tr("取得済み")} items={rows.owned} plans={plans} readOnly={readOnly} onToggle={onToggle} muted />}
           </div>
           <div className="border-t border-slate-100 px-4 pb-[calc(0.75rem+env(safe-area-inset-bottom))] pt-3 dark:border-zinc-800" aria-live="polite">
             <p className="flex items-baseline justify-between">
-              <span className="text-sm text-slate-600 dark:text-slate-400">これから買う {totals.toBuy}点</span>
+              <span className="text-sm text-slate-600 dark:text-slate-400">{tr("これから買う {n}点", { n: totals.toBuy })}</span>
               <span className="text-2xl font-bold tabular-nums text-violet-700 dark:text-violet-300">{yen(totals.needYen)}</span>
             </p>
-            {totals.toBuyUnpriced > 0 && <p className="text-right text-[11px] text-slate-500">価格未登録{totals.toBuyUnpriced}点は含みません</p>}
+            {totals.toBuyUnpriced > 0 && <p className="text-right text-[11px] text-slate-500">{tr("価格未登録{n}点は含みません", { n: totals.toBuyUnpriced })}</p>}
             <button type="button" onClick={onClose} className="mt-2 min-h-11 w-full rounded-xl bg-violet-600 text-sm font-bold text-white hover:bg-violet-700">
-              できた
+              {tr("できた")}
             </button>
           </div>
         </>
@@ -247,6 +253,8 @@ function PlanList({
   onToggle: (item: GoodsItem, on: boolean) => void;
   muted?: boolean;
 }) {
+  const tr = useTr();
+  const locale = useLocale();
   if (items.length === 0) return null;
   return (
     <section className="mb-2">
@@ -262,11 +270,11 @@ function PlanList({
                   checked={on}
                   disabled={readOnly}
                   onChange={(e) => onToggle(g, e.target.checked)}
-                  aria-label={`${g.name}を購入予定に入れる`}
+                  aria-label={tr("{name}を購入予定に入れる", { name: g.name })}
                   className="h-5 w-5 shrink-0 accent-violet-600"
                 />
                 <span className="min-w-0 flex-1 text-sm font-medium leading-snug">{g.name}</span>
-                <span className={cn("shrink-0 text-sm font-bold tabular-nums", g.price === null && "font-normal text-slate-500")}>{formatPrice(g.price)}</span>
+                <span className={cn("shrink-0 text-sm font-bold tabular-nums", g.price === null && "font-normal text-slate-500")}>{formatPrice(g.price, locale)}</span>
               </label>
             </li>
           );

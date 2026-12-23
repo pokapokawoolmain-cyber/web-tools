@@ -7,7 +7,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { GoodsSticker, type ArtKey } from "./GoodsStickers";
-import { trackMochicoCtaClick } from "@/lib/analytics/mochico";
+import { trackCountryPick, trackMochicoCtaClick } from "@/lib/analytics/mochico";
 
 type Mark = "" | "want" | "own";
 interface Goods {
@@ -119,6 +119,7 @@ export function TwBoard({ goods, perYen, listPath }: { goods: Goods[]; perYen: n
   const put = (i: number, m: Mark) => setMarks((prev) => prev.map((v, j) => (j === i ? m : v)));
 
   const tap = (i: number) => {
+    trackCountryPick("tw");
     const on = marks[i] !== mode;
     put(i, on ? mode : "");
     if (!on) return;
@@ -127,6 +128,7 @@ export function TwBoard({ goods, perYen, listPath }: { goods: Goods[]; perYen: n
     if (!still()) navigator.vibrate?.(goods[i].yen > 8000 ? 35 : 12);
   };
   const all = () => {
+    trackCountryPick("tw");
     stop();
     if (still()) {
       setMarks(goods.map(() => mode));

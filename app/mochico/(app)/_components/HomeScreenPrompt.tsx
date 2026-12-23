@@ -27,10 +27,12 @@ import {
 import { btn } from "@/lib/goods/ui";
 import { InstallGuideDialog, guideVariantFor } from "./InstallGuide";
 import { useToast } from "./Toast";
+import { useTr } from "@/lib/mochico/i18n/app-client";
 
 const SHOW_DELAY_MS = 1500;
 
 export function HomeScreenPrompt({ userId }: { userId: string }) {
+  const tr = useTr();
   const toast = useToast();
   const promptReady = useSyncExternalStore(subscribeInstallPrompt, canPromptInstall, () => false);
   const [platform, setPlatform] = useState<Platform | null>(null);
@@ -64,7 +66,7 @@ export function HomeScreenPrompt({ userId }: { userId: string }) {
       if (outcome === "accepted") {
         writeA2hsState(userId, { state: "done" });
         hide();
-        toast.show("ホーム画面に追加しました。次回からアイコンで開けます。");
+        toast.show(tr("ホーム画面に追加しました。次回からアイコンで開けます。"));
         return;
       }
       if (outcome === "dismissed") {
@@ -87,12 +89,12 @@ export function HomeScreenPrompt({ userId }: { userId: string }) {
         </span>
         <div className="min-w-0 flex-1">
           <h2 id="a2hs-title" className="text-[15px] font-bold text-slate-900 dark:text-white">
-            ホーム画面に追加
+            {tr("ホーム画面に追加")}
           </h2>
-          <p className="mt-0.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">ホーム画面に追加すると、次回からアプリのようにすぐ開けます。</p>
+          <p className="mt-0.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">{tr("ホーム画面に追加すると、次回からアプリのようにすぐ開けます。")}</p>
           <div className="mt-3 flex flex-wrap items-center gap-2">
             <button type="button" onClick={add} className={btn.primary}>
-              ホーム画面に追加
+              {tr("ホーム画面に追加")}
             </button>
             <button
               type="button"
@@ -102,7 +104,7 @@ export function HomeScreenPrompt({ userId }: { userId: string }) {
               }}
               className={btn.ghost}
             >
-              あとで
+              {tr("あとで")}
             </button>
           </div>
           <button
@@ -110,11 +112,11 @@ export function HomeScreenPrompt({ userId }: { userId: string }) {
             onClick={() => {
               writeA2hsState(userId, { state: "never" });
               hide();
-              toast.show("今後は表示しません。設定からいつでも追加方法を確認できます。");
+              toast.show(tr("今後は表示しません。設定からいつでも追加方法を確認できます。"));
             }}
             className="mt-1 min-h-9 text-xs text-slate-500 underline-offset-2 hover:underline dark:text-slate-400"
           >
-            今後表示しない
+            {tr("今後表示しない")}
           </button>
         </div>
         <button
@@ -123,7 +125,7 @@ export function HomeScreenPrompt({ userId }: { userId: string }) {
             snooze(userId, SNOOZE_DAYS);
             hide();
           }}
-          aria-label="閉じる"
+          aria-label={tr("閉じる")}
           className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-slate-500 hover:bg-pink-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:hover:bg-pink-900/40"
         >
           <X className="h-4 w-4" aria-hidden="true" />

@@ -54,7 +54,7 @@ export default async function KrPage() {
         ]}
       />
       <AdFreeGuard />
-      <AcquisitionBeacon entry="lp" />
+      <AcquisitionBeacon entry="lp" market="kr" />
       <KrLanding fx={fx} />
     </div>
   );

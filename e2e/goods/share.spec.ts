@@ -86,7 +86,8 @@ test("FLOW 2: 未ログインで共有URLを開く → イベント・グッズ�
   await expect(page.getByRole("heading", { name: "共有E2Eライブ [TEST]" })).toBeVisible();
   for (const n of ["Goods A", "Goods B", "Goods C"]) await expect(page.getByText(n, { exact: true }).first()).toBeVisible();
   await expect(page.getByText("¥1,000")).toBeVisible();
-  await expect(page.locator("[aria-pressed]")).toHaveCount(0);
+  // 見る人自身が付ける印（持ってる・欲しい）はあるが、作った人の取得状況は出ない＝全部オフで始まる
+  await expect(page.locator('[aria-pressed="true"]')).toHaveCount(0);
   await expect(page.getByText(/取得済み|未取得/)).toHaveCount(0);
   const html = await page.content();
   expect(html).not.toContain(token);
@@ -167,9 +168,9 @@ test("FLOW 12: B は A のイベントを編集できない", async () => {
   await expect(pageB.getByRole("link", { name: "イベントを編集" })).toHaveCount(0);
   await expect(pageB.getByRole("link", { name: /グッズ追加/ })).toHaveCount(0);
   await pageB.goto(`${eventPath}/edit`);
-  await expect(pageB.getByText("編集する権限がありません")).toBeVisible();
+  await expect(pageB.locator("#main-content").getByText("編集する権限がありません")).toBeVisible();
   await pageB.goto(`${eventPath}/items/new`);
-  await expect(pageB.getByText("編集する権限がありません")).toBeVisible();
+  await expect(pageB.locator("#main-content").getByText("編集する権限がありません")).toBeVisible();
 });
 
 test("FLOW 8: A がリンクを失効 → 新規アクセスは拒否、B の既存リストは使える", async ({ browser }) => {
@@ -206,11 +207,11 @@ test("FLOW 9: 期限切れリンクは拒否される", async ({ browser }) => {
   const ctx = await newMobileContext(browser);
   const page = await ctx.newPage();
   await page.goto(`/mochico/s/${expiredToken}`);
-  await expect(page.getByText("この共有リンクは期限切れです")).toBeVisible();
+  await expect(page.locator("#main-content").getByText("この共有リンクは期限切れです")).toBeVisible();
   await page.goto("/mochico/s/" + "Q".repeat(43));
-  await expect(page.getByText("この共有リンクは利用できません")).toBeVisible();
+  await expect(page.locator("#main-content").getByText("この共有リンクは利用できません")).toBeVisible();
   await page.goto("/mochico/s/" + eventId); // event UUID では開けない
-  await expect(page.getByText("この共有リンクは利用できません")).toBeVisible();
+  await expect(page.locator("#main-content").getByText("この共有リンクは利用できません")).toBeVisible();
   await ctx.close();
   await admin.from("share_links").update({ status: "revoked" }).eq("token", expiredToken);
 });
@@ -242,7 +243,7 @@ test("FLOW 10: 「自分の管理に追加」を連打しても membership は1�
   expect(count).toBe(1);
   // 追加済みで共有URLを開き直すと「追加済み」表示
   await page.goto(newUrl);
-  await expect(page.getByText("マイイベントに追加済みです")).toBeVisible();
+  await expect(page.locator("#main-content").getByText("マイイベントに追加済みです")).toBeVisible();
   await ctx.close();
 });
 
@@ -270,7 +271,7 @@ test("CACHE: 同じ端末でユーザーが切り替わっても、オフライ�
   docker("stop supabase_rest_toolboxjp-goods");
   try {
     await page.goto(eventPath);
-    await expect(page.getByText("閲覧のみ")).toBeVisible({ timeout: 20_000 });
+    await expect(page.locator("#main-content").getByText("閲覧のみ")).toBeVisible({ timeout: 20_000 });
     // 最新のスナップショット（A）ではなく、ログイン中の B 本人のものが出る
     expect(await progress()).toBe(bProgress);
   } finally {

@@ -15,8 +15,8 @@ test("A: イベント作成 → 10商品登録 → 3つ取得済み → reload /
   await login(page, userA);
 
   // 空状態
-  await expect(page.getByText("最初のイベントを作りましょう")).toBeVisible();
-  await page.getByRole("link", { name: "イベントを作成" }).first().click();
+  await expect(page.getByText("人気のリストから始める")).toBeVisible();
+  await page.getByRole("link", { name: "ゼロからイベントを作る" }).first().click();
 
   // 必須チェック
   await page.getByRole("button", { name: "作成してグッズを登録" }).click();
@@ -109,12 +109,12 @@ test("B: A のイベント・編集画面にアクセスできない（存在も
   await login(page, userB);
   const path = new URL(eventUrl).pathname;
   await page.goto(path);
-  await expect(page.getByText("ページが見つかりません")).toBeVisible();
+  await expect(page.locator("#main-content").getByText("ページが見つかりません")).toBeVisible();
   await expect(page.getByRole("progressbar")).toHaveCount(0);
   await page.goto(`${path}/edit`);
-  await expect(page.getByText("ページが見つかりません")).toBeVisible();
+  await expect(page.locator("#main-content").getByText("ページが見つかりません")).toBeVisible();
   await page.goto(`${path}/items/new`);
-  await expect(page.getByText("ページが見つかりません")).toBeVisible();
+  await expect(page.locator("#main-content").getByText("ページが見つかりません")).toBeVisible();
 });
 
 test("PC幅: グリッドが5列で表示される", async ({ page }, info) => {

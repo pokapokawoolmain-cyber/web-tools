@@ -44,7 +44,7 @@ export default function SgPage() {
         ]}
       />
       <AdFreeGuard />
-      <AcquisitionBeacon entry="lp" />
+      <AcquisitionBeacon entry="lp" market="sg" />
       <SgLanding />
     </div>
   );

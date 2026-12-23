@@ -23,6 +23,15 @@ export const VIEW_KINDS: readonly VisitKind[] = ["lp", "template", "event_view"]
 const VALUE_RE = /^[A-Za-z0-9_-]{0,64}$/;
 export const cleanValue = (v: string | null | undefined): string => (v && VALUE_RE.test(v) ? v : "");
 
+/** 国別の紹介ページと一覧（/mochico/tw・sg・kr） */
+export type Market = "tw" | "sg" | "kr";
+/**
+ * 国別ページの計測の名前。どの国のページかを campaign の先頭に付ける（DB の形は変えない）
+ *   直接来た人は "tw"、記事から来た人は "tw--<記事slug>"。国ごとの合計は先頭の2文字で足し合わせる
+ */
+export const marketCampaign = (market: Market | undefined, campaign: string): string =>
+  !market ? campaign : cleanValue(campaign ? `${market}--${campaign}`.slice(0, 64) : market);
+
 export function encodeSrc(entry: Entry, source: string, campaign: string): string {
   return [entry, cleanValue(source), cleanValue(campaign)].join(".");
 }

@@ -34,11 +34,11 @@ const qtyInDb = async (userId: string, goodsId: string, variantId: string | null
 };
 async function openDetail(p: Page, name: string) {
   await p.getByRole("button", { name: `${name}の詳細` }).click();
-  await expect(p.getByRole("dialog")).toBeVisible();
+  await expect(p.locator("dialog[open]")).toBeVisible();
 }
 async function closeDetail(p: Page) {
-  await p.getByRole("dialog").getByRole("button", { name: "閉じる" }).first().click();
-  await expect(p.getByRole("dialog")).toHaveCount(0);
+  await p.locator("dialog[open]").getByRole("button", { name: "閉じる" }).first().click();
+  await expect(p.locator("dialog[open]")).toHaveCount(0);
 }
 
 test.beforeAll(async ({ browser }) => {
@@ -160,7 +160,7 @@ test("FEATURE 3: 数量 0→1（タップ）→2→1（シート）→0（タッ
   await expect(card2).toHaveAttribute("aria-label", /取得済み2個/);
   // 2個以上: タップしても数を変えず、数量シートが開く
   await card2.click();
-  await expect(pageA.getByRole("dialog")).toBeVisible();
+  await expect(pageA.locator("dialog[open]")).toBeVisible();
   await pageA.waitForTimeout(500);
   expect(await qtyInDb(userA, ids["ペンライト"])).toBe(2);
   await pageA.getByRole("button", { name: "ペンライトの所持数を1減らす" }).click();

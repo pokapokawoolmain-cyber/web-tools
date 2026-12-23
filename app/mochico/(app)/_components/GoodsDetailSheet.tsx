@@ -17,6 +17,8 @@ import { ImageFallback } from "./ImageFallback";
 import { QuantityStepper } from "./QuantityStepper";
 import { ScheduleDetail } from "./ScheduleInfo";
 import { effectiveSchedule, EMPTY_SCHEDULE, type Schedule } from "@/lib/goods/schedule";
+import { useTr } from "@/lib/mochico/i18n/app-client";
+import { useLocale } from "@/lib/mochico/i18n/client";
 
 interface Props {
   /** イベントの予約・販売スケジュール（グッズが「イベントと同じ」のときに使う） */
@@ -31,6 +33,8 @@ interface Props {
 }
 
 export function GoodsDetailSheet({ item, eventSchedule = EMPTY_SCHEDULE, quantities, isOwner, disabled, onQuantity, onClose }: Props) {
+  const tr = useTr();
+  const locale = useLocale();
   const ref = useRef<HTMLDialogElement>(null);
   const [urls, setUrls] = useState<Map<string, string>>(new Map());
   const [loadingImg, setLoadingImg] = useState(false);
@@ -91,7 +95,7 @@ export function GoodsDetailSheet({ item, eventSchedule = EMPTY_SCHEDULE, quantit
                   const el = e.currentTarget;
                   setSlide(Math.round(el.scrollLeft / Math.max(1, el.clientWidth)));
                 }}
-                aria-label={images.length > 1 ? `商品画像（${images.length}枚。横にスワイプで切り替え）` : "商品画像"}
+                aria-label={images.length > 1 ? tr("商品画像（{n}枚。横にスワイプで切り替え）", { n: images.length }) : tr("商品画像")}
                 role="region"
                 tabIndex={images.length > 1 ? 0 : -1}
               >
@@ -101,7 +105,7 @@ export function GoodsDetailSheet({ item, eventSchedule = EMPTY_SCHEDULE, quantit
                     <div key={img.id} className="h-full w-full shrink-0 snap-center">
                       {src ? (
                         // eslint-disable-next-line @next/next/no-img-element -- 署名付きURL
-                        <img src={src} alt={i === 0 ? item.name : `${item.name}（${i + 1}枚目）`} className="h-full w-full object-contain" loading={i === 0 ? "eager" : "lazy"} />
+                        <img src={src} alt={i === 0 ? item.name : tr("{name}（{n}枚目）", { name: item.name, n: i + 1 })} className="h-full w-full object-contain" loading={i === 0 ? "eager" : "lazy"} />
                       ) : (
                         <ImageFallback missing />
                       )}
@@ -119,11 +123,11 @@ export function GoodsDetailSheet({ item, eventSchedule = EMPTY_SCHEDULE, quantit
                 ))}
               </div>
             )}
-            {loadingImg && <Loader2 className="absolute bottom-3 right-3 h-5 w-5 animate-spin text-slate-500" aria-label="画像を読み込み中" />}
+            {loadingImg && <Loader2 className="absolute bottom-3 right-3 h-5 w-5 animate-spin text-slate-500" aria-label={tr("画像を読み込み中")} />}
             <button
               type="button"
               onClick={onClose}
-              aria-label="閉じる"
+              aria-label={tr("閉じる")}
               className="absolute right-2 top-2 flex h-11 w-11 items-center justify-center rounded-full bg-white/90 text-slate-700 shadow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:bg-zinc-900/90 dark:text-slate-200"
             >
               <X className="h-5 w-5" aria-hidden="true" />
@@ -134,13 +138,13 @@ export function GoodsDetailSheet({ item, eventSchedule = EMPTY_SCHEDULE, quantit
             <div className="flex flex-wrap items-center gap-1.5">
               {item.category && <span className="rounded-full bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-600 dark:bg-zinc-800 dark:text-slate-300">{item.category}</span>}
               {item.kind === "random" && (
-                <span className="rounded-full bg-violet-100 px-2 py-0.5 text-xs font-bold text-violet-700 dark:bg-violet-950/50 dark:text-violet-300">ランダム・全{item.variants.length}種</span>
+                <span className="rounded-full bg-violet-100 px-2 py-0.5 text-xs font-bold text-violet-700 dark:bg-violet-950/50 dark:text-violet-300">{tr("ランダム・全{n}種", { n: item.variants.length })}</span>
               )}
             </div>
             <h2 id="goods-detail-title" className="mt-1 text-lg font-bold leading-snug">
               {item.name}
             </h2>
-            <p className="mt-1 text-xl font-bold tabular-nums">{formatPrice(item.price)}</p>
+            <p className="mt-1 text-xl font-bold tabular-nums">{formatPrice(item.price, locale)}</p>
             {(() => {
               const eff = effectiveSchedule(eventSchedule, { scheduleOverride: item.scheduleOverride, ownSchedule: item.ownSchedule ?? EMPTY_SCHEDULE });
               return <ScheduleDetail schedule={eff.schedule} source={eff.own ? "own" : "event"} className="mt-2" />;
@@ -150,26 +154,26 @@ export function GoodsDetailSheet({ item, eventSchedule = EMPTY_SCHEDULE, quantit
             {item.kind === "normal" ? (
               <div className="mt-6 flex items-center justify-between gap-3 rounded-2xl border border-slate-200 p-4 dark:border-zinc-700">
                 <div>
-                  <p className="text-sm font-bold">所持数</p>
+                  <p className="text-sm font-bold">{tr("所持数")}</p>
                   <p className="text-xs text-slate-500 dark:text-slate-400" aria-live="polite">
-                    {total > 0 ? `取得済み（${total}個）` : "未取得（0個）"}
+                    {total > 0 ? tr("取得済み（{n}個）", { n: total }) : tr("未取得（0個）")}
                   </p>
                 </div>
-                <QuantityStepper value={total} disabled={disabled} label={`${item.name}の所持数`} onChange={(n) => onQuantity(item, null, n)} />
+                <QuantityStepper value={total} disabled={disabled} label={tr("{name}の所持数", { name: item.name })} onChange={(n) => onQuantity(item, null, n)} />
               </div>
             ) : (
               <section className="mt-6" aria-labelledby="variants-title">
                 <div className="flex items-baseline justify-between gap-2">
                   <h3 id="variants-title" className="text-sm font-bold">
-                    絵柄ごとの所持数
+                    {tr("絵柄ごとの所持数")}
                   </h3>
                   <p className="text-xs text-slate-500 dark:text-slate-400" aria-live="polite">
-                    {ownedVariantCount(item, quantities)}/{item.variants.length}種・合計{total}個
+                    {tr("{a}/{n}種・合計{total}個", { a: ownedVariantCount(item, quantities), n: item.variants.length, total })}
                   </p>
                 </div>
                 {item.variants.length === 0 ? (
                   <p className="mt-3 rounded-xl bg-slate-50 p-4 text-sm text-slate-600 dark:bg-zinc-800 dark:text-slate-300">
-                    絵柄がまだ登録されていません。{isOwner ? "「このグッズを編集」から追加できます。" : ""}
+                    {tr("絵柄がまだ登録されていません。")}{isOwner ? tr("「このグッズを編集」から追加できます。") : ""}
                   </p>
                 ) : (
                   <ul className="mt-2 divide-y divide-slate-100 rounded-2xl border border-slate-200 dark:divide-zinc-800 dark:border-zinc-700">
@@ -183,16 +187,16 @@ export function GoodsDetailSheet({ item, eventSchedule = EMPTY_SCHEDULE, quantit
                               // eslint-disable-next-line @next/next/no-img-element -- 署名付きURL
                               <img src={src} alt="" className="h-full w-full object-contain" loading="lazy" />
                             ) : (
-                              <span className="flex h-full w-full items-center justify-center text-[10px] text-slate-400">画像なし</span>
+                              <span className="flex h-full w-full items-center justify-center text-[10px] text-slate-400">{tr("画像なし")}</span>
                             )}
                           </div>
                           <div className="min-w-0 flex-1">
                             <p className="line-clamp-2 text-sm font-bold leading-snug">{v.name}</p>
                             <p className={cn("text-xs", q > 0 ? "font-bold text-pink-600 dark:text-pink-400" : "text-slate-500 dark:text-slate-400")}>
-                              {q > 0 ? `${q}個` : "未取得"}
+                              {q > 0 ? tr("{n}個", { n: q }) : tr("未取得")}
                             </p>
                           </div>
-                          <QuantityStepper size="sm" value={q} disabled={disabled} label={`${v.name}の所持数`} onChange={(n) => onQuantity(item, v.id, n)} />
+                          <QuantityStepper size="sm" value={q} disabled={disabled} label={tr("{name}の所持数", { name: v.name })} onChange={(n) => onQuantity(item, v.id, n)} />
                         </li>
                       );
                     })}
@@ -205,7 +209,7 @@ export function GoodsDetailSheet({ item, eventSchedule = EMPTY_SCHEDULE, quantit
               <div className="mt-5">
                 <Link href={`/mochico/events/${item.eventId}/items/${item.id}/edit`} className={`${btn.secondary} w-full`}>
                   <Pencil className="h-4 w-4" aria-hidden="true" />
-                  このグッズを編集
+                  {tr("このグッズを編集")}
                 </Link>
               </div>
             )}

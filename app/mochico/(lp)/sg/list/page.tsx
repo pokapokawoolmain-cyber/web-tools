@@ -17,7 +17,7 @@ export default function SgListPage() {
     <>
       <AdFreeGuard />
       <div className="msg"><SgHeader /></div>
-      <TemplatePicker template={YOASOBI_SG} locale="en" />
+      <TemplatePicker market="sg" template={YOASOBI_SG} locale="en" />
       <div className="msg"><SgFooter /></div>
     </>
   );

@@ -4,8 +4,9 @@ import { getEventCategoryList, getOwnedEvent, requireUser } from "@/lib/goods/da
 import { GoodsForm } from "../../../../_components/GoodsForm";
 import { PageHeader } from "../../../../_components/PageHeader";
 import { Forbidden } from "../../../../_components/Forbidden";
+import { getTr } from "@/lib/mochico/i18n/app-server";
 
-export const metadata: Metadata = { title: "グッズを登録" };
+export const generateMetadata = async (): Promise<Metadata> => ({ title: (await getTr())("グッズを登録") });
 
 export default async function NewGoodsPage({
   params,
@@ -14,6 +15,7 @@ export default async function NewGoodsPage({
   params: Promise<{ eventId: string }>;
   searchParams: Promise<{ first?: string }>;
 }) {
+  const tr = await getTr();
   const { eventId } = await params;
   const { first } = await searchParams;
   const { supabase, user } = await requireUser(`/mochico/events/${eventId}/items/new`);
@@ -29,10 +31,10 @@ export default async function NewGoodsPage({
   return (
     <div className="mx-auto max-w-xl px-4 py-6">
       <PageHeader
-        title={first ? "グッズを登録しましょう" : "グッズを登録"}
+        title={first ? tr("グッズを登録しましょう") : tr("グッズを登録")}
         sub={event.title}
         backHref={`/mochico/events/${eventId}`}
-        backLabel={first ? "あとで登録する" : "イベントに戻る"}
+        backLabel={first ? tr("あとで登録する") : tr("イベントに戻る")}
       />
       <GoodsForm eventId={eventId} eventSchedule={event.schedule} categories={categories} nextSortOrder={(last?.sort_order ?? -1) + 1} />
     </div>

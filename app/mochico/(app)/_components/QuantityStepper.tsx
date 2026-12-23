@@ -4,6 +4,7 @@ import { useEffect, useId, useState } from "react";
 import { Minus, Plus } from "lucide-react";
 import { MAX_QUANTITY, clampQuantity, parseQuantity } from "@/lib/goods/quantity";
 import { cn } from "@/lib/utils";
+import { useTr } from "@/lib/mochico/i18n/app-client";
 
 interface Props {
   value: number;
@@ -15,6 +16,7 @@ interface Props {
 }
 
 export function QuantityStepper({ value, onChange, disabled, label, size = "md" }: Props) {
+  const tr = useTr();
   const id = useId();
   const [text, setText] = useState(String(value));
   const [invalid, setInvalid] = useState(false);
@@ -43,7 +45,7 @@ export function QuantityStepper({ value, onChange, disabled, label, size = "md" 
   return (
     <div className="flex flex-col items-end">
       <div role="group" aria-label={label} className="flex items-center gap-1.5">
-        <button type="button" className={btnCls} disabled={disabled || value <= 0} onClick={() => onChange(clampQuantity(value - 1))} aria-label={`${label}を1減らす`}>
+        <button type="button" className={btnCls} disabled={disabled || value <= 0} onClick={() => onChange(clampQuantity(value - 1))} aria-label={tr("{label}を1減らす", { label })}>
           <Minus className="h-4 w-4" aria-hidden="true" />
         </button>
         <input
@@ -74,14 +76,14 @@ export function QuantityStepper({ value, onChange, disabled, label, size = "md" 
           className={btnCls}
           disabled={disabled || value >= MAX_QUANTITY}
           onClick={() => onChange(clampQuantity(value + 1))}
-          aria-label={`${label}を1増やす`}
+          aria-label={tr("{label}を1増やす", { label })}
         >
           <Plus className="h-4 w-4" aria-hidden="true" />
         </button>
       </div>
       {invalid && (
         <p id={`${id}-err`} role="alert" className="mt-1 text-xs font-medium text-red-600 dark:text-red-400">
-          0〜{MAX_QUANTITY} の整数で入力してください
+          {tr("0〜{max} の整数で入力してください", { max: MAX_QUANTITY })}
         </p>
       )}
     </div>

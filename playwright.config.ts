@@ -20,6 +20,8 @@ export default defineConfig({
   reporter: [["list"]],
   use: {
     baseURL: `http://localhost:${PORT}`,
+    // 画面の言語はブラウザの言語で決まる。テストは日本語の画面で行う
+    locale: "ja-JP",
     // 追加ダウンロード不要のため、インストール済みの Chrome を使う（プロファイルは使い捨て）
     channel: "chrome",
     trace: "retain-on-failure",

@@ -7,7 +7,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import type { KrGoods } from "@/lib/mochico/fan-kr";
-import { trackMochicoCtaClick } from "@/lib/analytics/mochico";
+import { trackCountryPick, trackMochicoCtaClick } from "@/lib/analytics/mochico";
 import { KrMascot, KrSticker } from "./KrSticker";
 
 type Mark = "" | "want" | "own";
@@ -115,6 +115,7 @@ export function KrBoard({ goods, perYen, listPath }: { goods: KrGoods[]; perYen:
     setDemo(false);
   };
   const tap = (i: number, el: HTMLElement) => {
+    trackCountryPick("kr");
     stop();
     if (demo) clear();
     const on = demo || marks[i] !== mode;
@@ -126,6 +127,7 @@ export function KrBoard({ goods, perYen, listPath }: { goods: KrGoods[]; perYen:
     navigator.vibrate?.(12);
   };
   const all = () => {
+    trackCountryPick("kr");
     stop();
     if (still()) {
       setDemo(false);

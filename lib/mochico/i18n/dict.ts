@@ -30,6 +30,15 @@ const ja = {
     preparing: "Mochicoは準備中です",
     preparingBody: "もうしばらくお待ちください。",
   },
+  // 通信・読み込みの状態（全画面共通）
+  status: {
+    offlineBanner: "オフラインです。表示中の内容は閲覧できますが、変更は通信が戻ってから行えます。",
+    offline: "オフラインです",
+    loadFailed: "読み込みに失敗しました",
+    offlineRetry: "通信が戻ったら、もう一度お試しください。",
+    laterRetry: "時間をおいて、もう一度お試しください。",
+    reload: "再読み込み",
+  },
   schedule: {
     reserveFrom: (when: string) => `予約 ${when}〜`,
     reserveClosed: "予約終了",
@@ -185,6 +194,15 @@ const en: AppDict = {
     preparing: "Mochico is getting ready",
     preparingBody: "Please check back soon.",
   },
+  // 通信・読み込みの状態（全画面共通）
+  status: {
+    offlineBanner: "You're offline. You can still look around, but changes have to wait until you're back online.",
+    offline: "You're offline",
+    loadFailed: "Couldn't load this page",
+    offlineRetry: "Try again once you're back online.",
+    laterRetry: "Please wait a moment and try again.",
+    reload: "Reload",
+  },
   schedule: {
     reserveFrom: (when) => `Pre-orders open ${when}`,
     reserveClosed: "Pre-orders closed",
@@ -337,6 +355,15 @@ const zhTW: AppDict = {
     preparing: "Mochico 準備中",
     preparingBody: "請稍後再來看看。",
   },
+  // 通信・読み込みの状態（全画面共通）
+  status: {
+    offlineBanner: "目前離線。可以看已載入的內容，恢復連線後才能修改。",
+    offline: "目前離線",
+    loadFailed: "載入失敗",
+    offlineRetry: "恢復連線後再試一次。",
+    laterRetry: "請稍後再試一次。",
+    reload: "重新載入",
+  },
   schedule: {
     reserveFrom: (when) => `預購 ${when} 開始`,
     reserveClosed: "預購已截止",
@@ -488,6 +515,15 @@ const ko: AppDict = {
     aboutMochico: "Mochico 알아보기",
     preparing: "Mochico 준비 중",
     preparingBody: "조금만 기다려 주세요.",
+  },
+  // 通信・読み込みの状態（全画面共通）
+  status: {
+    offlineBanner: "오프라인이에요. 지금 화면은 볼 수 있지만, 변경은 다시 연결된 뒤에 할 수 있어요.",
+    offline: "오프라인이에요",
+    loadFailed: "불러오지 못했어요",
+    offlineRetry: "다시 연결되면 한 번 더 시도해 주세요.",
+    laterRetry: "잠시 후 다시 시도해 주세요.",
+    reload: "새로고침",
   },
   schedule: {
     reserveFrom: (when) => `예약 ${when}부터`,

@@ -10,9 +10,11 @@ import type { GoodsCategory } from "@/lib/goods/types";
 import { btn, field } from "@/lib/goods/ui";
 import { ConfirmDialog } from "./ConfirmDialog";
 import { useToast } from "./Toast";
+import { useTr } from "@/lib/mochico/i18n/app-client";
+import { type TrKey } from "@/lib/mochico/i18n/app-tr";
 
 /** よく使うカテゴリの候補（固定の選択肢ではなく、ワンタップで追加できる候補） */
-export const CATEGORY_SUGGESTIONS = ["アクリルスタンド", "缶バッジ", "ペンライト", "タオル", "Tシャツ", "ぬいぐるみ", "キーホルダー", "トレーディングカード", "その他"];
+export const CATEGORY_SUGGESTIONS: TrKey[] = ["アクリルスタンド", "缶バッジ", "ペンライト", "タオル", "Tシャツ", "ぬいぐるみ", "キーホルダー", "トレーディングカード", "その他"];
 
 interface Props {
   open: boolean;
@@ -24,6 +26,7 @@ interface Props {
 }
 
 export function CategoryEditor({ open, eventId, categories, counts, onClose }: Props) {
+  const tr = useTr();
   const ref = useRef<HTMLDialogElement>(null);
   const router = useRouter();
   const toast = useToast();
@@ -48,7 +51,7 @@ export function CategoryEditor({ open, eventId, categories, counts, onClose }: P
     const { error } = await fn();
     setBusy(false);
     if (error) {
-      toast.show(friendlyDbError(error as { code?: string; message?: string }), { tone: "error" });
+      toast.show(tr.any(friendlyDbError(error as { code?: string; message?: string })), { tone: "error" });
       return false;
     }
     if (ok) toast.show(ok);
@@ -58,18 +61,18 @@ export function CategoryEditor({ open, eventId, categories, counts, onClose }: P
 
   async function add(raw: string) {
     const name = raw.normalize("NFKC").trim();
-    if (!name || name.length > 30) return toast.show("カテゴリ名は1〜30文字で入力してください。", { tone: "error" });
-    if (names.has(name)) return toast.show("同じ名前のカテゴリがあります。", { tone: "error" });
+    if (!name || name.length > 30) return toast.show(tr("カテゴリ名は1〜30文字で入力してください。"), { tone: "error" });
+    if (names.has(name)) return toast.show(tr("同じ名前のカテゴリがあります。"), { tone: "error" });
     const next = categories.length ? Math.max(...categories.map((c) => c.sortOrder)) + 1 : 0;
-    if (await run(() => supabase.from("goods_categories").insert({ event_id: eventId, name, sort_order: next }), `「${name}」を追加しました`)) setNewName("");
+    if (await run(() => supabase.from("goods_categories").insert({ event_id: eventId, name, sort_order: next }), tr("「{name}」を追加しました", { name }))) setNewName("");
   }
 
   async function rename(c: GoodsCategory) {
     const name = (drafts[c.id] ?? c.name).normalize("NFKC").trim();
     if (name === c.name) return;
-    if (!name || name.length > 30) return toast.show("カテゴリ名は1〜30文字で入力してください。", { tone: "error" });
-    if (names.has(name)) return toast.show("同じ名前のカテゴリがあります。", { tone: "error" });
-    await run(() => supabase.from("goods_categories").update({ name }).eq("id", c.id), "名前を変更しました");
+    if (!name || name.length > 30) return toast.show(tr("カテゴリ名は1〜30文字で入力してください。"), { tone: "error" });
+    if (names.has(name)) return toast.show(tr("同じ名前のカテゴリがあります。"), { tone: "error" });
+    await run(() => supabase.from("goods_categories").update({ name }).eq("id", c.id), tr("名前を変更しました"));
   }
 
   async function move(index: number, dir: -1 | 1) {
@@ -83,16 +86,16 @@ export function CategoryEditor({ open, eventId, categories, counts, onClose }: P
     const results = await Promise.all(order.map((id, i) => supabase.from("goods_categories").update({ sort_order: i }).eq("id", id)));
     setBusy(false);
     const failed = results.find((r) => r.error);
-    if (failed) toast.show(friendlyDbError(failed.error!), { tone: "error" });
+    if (failed) toast.show(tr.any(friendlyDbError(failed.error!)), { tone: "error" });
     router.refresh();
   }
 
   async function remove(c: GoodsCategory) {
-    const ok = await run(() => supabase.from("goods_categories").delete().eq("id", c.id), `「${c.name}」を削除しました。グッズは「未分類」になりました`);
+    const ok = await run(() => supabase.from("goods_categories").delete().eq("id", c.id), tr("「{name}」を削除しました。グッズは「未分類」になりました", { name: c.name }));
     if (ok) setToDelete(null);
   }
 
-  const suggestions = CATEGORY_SUGGESTIONS.filter((s) => !names.has(s));
+  const suggestions = CATEGORY_SUGGESTIONS.map((s) => tr(s)).filter((s) => !names.has(s));
 
   return (
     <dialog
@@ -111,13 +114,13 @@ export function CategoryEditor({ open, eventId, categories, counts, onClose }: P
         <div className="goods-slide-up max-h-[88dvh] overflow-y-auto overscroll-contain p-5" style={{ paddingBottom: "calc(1.25rem + env(safe-area-inset-bottom))" }}>
           <div className="flex items-center justify-between gap-3">
             <h2 id="category-editor-title" className="text-lg font-bold">
-              カテゴリを編集
+              {tr("カテゴリを編集")}
             </h2>
-            <button type="button" onClick={onClose} aria-label="閉じる" className="flex h-11 w-11 items-center justify-center rounded-full hover:bg-slate-100 dark:hover:bg-zinc-800">
+            <button type="button" onClick={onClose} aria-label={tr("閉じる")} className="flex h-11 w-11 items-center justify-center rounded-full hover:bg-slate-100 dark:hover:bg-zinc-800">
               <X className="h-5 w-5" aria-hidden="true" />
             </button>
           </div>
-          <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">カテゴリはリストを共有している全員に表示されます。削除しても、グッズは「未分類」として残ります。</p>
+          <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">{tr("カテゴリはリストを共有している全員に表示されます。削除しても、グッズは「未分類」として残ります。")}</p>
 
           <form
             className="mt-4 flex gap-2"
@@ -127,17 +130,17 @@ export function CategoryEditor({ open, eventId, categories, counts, onClose }: P
             }}
           >
             <label htmlFor="new-category" className="sr-only">
-              新しいカテゴリ名
+              {tr("新しいカテゴリ名")}
             </label>
-            <input id="new-category" value={newName} onChange={(e) => setNewName(e.target.value)} maxLength={30} placeholder="新しいカテゴリ名" className={`${field.input} mt-0 min-w-0 flex-1`} disabled={busy} />
+            <input id="new-category" value={newName} onChange={(e) => setNewName(e.target.value)} maxLength={30} placeholder={tr("新しいカテゴリ名")} className={`${field.input} mt-0 min-w-0 flex-1`} disabled={busy} />
             <button type="submit" className={`${btn.primary} shrink-0`} disabled={busy || !newName.trim()}>
               <Plus className="h-4 w-4" aria-hidden="true" />
-              追加
+              {tr("追加")}
             </button>
           </form>
           {suggestions.length > 0 && (
             <div className="mt-3">
-              <p className="text-xs font-bold text-slate-500 dark:text-slate-400">よく使うカテゴリ</p>
+              <p className="text-xs font-bold text-slate-500 dark:text-slate-400">{tr("よく使うカテゴリ")}</p>
               <div className="mt-1.5 flex flex-wrap gap-1.5">
                 {suggestions.map((sname) => (
                   <button
@@ -155,12 +158,12 @@ export function CategoryEditor({ open, eventId, categories, counts, onClose }: P
             </div>
           )}
 
-          <ul className="mt-5 space-y-2" aria-label="カテゴリ一覧">
-            {categories.length === 0 && <li className="rounded-xl bg-slate-50 p-4 text-sm text-slate-600 dark:bg-zinc-800 dark:text-slate-300">まだカテゴリがありません。</li>}
+          <ul className="mt-5 space-y-2" aria-label={tr("カテゴリ一覧")}>
+            {categories.length === 0 && <li className="rounded-xl bg-slate-50 p-4 text-sm text-slate-600 dark:bg-zinc-800 dark:text-slate-300">{tr("まだカテゴリがありません。")}</li>}
             {categories.map((c, i) => (
               <li key={c.id} className="flex items-center gap-1.5 rounded-xl border border-slate-200 p-2 dark:border-zinc-700">
                 <label htmlFor={`cat-${c.id}`} className="sr-only">
-                  {c.name}の名前
+                  {tr("{name}の名前", { name: c.name })}
                 </label>
                 <input
                   id={`cat-${c.id}`}
@@ -174,31 +177,31 @@ export function CategoryEditor({ open, eventId, categories, counts, onClose }: P
                   }}
                   className="h-10 min-w-0 flex-1 rounded-lg border border-transparent bg-transparent px-2 text-base font-medium focus:border-slate-300 focus:outline-none dark:focus:border-zinc-600"
                 />
-                <span className="shrink-0 text-xs tabular-nums text-slate-500 dark:text-slate-400">{counts[c.id] ?? 0}件</span>
-                <button type="button" onClick={() => move(i, -1)} disabled={busy || i === 0} aria-label={`${c.name}を上へ`} className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg hover:bg-slate-100 disabled:opacity-30 dark:hover:bg-zinc-800">
+                <span className="shrink-0 text-xs tabular-nums text-slate-500 dark:text-slate-400">{tr("{n}件", { n: counts[c.id] ?? 0 })}</span>
+                <button type="button" onClick={() => move(i, -1)} disabled={busy || i === 0} aria-label={tr("{name}を上へ", { name: c.name })} className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg hover:bg-slate-100 disabled:opacity-30 dark:hover:bg-zinc-800">
                   <ArrowUp className="h-4 w-4" aria-hidden="true" />
                 </button>
-                <button type="button" onClick={() => move(i, 1)} disabled={busy || i === categories.length - 1} aria-label={`${c.name}を下へ`} className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg hover:bg-slate-100 disabled:opacity-30 dark:hover:bg-zinc-800">
+                <button type="button" onClick={() => move(i, 1)} disabled={busy || i === categories.length - 1} aria-label={tr("{name}を下へ", { name: c.name })} className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg hover:bg-slate-100 disabled:opacity-30 dark:hover:bg-zinc-800">
                   <ArrowDown className="h-4 w-4" aria-hidden="true" />
                 </button>
-                <button type="button" onClick={() => setToDelete(c)} disabled={busy} aria-label={`${c.name}を削除`} className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-red-600 hover:bg-red-50 disabled:opacity-30 dark:text-red-400 dark:hover:bg-red-950/40">
+                <button type="button" onClick={() => setToDelete(c)} disabled={busy} aria-label={tr("{name}を削除", { name: c.name })} className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-red-600 hover:bg-red-50 disabled:opacity-30 dark:text-red-400 dark:hover:bg-red-950/40">
                   <Trash2 className="h-4 w-4" aria-hidden="true" />
                 </button>
               </li>
             ))}
           </ul>
-          {busy && <Loader2 className="mx-auto mt-3 h-5 w-5 animate-spin text-slate-400" aria-label="保存中" />}
+          {busy && <Loader2 className="mx-auto mt-3 h-5 w-5 animate-spin text-slate-400" aria-label={tr("保存中")} />}
         </div>
       )}
       <ConfirmDialog
         open={!!toDelete}
-        title={`「${toDelete?.name ?? ""}」を削除しますか？`}
-        confirmLabel="削除する"
+        title={tr("「{name}」を削除しますか？", { name: toDelete?.name ?? "" })}
+        confirmLabel={tr("削除する")}
         busy={busy}
         onConfirm={() => toDelete && remove(toDelete)}
         onCancel={() => setToDelete(null)}
       >
-        このカテゴリのグッズ{toDelete ? `（${counts[toDelete.id] ?? 0}件）` : ""}は削除されず、「未分類」になります。
+        {tr("このカテゴリのグッズ（{n}件）は削除されず、「未分類」になります。", { n: toDelete ? counts[toDelete.id] ?? 0 : 0 })}
       </ConfirmDialog>
     </dialog>
   );
