@@ -1,4 +1,5 @@
 import { sendGAEvent } from "@next/third-parties/google";
+import type { Market } from "@/lib/goods/attribution";
 
 // ============================================================
 // Mochico 公開LP（/mochico）の計測。
@@ -27,6 +28,15 @@ export const MOCHICO_EVENT_REGISTRY = {
     northStarEligible: false,
     version: 1,
   },
+  mochico_country_pick: {
+    eventName: "mochico_country_pick",
+    category: "engagement",
+    description:
+      "国別の紹介ページ（/mochico/tw・sg・kr）で、グッズを最初に1つ選んだこと。ページを読み込むごとに1回だけ。market（国）のみ付与し、何を選んだかは送らない。",
+    service: "toolbox",
+    northStarEligible: false,
+    version: 1,
+  },
 } as const;
 
 /** 例外は投げない（計測の失敗で CTA の遷移を止めない）。 */
@@ -36,5 +46,18 @@ export function trackMochicoCtaClick(placement: MochicoCtaPlacement): void {
     sendGAEvent("event", "mochico_cta_click", { placement, transport_type: "beacon" });
   } catch (e) {
     console.warn("[analytics] mochico_cta_click send failed:", e instanceof Error ? e.message : e);
+  }
+}
+
+const picked = new Set<Market>();
+
+/** 国別の紹介ページで、最初の1つを選んだ（「見た」と「一覧を開いた」の間を見るため）。例外は投げない */
+export function trackCountryPick(market: Market): void {
+  try {
+    if (typeof window === "undefined" || picked.has(market)) return;
+    picked.add(market);
+    sendGAEvent("event", "mochico_country_pick", { market });
+  } catch (e) {
+    console.warn("[analytics] mochico_country_pick send failed:", e instanceof Error ? e.message : e);
   }
 }

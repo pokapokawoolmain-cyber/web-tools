@@ -56,6 +56,10 @@ export const TW_TOTAL_YEN = sumPrice(source.items);
 export const TW_TEMPLATE: GoodsTemplate = {
   ...source,
   title: "米津玄師 GHOST 官方周邊清單",
+  eventTitle: "米津玄師 GHOST 周邊",
+  // 台北公演の日。元のテンプレートは日本ツアーの日付なので、そのままだと「終了」と出てしまう
+  startDate: "2026-12-26",
+  endDate: "2026-12-27",
   lead: `官方周邊 ${ZH.length} 款的名稱和日圓定價。選好想買的，就能直接變成你的清單。`,
   source: { label: "REISSUE RECORDS「GOODS / GHOST」", url: source.source.url },
   coverage: "同款不同色算 1 款，滿額贈的購物袋不算在內。台北場的品項和價格，以主辦單位 12/24 19:00 公布的為準。",

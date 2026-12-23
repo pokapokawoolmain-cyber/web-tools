@@ -66,8 +66,9 @@ export const KR_TEMPLATE: GoodsTemplate = {
   lead: `공식 굿즈 ${KO.length}종의 이름과 일본 정가예요. 사고 싶은 것만 고르면 바로 내 리스트가 돼요.`,
   source: { label: "REISSUE RECORDS ‘GOODS / GHOST’", url: source.source.url },
   coverage: "색상만 다른 상품은 1종으로 셌고, 사은품 쇼핑백은 뺐어요. 내한 공연장의 원화 가격은 아직 발표되지 않았어요.",
-  startDate: undefined,
-  endDate: undefined,
+  // ソウル公演の日（14・16・17日）。作ったリストに開催までの日数が出る
+  startDate: KR_DAYS[0][0],
+  endDate: KR_DAYS[KR_DAYS.length - 1][0],
   articleHref: undefined,
   items: source.items.map((it, i) => ({ ...it, name: KO[i].name, note: KO[i].note, category: KO_CATEGORY[it.category] ?? it.category })),
 };

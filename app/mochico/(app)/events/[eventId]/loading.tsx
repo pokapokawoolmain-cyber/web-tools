@@ -1,6 +1,10 @@
+"use client";
+import { useTr } from "@/lib/mochico/i18n/app-client";
+
 export default function Loading() {
+  const tr = useTr();
   return (
-    <div className="mx-auto max-w-6xl px-4 py-4" aria-busy="true" aria-label="読み込み中">
+    <div className="mx-auto max-w-6xl px-4 py-4" aria-busy="true" aria-label={tr("読み込み中")}>
       <div className="h-8 w-28 animate-pulse rounded-lg bg-slate-200 dark:bg-zinc-800" />
       <div className="mt-3 h-7 w-2/3 animate-pulse rounded-lg bg-slate-200 dark:bg-zinc-800" />
       <div className="mt-2 h-4 w-40 animate-pulse rounded bg-slate-200 dark:bg-zinc-800" />

@@ -82,7 +82,7 @@ export default async function GoodsLayout({ children }: { children: React.ReactN
       <ToastProvider>
         {/* overflow-x-clip: 横のはみ出しでページ全体が横に広がるのを防ぐ（clip はスクロール領域を作らないので縦スクロール・sticky に影響しない）。
             下の余白は iPhone のホームバー分、左右は横向き時のノッチ分も確保する */}
-        <div lang={LOCALE_HTML_LANG[locale]} className="min-h-[70vh] overflow-x-clip bg-slate-50 pb-[calc(6rem+env(safe-area-inset-bottom))] pl-[env(safe-area-inset-left)] pr-[env(safe-area-inset-right)] dark:bg-zinc-950">
+        <div lang={LOCALE_HTML_LANG[locale]} className={`min-h-[70vh] overflow-x-clip bg-slate-50 pb-[calc(6rem+env(safe-area-inset-bottom))] pl-[env(safe-area-inset-left)] pr-[env(safe-area-inset-right)] dark:bg-zinc-950${locale === "ko" ? " break-keep [overflow-wrap:break-word]" : ""}`}>
           <PwaBootstrap />
           <ModalScrollLock />
           <GoodsSubNav />

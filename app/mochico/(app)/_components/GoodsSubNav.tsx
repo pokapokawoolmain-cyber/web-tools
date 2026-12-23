@@ -14,14 +14,15 @@ const items = [
   { href: "/mochico/settings", key: "settings", icon: Settings, match: (p: string) => p.startsWith("/mochico/settings") },
 ] as const satisfies readonly { href: string; key: keyof AppDict["nav"]; icon: unknown; match: (p: string) => boolean }[];
 
-/** 言語の切替を出す画面（共有ページ・ログイン・みんなのリスト。ほかの画面はまだ日本語のみ） */
-const LANG_PATHS = ["/mochico/s/", "/mochico/login", "/mochico/lists"];
+/** 言語の切替を出す画面（共有ページ・ログイン・みんなのリスト・設定） */
+const LANG_PATHS = ["/mochico/s/", "/mochico/login", "/mochico/lists", "/mochico/settings"];
 
 export function GoodsSubNav() {
   const pathname = usePathname() ?? "";
   const t = useT();
   const locale = useLocale();
-  const showLang = LANG_PATHS.some((p) => pathname.startsWith(p));
+  // マイイベントは、日本語以外で表示しているときだけ出す（ブラウザの言語で自動的に変わった人が、すぐ戻せるように）
+  const showLang = LANG_PATHS.some((p) => pathname.startsWith(p)) || (locale !== "ja" && pathname === "/mochico/events");
   const hideNav = pathname.startsWith("/mochico/login") || pathname.startsWith("/mochico/s/") || pathname === "/mochico/app";
   return (
     <div className="goods-sticky-blur sticky top-[var(--goods-top)] z-30 border-b pt-[var(--goods-safe-top)] border-slate-200 bg-white/90 backdrop-blur dark:border-zinc-800 dark:bg-zinc-950/90">

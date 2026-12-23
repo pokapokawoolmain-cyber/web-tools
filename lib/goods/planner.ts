@@ -17,6 +17,8 @@ import {
   type Schedule,
 } from "./schedule";
 import type { GoodsItem, Quantities } from "./types";
+import { appTr } from "@/lib/mochico/i18n/app-tr";
+import type { Locale } from "@/lib/mochico/i18n/locales";
 
 export interface PlanTotals {
   /** 購入予定に入れた点数（取得済みを含む） */
@@ -63,17 +65,18 @@ function daysBetween(from: string, to: string): number {
 }
 
 /** 開催日までの表示。開催日が未設定なら null */
-export function liveCountdown(startDate: string | null, endDate: string | null, now: number): { label: string; days: number | null; state: "before" | "today" | "during" | "after" } | null {
+export function liveCountdown(startDate: string | null, endDate: string | null, now: number, l: Locale = "ja"): { label: string; days: number | null; state: "before" | "today" | "during" | "after" } | null {
   if (!startDate) return null;
+  const tr = appTr(l);
   const today = jstToday(now);
   const end = endDate ?? startDate;
   if (today < startDate) {
     const d = daysBetween(today, startDate);
-    return { label: d === 1 ? "開催は明日" : `開催まであと${d}日`, days: d, state: "before" };
+    return { label: d === 1 ? tr("開催は明日") : tr("開催まであと{n}日", { n: d }), days: d, state: "before" };
   }
-  if (today === startDate) return { label: "今日が開催日", days: 0, state: "today" };
-  if (today <= end) return { label: "開催期間中", days: 0, state: "during" };
-  return { label: "開催は終わりました", days: null, state: "after" };
+  if (today === startDate) return { label: tr("今日が開催日"), days: 0, state: "today" };
+  if (today <= end) return { label: tr("開催期間中"), days: 0, state: "during" };
+  return { label: tr("開催は終わりました"), days: null, state: "after" };
 }
 
 export interface NextStep {
@@ -92,7 +95,8 @@ export interface NextStep {
  *   4. 購入予定に未取得が残っている → 当日はこのリストで
  *   5. 購入予定がすべて取得済み
  */
-export function nextStep(eventSchedule: Schedule, goods: GoodsItem[], q: Quantities, plans: ReadonlySet<string>, now: number): NextStep | null {
+export function nextStep(eventSchedule: Schedule, goods: GoodsItem[], q: Quantities, plans: ReadonlySet<string>, now: number, l: Locale = "ja"): NextStep | null {
+  const tr = appTr(l);
   const unowned = goods.filter((g) => !itemOwned(g, q));
   const relevant = plans.size > 0 ? unowned.filter((g) => plans.has(g.id)) : unowned;
   const schedules: Schedule[] = [eventSchedule, ...relevant.map((g) => effectiveSchedule(eventSchedule, g).schedule)];
@@ -104,10 +108,10 @@ export function nextStep(eventSchedule: Schedule, goods: GoodsItem[], q: Quantit
     if (st.state === "open" && st.endAt !== null && (!open || st.endAt < open.endAt)) open = { s, endAt: st.endAt };
   }
   if (open && relevant.length > 0) {
-    const rest = remainingLabel(open.s, now);
+    const rest = remainingLabel(open.s, now, l);
     return {
-      title: !rest ? "予約受付中" : rest.startsWith("あと") ? `予約の締切まで${rest}` : `予約の締切は${rest}`,
-      detail: `${formatScheduleDate(open.s.reserveEndDate!, open.s.reserveEndTime ?? "23:59", now)}まで`,
+      title: !rest ? tr("予約受付中") : rest.startsWith("あと") ? tr("予約の締切まで{rest}", { rest }) : tr("予約の締切は{rest}", { rest }),
+      detail: tr("{when}まで", { when: formatScheduleDate(open.s.reserveEndDate!, open.s.reserveEndTime ?? "23:59", now, l) }),
       tone: "urgent",
     };
   }
@@ -126,17 +130,18 @@ export function nextStep(eventSchedule: Schedule, goods: GoodsItem[], q: Quantit
   }
   if (upcoming && relevant.length > 0) {
     const d = daysBetween(jstToday(now), upcoming.date);
-    const title = d <= 0 ? `${upcoming.kind}は今日` : d === 1 ? `${upcoming.kind}は明日` : `${upcoming.kind}まであと${d}日`;
-    return { title, detail: `${formatScheduleDate(upcoming.date, upcoming.time, now)}〜`, tone: d <= 1 ? "urgent" : "normal" };
+    const kind = tr(upcoming.kind);
+    const title = d <= 0 ? tr("{kind}は今日", { kind }) : d === 1 ? tr("{kind}は明日", { kind }) : tr("{kind}まであと{n}日", { kind, n: d });
+    return { title, detail: tr("{when}〜", { when: formatScheduleDate(upcoming.date, upcoming.time, now, l) }), tone: d <= 1 ? "urgent" : "normal" };
   }
 
   if (goods.length === 0) return null;
   if (plans.size === 0) {
-    return unowned.length > 0 ? { title: "買うものを「購入予定」に入れる", detail: "必要な金額がすぐ分かります", tone: "normal" } : null;
+    return unowned.length > 0 ? { title: tr("買うものを「購入予定」に入れる"), detail: tr("必要な金額がすぐ分かります"), tone: "normal" } : null;
   }
   const toBuy = goods.filter((g) => plans.has(g.id) && !itemOwned(g, q)).length;
-  if (toBuy > 0) return { title: `購入予定はあと${toBuy}点`, detail: "買えたらタップして取得済みに", tone: "normal" };
-  return { title: "購入予定はすべて取得済み", detail: null, tone: "done" };
+  if (toBuy > 0) return { title: tr("購入予定はあと{n}点", { n: toBuy }), detail: tr("買えたらタップして取得済みに"), tone: "normal" };
+  return { title: tr("購入予定はすべて取得済み"), detail: null, tone: "done" };
 }
 
 /** 次の予約・販売の開始時刻（カウントダウン用）。なければ null */

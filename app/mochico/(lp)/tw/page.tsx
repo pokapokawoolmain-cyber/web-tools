@@ -57,7 +57,7 @@ export default async function TwPage() {
         ]}
       />
       <AdFreeGuard />
-      <AcquisitionBeacon entry="lp" />
+      <AcquisitionBeacon entry="lp" market="tw" />
       <TwLanding fx={fx} />
     </div>
   );

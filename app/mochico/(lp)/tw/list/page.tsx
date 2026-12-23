@@ -21,7 +21,7 @@ export default async function TwListPage() {
     <>
       <AdFreeGuard />
       <div className="mtw"><TwHeader /></div>
-      <TemplatePicker template={TW_TEMPLATE} locale="zh-TW" fx={fx} />
+      <TemplatePicker market="tw" template={TW_TEMPLATE} locale="zh-TW" fx={fx} />
       <div className="mtw"><TwFooter /></div>
     </>
   );

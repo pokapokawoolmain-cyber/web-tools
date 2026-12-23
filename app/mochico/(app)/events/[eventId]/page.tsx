@@ -6,8 +6,9 @@ import { EventHeader } from "../../_components/EventHeader";
 import { GoodsBoard } from "../../_components/GoodsBoard";
 import { StateMessage } from "../../_components/StateMessage";
 import { LeaveEventButton } from "../../_components/LeaveEventButton";
+import { getTr } from "@/lib/mochico/i18n/app-server";
 
-export const metadata: Metadata = { title: "イベント" };
+export const generateMetadata = async (): Promise<Metadata> => ({ title: (await getTr())("イベント") });
 
 export default async function EventDetailPage({
   params,
@@ -16,6 +17,7 @@ export default async function EventDetailPage({
   params: Promise<{ eventId: string }>;
   searchParams: Promise<{ added?: string; already?: string }>;
 }) {
+  const tr = await getTr();
   const { eventId } = await params;
   const { added, already } = await searchParams;
   const { supabase, user } = await requireUser(`/mochico/events/${eventId}`);
@@ -25,8 +27,8 @@ export default async function EventDetailPage({
   if (detail.event.deletedAt) {
     return (
       <>
-        <StateMessage icon={<Trash2 className="h-7 w-7" />} title="このイベントは作成者によって削除されています" tone="warning" action={{ href: "/mochico/events", label: "マイイベントへ" }}>
-          グッズの表示と取得状況の変更はできません。不要であればマイイベントから外してください。
+        <StateMessage icon={<Trash2 className="h-7 w-7" />} title={tr("このイベントは作成者によって削除されています")} tone="warning" action={{ href: "/mochico/events", label: tr("マイイベントへ") }}>
+          {tr("グッズの表示と取得状況の変更はできません。不要であればマイイベントから外してください。")}
         </StateMessage>
         {!detail.isOwner && (
           <div className="-mt-8 flex justify-center pb-10">
@@ -41,7 +43,7 @@ export default async function EventDetailPage({
     <div className="mx-auto max-w-6xl px-4 py-4">
       {(added || already) && (
         <p role="status" className="mb-3 rounded-xl bg-pink-50 px-4 py-3 text-sm font-medium text-pink-800 dark:bg-pink-950/40 dark:text-pink-200">
-          {added ? "マイイベントに追加しました。グッズをタップして、自分の取得状況を記録できます。" : "このイベントはすでにマイイベントにあります。"}
+          {added ? tr("マイイベントに追加しました。グッズをタップして、自分の取得状況を記録できます。") : tr("このイベントはすでにマイイベントにあります。")}
         </p>
       )}
       <EventHeader event={detail.event} isOwner={detail.isOwner} />

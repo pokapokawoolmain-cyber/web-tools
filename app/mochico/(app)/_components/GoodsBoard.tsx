@@ -35,6 +35,8 @@ import { useToast } from "./Toast";
 import { PurchasePlanner } from "./PurchasePlanner";
 import { sendVisit } from "@/components/mochico/AcquisitionBeacon";
 import { useOnline } from "./useOnline";
+import { useTr } from "@/lib/mochico/i18n/app-client";
+import { useLocale } from "@/lib/mochico/i18n/client";
 
 /** この件数以上のイベントで検索・並び替えを表示する（少ないイベントは従来どおりの画面） */
 const SEARCH_MIN_GOODS = 8;
@@ -53,6 +55,7 @@ interface Props {
 }
 
 export function GoodsBoard({ userId, event, goods, categories, initialQuantities, initialPlans, isOwner, fromCache = false }: Props) {
+  const tr = useTr();
   const toast = useToast();
   const online = useOnline();
   const readOnly = fromCache || !online;
@@ -189,7 +192,7 @@ export function GoodsBoard({ userId, event, goods, categories, initialQuantities
               desired.current[key] = current();
               setQuantities((s) => ({ ...s, [key]: current() }));
               toast.show(
-                navigator.onLine ? `「${item.name}」を更新できませんでした。もう一度お試しください。` : "オフラインのため更新できませんでした。",
+                navigator.onLine ? tr("「{name}」を更新できませんでした。もう一度お試しください。", { name: item.name }) : tr("オフラインのため更新できませんでした。"),
                 { tone: "error" }
               );
               return false;
@@ -204,14 +207,14 @@ export function GoodsBoard({ userId, event, goods, categories, initialQuantities
       inflight.current[key] = flush;
       return flush;
     },
-    [toast, userId]
+    [toast, tr, userId]
   );
 
   const guardReadOnly = useCallback(() => {
     if (!readOnly) return false;
-    toast.show(fromCache ? "オフライン表示中のため変更できません。" : "オフラインのため変更できません。", { tone: "error" });
+    toast.show(fromCache ? tr("オフライン表示中のため変更できません。") : tr("オフラインのため変更できません。"), { tone: "error" });
     return true;
-  }, [fromCache, readOnly, toast]);
+  }, [fromCache, readOnly, toast, tr]);
 
   // 購入予定（purchase_plans）: その場で保存。失敗したら元に戻す
   const togglePlan = useCallback(
@@ -235,10 +238,10 @@ export function GoodsBoard({ userId, event, goods, categories, initialQuantities
           else n.add(item.id);
           return n;
         });
-        toast.show(navigator.onLine ? `「${item.name}」の購入予定を保存できませんでした。もう一度お試しください。` : "オフラインのため保存できませんでした。", { tone: "error" });
+        toast.show(navigator.onLine ? tr("「{name}」の購入予定を保存できませんでした。もう一度お試しください。", { name: item.name }) : tr("オフラインのため保存できませんでした。"), { tone: "error" });
       }
     },
-    [guardReadOnly, own, toast, userId]
+    [guardReadOnly, own, toast, tr, userId]
   );
 
   const tap = useCallback(
@@ -256,12 +259,12 @@ export function GoodsBoard({ userId, event, goods, categories, initialQuantities
       if (typeof navigator !== "undefined" && "vibrate" in navigator) navigator.vibrate?.(8);
       const ok = await write(item, null, next);
       if (ok) {
-        toast.show(next > 0 ? `「${item.name}」を取得済みにしました` : `「${item.name}」を未取得に戻しました`, {
-          action: { label: "元に戻す", onClick: () => write(item, null, prev) },
+        toast.show(next > 0 ? tr("「{name}」を取得済みにしました", { name: item.name }) : tr("「{name}」を未取得に戻しました", { name: item.name }), {
+          action: { label: tr("元に戻す"), onClick: () => write(item, null, prev) },
         });
       }
     },
-    [guardReadOnly, own, quantities, toast, write]
+    [guardReadOnly, own, quantities, toast, tr, write]
   );
 
   const setQuantity = useCallback(
@@ -275,11 +278,11 @@ export function GoodsBoard({ userId, event, goods, categories, initialQuantities
 
   const scopedPlanned = scoped.filter((g) => plans.has(g.id)).length;
   const tabs: { key: OwnFilter; label: string; count: number }[] = [
-    { key: "all", label: "すべて", count: scoped.length },
-    ...(plans.size > 0 ? [{ key: "planned" as const, label: "予定", count: scopedPlanned }] : []),
-    { key: "unowned", label: "未取得", count: scoped.length - scopedOwned },
+    { key: "all", label: tr("すべて"), count: scoped.length },
+    ...(plans.size > 0 ? [{ key: "planned" as const, label: tr("予定"), count: scopedPlanned }] : []),
+    { key: "unowned", label: tr("未取得@tab"), count: scoped.length - scopedOwned },
     // 4つ並ぶときは 320px 幅に収めるため「取得済」と短くする
-    { key: "owned", label: plans.size > 0 ? "取得済" : "取得済み", count: scopedOwned },
+    { key: "owned", label: plans.size > 0 ? tr("取得済") : tr("取得済み"), count: scopedOwned },
   ];
   const showSearch = total >= SEARCH_MIN_GOODS || text !== "";
   const showCategories = total > 0 && (categories.length > 0 || (isOwner && !fromCache));
@@ -299,13 +302,13 @@ export function GoodsBoard({ userId, event, goods, categories, initialQuantities
       <PurchasePlanner event={event} goods={goods} quantities={quantities} plans={plans} now={now} readOnly={readOnly} onTogglePlan={togglePlan} />
 
       {/* 進捗（イベント全体） */}
-      <section aria-label="取得状況" className="mt-5 rounded-2xl border border-slate-200 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-900">
+      <section aria-label={tr("取得状況")} className="mt-5 rounded-2xl border border-slate-200 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-900">
         <div className="flex items-end justify-between gap-3">
           <p className="text-slate-900 dark:text-white">
             <span className="text-3xl font-bold tabular-nums">{ownedCount}</span>
             <span className="mx-1 text-lg text-slate-400">/</span>
             <span className="text-lg font-bold tabular-nums">{total}</span>
-            <span className="ml-1.5 text-sm text-slate-500 dark:text-slate-400">取得</span>
+            <span className="ml-1.5 text-sm text-slate-500 dark:text-slate-400">{tr("取得")}</span>
           </p>
           <p className={cn("text-2xl font-bold tabular-nums", total > 0 && ownedCount === total ? "text-pink-600 dark:text-pink-400" : "text-slate-700 dark:text-slate-200")}>
             {pct}%
@@ -319,7 +322,7 @@ export function GoodsBoard({ userId, event, goods, categories, initialQuantities
             <span aria-hidden="true">
               <AppMascot size={36} state="happy" />
             </span>
-            コンプリートおめでとうございます！
+            {tr("コンプリートおめでとうございます！")}
           </p>
         )}
       </section>
@@ -336,29 +339,29 @@ export function GoodsBoard({ userId, event, goods, categories, initialQuantities
                   type="search"
                   value={text}
                   onChange={(e) => setText(e.target.value)}
-                  placeholder="商品名で検索"
-                  aria-label="商品名で検索"
+                  placeholder={tr("商品名で検索")}
+                  aria-label={tr("商品名で検索")}
                   enterKeyHint="search"
                   className="h-10 w-full min-w-0 rounded-xl border border-slate-300 bg-white pl-9 pr-9 text-base text-slate-900 placeholder:text-slate-400 focus:border-violet-500 focus:outline-none focus:ring-2 focus:ring-violet-500/30 dark:border-zinc-700 dark:bg-zinc-900 dark:text-white [&::-webkit-search-cancel-button]:hidden"
                 />
                 {text && (
-                  <button type="button" onClick={() => setText("")} aria-label="検索語を消す" className="absolute right-1 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full text-slate-500 hover:bg-slate-100 dark:hover:bg-zinc-800">
+                  <button type="button" onClick={() => setText("")} aria-label={tr("検索語を消す")} className="absolute right-1 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full text-slate-500 hover:bg-slate-100 dark:hover:bg-zinc-800">
                     <X className="h-4 w-4" aria-hidden="true" />
                   </button>
                 )}
               </div>
               <label className="relative flex h-10 shrink-0 items-center gap-1 rounded-xl border border-slate-300 bg-white pl-2.5 pr-2 text-sm font-bold text-slate-700 focus-within:ring-2 focus-within:ring-violet-500/40 dark:border-zinc-700 dark:bg-zinc-900 dark:text-slate-200">
                 <ArrowDownUp className="h-4 w-4 shrink-0" aria-hidden="true" />
-                <span className="sr-only">並び替え</span>
+                <span className="sr-only">{tr("並び替え")}</span>
                 <select
                   value={activeSort}
                   onChange={(e) => changeView({ sort: e.target.value as SortKey })}
                   className="h-full max-w-[7.5rem] appearance-none bg-transparent pr-1 text-sm font-bold focus:outline-none"
-                  aria-label="並び替え"
+                  aria-label={tr("並び替え")}
                 >
                   {(Object.keys(SORT_LABELS) as SortKey[]).filter((k) => k !== "deadline" || anyReservation).map((k) => (
                     <option key={k} value={k}>
-                      {SORT_LABELS[k]}
+                      {tr(SORT_LABELS[k])}
                     </option>
                   ))}
                 </select>
@@ -368,14 +371,14 @@ export function GoodsBoard({ userId, event, goods, categories, initialQuantities
 
           {showCategories && (
             // カテゴリは横スクロールの独立した行（縦スクロールや所持タブとは干渉しない。端までスクロールしても戻る操作にならない）
-            <div role="tablist" aria-label="カテゴリ" className="-mx-4 flex scroll-px-4 gap-1.5 overflow-x-auto overscroll-x-contain px-4 py-0.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+            <div role="tablist" aria-label={tr("カテゴリ")} className="-mx-4 flex scroll-px-4 gap-1.5 overflow-x-auto overscroll-x-contain px-4 py-0.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
               {categories.length > 0 && (
                 <>
-                  <CategoryChip active={category === "all"} onClick={() => changeView({ category: "all" })} label="すべて" />
+                  <CategoryChip active={category === "all"} onClick={() => changeView({ category: "all" })} label={tr("すべて")} />
                   {categories.map((c) => (
                     <CategoryChip key={c.id} active={category === c.id} onClick={() => changeView({ category: c.id })} label={c.name} count={categoryCounts[c.id] ?? 0} />
                   ))}
-                  {uncategorized > 0 && <CategoryChip active={category === "none"} onClick={() => changeView({ category: "none" })} label="未分類" count={uncategorized} />}
+                  {uncategorized > 0 && <CategoryChip active={category === "none"} onClick={() => changeView({ category: "none" })} label={tr("未分類")} count={uncategorized} />}
                 </>
               )}
               {isOwner && !fromCache && (
@@ -385,7 +388,7 @@ export function GoodsBoard({ userId, event, goods, categories, initialQuantities
                   className="inline-flex min-h-9 shrink-0 items-center gap-1 whitespace-nowrap rounded-full border border-dashed border-slate-300 px-3 text-sm font-medium text-slate-600 hover:bg-white dark:border-zinc-600 dark:text-slate-300 dark:hover:bg-zinc-900"
                 >
                   {categories.length > 0 ? <Settings2 className="h-3.5 w-3.5" aria-hidden="true" /> : <Plus className="h-3.5 w-3.5" aria-hidden="true" />}
-                  {categories.length > 0 ? "カテゴリを編集" : "カテゴリを追加"}
+                  {categories.length > 0 ? tr("カテゴリを編集") : tr("カテゴリを追加")}
                 </button>
               )}
             </div>
@@ -397,7 +400,7 @@ export function GoodsBoard({ userId, event, goods, categories, initialQuantities
           背景は不透明にして、下を流れるカテゴリや商品が透けて重なって見えないようにする（ぼかしも使わない） */}
       {total > 0 && (
         <div className="sticky top-[calc(var(--goods-top)+var(--goods-safe-top)+var(--goods-subnav-h))] z-20 -mx-4 mt-3 flex items-center gap-1.5 bg-slate-50 px-4 py-2 min-[360px]:gap-2 dark:bg-zinc-950">
-          <div role="tablist" aria-label="表示の絞り込み" className={cn("grid min-w-0 flex-1 gap-1 rounded-xl bg-slate-200/70 p-1 dark:bg-zinc-800/80", tabs.length === 4 ? "grid-cols-[repeat(4,auto)]" : "grid-cols-3")}>
+          <div role="tablist" aria-label={tr("表示の絞り込み")} className={cn("grid min-w-0 flex-1 gap-1 rounded-xl bg-slate-200/70 p-1 dark:bg-zinc-800/80", tabs.length === 4 ? "grid-cols-[repeat(4,auto)]" : "grid-cols-3")}>
             {tabs.map((t) => {
               const active = own === t.key;
               return (
@@ -425,7 +428,7 @@ export function GoodsBoard({ userId, event, goods, categories, initialQuantities
             <button
               type="button"
               onClick={jumpToFilters}
-              aria-label={narrowed ? "検索・カテゴリへ（絞り込み中）" : "検索・カテゴリへ"}
+              aria-label={narrowed ? tr("検索・カテゴリへ（絞り込み中）") : tr("検索・カテゴリへ")}
               className="relative flex h-12 w-10 shrink-0 items-center justify-center rounded-xl bg-slate-200/70 min-[360px]:w-11 text-slate-700 hover:text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:bg-zinc-800/80 dark:text-slate-300 dark:hover:text-white"
             >
               <Search className="h-5 w-5" aria-hidden="true" />
@@ -441,17 +444,17 @@ export function GoodsBoard({ userId, event, goods, categories, initialQuantities
           <span aria-hidden="true">
             <AppMascot size={64} state="peek" />
           </span>
-          <p className="mt-3 font-bold text-slate-900 dark:text-white">まだグッズが登録されていません</p>
+          <p className="mt-3 font-bold text-slate-900 dark:text-white">{tr("まだグッズが登録されていません")}</p>
           {isOwner ? (
             <>
-              <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">写真・商品名・価格を登録すると、ここに一覧で表示されます。</p>
+              <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">{tr("写真・商品名・価格を登録すると、ここに一覧で表示されます。")}</p>
               <Link href={`/mochico/events/${event.id}/items/new`} className={`${btn.primary} mt-6`}>
                 <Plus className="h-4 w-4" aria-hidden="true" />
-                グッズを登録
+                {tr("グッズを登録")}
               </Link>
             </>
           ) : (
-            <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">イベントの作成者がグッズを登録すると表示されます。</p>
+            <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">{tr("イベントの作成者がグッズを登録すると表示されます。")}</p>
           )}
         </div>
       ) : visible.length === 0 ? (
@@ -461,7 +464,7 @@ export function GoodsBoard({ userId, event, goods, categories, initialQuantities
               <span aria-hidden="true">
                 <AppMascot size={48} state="peek" />
               </span>
-              <p className="mt-2 text-sm font-bold text-slate-700 dark:text-slate-200">条件に合うグッズはありません</p>
+              <p className="mt-2 text-sm font-bold text-slate-700 dark:text-slate-200">{tr("条件に合うグッズはありません")}</p>
               <button
                 type="button"
                 className={`${btn.ghost} mt-2`}
@@ -470,11 +473,11 @@ export function GoodsBoard({ userId, event, goods, categories, initialQuantities
                   changeView({ category: "all" });
                 }}
               >
-                検索・カテゴリの条件をクリア
+                {tr("検索・カテゴリの条件をクリア")}
               </button>
             </>
           ) : (
-            <p className="text-sm text-slate-500 dark:text-slate-400">{own === "owned" ? "取得済みのグッズはまだありません。" : own === "planned" ? "購入予定のグッズはありません。" : "未取得のグッズはありません。すべて取得済みです！"}</p>
+            <p className="text-sm text-slate-500 dark:text-slate-400">{own === "owned" ? tr("取得済みのグッズはまだありません。") : own === "planned" ? tr("購入予定のグッズはありません。") : tr("未取得のグッズはありません。すべて取得済みです！")}</p>
           )}
         </div>
       ) : (
@@ -493,7 +496,7 @@ export function GoodsBoard({ userId, event, goods, categories, initialQuantities
           style={{ bottom: "calc(1rem + env(safe-area-inset-bottom))", right: "calc(1rem + env(safe-area-inset-right))" }}
         >
           <Plus className="h-5 w-5" aria-hidden="true" />
-          <span className="text-sm">グッズ追加</span>
+          <span className="text-sm">{tr("グッズ追加")}</span>
         </Link>
       )}
 
@@ -541,6 +544,8 @@ function GoodsCard({
   onTap: () => void;
   onInfo: () => void;
 }) {
+  const tr = useTr();
+  const locale = useLocale();
   const [imgFailed, setImgFailed] = useState(false);
   const qty = itemTotal(item, quantities);
   const owned = qty > 0;
@@ -551,11 +556,12 @@ function GoodsCard({
   const progress = random ? variantProgress(item, quantities) : 0;
   const complete = random ? progress === 1 : owned;
 
+  const price = formatPrice(item.price, locale);
   const label = random
-    ? `${item.name}、${formatPrice(item.price)}、ランダム全${kinds}種のうち${ownedKinds}種取得${qty > 0 ? `・合計${qty}個` : ""}。タップで絵柄ごとの所持数を表示`
+    ? tr("{name}、{price}、ランダム全{kinds}種のうち{owned}種取得{sum}。タップで絵柄ごとの所持数を表示", { name: item.name, price, kinds, owned: ownedKinds, sum: qty > 0 ? tr("・合計{n}個", { n: qty }) : "" })
     : qty >= 2
-      ? `${item.name}、${formatPrice(item.price)}、取得済み${qty}個。タップで数量を変更`
-      : `${item.name}、${formatPrice(item.price)}、${owned ? "取得済み" : planned ? "未取得・購入予定" : "未取得"}。タップで${owned ? "未取得" : "取得済み"}に切り替え`;
+      ? tr("{name}、{price}、取得済み{n}個。タップで数量を変更", { name: item.name, price, n: qty })
+      : tr(owned ? "{name}、{price}、取得済み。タップで未取得に切り替え" : planned ? "{name}、{price}、未取得・購入予定。タップで取得済みに切り替え" : "{name}、{price}、未取得。タップで取得済みに切り替え", { name: item.name, price });
 
   return (
     <li className="relative">
@@ -597,22 +603,22 @@ function GoodsCard({
               )}
             >
               <Layers className="h-3.5 w-3.5" aria-hidden="true" />
-              {owned ? `${ownedKinds}/${kinds}種` : `全${kinds}種`}
+              {owned ? tr("{a}/{n}種", { a: ownedKinds, n: kinds }) : tr("全{n}種", { n: kinds })}
             </span>
           ) : owned ? (
             <span className="goods-check absolute left-1.5 top-1.5 flex items-center gap-1 rounded-full bg-pink-600 py-1 pl-1.5 pr-2.5 text-xs font-bold text-white shadow-sm">
               <Check className="h-3.5 w-3.5" strokeWidth={3} aria-hidden="true" />
-              取得済み
+              {tr("取得済み")}
             </span>
           ) : (
             <span className="absolute left-1.5 top-1.5 flex items-center gap-1 rounded-full border border-slate-300 bg-white/90 py-0.5 pl-1 pr-2 text-xs font-medium text-slate-600 dark:border-zinc-600 dark:bg-zinc-900/90 dark:text-slate-300">
               <span className="h-3.5 w-3.5 rounded-full border-2 border-slate-400 dark:border-zinc-500" aria-hidden="true" />
-              未取得
+              {tr("未取得")}
             </span>
           )}
           {/* 購入予定（まだ取得していないものだけ。取得したら「取得済み」が優先） */}
           {planned && !owned && (
-            <span className="absolute bottom-1.5 right-1.5 rounded-full bg-violet-600 px-2 py-0.5 text-[11px] font-bold text-white shadow-sm">購入予定</span>
+            <span className="absolute bottom-1.5 right-1.5 rounded-full bg-violet-600 px-2 py-0.5 text-[11px] font-bold text-white shadow-sm">{tr("購入予定")}</span>
           )}
           {/* 数量（2個以上、またはランダムで合計がある場合だけ。カードの情報量を増やしすぎない） */}
           {(qty >= 2 || (random && qty > 0)) && (
@@ -622,7 +628,7 @@ function GoodsCard({
           )}
           {item.images.length > 1 && (
             <span className="absolute bottom-1.5 left-1.5 rounded-full bg-white/90 px-1.5 py-0.5 text-[10px] font-bold text-slate-600 dark:bg-zinc-900/90 dark:text-slate-300" aria-hidden="true">
-              {item.images.length}枚
+              {tr("{n}枚", { n: item.images.length })}
             </span>
           )}
         </div>
@@ -630,7 +636,7 @@ function GoodsCard({
           {item.category && <span className="line-clamp-1 text-[11px] font-medium text-slate-500 dark:text-slate-400">{item.category}</span>}
           <span className="line-clamp-2 min-h-[2.5em] text-[13px] font-bold leading-tight text-slate-900 dark:text-white">{item.name}</span>
           <span className={cn("mt-auto pt-1 text-sm font-bold tabular-nums", item.price === null ? "text-slate-500 dark:text-slate-400" : "text-slate-900 dark:text-slate-100")}>
-            {formatPrice(item.price)}
+            {price}
           </span>
           {/* イベントと違う個別の予約・販売があるグッズだけ表示（イベント全体の期間は見出しに1回だけ） */}
           {item.scheduleOverride && !isScheduleEmpty(item.ownSchedule ?? EMPTY_SCHEDULE) && <ScheduleLine schedule={item.ownSchedule} compact className="pt-0.5 text-[11px]" />}
@@ -639,7 +645,7 @@ function GoodsCard({
       <button
         type="button"
         onClick={onInfo}
-        aria-label={`${item.name}の詳細`}
+        aria-label={tr("{name}の詳細", { name: item.name })}
         className="absolute right-1 top-1 flex h-10 w-10 items-center justify-center rounded-full text-slate-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:text-slate-300"
       >
         <span className="flex h-7 w-7 items-center justify-center rounded-full bg-white/90 shadow-sm dark:bg-zinc-900/90">

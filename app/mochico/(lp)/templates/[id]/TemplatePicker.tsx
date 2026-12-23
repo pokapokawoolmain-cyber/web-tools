@@ -8,6 +8,7 @@ import { ArrowRight, Check, ExternalLink } from "lucide-react";
 import { MascotSvg } from "@/lib/mochico/icon-render";
 import { parsePick, sumPrice, type GoodsTemplate } from "@/lib/mochico/templates";
 import { formatFx, fxRateLabel, FX_SOURCE_URL, type FxInfo } from "@/lib/mochico/i18n/fx";
+import { marketCampaign, type Market } from "@/lib/goods/attribution";
 import { AcquisitionBeacon, currentCampaign, sendVisit } from "@/components/mochico/AcquisitionBeacon";
 
 const yen = (n: number) => `¥${n.toLocaleString("ja-JP")}`;
@@ -71,8 +72,8 @@ const TEXT = {
   },
 };
 
-/** locale・fx は国別ページ（/mochico/tw/list など）から使うときだけ渡す。渡さなければ日本語・円だけ */
-export function TemplatePicker({ template: t, locale = "ja", fx }: { template: GoodsTemplate; locale?: keyof typeof TEXT; fx?: FxInfo }) {
+/** locale・fx・market は国別ページ（/mochico/tw/list など）から使うときだけ渡す。渡さなければ日本語・円だけ */
+export function TemplatePicker({ template: t, locale = "ja", fx, market }: { template: GoodsTemplate; locale?: keyof typeof TEXT; fx?: FxInfo; market?: Market }) {
   const x = TEXT[locale];
   const [picked, setPicked] = useState<Set<number>>(() => new Set(t.selectAll ? t.items.map((_, i) => i) : []));
   // 国別の紹介ページで選んだもの（?pick=）を引き継ぐ
@@ -110,7 +111,7 @@ export function TemplatePicker({ template: t, locale = "ja", fx }: { template: G
     });
 
   const onStart = () => {
-    sendVisit("template_start", currentCampaign());
+    sendVisit("template_start", marketCampaign(market, currentCampaign()));
     try {
       sendGAEvent("event", "mochico_template_start", { template_id: t.id, item_count: chosen.length, transport_type: "beacon" });
     } catch {
@@ -120,7 +121,7 @@ export function TemplatePicker({ template: t, locale = "ja", fx }: { template: G
 
   return (
     <div className={`min-h-screen bg-[#fbf9ff] text-[#1b1430]${locale === "ko" ? " break-keep" : ""}`}>
-      <AcquisitionBeacon entry="template" />
+      <AcquisitionBeacon entry="template" market={market} />
       <div className="mx-auto max-w-2xl px-4 pt-8 pb-40">
         <header className="space-y-3">
           <p className="flex items-center gap-2 text-[13px] font-bold text-[#5a2fd2]">

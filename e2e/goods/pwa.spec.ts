@@ -266,6 +266,6 @@ test("Service Worker: オフライン時は案内ページだけを返し、個�
   expect(await p.content()).not.toContain("@example.test");
   await ctx.setOffline(false);
   await p.getByRole("button", { name: "再読み込み" }).click();
-  await expect(p.getByRole("heading", { name: "マイイベント" }).or(p.getByText("最初のイベントを作りましょう"))).toBeVisible();
+  await expect(p.getByRole("heading", { name: "マイイベント" }).or(p.getByText("人気のリストから始める"))).toBeVisible();
   await ctx.close();
 });

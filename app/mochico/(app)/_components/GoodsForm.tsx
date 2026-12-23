@@ -22,6 +22,7 @@ import { ConfirmDialog } from "./ConfirmDialog";
 import { ScheduleFields } from "./ScheduleFields";
 import { ScheduleLine } from "./ScheduleInfo";
 import { EMPTY_SCHEDULE, isReservationOrderValid, isScheduleEmpty, scheduleToRow, type Schedule } from "@/lib/goods/schedule";
+import { useTr } from "@/lib/mochico/i18n/app-client";
 
 interface Props {
   eventId: string;
@@ -41,6 +42,7 @@ const initialVariants = (item?: GoodsItem): VariantEntry[] =>
 type Pending = { mode: "save" | "continue"; lines: string[] };
 
 export function GoodsForm({ eventId, item, categories, nextSortOrder, hasMembers = false, eventSchedule = EMPTY_SCHEDULE }: Props) {
+  const tr = useTr();
   const router = useRouter();
   const toast = useToast();
   const online = useOnline();
@@ -94,9 +96,9 @@ export function GoodsForm({ eventId, item, categories, nextSortOrder, hasMembers
   function validate(): FieldErrors {
     const category = categoryChoice === "new" ? newCategory : knownCategories.find((c) => c.id === categoryChoice)?.name ?? "";
     const errs = validateGoods({ name, price, category, description });
-    if (categoryChoice === "new" && !newCategory.trim()) errs.category = "新しいカテゴリ名を入力してください";
-    if (kind === "random" && variants.some((v) => !v.name.trim())) errs.variants = "絵柄の名前を入力してください";
-    if (scheduleOverride && !isReservationOrderValid(ownSchedule)) errs.schedule = "予約締切は予約開始より後の日時にしてください";
+    if (categoryChoice === "new" && !newCategory.trim()) errs.category = tr("新しいカテゴリ名を入力してください");
+    if (kind === "random" && variants.some((v) => !v.name.trim())) errs.variants = tr("絵柄の名前を入力してください");
+    if (scheduleOverride && !isReservationOrderValid(ownSchedule)) errs.schedule = tr("予約締切は予約開始より後の日時にしてください");
     return errs;
   }
 
@@ -113,13 +115,13 @@ export function GoodsForm({ eventId, item, categories, nextSortOrder, hasMembers
     if (item && item.kind !== kind) {
       lines.push(
         kind === "random"
-          ? "ランダム商品に変更します。今までの所持数は、1つ目の絵柄の所持数として引き継がれます（共有している全員分。合計は変わりません）。"
-          : `通常商品に変更します。絵柄（${item.variants.length}種）と絵柄ごとの数は削除され、所持数は合計だけが残ります。`
+          ? tr("ランダム商品に変更します。今までの所持数は、1つ目の絵柄の所持数として引き継がれます（共有している全員分。合計は変わりません）。")
+          : tr("通常商品に変更します。絵柄（{n}種）と絵柄ごとの数は削除され、所持数は合計だけが残ります。", { n: item.variants.length })
       );
     }
     if (removedVariants.length) {
       lines.push(
-        `絵柄 ${removedVariants.map((v) => `「${v.name}」`).join("")} を一覧から削除します。参加者の所持数は保存されていて、この画面の「削除した絵柄」からいつでも戻せます。`
+        tr("絵柄 {names} を一覧から削除します。参加者の所持数は保存されていて、この画面の「削除した絵柄」からいつでも戻せます。", { names: removedVariants.map((v) => tr("「{name}」", { name: v.name })).join("") })
       );
     }
     if (lines.length) {
@@ -136,7 +138,7 @@ export function GoodsForm({ eventId, item, categories, nextSortOrder, hasMembers
     const goodsId = item?.id ?? createdId.current ?? newUuid();
     const uploaded: string[] = [];
     let toRemove: string[] = [];
-    const uploadErr = { message: "image upload failed", userMessage: "画像をアップロードできませんでした。通信環境を確認してもう一度お試しください。" };
+    const uploadErr = { message: "image upload failed", userMessage: tr("画像をアップロードできませんでした。通信環境を確認してもう一度お試しください。") };
 
     try {
       // 1. カテゴリ（新しく作る場合は先に作る。同じ名前があればそれを使う）
@@ -167,7 +169,7 @@ export function GoodsForm({ eventId, item, categories, nextSortOrder, hasMembers
         if (kind === "random" && res.variant_id) {
           // 変換で作られた1つ目の絵柄（所持数を引き継いだもの）を、フォームの最初の新しい絵柄に対応させる
           if (firstNew) variantEntries = variants.map((v) => (v.key === firstNew.key ? { ...v, id: res.variant_id } : v));
-          else variantEntries = [{ key: res.variant_id, id: res.variant_id, name: "絵柄1", image: { kind: "keep" }, thumbUrl: null }, ...variants];
+          else variantEntries = [{ key: res.variant_id, id: res.variant_id, name: tr("絵柄1"), image: { kind: "keep" }, thumbUrl: null }, ...variants];
         }
       }
 
@@ -232,13 +234,13 @@ export function GoodsForm({ eventId, item, categories, nextSortOrder, hasMembers
       if (mode === "continue" && !item) {
         setSortOrder((s) => s + 1);
         setAddedCount((n) => n + 1);
-        toast.show(`「${base.name}」を登録しました`);
+        toast.show(tr("「{name}」を登録しました", { name: base.name }));
         resetForNext();
         setSaving(false);
         router.refresh();
         return;
       }
-      toast.show(item ? "グッズを更新しました" : `「${base.name}」を登録しました`);
+      toast.show(item ? tr("グッズを更新しました") : tr("「{name}」を登録しました", { name: base.name }));
       router.replace(`/mochico/events/${eventId}`);
       router.refresh();
     } catch (err) {
@@ -246,7 +248,7 @@ export function GoodsForm({ eventId, item, categories, nextSortOrder, hasMembers
       if (uploaded.length) await removeImages(supabase, uploaded);
       setSaving(false);
       const e = err as { userMessage?: string; code?: string; message?: string; hint?: string };
-      toast.show(e.userMessage ?? friendlyDbError(e), { tone: "error" });
+      toast.show(e.userMessage ?? tr.any(friendlyDbError(e)), { tone: "error" });
       // 種類の変換まで終わっている場合は画面を最新にする（再試行時に二重に変換しない）
       if (item && item.kind !== kind) router.refresh();
     }
@@ -259,10 +261,10 @@ export function GoodsForm({ eventId, item, categories, nextSortOrder, hasMembers
     if (error) {
       setDeleting(false);
       setConfirmDelete(false);
-      toast.show(friendlyDbError(error), { tone: "error" });
+      toast.show(tr.any(friendlyDbError(error)), { tone: "error" });
       return;
     }
-    toast.show(`「${item.name}」を削除しました`);
+    toast.show(tr("「{name}」を削除しました", { name: item.name }));
     router.replace(`/mochico/events/${eventId}`);
     router.refresh();
   }
@@ -280,7 +282,7 @@ export function GoodsForm({ eventId, item, categories, nextSortOrder, hasMembers
     >
       {addedCount > 0 && (
         <p role="status" className="rounded-xl bg-pink-50 px-4 py-3 text-sm font-medium text-pink-800 dark:bg-pink-950/40 dark:text-pink-200">
-          このイベントに {addedCount} 件追加しました。続けて登録できます。
+          {tr("このイベントに {n} 件追加しました。続けて登録できます。", { n: addedCount })}
         </p>
       )}
 
@@ -288,7 +290,7 @@ export function GoodsForm({ eventId, item, categories, nextSortOrder, hasMembers
 
       <div>
         <label htmlFor="g-name" className={field.label}>
-          商品名 <span className="text-red-600 dark:text-red-400">*</span>
+          {tr("商品名")} <span className="text-red-600 dark:text-red-400">*</span>
         </label>
         <input
           ref={nameRef}
@@ -302,19 +304,19 @@ export function GoodsForm({ eventId, item, categories, nextSortOrder, hasMembers
           aria-invalid={!!errors.name}
           aria-describedby={errors.name ? "g-name-err" : undefined}
           className={field.input}
-          placeholder="例: ペンライト"
+          placeholder={tr("例: ペンライト")}
           autoComplete="off"
         />
-        {errors.name && <p id="g-name-err" className={field.error}>{errors.name}</p>}
+        {errors.name && <p id="g-name-err" className={field.error}>{tr.any(errors.name)}</p>}
       </div>
 
       <fieldset>
-        <legend className={field.label}>種類</legend>
+        <legend className={field.label}>{tr("種類")}</legend>
         <div className="mt-1.5 grid grid-cols-2 gap-1 rounded-xl bg-slate-200/70 p-1 dark:bg-zinc-800/80">
           {(
             [
-              ["normal", "通常商品", "商品ごとに所持数"],
-              ["random", "ランダム商品", "絵柄ごとに所持数"],
+              ["normal", tr("通常商品"), tr("商品ごとに所持数")],
+              ["random", tr("ランダム商品"), tr("絵柄ごとに所持数")],
             ] as const
           ).map(([v, label, sub]) => (
             <label
@@ -330,7 +332,7 @@ export function GoodsForm({ eventId, item, categories, nextSortOrder, hasMembers
             </label>
           ))}
         </div>
-        {lockRandom && <p className={field.hint}>リストを共有しているため、参加者の絵柄ごとの数を守るために通常商品へは変更できません。必要なら新しいグッズとして登録してください。</p>}
+        {lockRandom && <p className={field.hint}>{tr("リストを共有しているため、参加者の絵柄ごとの数を守るために通常商品へは変更できません。必要なら新しいグッズとして登録してください。")}</p>}
       </fieldset>
 
       {kind === "random" && (
@@ -343,11 +345,11 @@ export function GoodsForm({ eventId, item, categories, nextSortOrder, hasMembers
             }}
             disabled={busy}
           />
-          {errors.variants && <p className={field.error}>{errors.variants}</p>}
+          {errors.variants && <p className={field.error}>{tr.any(errors.variants)}</p>}
           {archived.length > 0 && (
             <details className="mt-3 rounded-xl border border-slate-200 bg-white p-3 dark:border-zinc-700 dark:bg-zinc-900">
-              <summary className="cursor-pointer text-sm font-bold text-slate-700 dark:text-slate-200">削除した絵柄（{archived.length}）</summary>
-              <p className={field.hint}>戻すと、参加者の所持数もそのまま戻ります。</p>
+              <summary className="cursor-pointer text-sm font-bold text-slate-700 dark:text-slate-200">{tr("削除した絵柄（{n}）", { n: archived.length })}</summary>
+              <p className={field.hint}>{tr("戻すと、参加者の所持数もそのまま戻ります。")}</p>
               <ul className="mt-2 space-y-1.5">
                 {archived.map((v) => (
                   <li key={v.id} className="flex items-center justify-between gap-2">
@@ -361,7 +363,7 @@ export function GoodsForm({ eventId, item, categories, nextSortOrder, hasMembers
                         setArchived((cur) => cur.filter((x) => x.id !== v.id));
                       }}
                     >
-                      戻す
+                      {tr("戻す")}
                     </button>
                   </li>
                 ))}
@@ -372,7 +374,7 @@ export function GoodsForm({ eventId, item, categories, nextSortOrder, hasMembers
       )}
 
       <div>
-        <label htmlFor="g-price" className={field.label}>価格（円）</label>
+        <label htmlFor="g-price" className={field.label}>{tr("価格（円）")}</label>
         <input
           id="g-price"
           inputMode="numeric"
@@ -387,13 +389,13 @@ export function GoodsForm({ eventId, item, categories, nextSortOrder, hasMembers
           placeholder="3500"
           autoComplete="off"
         />
-        {errors.price && <p id="g-price-err" className={field.error}>{errors.price}</p>}
+        {errors.price && <p id="g-price-err" className={field.error}>{tr.any(errors.price)}</p>}
       </div>
 
       <fieldset className="min-w-0">
-        <legend className={field.label}>カテゴリ</legend>
+        <legend className={field.label}>{tr("カテゴリ")}</legend>
         <div id="g-category" tabIndex={-1} className="mt-1.5 flex flex-wrap gap-1.5 focus:outline-none">
-          {[{ id: "", name: "なし" }, ...knownCategories].map((c) => (
+          {[{ id: "", name: tr("なし") }, ...knownCategories].map((c) => (
             <button
               key={c.id || "none"}
               type="button"
@@ -422,7 +424,7 @@ export function GoodsForm({ eventId, item, categories, nextSortOrder, hasMembers
             )}
           >
             <Plus className="h-3.5 w-3.5" aria-hidden="true" />
-            新しいカテゴリ
+            {tr("新しいカテゴリ")}
           </button>
         </div>
         {categoryChoice === "new" && (
@@ -434,20 +436,20 @@ export function GoodsForm({ eventId, item, categories, nextSortOrder, hasMembers
               clearError("category");
             }}
             maxLength={LIMITS.category}
-            aria-label="新しいカテゴリ名"
+            aria-label={tr("新しいカテゴリ名")}
             aria-invalid={!!errors.category}
             className={field.input}
-            placeholder="例: アクリルスタンド"
+            placeholder={tr("例: アクリルスタンド")}
             autoComplete="off"
             autoFocus
           />
         )}
-        {errors.category && <p className={field.error}>{errors.category}</p>}
-        <p className={field.hint}>カテゴリは共有している全員に表示されます。</p>
+        {errors.category && <p className={field.error}>{tr.any(errors.category)}</p>}
+        <p className={field.hint}>{tr("カテゴリは共有している全員に表示されます。")}</p>
       </fieldset>
 
       <div>
-        <label htmlFor="g-description" className={field.label}>概要</label>
+        <label htmlFor="g-description" className={field.label}>{tr("概要")}</label>
         <textarea
           id="g-description"
           value={description}
@@ -459,19 +461,19 @@ export function GoodsForm({ eventId, item, categories, nextSortOrder, hasMembers
           rows={3}
           aria-invalid={!!errors.description}
           className={field.input}
-          placeholder="サイズ、種類数、購入制限など"
+          placeholder={tr("サイズ、種類数、購入制限など")}
         />
-        {errors.description && <p className={field.error}>{errors.description}</p>}
+        {errors.description && <p className={field.error}>{tr.any(errors.description)}</p>}
       </div>
 
       {/* 予約・販売スケジュール（D1: 2択） */}
       <fieldset className="min-w-0">
-        <legend className={field.label}>予約・販売スケジュール</legend>
+        <legend className={field.label}>{tr("予約・販売スケジュール")}</legend>
         <div className="mt-1.5 space-y-2">
           {(
             [
-              [false, "イベントと同じ"],
-              [true, "このグッズだけ別に設定"],
+              [false, tr("イベントと同じ")],
+              [true, tr("このグッズだけ別に設定")],
             ] as const
           ).map(([v, label]) => (
             <label
@@ -486,7 +488,7 @@ export function GoodsForm({ eventId, item, categories, nextSortOrder, hasMembers
                 <span className="block text-sm font-bold">{label}</span>
                 {!v && (
                   <span className="mt-0.5 block text-xs text-slate-600 dark:text-slate-300">
-                    {isScheduleEmpty(eventSchedule) ? "イベントには予約・販売の日時が設定されていません" : <ScheduleLine schedule={eventSchedule} compact />}
+                    {isScheduleEmpty(eventSchedule) ? tr("イベントには予約・販売の日時が設定されていません") : <ScheduleLine schedule={eventSchedule} compact />}
                   </span>
                 )}
               </span>
@@ -499,7 +501,7 @@ export function GoodsForm({ eventId, item, categories, nextSortOrder, hasMembers
               idPrefix="g-schedule"
               value={ownSchedule}
               disabled={busy}
-              error={errors.schedule}
+              error={errors.schedule && tr.any(errors.schedule)}
               onChange={(next) => {
                 setOwnSchedule(next);
                 clearError("schedule");
@@ -513,37 +515,37 @@ export function GoodsForm({ eventId, item, categories, nextSortOrder, hasMembers
         <div className="flex flex-col gap-3 sm:flex-row-reverse">
           <button type="submit" disabled={busy || !online} className={`${btn.primary} sm:min-w-36`}>
             {saving === "save" && <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />}
-            {item ? "保存する" : "保存して一覧へ"}
+            {item ? tr("保存する") : tr("保存して一覧へ")}
           </button>
           {!item && (
             <button type="button" onClick={() => requestSave("continue")} disabled={busy || !online} className={btn.secondary}>
               {saving === "continue" && <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />}
-              保存して続けて追加
+              {tr("保存して続けて追加")}
             </button>
           )}
         </div>
         {item && (
           <button type="button" onClick={() => setConfirmDelete(true)} disabled={busy || !online} className={btn.danger}>
-            このグッズを削除
+            {tr("このグッズを削除")}
           </button>
         )}
       </div>
-      {!online && <p className="text-sm text-amber-700 dark:text-amber-400">オフラインのため保存できません。</p>}
+      {!online && <p className="text-sm text-amber-700 dark:text-amber-400">{tr("オフラインのため保存できません。")}</p>}
 
       <ConfirmDialog
         open={confirmDelete}
-        title={`「${item?.name ?? ""}」を削除しますか？`}
-        confirmLabel="削除する"
+        title={tr("「{name}」を削除しますか？", { name: item?.name ?? "" })}
+        confirmLabel={tr("削除する")}
         busy={deleting}
         onConfirm={onDelete}
         onCancel={() => setConfirmDelete(false)}
       >
-        一覧から表示されなくなります。この操作は元に戻せません。
+        {tr("一覧から表示されなくなります。この操作は元に戻せません。")}
       </ConfirmDialog>
       <ConfirmDialog
         open={!!pending}
-        title="この内容で保存しますか？"
-        confirmLabel="保存する"
+        title={tr("この内容で保存しますか？")}
+        confirmLabel={tr("保存する")}
         busy={saving !== false}
         onConfirm={() => pending && save(pending.mode)}
         onCancel={() => setPending(null)}

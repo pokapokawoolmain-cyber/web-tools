@@ -86,7 +86,8 @@ test("FLOW 2: 未ログインで共有URLを開く → イベント・グッズ�
   await expect(page.getByRole("heading", { name: "共有E2Eライブ [TEST]" })).toBeVisible();
   for (const n of ["Goods A", "Goods B", "Goods C"]) await expect(page.getByText(n, { exact: true }).first()).toBeVisible();
   await expect(page.getByText("¥1,000")).toBeVisible();
-  await expect(page.locator("[aria-pressed]")).toHaveCount(0);
+  // 見る人自身が付ける印（持ってる・欲しい）はあるが、作った人の取得状況は出ない＝全部オフで始まる
+  await expect(page.locator('[aria-pressed="true"]')).toHaveCount(0);
   await expect(page.getByText(/取得済み|未取得/)).toHaveCount(0);
   const html = await page.content();
   expect(html).not.toContain(token);
@@ -208,9 +209,9 @@ test("FLOW 9: 期限切れリンクは拒否される", async ({ browser }) => {
   await page.goto(`/mochico/s/${expiredToken}`);
   await expect(page.getByText("この共有リンクは期限切れです")).toBeVisible();
   await page.goto("/mochico/s/" + "Q".repeat(43));
-  await expect(page.getByText("この共有リンクは利用できません")).toBeVisible();
+  await expect(page.locator("#main-content").getByText("この共有リンクは利用できません")).toBeVisible();
   await page.goto("/mochico/s/" + eventId); // event UUID では開けない
-  await expect(page.getByText("この共有リンクは利用できません")).toBeVisible();
+  await expect(page.locator("#main-content").getByText("この共有リンクは利用できません")).toBeVisible();
   await ctx.close();
   await admin.from("share_links").update({ status: "revoked" }).eq("token", expiredToken);
 });

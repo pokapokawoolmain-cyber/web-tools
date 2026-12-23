@@ -14,13 +14,13 @@ export type SortKey = "registered" | "name" | "price-asc" | "price-desc" | "dead
 /** "all" = すべて、"none" = 未分類、それ以外はカテゴリ ID */
 export type CategoryFilter = string;
 
-export const SORT_LABELS: Record<SortKey, string> = {
+export const SORT_LABELS = {
   registered: "登録順",
   name: "名前順",
   "price-asc": "価格の安い順",
   "price-desc": "価格の高い順",
   deadline: "予約期限が近い順",
-};
+} as const satisfies Record<SortKey, string>;
 
 /** 比較用に正規化: NFKC（全角英数→半角など）→ 小文字 → カタカナをひらがなへ */
 export function normalizeForSearch(s: string): string {

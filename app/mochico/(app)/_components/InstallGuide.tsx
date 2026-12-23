@@ -9,11 +9,14 @@ import { X } from "lucide-react";
 import type { Platform } from "@/lib/goods/pwa";
 import { GOODS_APP_SHORT_NAME } from "@/lib/goods/app-meta";
 import { btn } from "@/lib/goods/ui";
+import { useTr } from "@/lib/mochico/i18n/app-client";
+import { trNodes } from "@/lib/mochico/i18n/app-tr";
 
 /** iOS の共有アイコン（□＋↑）の説明用の図。ボタンではない */
 function ShareGlyph() {
+  const tr = useTr();
   return (
-    <span className="mx-0.5 inline-flex h-6 w-6 items-center justify-center rounded-md border border-slate-300 align-middle dark:border-zinc-600" aria-label="共有のマーク">
+    <span className="mx-0.5 inline-flex h-6 w-6 items-center justify-center rounded-md border border-slate-300 align-middle dark:border-zinc-600" aria-label={tr("共有のマーク")}>
       <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
         <path d="M12 3v12" />
         <path d="M8 7l4-4 4 4" />
@@ -23,21 +26,24 @@ function ShareGlyph() {
   );
 }
 function MoreGlyph() {
+  const tr = useTr();
   return (
-    <span className="mx-0.5 inline-flex h-6 min-w-6 items-center justify-center rounded-md border border-slate-300 px-1 align-middle text-sm font-bold leading-none dark:border-zinc-600" aria-label="「…」のマーク">
+    <span className="mx-0.5 inline-flex h-6 min-w-6 items-center justify-center rounded-md border border-slate-300 px-1 align-middle text-sm font-bold leading-none dark:border-zinc-600" aria-label={tr("「…」のマーク")}>
       …
     </span>
   );
 }
 function MenuGlyph() {
+  const tr = useTr();
   return (
-    <span className="mx-0.5 inline-flex h-6 w-6 items-center justify-center rounded-md border border-slate-300 align-middle text-sm font-bold leading-none dark:border-zinc-600" aria-label="「︙」のマーク">
+    <span className="mx-0.5 inline-flex h-6 w-6 items-center justify-center rounded-md border border-slate-300 align-middle text-sm font-bold leading-none dark:border-zinc-600" aria-label={tr("「︙」のマーク")}>
       ︙
     </span>
   );
 }
 
 function Steps({ steps }: { steps: ReactNode[] }) {
+  const tr = useTr();
   return (
     <ol className="mt-4 space-y-3">
       {steps.map((s, i) => (
@@ -46,7 +52,7 @@ function Steps({ steps }: { steps: ReactNode[] }) {
             {i + 1}
           </span>
           <p className="pt-0.5 text-[15px] leading-relaxed text-slate-800 dark:text-slate-200">
-            <span className="sr-only">手順{i + 1}: </span>
+            <span className="sr-only">{tr("手順{n}: ", { n: i + 1 })}</span>
             {s}
           </p>
         </li>
@@ -64,6 +70,7 @@ export function guideVariantFor(p: Platform): GuideVariant {
 }
 
 function GuideBody({ variant }: { variant: GuideVariant }) {
+  const tr = useTr();
   switch (variant) {
     case "ios-safari":
       return (
@@ -71,13 +78,13 @@ function GuideBody({ variant }: { variant: GuideVariant }) {
           <Steps
             steps={[
               <>
-                画面の <MoreGlyph /> をタップして「共有」を選びます（<ShareGlyph /> が見えている場合はそれをタップ）
+                {trNodes(tr, "画面の {more} をタップして「共有」を選びます（{share} が見えている場合はそれをタップ）", { more: <MoreGlyph />, share: <ShareGlyph /> })}
               </>,
-              <>出てきた一覧を下にスクロールして「ホーム画面に追加」をタップ</>,
-              <>「Webアプリとして開く」がある場合はオンのまま、右上の「追加」をタップ</>,
+              <>{tr("出てきた一覧を下にスクロールして「ホーム画面に追加」をタップ")}</>,
+              <>{tr("「Webアプリとして開く」がある場合はオンのまま、右上の「追加」をタップ")}</>,
             ]}
           />
-          <p className="mt-4 text-sm text-slate-600 dark:text-slate-400">ホーム画面に「{GOODS_APP_SHORT_NAME}」のアイコンが追加されます。次回からはアイコンをタップするだけで開けます。</p>
+          <p className="mt-4 text-sm text-slate-600 dark:text-slate-400">{tr("ホーム画面に「{app}」のアイコンが追加されます。次回からはアイコンをタップするだけで開けます。", { app: GOODS_APP_SHORT_NAME })}</p>
         </>
       );
     case "ios-other":
@@ -86,14 +93,14 @@ function GuideBody({ variant }: { variant: GuideVariant }) {
           <Steps
             steps={[
               <>
-                アドレスバーの右側などにある <ShareGlyph /> 共有ボタンをタップ（見つからない場合は <MoreGlyph /> などのメニューから「共有」）
+                {trNodes(tr, "アドレスバーの右側などにある {share} 共有ボタンをタップ（見つからない場合は {more} などのメニューから「共有」）", { more: <MoreGlyph />, share: <ShareGlyph /> })}
               </>,
-              <>「ホーム画面に追加」をタップ</>,
-              <>右上の「追加」をタップ</>,
+              <>{tr("「ホーム画面に追加」をタップ")}</>,
+              <>{tr("右上の「追加」をタップ")}</>,
             ]}
           />
           <p className="mt-4 text-sm text-slate-600 dark:text-slate-400">
-            「ホーム画面に追加」が見つからない場合は、このページを <strong>Safari</strong> で開くと追加できます。
+            {trNodes(tr, "「ホーム画面に追加」が見つからない場合は、このページを {safari} で開くと追加できます。", { safari: <strong>Safari</strong> })}
           </p>
         </>
       );
@@ -102,13 +109,13 @@ function GuideBody({ variant }: { variant: GuideVariant }) {
       return (
         <>
           <p className="mt-4 text-[15px] leading-relaxed text-slate-800 dark:text-slate-200">
-            いまは LINE などのアプリの中で開いているため、ホーム画面に追加できません。
+            {tr("いまは LINE などのアプリの中で開いているため、ホーム画面に追加できません。")}
           </p>
           <Steps
             steps={[
-              <>画面の右上（または右下）のメニューをタップ</>,
-              <>{variant === "ios-inapp" ? "「Safariで開く」（または「ブラウザで開く」）" : "「ブラウザで開く」（「Chromeで開く」など）"}を選ぶ</>,
-              <>開いたページで、もう一度「ホーム画面に追加」を押す</>,
+              <>{tr("画面の右上（または右下）のメニューをタップ")}</>,
+              <>{tr(variant === "ios-inapp" ? "「Safariで開く」（または「ブラウザで開く」）を選ぶ" : "「ブラウザで開く」（「Chromeで開く」など）を選ぶ")}</>,
+              <>{tr("開いたページで、もう一度「ホーム画面に追加」を押す")}</>,
             ]}
           />
         </>
@@ -118,23 +125,24 @@ function GuideBody({ variant }: { variant: GuideVariant }) {
         <Steps
           steps={[
             <>
-              ブラウザの右上の <MenuGlyph /> メニューをタップ
+              {trNodes(tr, "ブラウザの右上の {menu} メニューをタップ", { menu: <MenuGlyph /> })}
             </>,
-            <>「ホーム画面に追加」または「アプリをインストール」をタップ</>,
-            <>確認画面で「インストール」（または「追加」）をタップ</>,
+            <>{tr("「ホーム画面に追加」または「アプリをインストール」をタップ")}</>,
+            <>{tr("確認画面で「インストール」（または「追加」）をタップ")}</>,
           ]}
         />
       );
     default:
       return (
         <p className="mt-4 text-[15px] leading-relaxed text-slate-800 dark:text-slate-200">
-          ホーム画面への追加は、スマートフォンで使うときに便利な機能です。スマートフォンでこのページを開き、「設定」の「ホーム画面への追加方法」をご覧ください。
+          {tr("ホーム画面への追加は、スマートフォンで使うときに便利な機能です。スマートフォンでこのページを開き、「設定」の「ホーム画面への追加方法」をご覧ください。")}
         </p>
       );
   }
 }
 
 export function InstallGuideDialog({ open, variant, onClose }: { open: boolean; variant: GuideVariant; onClose: () => void }) {
+  const tr = useTr();
   const ref = useRef<HTMLDialogElement>(null);
   useEffect(() => {
     const d = ref.current;
@@ -159,18 +167,18 @@ export function InstallGuideDialog({ open, variant, onClose }: { open: boolean; 
         <div className="goods-slide-up p-5" style={{ paddingBottom: "max(1.25rem, env(safe-area-inset-bottom))" }}>
           <div className="flex items-start justify-between gap-3">
             <h2 id="install-guide-title" className="text-lg font-bold">
-              ホーム画面に追加する方法
+              {tr("ホーム画面に追加する方法")}
             </h2>
-            <button type="button" onClick={onClose} aria-label="閉じる" className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:hover:bg-zinc-800">
+            <button type="button" onClick={onClose} aria-label={tr("閉じる")} className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:hover:bg-zinc-800">
               <X className="h-5 w-5" aria-hidden="true" />
             </button>
           </div>
           {variant !== "desktop" && (
-            <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">この画面を閉じてから、ブラウザの画面で操作してください。</p>
+            <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">{tr("この画面を閉じてから、ブラウザの画面で操作してください。")}</p>
           )}
           <GuideBody variant={variant} />
           <button type="button" onClick={onClose} className={`${btn.primary} mt-6 w-full`}>
-            わかりました
+            {tr("わかりました")}
           </button>
         </div>
       )}
