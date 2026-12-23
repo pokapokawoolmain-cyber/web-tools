@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Fragment } from "react";
 import { getBlogPost } from "@/data/blog-posts";
+import { clusterLanguages } from "@/lib/overseas/alternates";
 import { mochicoArticleMeta } from "../_components/mochico/meta";
 import { GoodsBudget } from "../_components/oshi/LiveWidgets";
 import { withUtm } from "../_components/oshi/utm";
@@ -47,7 +48,7 @@ export const metadata = mochicoArticleMeta(post, [
   "米津玄師 物販 何時から",
   "米津玄師 グッズ 販売時間",
   "米津玄師 ライブ ガチャ",
-]);
+], clusterLanguages("yonezu-ghost"));
 
 const TOC: TocItem[] = [
   { id: "lineup", label: "グッズ全21アイテムと価格" },
@@ -639,7 +640,7 @@ export default function Page() {
         campaign="yonezu-ghost-tour-goods"
         placement="footer"
         tour="米津玄師「GHOST」"
-        goodsCount={20}
+        goodsCount={21}
         note="ツアーのグッズを Mochico のリストで公開中。買ったものをチェックしておけば、ツアー後の通販で買い足すものがすぐ分かります。"
       />
       <p>
@@ -693,6 +694,9 @@ export default function Page() {
       </div>
       <p className={s.tableNote}>
         出典：米津玄師 official site「REISSUE RECORDS」の「KENSHI YONEZU 2026-2027 WORLD TOUR / GHOST」（2026年12月22日確認）。開演時間・チケット・現地のグッズ販売は、公式が「各地のプロモーター公式サイトで確認」と案内しています（この記事では未確認）。ワールドツアー会場で売る「GHOST WORLD TOUR TEE」は、12/24(木) 19:00から公式ONLINE STOREでも数量限定で販売されます（REISSUE RECORDS「GOODS / GHOST」、2026年12月23日確認）。
+      </p>
+      <p>
+        海外公演の情報は、現地の言葉でもまとめています：<Link href="/blog/tw/yonezu-ghost-taipei-goods" hrefLang="zh-TW">台北公演（繁體中文）</Link>、<Link href="/blog/kr/yonezu-ghost-korea-goods" hrefLang="ko">韓国公演（한국어）</Link>、<Link href="/blog/en/kenshi-yonezu-ghost-world-tour-merch" hrefLang="en">World Tour（English）</Link>。
       </p>
 
       <H2 id="links" num={10}>
