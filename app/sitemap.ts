@@ -228,6 +228,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${siteUrl}/blog/voltaction-evolve-goods`, lastModified: blogDate("voltaction-evolve-goods"), changeFrequency: "weekly", priority: 0.8 },
     { url: `${siteUrl}/blog/hololive-records-music-stage-2027-goods`, lastModified: blogDate("hololive-records-music-stage-2027-goods"), changeFrequency: "weekly", priority: 0.8 },
     { url: `${siteUrl}/blog/hololive-our-new-symphony-seoul-goods`, lastModified: blogDate("hololive-our-new-symphony-seoul-goods"), changeFrequency: "weekly", priority: 0.8 },
+    { url: `${siteUrl}/blog/chiikawa-9090-popup-2027-goods`, lastModified: blogDate("chiikawa-9090-popup-2027-goods"), changeFrequency: "weekly", priority: 0.8 },
+    { url: `${siteUrl}/blog/genshin-yukiguni-fantasia-popup-goods`, lastModified: blogDate("genshin-yukiguni-fantasia-popup-goods"), changeFrequency: "weekly", priority: 0.8 },
     { url: `${siteUrl}/blog/laposta-2027-jo1-goods`, lastModified: blogDate("laposta-2027-jo1-goods"), changeFrequency: "weekly", priority: 0.8 },
     { url: `${siteUrl}/blog/laposta-2027-ini-goods`, lastModified: blogDate("laposta-2027-ini-goods"), changeFrequency: "weekly", priority: 0.8 },
     { url: `${siteUrl}/blog/laposta-2027-dxteen-goods`, lastModified: blogDate("laposta-2027-dxteen-goods"), changeFrequency: "weekly", priority: 0.8 },

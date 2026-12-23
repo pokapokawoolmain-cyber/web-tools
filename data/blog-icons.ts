@@ -106,6 +106,8 @@ export const BLOG_ICONS: Record<string, BlogIcon> = {
   "voltaction-evolve-goods": { icon: Zap, color: "#e3b800" },
   "hololive-records-music-stage-2027-goods": { icon: Sparkles, color: "#38bdf8" },
   "hololive-our-new-symphony-seoul-goods": { icon: Sparkles, color: "#0ea5e9" },
+  "chiikawa-9090-popup-2027-goods": { icon: Sparkles, color: "#d6337f" },
+  "genshin-yukiguni-fantasia-popup-goods": { icon: Sparkles, color: "#0a7bbf" },
   "laposta-2027-jo1-goods": { icon: Users, color: "#b8860b" },
   "laposta-2027-ini-goods": { icon: Users, color: "#b8860b" },
   "laposta-2027-dxteen-goods": { icon: Users, color: "#b8860b" },
