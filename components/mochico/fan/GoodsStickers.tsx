@@ -46,3 +46,27 @@ export function GoodsSticker({ art }: { art: ArtKey }) {
     </svg>
   );
 }
+
+/** 韓国版（/mochico/kr）の配色。白いフチのついたステッカーにする */
+const KR_COLOR: Record<string, string> = { [O]: "#17103a", [V]: "#2f4bff", [L]: "#8fb0ff", [Y]: "#c8ff2e", [P]: "#ff4fa3" };
+const kr = (c: string) => KR_COLOR[c] ?? c;
+
+/** 同じ絵を何十回も使うので、形はページに1回だけ書き、KrSticker から参照する */
+export function KrStickerDefs() {
+  return (
+    <svg width="0" height="0" style={{ position: "absolute" }} aria-hidden="true" focusable="false">
+      <defs>
+        {(Object.entries(ART) as [string, Shape[]][]).map(([key, shapes]) => (
+          <g key={key} id={`kr-${key}`} strokeLinejoin="round" strokeLinecap="round">
+            <g stroke={W} strokeWidth="18">
+              {shapes.map(([d, fill], i) => <path key={i} d={d} fill={fill === "none" ? "none" : W} />)}
+            </g>
+            <g stroke={kr(O)} strokeWidth="4.5">
+              {shapes.map(([d, fill, extra], i) => <path key={i} d={d} fill={kr(fill)} {...extra} {...(extra?.stroke ? { stroke: kr(extra.stroke) } : {})} />)}
+            </g>
+          </g>
+        ))}
+      </defs>
+    </svg>
+  );
+}

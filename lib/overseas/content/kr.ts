@@ -65,7 +65,7 @@ export const KR_POSTS: OverseasPost[] = [
           { t: "p", text: "일본 투어에서 판매한 공식 굿즈의 세금 포함 정가입니다. 내한 공연에서 전부 판매한다는 뜻은 아니며, 현장 가격은 달라질 수 있습니다. 사고 싶은 것을 누르면 합계가 나옵니다." },
           { t: "picker", currency: "JPY", items: yonezuItems("ko") },
           { t: "card", kind: "point", label: "월드투어 한정", text: "**GHOST WORLD TOUR TEE**는 {¥5500}이며, 일본 국내 투어에서는 팔지 않았던 상품입니다. 공식 안내에 ‘월드투어 공연장에서 판매’라고 적힌 것은 지금까지 이 티셔츠뿐입니다." },
-          { t: "cta", title: "살 것, 산 것을 한눈에", text: "Mochico에 사고 싶은 굿즈를 적어 두면 합계와 수집률이 자동으로 계산됩니다. 친구와 목록을 공유해도 내가 산 것은 나만 볼 수 있습니다. 화면은 한국어로 나옵니다.", href: "/mochico?lang=ko", label: "Mochico 살펴보기" },
+          { t: "cta", title: "살 것, 산 것을 한눈에", text: "Mochico에 사고 싶은 굿즈를 적어 두면 합계와 수집률이 자동으로 계산됩니다. 친구와 목록을 공유해도 내가 산 것은 나만 볼 수 있습니다. 화면은 한국어로 나옵니다.", href: "/mochico/kr", label: "Mochico 살펴보기" },
         ],
       },
       {
