@@ -7,6 +7,7 @@
 // - 価格は各公式サイトで確認したもの（確認日を checkedAt に書く）
 // ============================================================
 import { JF2027_ITEMS } from "./templates-jf2027";
+import { YOASOBI_SG } from "./templates-sg";
 
 export interface TemplateItem {
   name: string;
@@ -38,6 +39,8 @@ export interface GoodsTemplate {
   /** 関連する記事 */
   articleHref?: string;
   items: TemplateItem[];
+  /** 海外公演の現地価格（items と同じ並び）。あるときは円ではなくこちらを見せ、作成画面は英語にする */
+  local?: { symbol: string; prices: number[]; boothPrices: number[]; listPath: string };
 }
 
 const GHOST: GoodsTemplate = {
@@ -130,8 +133,11 @@ const DISNEY_XMAS: GoodsTemplate = {
 
 export const GOODS_TEMPLATES: GoodsTemplate[] = [GHOST, JF2027, DISNEY_XMAS];
 
+/** 国別ページからだけ使うテンプレート。日本語の一覧・おすすめには出さない */
+const LOCAL_TEMPLATES: GoodsTemplate[] = [YOASOBI_SG];
+
 export function getTemplate(id: string): GoodsTemplate | undefined {
-  return GOODS_TEMPLATES.find((t) => t.id === id);
+  return [...GOODS_TEMPLATES, ...LOCAL_TEMPLATES].find((t) => t.id === id);
 }
 
 /** 選んだ番号（"0,3,5"）を読み、範囲外・重複を除く。空なら null */

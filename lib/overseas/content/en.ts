@@ -1,4 +1,6 @@
 // English articles. Facts checked on 2026-12-23. When a promoter posts an update, edit here and add updatedAt
+import { SG_LIST_PATH } from "@/lib/mochico/fan-sg";
+import { SG_GOODS } from "@/lib/mochico/templates-sg";
 import { LIVE_LISTS } from "@/app/blog/_components/oshi/live-lists";
 import type { OverseasPost } from "../types";
 import { YO_PRICES } from "../yoasobi-prices";
@@ -139,10 +141,10 @@ export const EN_POSTS: OverseasPost[] = [
     kind: "live",
     cluster: "yoasobi-super-planet",
     theme: "yoasobi",
-    title: "YOASOBI Singapore Merch 2027: Pre-order vs Venue Prices",
+    title: "How to Buy YOASOBI Singapore Merch 2027: Pre-order and Pickup",
     description: `YOASOBI Singapore merch for February 20, 2027 at the National Stadium: online pre-order and on-site prices for ${sg.length + SG_ONLY.length} items, the January 2 delivery cut-off, free pickup, purchase limits and door times.`,
-    keywords: ["yoasobi merch singapore", "yoasobi merch 2027", "yoasobi concert merch", "yoasobi singapore 2027", "yoasobi super planet merch"],
-    h1: "YOASOBI Singapore merch: pre-order prices, venue prices and deadlines",
+    keywords: ["yoasobi merch singapore", "yoasobi singapore merch pre order", "yoasobi merch 2027", "yoasobi concert merch", "yoasobi singapore 2027", "yoasobi super planet merch"],
+    h1: "How to buy YOASOBI Singapore merch: pre-order, pickup and prices",
     lead: "Every item costs more at the stadium than it does online. If you're going on February 20, here is what you'd save and when to order.",
     stickers: ["Feb 20, 2027", "National Stadium", "Pre-order open", "S$ prices"],
     publishedAt: "2026-12-23",
@@ -163,7 +165,7 @@ export const EN_POSTS: OverseasPost[] = [
               ...SG_ONLY.map(([n, a, b]) => [n, `S$${a}`, `S$${b}`, `S$${b - a}`]),
               ...sg.map((p) => [p.en, `S$${p.sgd![0]}`, `S$${p.sgd![1]}`, `S$${p.sgd![1] - p.sgd![0]}`]),
             ],
-            note: `Source: product pages at [SOZO SHOP](${SHOP}), checked December 23, 2026. Colours of the same item cost the same.`,
+            note: `Source: product pages at [SOZO SHOP](${SHOP}), checked December 23, 2026. The shop lists ${SG_GOODS.length} products because it counts colours separately. Colours of the same item cost the same.`,
           },
           { t: "card", kind: "point", label: "Only in Singapore", text: "The black **Super Planet Shirt** (S$75 online) has a Merlion wearing headphones on the front. The shop marks it as a Singapore exclusive." },
         ],
@@ -180,6 +182,7 @@ export const EN_POSTS: OverseasPost[] = [
             ],
           },
           { t: "p", text: "Bags, towels, keyrings and other small items show a limit of 3 per order. Clothing has its own size options, so check the size chart on each product page." },
+          { t: "cta", title: "Save your picks before you order", text: `All ${SG_GOODS.length} products with both prices, colours listed separately. Tap what you want, then keep the list for show day.`, href: SG_LIST_PATH, label: "Open the Singapore merch list" },
         ],
       },
       {

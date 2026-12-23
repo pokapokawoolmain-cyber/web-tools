@@ -55,6 +55,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // Mochico 公開 LP（アプリ本体・共有URLは載せない）
     { url: `${siteUrl}/mochico`, lastModified: new Date("2026-10-26"), changeFrequency: "weekly", priority: 0.8 },
     { url: `${siteUrl}/mochico/tw`, lastModified: new Date("2026-12-23"), changeFrequency: "weekly", priority: 0.8 },
+    { url: `${siteUrl}/mochico/sg`, lastModified: new Date("2026-12-23"), changeFrequency: "weekly", priority: 0.8 },
     // 海外向けブログ（繁体字・韓国語・英語）
     ...REGIONS.map((r) => ({ url: `${siteUrl}/blog/${r}`, lastModified: new Date("2026-12-23"), changeFrequency: "weekly" as const, priority: 0.7 })),
     ...OVERSEAS_POSTS.map((p) => ({ url: `${siteUrl}/blog/${p.region}/${p.slug}`, lastModified: new Date(p.updatedAt ?? p.publishedAt), changeFrequency: "weekly" as const, priority: 0.8 })),
