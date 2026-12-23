@@ -122,7 +122,7 @@ const seoContent = (
       <ul className="space-y-1.5 list-disc list-inside">
         <li>逆にPDFの文章をWordに戻したい場合は<Link href="/tools/pdf-to-word" className="text-blue-600 dark:text-blue-400 hover:underline mx-1">PDF→Word変換</Link></li>
         <li>Excelファイルも変換したい場合は<Link href="/tools/excel-to-pdf" className="text-blue-600 dark:text-blue-400 hover:underline mx-1">Excel→PDF変換</Link></li>
-        <li>履歴書・職務経歴書をそのまま作りたい場合は<Link href="/tools/resume-builder" className="text-blue-600 dark:text-blue-400 hover:underline mx-1">履歴書・職務経歴書作成</Link></li>
+        <li>職務経歴書をそのまま作りたい場合は<Link href="/tools/resume-builder" className="text-blue-600 dark:text-blue-400 hover:underline mx-1">職務経歴書作成</Link></li>
       </ul>
     </section>
   </div>
