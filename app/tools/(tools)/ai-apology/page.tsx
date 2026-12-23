@@ -61,7 +61,7 @@ const seoContent = (
       <ul className="space-y-1.5">
         <li>・通常の連絡は <Link href="/tools/ai-email" className="text-violet-600 dark:text-violet-400 hover:underline">AIメール作成</Link></li>
         <li>・お願い・お断りは <Link href="/tools/ai-decline" className="text-violet-600 dark:text-violet-400 hover:underline">AI断り文作成</Link></li>
-        <li>・敬語の確認は <Link href="/tools/ai-keigo" className="text-violet-600 dark:text-violet-400 hover:underline">AI敬語変換</Link></li>
+        <li>・敬語の確認は <Link href="/tools/ai-keigo" className="text-violet-600 dark:text-violet-400 hover:underline">敬語変換</Link></li>
       </ul>
     </section>
   </div>

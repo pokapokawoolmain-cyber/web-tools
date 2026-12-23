@@ -71,7 +71,7 @@ const STORIES = [
       { name: "請求書作成", href: "/tools/invoice-generator" },
       { name: "見積書作成", href: "/tools/estimate-generator" },
       { name: "業務委託契約書", href: "/tools/business-contract-generator" },
-      { name: "履歴書・職務経歴書", href: "/tools/resume-builder" },
+      { name: "職務経歴書作成", href: "/tools/resume-builder" },
     ],
     accent: "text-violet-600 dark:text-violet-400",
     border: "border-violet-500/20",
