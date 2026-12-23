@@ -42,7 +42,7 @@ export function TwFooter() {
         <nav aria-label="語言與相關連結">
           <a href="/mochico?lang=ja" lang="ja" hrefLang="ja">日本語</a>
           <a href={TW_PATH} aria-current="true">繁體中文</a>
-          <a href="/mochico?lang=ko" lang="ko" hrefLang="ko">한국어</a>
+          <a href="/mochico/kr" lang="ko" hrefLang="ko">한국어</a>
           <a href="/mochico?lang=en" lang="en" hrefLang="en">English</a>
           <a href="/mochico?lang=zh-tw">Mochico 完整介紹</a>
           <a href="/mochico/terms" hrefLang="ja">使用條款（日文）</a>

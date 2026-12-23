@@ -28,6 +28,7 @@ const TEXT = {
     total: "合計",
     start: "このリストで始める",
     empty: "グッズを選んでください",
+    fx: "",
   },
   "zh-TW": {
     label: "Mochico 周邊清單",
@@ -40,6 +41,20 @@ const TEXT = {
     total: "合計",
     start: "存成我的清單",
     empty: "先選想買的周邊",
+    fx: "台幣是約略金額，",
+  },
+  ko: {
+    label: "Mochico 굿즈 리스트",
+    checked: (d: string) => `일본 정가(세금 포함), ${d.replace(/-/g, "/")} 확인. 출처:`,
+    checkedAfter: "· ",
+    choose: "사고 싶은 굿즈를 골라 주세요.",
+    allOff: "모두 해제",
+    allOn: "모두 선택",
+    selected: (n: number) => `${n}종 선택`,
+    total: "합계",
+    start: "내 리스트로 저장",
+    empty: "굿즈를 골라 주세요",
+    fx: "원화는 대략적인 금액이에요. ",
   },
   en: {
     label: "Mochico merch list",
@@ -52,10 +67,11 @@ const TEXT = {
     total: "Total",
     start: "Save as my list",
     empty: "Pick something first",
+    fx: "",
   },
 };
 
-/** locale・fx は国別ページ（/mochico/tw/list）から使うときだけ渡す。渡さなければ日本語・円だけ */
+/** locale・fx は国別ページ（/mochico/tw/list など）から使うときだけ渡す。渡さなければ日本語・円だけ */
 export function TemplatePicker({ template: t, locale = "ja", fx }: { template: GoodsTemplate; locale?: keyof typeof TEXT; fx?: FxInfo }) {
   const x = TEXT[locale];
   const [picked, setPicked] = useState<Set<number>>(() => new Set(t.selectAll ? t.items.map((_, i) => i) : []));
@@ -103,7 +119,7 @@ export function TemplatePicker({ template: t, locale = "ja", fx }: { template: G
   };
 
   return (
-    <div className="min-h-screen bg-[#fbf9ff] text-[#1b1430]">
+    <div className={`min-h-screen bg-[#fbf9ff] text-[#1b1430]${locale === "ko" ? " break-keep" : ""}`}>
       <AcquisitionBeacon entry="template" />
       <div className="mx-auto max-w-2xl px-4 pt-8 pb-40">
         <header className="space-y-3">
@@ -124,11 +140,11 @@ export function TemplatePicker({ template: t, locale = "ja", fx }: { template: G
           </p>
           {fx && (
             <p className="text-[12px] text-[#625b7c]">
-              台幣是約略金額，{fxRateLabel(fx)}（{fx.date.replace(/-/g, "/")}，
+              {x.fx}{fxRateLabel(fx)}{locale === "ko" ? ` (${fx.date.replace(/-/g, "/")}, ` : `（${fx.date.replace(/-/g, "/")}，`}
               <a href={FX_SOURCE_URL} target="_blank" rel="noopener noreferrer" className="underline">
                 ExchangeRate-API
               </a>
-              ）。
+              {locale === "ko" ? ")" : "）。"}
             </p>
           )}
           {t.articleHref && (

@@ -36,7 +36,7 @@ export function SgFooter() {
         <nav aria-label="Languages and links">
           <a href="/mochico?lang=ja" lang="ja" hrefLang="ja">日本語</a>
           <a href="/mochico/tw" lang="zh-Hant-TW" hrefLang="zh-TW">繁體中文</a>
-          <a href="/mochico?lang=ko" lang="ko" hrefLang="ko">한국어</a>
+          <a href="/mochico/kr" lang="ko" hrefLang="ko">한국어</a>
           <a href={SG_PATH} aria-current="true">English</a>
           <a href="/mochico?lang=en">More about Mochico</a>
           <a href="/mochico/terms" hrefLang="ja">Terms (Japanese)</a>

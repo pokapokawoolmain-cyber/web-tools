@@ -24,6 +24,7 @@ const ogImageUrl = (l: Locale) => (l === "ja" ? "/mochico/opengraph-image" : `/m
 export function lpLanguages(): Record<string, string> {
   const languages: Record<string, string> = Object.fromEntries(LOCALES.map((l) => [l === "zh-TW" ? "zh-Hant" : LOCALE_HREFLANG[l], lpUrl(l)]));
   languages["zh-TW"] = `${ORIGIN}/mochico/tw`;
+  languages["ko-KR"] = `${ORIGIN}/mochico/kr`;
   languages["en-SG"] = `${ORIGIN}/mochico/sg`;
   languages["x-default"] = BASE;
   return languages;

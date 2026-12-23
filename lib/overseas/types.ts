@@ -11,7 +11,7 @@ export const REGIONS: Region[] = ["tw", "kr", "en"];
 
 export const REGION: Record<Region, { locale: Locale; htmlLang: string; hreflang: string; ogLocale: string; font: string; mochico: string }> = {
   tw: { locale: "zh-TW", htmlLang: "zh-Hant-TW", hreflang: "zh-TW", ogLocale: "zh_TW", font: "Noto Sans TC", mochico: "/mochico/tw" },
-  kr: { locale: "ko", htmlLang: "ko", hreflang: "ko", ogLocale: "ko_KR", font: "Noto Sans KR", mochico: "/mochico?lang=ko" },
+  kr: { locale: "ko", htmlLang: "ko", hreflang: "ko", ogLocale: "ko_KR", font: "Noto Sans KR", mochico: "/mochico/kr" },
   en: { locale: "en", htmlLang: "en", hreflang: "en", ogLocale: "en_US", font: "Noto Sans", mochico: "/mochico?lang=en" },
 };
 

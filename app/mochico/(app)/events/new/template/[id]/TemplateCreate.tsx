@@ -8,17 +8,18 @@ import { Loader2 } from "lucide-react";
 import { goodsBrowserClient } from "@/lib/goods/supabase/browser";
 import { friendlyDbError } from "@/lib/goods/validation";
 import { btn } from "@/lib/goods/ui";
+import { KR_TEMPLATE } from "@/lib/mochico/fan-kr";
 import { getTemplate, sumPrice } from "@/lib/mochico/templates";
 import { useOnline } from "../../../../_components/useOnline";
 
 const yen = (n: number) => `¥${n.toLocaleString("ja-JP")}`;
 
-export function TemplateCreate({ templateId, picked }: { templateId: string; picked: number[] }) {
+export function TemplateCreate({ templateId, picked, ko = false }: { templateId: string; picked: number[]; ko?: boolean }) {
   const router = useRouter();
   const online = useOnline();
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const t = getTemplate(templateId)!;
+  const t = ko ? KR_TEMPLATE : getTemplate(templateId)!;
   const items = picked.map((i) => t.items[i]);
   // 海外公演のテンプレートは英語で見せる。保存する価格は円の目安、公式の現地価格はグッズの説明に入る
   const local = t.local;
@@ -74,7 +75,7 @@ export function TemplateCreate({ templateId, picked }: { templateId: string; pic
     } catch (err) {
       // 作りかけのイベントを残さない（グッズ・カテゴリはイベントと一緒に見えなくなる）
       if (eventId) await supabase.from("events").update({ deleted_at: new Date().toISOString() }).eq("id", eventId);
-      setError(local ? "Couldn’t create the list. Please try again." : friendlyDbError(err as { code?: string; message?: string }));
+      setError(ko ? "리스트를 만들지 못했어요. 다시 시도해 주세요." : local ? "Couldn’t create the list. Please try again." : friendlyDbError(err as { code?: string; message?: string }));
       setSaving(false);
     }
   }
@@ -82,13 +83,15 @@ export function TemplateCreate({ templateId, picked }: { templateId: string; pic
   return (
     <div className="space-y-5">
       <div className="rounded-2xl border border-slate-200 bg-white p-4 dark:border-zinc-700 dark:bg-zinc-900">
-        <p className="text-[13px] text-slate-500 dark:text-slate-400">{local ? "Your new list" : "作成するリスト"}</p>
+        <p className="text-[13px] text-slate-500 dark:text-slate-400">{ko ? "새 리스트" : local ? "Your new list" : "作成するリスト"}</p>
         <p className="mt-0.5 text-lg font-bold">{t.eventTitle}</p>
         <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">
-          {local ? `${items.length} items, ${localTotal} on pre-order` : `${items.length}点・${categories.length}カテゴリ・合計 ${yen(sumPrice(items))}`}
+          {ko ? `${items.length}종, 합계 ${yen(sumPrice(items))}` : local ? `${items.length} items, ${localTotal} on pre-order` : `${items.length}点・${categories.length}カテゴリ・合計 ${yen(sumPrice(items))}`}
         </p>
         <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">
-          {local
+          {ko
+            ? "만든 뒤에도 굿즈를 더하거나 뺄 수 있고, 산 것은 ‘보유’로 표시할 수 있어요. 저장한 리스트의 금액은 엔화로 계산돼요."
+            : local
             ? "You can add or remove items and mark what you’ve got. Saved lists count in yen, so totals there are estimates. The official S$ prices stay in each item’s notes."
             : `作ったあとは、グッズの追加・削除、写真の登録、持っているかどうかの記録を自由にできます。価格は${t.checkedAt.replaceAll("-", "/")}時点の公式情報です。`}
         </p>
@@ -108,7 +111,7 @@ export function TemplateCreate({ templateId, picked }: { templateId: string; pic
       )}
       <button type="button" onClick={create} disabled={saving || !online || items.length === 0} className={`${btn.primary} w-full`}>
         {saving && <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />}
-        {local ? "Create this list" : "このリストを作成する"}
+        {ko ? "이 리스트 만들기" : local ? "Create this list" : "このリストを作成する"}
       </button>
     </div>
   );
