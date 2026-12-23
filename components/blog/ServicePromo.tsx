@@ -22,7 +22,8 @@ const TONE: Record<PromoTone, { bar: string; iconBox: string; label: string; dot
     iconBox: "bg-white dark:bg-zinc-900 text-blue-600 dark:text-blue-400",
     label: "text-blue-700 dark:text-blue-300",
     dot: "bg-blue-500",
-    button: "bg-blue-600 text-white hover:bg-blue-700",
+    // ! は、本文CSS（.body a）のリンク色に上書きされて青地に濃い文字になるのを防ぐため
+    button: "bg-blue-600 !text-white hover:bg-blue-700",
   },
   calm: {
     bar: "border-stone-300 dark:border-stone-700 bg-[#fffdf8] dark:bg-stone-900/60 text-stone-800 dark:text-stone-100 hover:border-stone-500",

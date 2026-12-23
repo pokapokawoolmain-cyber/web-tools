@@ -19,6 +19,7 @@ import { Parallax, ScrollScale } from "./_components/ScrollFX";
 import { getSiteUrl } from "@/lib/utils";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { MascotSvg } from "@/lib/mochico/icon-render";
+import { formatJaMonthDay, getRecentPosts, lastTouched } from "@/lib/blog/catalog";
 
 const siteUrl = getSiteUrl();
 
@@ -97,6 +98,7 @@ const STATS = [
 
 export default function HomePage() {
   const popularTools = getPopularTools();
+  const recentPosts = getRecentPosts(6);
   const newTools = TOOLS.filter((t) => t.isNew).slice(0, 6);
   const recentlyUpdated = getRecentlyUpdatedTools(6);
   const recentNotes = getRecentReleaseNotes(4);
@@ -358,6 +360,45 @@ export default function HomePage() {
               </ScrollReveal>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* ══════════════════════════════════════════════
+          6.5 最近更新した記事（ブログへの入口）
+      ══════════════════════════════════════════════ */}
+      <section className="py-14 sm:py-20 bg-white dark:bg-zinc-950 border-t border-slate-100 dark:border-zinc-800">
+        <div className="container-base">
+          <ScrollReveal className="flex items-end justify-between mb-6">
+            <div>
+              <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">最近更新した記事</h2>
+              <p className="mt-2 text-[14px] text-slate-500 dark:text-zinc-400">
+                ライブのグッズや会場、PDF・画像の使い方、手取りや税金の計算を、公式の発表と実際の操作で確かめて書いています。
+              </p>
+            </div>
+            <Link
+              href="/blog"
+              className="shrink-0 text-[13px] text-slate-500 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-white inline-flex items-center gap-1 min-h-[44px] transition-colors"
+            >
+              記事一覧 <ArrowRight className="w-3.5 h-3.5" />
+            </Link>
+          </ScrollReveal>
+          <ul className="grid grid-cols-1 lg:grid-cols-2 lg:gap-x-10 border-t border-slate-200 dark:border-zinc-800">
+            {recentPosts.map((post) => (
+              <li key={post.slug} className="border-b border-slate-200 dark:border-zinc-800">
+                <Link href={`/blog/${post.slug}`} className="group grid grid-cols-[4.5rem_1fr] gap-3 py-4">
+                  <time dateTime={lastTouched(post)} className="pt-0.5 text-[13px] tabular-nums text-slate-500 dark:text-zinc-500">
+                    {formatJaMonthDay(lastTouched(post))}
+                  </time>
+                  <span className="min-w-0">
+                    <span className="block text-[15px] font-medium leading-snug text-slate-900 dark:text-white group-hover:underline underline-offset-4 line-clamp-2">
+                      {post.title}
+                    </span>
+                    <span className="mt-1 block text-[12px] text-slate-500 dark:text-zinc-500">{post.category}</span>
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 

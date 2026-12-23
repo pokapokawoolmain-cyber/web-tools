@@ -7,7 +7,7 @@ import type { BudgetItem } from "./LiveWidgets";
 
 export type LiveList = { tour: string; listUrl: string | null; items: BudgetItem[] };
 
-export const LIVE_LISTS: Record<"enhypen" | "snowman" | "mga" | "numberi" | "yoasobi" | "bigbang" | "lesserafim" | "kawaiilab" | "milk" | "jump" | "txt" | "kismy" | "hinata" | "naniwa" | "bump" | "niziu" | "andteam" | "illit" | "starto" | "uverworld" | "fukuyama" | "travisjapan" | "befirst" | "equallove" | "ado" | "pjsekai" | "jeonghanjoshua" | "nexz" | "starglow" | "nogistar" | "glay" | "kinggnu" | "voltaction" | "hololive" | "lapostajo1" | "lapostaini" | "lapostadxteen" | "lapostako1keyz" | "lapostamei" | "lapostaissue" | "fruitszipper" | "candytune" | "sweetsteady" | "cutiestreet" | "morestar", LiveList> = {
+export const LIVE_LISTS: Record<"enhypen" | "snowman" | "mga" | "numberi" | "yoasobi" | "bigbang" | "lesserafim" | "kawaiilab" | "milk" | "jump" | "txt" | "kismy" | "hinata" | "naniwa" | "bump" | "niziu" | "andteam" | "illit" | "starto" | "uverworld" | "fukuyama" | "travisjapan" | "befirst" | "equallove" | "ado" | "pjsekai" | "jeonghanjoshua" | "nexz" | "starglow" | "nogistar" | "glay" | "kinggnu" | "voltaction" | "hololive" | "hololiveseoul" | "lapostajo1" | "lapostaini" | "lapostadxteen" | "lapostako1keyz" | "lapostamei" | "lapostaissue" | "fruitszipper" | "candytune" | "sweetsteady" | "cutiestreet" | "morestar", LiveList> = {
   numberi: {
     tour: "Number_i LIVE TOUR No.Ⅲ",
     listUrl: "https://www.toolboxjp.com/mochico/s/G6ptUDKSAeSWh62YdHchf24YdHc8Xr7EZggdAR5pslI",
@@ -940,6 +940,21 @@ export const LIVE_LISTS: Record<"enhypen" | "snowman" | "mga" | "numberi" | "yoa
       { name: "hololive RECORDS MUSIC STAGE 2027 タオル", price: 2200 },
       { name: "hololive RECORDS BIGウィンドウリュック", price: 8800 },
       { name: "hololive RECORDS キャップ", price: 3800 },
+    ],
+  },
+  // 価格は公式のウォン価格を 1ウォン＝0.121円（2026-12-23）で換算した目安。記事ではウォンを併記する
+  hololiveseoul: {
+    tour: "hololive Our New Symphony in Seoul",
+    listUrl: "https://www.toolboxjp.com/mochico/s/0yb-2cUv-2Wst02ewrBvK8wKe8C_NIxSfl2gzazSUGk",
+    items: [
+      { name: "アクリルジオラマスタンド", price: 2420 },
+      { name: "アクリルスタンド（全8種）", price: 2299 },
+      { name: "CD風アクリルキーリング", price: 1452 },
+      { name: "缶バッジセット（全8種）", price: 1089 },
+      { name: "ノート", price: 847 },
+      { name: "エコバッグ", price: 2299 },
+      { name: "ブレスレット型ペンライト", price: 4235 },
+      { name: "Tシャツ", price: 5445 },
     ],
   },
   lapostajo1: {

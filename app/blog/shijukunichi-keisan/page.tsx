@@ -18,8 +18,10 @@ export const metadata: Metadata = generateMeta({
 
 /** 早見表を出す月（公開時点で問い合わせが多い直近の月。更新時にずらす） */
 const TABLE_MONTHS: [number, number][] = [
+  [2026, 10],
   [2026, 11],
   [2026, 12],
+  [2027, 1],
 ];
 
 const STEPS: [string, string][] = [
@@ -78,7 +80,7 @@ export default function Page() {
         11月中旬が命日だと、四十九日が年末年始にかかります（例：11月14日が命日なら1月1日）。年末年始はお寺や会場、親族の予定が限られるため、日程の相談を早めに始めると安心です。
       </p>
 
-      <h2>2026年11月・12月が命日の場合の早見表</h2>
+      <h2>2026年10月〜2027年1月が命日の場合の早見表</h2>
       <p>命日を1日目と数えた場合の四十九日です。「三月越し」の欄は、命日の月から数えて3か月目にかかる日です。</p>
       {TABLE_MONTHS.map(([y, m]) => (
         <details key={`${y}-${m}`} className="my-3 rounded-xl border border-slate-200 dark:border-zinc-700 not-prose">

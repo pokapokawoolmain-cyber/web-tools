@@ -1,9 +1,12 @@
 import Link from "next/link";
-import { ChevronRight, Clock, RefreshCw } from "lucide-react";
+import { ArrowRight, ChevronDown, ChevronRight, Clock, RefreshCw } from "lucide-react";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { getSiteUrl } from "@/lib/utils";
 import { BottomAd, InArticleAd } from "@/components/ads/presets";
 import type { BlogPost } from "@/data/blog-posts";
+import { TOOLS } from "@/data/tools";
+import { blogOgImagePath } from "@/lib/seo";
+import { formatJaDate, getRelatedPosts, lastTouched } from "@/lib/blog/catalog";
 import { ArticleLinkTracker } from "./ArticleLinkTracker";
 import calm from "./calm.module.css";
 import { ServicePromoBottom, ServicePromoTop } from "@/components/blog/ServicePromo";
@@ -18,7 +21,9 @@ type Props = {
 export function BlogLayout({ post, tone = "default", children }: Props) {
   const siteUrl = getSiteUrl();
   const articleUrl = `${siteUrl}/blog/${post.slug}`;
-  const ogImageUrl = `${siteUrl}/og-default.png`;
+  const ogImageUrl = `${siteUrl}${blogOgImagePath(`/blog/${post.slug}`)}`;
+  const relatedTool = post.relatedToolHref ? TOOLS.find((t) => t.href === post.relatedToolHref) : undefined;
+  const related = getRelatedPosts(post, 4);
 
   const articleSchema = {
     "@context": "https://schema.org",
@@ -26,8 +31,10 @@ export function BlogLayout({ post, tone = "default", children }: Props) {
     headline: post.title,
     description: post.description,
     url: articleUrl,
-    datePublished: post.publishedAt,
-    dateModified: post.updatedAt ?? post.publishedAt,
+    mainEntityOfPage: { "@type": "WebPage", "@id": articleUrl },
+    datePublished: `${post.publishedAt}T00:00:00+09:00`,
+    dateModified: `${lastTouched(post)}T00:00:00+09:00`,
+    articleSection: post.category,
     inLanguage: "ja",
     image: ogImageUrl,
     author: { "@type": "Organization", name: "ToolBox", url: siteUrl },
@@ -158,9 +165,10 @@ export function BlogLayout({ post, tone = "default", children }: Props) {
                       <span className="text-[15px] font-medium text-slate-800 dark:text-zinc-100">
                         Q. {faq.q}
                       </span>
-                      <span className="flex-shrink-0 text-slate-400 group-open:rotate-180 transition-transform duration-200">
-                        ▼
-                      </span>
+                      <ChevronDown
+                        className="h-4 w-4 flex-shrink-0 text-slate-400 group-open:rotate-180 transition-transform duration-200"
+                        aria-hidden
+                      />
                     </summary>
                     <div className="px-5 py-4 text-[14px] leading-relaxed text-slate-600 dark:text-zinc-400 bg-white dark:bg-zinc-950 border-t border-slate-100 dark:border-zinc-800">
                       A. {faq.a}
@@ -179,9 +187,38 @@ export function BlogLayout({ post, tone = "default", children }: Props) {
                 href={post.relatedToolHref}
                 className="inline-flex items-center gap-2 text-[17px] font-bold text-blue-700 dark:text-blue-300 hover:opacity-80 transition-opacity"
               >
-                無料で試す →
+                {relatedTool ? `${relatedTool.title}を開く` : "ツールを開く"}
+                <ArrowRight className="h-4 w-4" aria-hidden />
               </Link>
+              {relatedTool && (
+                <p className="mt-1.5 text-[13px] leading-relaxed text-slate-600 dark:text-zinc-400">{relatedTool.description}</p>
+              )}
             </div>
+          )}
+
+          {/* あわせて読みたい（同じツール・同じ分類の記事） */}
+          {related.length > 0 && (
+            <nav aria-labelledby="related-posts-title" className="mt-14">
+              <h2 id="related-posts-title" className="text-lg font-bold text-slate-900 dark:text-white">
+                あわせて読みたい
+              </h2>
+              <ul className="mt-3 border-t border-slate-200 dark:border-zinc-800">
+                {related.map((p) => (
+                  <li key={p.slug} className="border-b border-slate-200 dark:border-zinc-800">
+                    <Link href={`/blog/${p.slug}`} className="group block py-3.5">
+                      <span className="block text-[15px] font-medium leading-snug text-slate-900 dark:text-white group-hover:underline underline-offset-4">
+                        {p.title}
+                      </span>
+                      <span className="mt-1 block text-[12px] text-slate-500 dark:text-zinc-500">
+                        {p.category}
+                        <span className="mx-1.5" aria-hidden>·</span>
+                        <time dateTime={lastTouched(p)} className="tabular-nums">{formatJaDate(lastTouched(p))}</time>
+                      </span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
           )}
 
           {/* Back */}
