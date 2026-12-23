@@ -63,14 +63,19 @@ export function clearChecks(storageKey: string): void {
 
 /** 取得率と「欲しい」の合計 */
 export function summarizeChecks(goods: Pick<SharedGoods, "key" | "price">[], checks: ShareChecks) {
+  return summarizeMarks(goods, (k) => ({ owned: checks[k] === "owned", want: checks[k] === "want" }));
+}
+
+/** 同じ集計。参加済みの人の記録は「持ってる」と「欲しい」の両方がつくことがある */
+export function summarizeMarks(goods: Pick<SharedGoods, "key" | "price">[], markOf: (key: string) => { owned: boolean; want: boolean }) {
   let owned = 0;
   let want = 0;
   let wantTotal = 0;
   let wantUnpriced = 0;
   for (const g of goods) {
-    const c = checks[g.key];
-    if (c === "owned") owned++;
-    else if (c === "want") {
+    const m = markOf(g.key);
+    if (m.owned) owned++;
+    if (m.want) {
       want++;
       if (g.price === null) wantUnpriced++;
       else wantTotal += g.price;
