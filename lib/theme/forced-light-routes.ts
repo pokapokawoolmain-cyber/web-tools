@@ -69,6 +69,7 @@ export const MOCHICO_ARTICLE_PATHS = [
   "/blog/king-gnu-kickoff-dome-goods",
   "/blog/voltaction-evolve-goods",
   "/blog/hololive-records-music-stage-2027-goods",
+  "/blog/hololive-our-new-symphony-seoul-goods",
   "/blog/laposta-2027-jo1-goods",
   "/blog/laposta-2027-ini-goods",
   "/blog/laposta-2027-dxteen-goods",
