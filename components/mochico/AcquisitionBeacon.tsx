@@ -30,16 +30,15 @@ export function currentCampaign(): string {
   }
 }
 
-/** defaultCampaign: utm_campaign が無いときに使う名前（国別の紹介ページを日本語版と分けて数えるため） */
-export function AcquisitionBeacon({ entry, defaultCampaign = "" }: { entry: Entry; defaultCampaign?: string }) {
+export function AcquisitionBeacon({ entry }: { entry: Entry }) {
   useEffect(() => {
     const q = new URLSearchParams(window.location.search);
-    const campaign = cleanValue(q.get("utm_campaign")) || defaultCampaign;
+    const campaign = cleanValue(q.get("utm_campaign"));
     if (campaign !== IN_APP_CAMPAIGN && !document.cookie.split("; ").some((c) => c.startsWith(`${SRC_COOKIE}=`))) {
       const secure = location.protocol === "https:" ? "; Secure" : "";
       document.cookie = `${SRC_COOKIE}=${encodeSrc(entry, q.get("utm_source") ?? "", campaign)}; Path=${SRC_COOKIE_PATH}; Max-Age=${SRC_COOKIE_MAX_AGE}; SameSite=Lax${secure}`;
     }
     sendVisit(entry, campaign);
-  }, [entry, defaultCampaign]);
+  }, [entry]);
   return null;
 }

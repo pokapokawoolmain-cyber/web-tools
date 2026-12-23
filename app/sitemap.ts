@@ -5,6 +5,8 @@
 import type { MetadataRoute } from "next";
 import { tools } from "@/lib/tools-data";
 import { BLOG_POSTS } from "@/data/blog-posts";
+import { OVERSEAS_POSTS } from "@/lib/overseas/posts";
+import { REGIONS } from "@/lib/overseas/types";
 import { getSiteUrl } from "@/lib/utils";
 
 function blogDate(slug: string): Date {
@@ -52,8 +54,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${siteUrl}/sns-starter-kit/guide`, lastModified: new Date("2026-11-08"), changeFrequency: "monthly", priority: 0.8 },
     // Mochico 公開 LP（アプリ本体・共有URLは載せない）
     { url: `${siteUrl}/mochico`, lastModified: new Date("2026-10-26"), changeFrequency: "weekly", priority: 0.8 },
-    // 国別の紹介ページ（台湾）
-    { url: `${siteUrl}/mochico/tw`, lastModified: new Date("2026-12-23"), changeFrequency: "daily", priority: 0.8 },
+    { url: `${siteUrl}/mochico/tw`, lastModified: new Date("2026-12-23"), changeFrequency: "weekly", priority: 0.8 },
+    { url: `${siteUrl}/mochico/sg`, lastModified: new Date("2026-12-23"), changeFrequency: "weekly", priority: 0.8 },
+    // 海外向けブログ（繁体字・韓国語・英語）
+    ...REGIONS.map((r) => ({ url: `${siteUrl}/blog/${r}`, lastModified: new Date("2026-12-23"), changeFrequency: "weekly" as const, priority: 0.7 })),
+    ...OVERSEAS_POSTS.map((p) => ({ url: `${siteUrl}/blog/${p.region}/${p.slug}`, lastModified: new Date(p.updatedAt ?? p.publishedAt), changeFrequency: "weekly" as const, priority: 0.8 })),
     // 業界特化ページ
     { url: `${siteUrl}/industry/construction`, lastModified: new Date("2026-06-20"), changeFrequency: "monthly", priority: 0.88 },
     { url: `${siteUrl}/industry/restaurant`, lastModified: new Date("2026-06-25"), changeFrequency: "monthly", priority: 0.88 },

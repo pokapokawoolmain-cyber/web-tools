@@ -9,20 +9,25 @@ import { MochicoLanding } from "@/components/mochico/lp/MochicoLanding";
 import { AcquisitionBeacon } from "@/components/mochico/AcquisitionBeacon";
 import { BRAND } from "@/lib/mochico/content";
 import { LP_DICT } from "@/lib/mochico/i18n/lp";
-import { COUNTRY_LP_PATH, LOCALES, LOCALE_HREFLANG, LOCALE_HTML_LANG, LOCALE_OG, LOCALE_PARAM, withLang, type Locale } from "@/lib/mochico/i18n/locales";
+import { LOCALES, LOCALE_HREFLANG, LOCALE_HTML_LANG, LOCALE_OG, LOCALE_PARAM, withLang, type Locale } from "@/lib/mochico/i18n/locales";
 
 const ORIGIN = "https://www.toolboxjp.com";
 const BASE = `${ORIGIN}/mochico`;
 
-/** その言語の紹介ページの URL（国別ページがあればそちら） */
-export const lpUrl = (l: Locale) => (COUNTRY_LP_PATH[l] ? `${ORIGIN}${COUNTRY_LP_PATH[l]}` : withLang(BASE, l));
-
-/** 検索エンジンに各言語版を知らせる hreflang（全言語版で同じ内容にする） */
-export function lpLanguages(): Record<string, string> {
-  return { ...Object.fromEntries(LOCALES.map((l) => [LOCALE_HREFLANG[l], lpUrl(l)])), "x-default": BASE };
-}
-
+export const lpUrl = (l: Locale) => withLang(BASE, l);
 const ogImageUrl = (l: Locale) => (l === "ja" ? "/mochico/opengraph-image" : `/mochico/l/${LOCALE_PARAM[l]}/og`);
+
+/**
+ * hreflang の組（紹介ページ全言語で同じものを出す）。
+ *   台湾（zh-TW）は台湾向けの国別ページ、?lang=zh-tw は地域を問わない繁体字版（zh-Hant）として分ける
+ */
+export function lpLanguages(): Record<string, string> {
+  const languages: Record<string, string> = Object.fromEntries(LOCALES.map((l) => [l === "zh-TW" ? "zh-Hant" : LOCALE_HREFLANG[l], lpUrl(l)]));
+  languages["zh-TW"] = `${ORIGIN}/mochico/tw`;
+  languages["en-SG"] = `${ORIGIN}/mochico/sg`;
+  languages["x-default"] = BASE;
+  return languages;
+}
 
 export function lpMetadata(locale: Locale): Metadata {
   const t = LP_DICT[locale].brand;

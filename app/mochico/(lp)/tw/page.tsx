@@ -1,36 +1,38 @@
 // ============================================================
-// Mochico 台湾版の紹介ページ（/mochico/tw）
-//   繁体字の紹介ページはこの URL が正。/mochico?lang=zh-tw はここへ移す（middleware）
-//   静的に作り、為替の更新に合わせて12時間ごとに作り直す（lib/mochico/i18n/fx.ts の revalidate）
+// /mochico/tw 台湾のファン向けの紹介ページ（米津玄師 GHOST 台北大巨蛋）
+//   * 静的配信。為替だけ12時間ごとに作り直す
+//   * 検索では zh-TW の代表 URL（lib は components/mochico/lp/LpPage.tsx の lpLanguages）
 // ============================================================
 import type { Metadata } from "next";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { AcquisitionBeacon } from "@/components/mochico/AcquisitionBeacon";
-import { lpLanguages, lpUrl } from "@/components/mochico/lp/LpPage";
-import { TwLanding, twFaq } from "@/components/mochico/tw/TwLanding";
-import { twFx, twGoods } from "@/lib/mochico/tw/ghost";
+import { AdFreeGuard } from "@/components/analytics/AdFreeGuard";
+import { TwLanding } from "@/components/mochico/fan/TwLanding";
+import { lpLanguages } from "@/components/mochico/lp/LpPage";
+import { fxRateLabel } from "@/lib/mochico/i18n/fx";
+import { getTwFx, TW_FAQ, TW_META, TW_PATH } from "@/lib/mochico/fan-tw";
 
-const URL_TW = lpUrl("zh-TW");
-const N = twGoods().length;
-const TITLE = `米津玄師 GHOST 周邊價格一覽｜官方 ${N} 款台幣換算・台北大巨蛋｜Mochico`;
-const DESCRIPTION = `米津玄師 GHOST 官方周邊 ${N} 款，日圓定價＋台幣換算一次看。點一下想買的，馬上知道自己要噴多少、入手率幾 %。免註冊就能算。`;
-const IMAGE = { url: "/mochico/tw/og", width: 1200, height: 630, alt: "米津玄師 GHOST 周邊 全包要噴多少？", type: "image/png" };
+export const revalidate = 43200;
+
+const ORIGIN = "https://www.toolboxjp.com";
+const URL_TW = `${ORIGIN}${TW_PATH}`;
+const image = { url: `${TW_PATH}/og`, width: 1200, height: 630, alt: TW_META.ogAlt, type: "image/png" };
 
 export const metadata: Metadata = {
-  title: { absolute: TITLE },
-  description: DESCRIPTION,
+  title: { absolute: TW_META.title },
+  description: TW_META.description,
   alternates: { canonical: URL_TW, languages: lpLanguages() },
   robots: { index: true, follow: true },
-  openGraph: { type: "website", locale: "zh_TW", siteName: "Mochico", url: URL_TW, title: TITLE, description: DESCRIPTION, images: [IMAGE] },
-  twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION, images: [IMAGE] },
+  openGraph: { type: "website", locale: "zh_TW", siteName: "Mochico", url: URL_TW, title: TW_META.title, description: TW_META.description, images: [image] },
+  twitter: { card: "summary_large_image", title: TW_META.title, description: TW_META.description, images: [image] },
 };
 
-export default async function MochicoTwPage() {
-  const fx = await twFx();
+export default async function TwPage() {
+  const fx = await getTwFx();
   const event = (day: string) => ({
     "@context": "https://schema.org",
     "@type": "MusicEvent",
-    name: "米津玄師 GHOST 台北公演",
+    name: "米津玄師 GHOST 台北大巨蛋",
     startDate: `${day}T18:00:00+08:00`,
     doorTime: `${day}T15:00:00+08:00`,
     eventStatus: "https://schema.org/EventScheduled",
@@ -40,22 +42,23 @@ export default async function MochicoTwPage() {
     url: "https://yk2026.abigart.com/",
   });
   return (
-    <>
+    <div className="mtw">
       <JsonLd
         data={[
-          { "@context": "https://schema.org", "@type": "WebPage", name: TITLE, description: DESCRIPTION, url: URL_TW, inLanguage: "zh-Hant-TW", isPartOf: { "@type": "WebSite", name: "ToolBoxJP", url: "https://www.toolboxjp.com" } },
+          { "@context": "https://schema.org", "@type": "WebPage", name: TW_META.title, description: TW_META.description, url: URL_TW, inLanguage: "zh-Hant-TW" },
           event("2026-12-26"),
           event("2026-12-27"),
           {
             "@context": "https://schema.org",
             "@type": "FAQPage",
             inLanguage: "zh-Hant-TW",
-            mainEntity: twFaq(fx).map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+            mainEntity: TW_FAQ(`¥1,000 約 ${fxRateLabel(fx).split(" = ")[1]}`, fx.date).map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
           },
         ]}
       />
-      <AcquisitionBeacon entry="lp" defaultCampaign="tw" />
+      <AdFreeGuard />
+      <AcquisitionBeacon entry="lp" />
       <TwLanding fx={fx} />
-    </>
+    </div>
   );
 }

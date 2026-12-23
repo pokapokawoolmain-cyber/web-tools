@@ -17,6 +17,7 @@ import { pickPromo } from "../components/blog/ServicePromo";
 import { GOODS_TEMPLATES, getTemplate, parsePick, sumPrice } from "../lib/mochico/templates";
 import {
   initialPages, movePage, parseRanges, pdfOutputName, removePages, rotatePages, sniffPdf, splitGroups, suggestPdf,
+  clampRenderScale, MAX_CANVAS_PIXELS,
 } from "../lib/workspace/pdf-plan";
 import {
   MAX_RECIPES, cleanRecipeName, describeSteps, parseRecipes, removeRecipe, sanitizeOptions, upsertRecipe, type SavedRecipe,
@@ -417,6 +418,21 @@ console.log("GA4 を止めるページ");
 test("注文ページと運用画面だけが対象。似た名前の公開ページは対象外", () => {
   for (const p of ["/orders/abc123", "/orders/abc123/requirements", "/orders", "/pro/ops", "/pro/ops/"]) assert.ok(isToolboxPrivatePath(p), p);
   for (const p of ["/", "/ordersx", "/pro/image-pro", "/pro/opsx", "/services/ec-csv-monthly-close", "/blog/orders"]) assert.ok(!isToolboxPrivatePath(p), p);
+});
+
+console.log("PDFを画像にするときのキャンバスの上限（iPhone の Safari）");
+test("A4 を 300dpi で描くときは下げない", () => {
+  assert.equal(clampRenderScale(595, 842, 300 / 72), 300 / 72);
+});
+test("A3 を 300dpi で描くときは上限（1,600万画素）以内まで下げる", () => {
+  const k = clampRenderScale(842, 1191, 300 / 72);
+  assert.ok(k < 300 / 72);
+  assert.ok(842 * k * 1191 * k <= MAX_CANVAS_PIXELS + 1);
+  assert.ok(842 * k * 1191 * k > MAX_CANVAS_PIXELS * 0.99, "下げすぎない");
+});
+test("極端に細長いページは1辺 16,384px 以内に抑える", () => {
+  const k = clampRenderScale(100, 20000, 300 / 72);
+  assert.ok(20000 * k <= 16384 + 0.001);
 });
 
 console.log(`\n${passed} passed`);

@@ -25,6 +25,10 @@ import {
 } from "@/lib/workspace/recipes";
 import { trackToolCompleted, trackToolFailed, trackToolStarted } from "@/lib/analytics/track";
 import { trackRecipeApplied, trackRecipeSaved, trackRerun } from "@/lib/analytics/workflow";
+import {
+  trackWorkspaceCancel, trackWorkspaceDownload, trackWorkspaceFilesAdded, trackWorkspaceProcessComplete,
+  trackWorkspaceProcessFail, trackWorkspaceProcessStart, trackWorkspaceView, type WorkspaceInputSource,
+} from "@/lib/analytics/workspace";
 import { InternalToolBanner } from "@/components/revenue/InternalToolBanner";
 
 const TOOL = { toolId: "workspace-image", toolCategory: "image", toolName: "画像ワークスペース" } as const;
@@ -85,6 +89,12 @@ const ASPECT_LABEL: Record<AspectRatio, string> = {
 const FORMAT_LABEL: Record<OutputFormat | "keep", string> = { keep: "元のまま", jpeg: "JPG", png: "PNG", webp: "WebP", avif: "AVIF" };
 const TARGETS = [0, 300 * 1024, 500 * 1024, 1 * MB, 2 * MB, 5 * MB];
 
+/** 計測に送る目的の ID（保存した手順は個別の ID を送らず "recipe" にまとめる） */
+function purposeForAnalytics(id: string): string {
+  if (!id) return "none";
+  return id.startsWith("recipe:") ? "recipe" : id.slice(0, 40);
+}
+
 function formatBytes(n: number) {
   if (n < 1024) return `${n} B`;
   if (n < MB) return `${Math.round(n / 1024)} KB`;
@@ -112,6 +122,7 @@ export function ImageWorkspace() {
   const [dragOver, setDragOver] = useState(false);
   const [notice, setNotice] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
+  const [saveError, setSaveError] = useState<string | null>(null);
   const [support, setSupport] = useState<{ webp: boolean; avif: boolean }>({ webp: true, avif: false });
   const [recipes, setRecipes] = useState<SavedRecipe[]>([]);
   const [recipeName, setRecipeName] = useState("");
@@ -168,7 +179,9 @@ export function ImageWorkspace() {
     setOutput(s.purpose.output);
   }, []);
 
-  const addFiles = useCallback(async (list: FileList | File[]) => {
+  useEffect(() => { trackWorkspaceView("image"); }, []);
+
+  const addFiles = useCallback(async (list: FileList | File[], source: WorkspaceInputSource) => {
     const files = Array.from(list);
     if (!files.length) return;
     setNotice(null);
@@ -176,18 +189,22 @@ export function ImageWorkspace() {
     if (files.length > room) setNotice(`一度に入れられるのは${LIMITS.maxFiles}枚までです。先頭の${Math.max(0, room)}枚だけ受け付けました。`);
 
     const added: Entry[] = [];
+    const rejectCodes: string[] = [];
     for (const [i, file] of files.entries()) {
       const id = nextId.current++;
       const head = await sniffFile(file);
       const base: Entry = { id, file, kind: head.kind, width: head.width, height: head.height, hasAlpha: !!head.hasAlpha, status: "ready" };
-      const reject = (reason: string) => added.push({ ...base, status: "rejected", reason });
-      if (i >= room) { reject(`${LIMITS.maxFiles}枚を超えたため受け付けませんでした。`); continue; }
-      if (head.kind === "svg") { reject("SVGは中にプログラムを含められるため、安全のため扱っていません。"); continue; }
-      if (head.kind === "pdf") { reject("PDFは画像ではありません。PDFの作業はPDFツールをお使いください。"); continue; }
-      if (!INPUT_KINDS.includes(head.kind)) { reject("画像として読み取れませんでした（中身が画像ではない可能性があります）。"); continue; }
-      if (file.size > LIMITS.maxBytes) { reject(`ファイルが大きすぎます（${formatBytes(file.size)}）。25MBまでです。`); continue; }
+      const reject = (reason: string, code: string) => {
+        rejectCodes.push(code);
+        added.push({ ...base, status: "rejected", reason });
+      };
+      if (i >= room) { reject(`${LIMITS.maxFiles}枚を超えたため受け付けませんでした。`, "too_many_files"); continue; }
+      if (head.kind === "svg") { reject("SVGは中にプログラムを含められるため、安全のため扱っていません。", "svg"); continue; }
+      if (head.kind === "pdf") { reject("PDFは画像ではありません。PDFの作業はPDFツールをお使いください。", "pdf_file"); continue; }
+      if (!INPUT_KINDS.includes(head.kind)) { reject("画像として読み取れませんでした（中身が画像ではない可能性があります）。", "not_image"); continue; }
+      if (file.size > LIMITS.maxBytes) { reject(`ファイルが大きすぎます（${formatBytes(file.size)}）。25MBまでです。`, "too_large"); continue; }
       if (head.width && head.height && head.width * head.height > LIMITS.maxPixels) {
-        reject(`画像が大きすぎます（${Math.round((head.width * head.height) / 10000).toLocaleString()}万画素）。5,000万画素までです。`);
+        reject(`画像が大きすぎます（${Math.round((head.width * head.height) / 10000).toLocaleString()}万画素）。5,000万画素までです。`, "too_many_pixels");
         continue;
       }
       const byName = kindFromName(file.name);
@@ -197,6 +214,12 @@ export function ImageWorkspace() {
       added.push({ ...base, note });
     }
 
+    trackWorkspaceFilesAdded("image", {
+      source,
+      acceptedCount: added.length - rejectCodes.length,
+      rejectedCount: rejectCodes.length,
+      rejectReason: rejectCodes[0],
+    });
     setEntries((prev) => {
       const next = [...prev.filter((e) => e.status !== "done" && e.status !== "failed" && e.status !== "cancelled"), ...added];
       const ok = next.filter((e) => e.status !== "rejected");
@@ -214,7 +237,7 @@ export function ImageWorkspace() {
     const onPaste = (e: ClipboardEvent) => {
       if (phase === "running") return;
       const files = Array.from(e.clipboardData?.files ?? []).filter((f) => f.type.startsWith("image/"));
-      if (files.length) { e.preventDefault(); void addFiles(files); }
+      if (files.length) { e.preventDefault(); void addFiles(files, "paste"); }
     };
     document.addEventListener("paste", onPaste);
     return () => document.removeEventListener("paste", onPaste);
@@ -226,7 +249,7 @@ export function ImageWorkspace() {
     if (handOffDone.current) return;
     handOffDone.current = true;
     const files = takeHandOff("image");
-    if (files.length) void addFiles(files);
+    if (files.length) void addFiles(files, "handoff");
   }, [addFiles]);
 
   const run = async () => {
@@ -238,13 +261,21 @@ export function ImageWorkspace() {
     setRecipeMsg(null);
     setEntries((prev) => prev.map((e) => (e.status === "ready" ? { ...e, status: "processing", reason: undefined } : e)));
     const startedAt = trackToolStarted(TOOL);
+    const purposeKey = purposeForAnalytics(purposeId);
+    trackWorkspaceProcessStart("image", { purpose: purposeKey, itemCount: targets.length });
     let okCount = 0;
     let failCount = 0;
+    let cancelCount = 0;
+    let lastError = "";
     const engine = new ImageEngine();
     engineRef.current = engine;
     const onDone = (o: EngineOutcome) => {
       if (o.ok) okCount += 1;
-      else if (o.code !== "cancelled") failCount += 1;
+      else if (o.code === "cancelled") cancelCount += 1;
+      else {
+        failCount += 1;
+        lastError = o.code;
+      }
       setEntries((prev) => prev.map((e) => {
         if (e.id !== o.id) return e;
         if (o.ok) return { ...e, status: "done", result: { ...o.result, name: outputName(e.file.name, o.result.format) } };
@@ -254,8 +285,14 @@ export function ImageWorkspace() {
     await engine.run(targets.map((e) => ({ id: e.id, file: e.file, kind: e.kind, hasAlpha: e.hasAlpha })), jobOpts, onDone);
     engineRef.current = null;
     setPhase("finished");
-    if (okCount > 0) trackToolCompleted({ ...TOOL, completionType: "processed", durationMs: Date.now() - startedAt, itemCount: okCount });
-    else if (failCount > 0) trackToolFailed({ ...TOOL, errorStage: "convert" });
+    if (okCount > 0) {
+      trackToolCompleted({ ...TOOL, completionType: "processed", durationMs: Date.now() - startedAt, itemCount: okCount });
+      trackWorkspaceProcessComplete("image", { purpose: purposeKey, itemCount: okCount, failedCount: failCount, durationMs: Date.now() - startedAt });
+    } else if (failCount > 0) {
+      trackToolFailed({ ...TOOL, errorStage: "convert" });
+      trackWorkspaceProcessFail("image", { purpose: purposeKey, errorCode: lastError || "unknown" });
+    }
+    if (cancelCount > 0) trackWorkspaceCancel("image", { purpose: purposeKey });
     if (!recipeName) setRecipeName(defaultRecipeName());
   };
 
@@ -296,16 +333,25 @@ export function ImageWorkspace() {
   const saveAll = async (mode: OutputMode) => {
     if (!results.length) return;
     setSaving(true);
+    setSaveError(null);
+    const purpose = purposeForAnalytics(purposeId);
     try {
       if (mode === "pdf") {
         const pdf = await toPdf(results.map((r) => ({ name: r.name, blob: r.entry.result!.blob, width: r.entry.result!.width, height: r.entry.result!.height })));
         saveBlob(pdf, "images.pdf");
+        trackWorkspaceDownload("image", { purpose, output: "pdf", fileCount: results.length });
       } else if (mode === "zip" || results.length > 1) {
         const zip = await toZip(results.map((r) => ({ name: r.name, blob: r.entry.result!.blob, width: r.entry.result!.width, height: r.entry.result!.height })));
         saveBlob(zip, "images.zip");
+        trackWorkspaceDownload("image", { purpose, output: "zip", fileCount: results.length });
       } else {
         saveBlob(results[0].entry.result!.blob, results[0].name);
+        trackWorkspaceDownload("image", { purpose, output: "file", fileCount: 1 });
       }
+    } catch (e) {
+      // まとめる処理（PDF・ZIP）で失敗しても、画面が止まらないように知らせる
+      setSaveError("保存用のファイルを作れませんでした。枚数を減らすか、1枚ずつ保存してお試しください。");
+      trackWorkspaceProcessFail("image", { purpose, errorCode: `save_${e instanceof Error ? e.name.slice(0, 30) : "unknown"}` });
     } finally {
       setSaving(false);
     }
@@ -376,7 +422,7 @@ export function ImageWorkspace() {
         onClick={() => inputRef.current?.click()}
         onDragOver={(e) => { e.preventDefault(); setDragOver(true); }}
         onDragLeave={() => setDragOver(false)}
-        onDrop={(e) => { e.preventDefault(); setDragOver(false); if (!running) void addFiles(e.dataTransfer.files); }}
+        onDrop={(e) => { e.preventDefault(); setDragOver(false); if (!running) void addFiles(e.dataTransfer.files, "drop"); }}
         disabled={running}
         className={`w-full rounded-2xl border-2 border-dashed p-8 sm:p-10 text-center transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 disabled:opacity-60 ${
           dragOver ? "border-blue-400 bg-blue-50 dark:bg-blue-950/30" : "border-slate-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 hover:border-blue-300"
@@ -393,7 +439,7 @@ export function ImageWorkspace() {
         multiple
         accept="image/*,.heic,.heif"
         className="hidden"
-        onChange={(e) => { if (e.target.files) void addFiles(e.target.files); e.target.value = ""; }}
+        onChange={(e) => { if (e.target.files) void addFiles(e.target.files, "picker"); e.target.value = ""; }}
       />
 
       {phase === "empty" && recipes.length > 0 && (
@@ -626,6 +672,11 @@ export function ImageWorkspace() {
               {output !== "pdf" && <SaveButton icon={<FileText className="w-4 h-4" aria-hidden />} label="1つのPDFにまとめて保存" onClick={() => saveAll("pdf")} busy={saving} />}
             </div>
           )}
+          {saveError && (
+            <p role="alert" className="flex items-start gap-2 text-[13px] text-red-700 dark:text-red-400">
+              <AlertCircle className="w-4 h-4 mt-0.5 shrink-0" aria-hidden />{saveError}
+            </p>
+          )}
 
           {compare && compareUrls && (
             <figure className="space-y-2">
@@ -705,7 +756,7 @@ export function ImageWorkspace() {
                   {e.reason && <p className="text-[12px] text-red-600 dark:text-red-400 mt-0.5">{e.reason}</p>}
                 </div>
                 {e.status === "done" && e.result && (
-                  <button type="button" onClick={() => saveBlob(e.result!.blob, e.result!.name)} aria-label={`${e.result.name}を保存`}
+                  <button type="button" onClick={() => { saveBlob(e.result!.blob, e.result!.name); trackWorkspaceDownload("image", { purpose: purposeForAnalytics(purposeId), output: "file", fileCount: 1 }); }} aria-label={`${e.result.name}を保存`}
                     className="shrink-0 p-2.5 min-w-[44px] min-h-[44px] inline-flex items-center justify-center rounded-lg text-blue-600 dark:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/40">
                     <Download className="w-4 h-4" aria-hidden />
                   </button>

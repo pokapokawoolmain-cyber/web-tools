@@ -24,7 +24,11 @@ export default async function TemplateCreatePage({
   await requireUser(`/mochico/events/new/template/${id}?pick=${picked.join(",")}`);
   return (
     <div className="mx-auto max-w-xl px-4 py-6">
-      <PageHeader title="テンプレートからリストを作成" backHref={`/mochico/templates/${id}`} backLabel="グッズを選び直す" />
+      <PageHeader
+        title={t.local ? "Create a list from this lineup" : "テンプレートからリストを作成"}
+        backHref={t.local?.listPath ?? `/mochico/templates/${id}`}
+        backLabel={t.local ? "Change my picks" : "グッズを選び直す"}
+      />
       <TemplateCreate templateId={t.id} picked={picked} />
     </div>
   );
