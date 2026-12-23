@@ -17,6 +17,13 @@ import {
 import { PdfLoadError, buildPdf, closePdfs, loadPdf, renderPageImage, renderThumbnail, type ImageFormat, type LoadedPdf, type PdfLoadErrorCode } from "@/lib/workspace/pdf-export";
 import { saveBlob, toZip } from "@/lib/workspace/export";
 import { takeHandOff } from "@/lib/workspace/handoff";
+import { trackToolCompleted, trackToolFailed, trackToolStarted } from "@/lib/analytics/track";
+import {
+  trackWorkspaceCancel, trackWorkspaceDownload, trackWorkspaceFilesAdded, trackWorkspaceProcessComplete,
+  trackWorkspaceProcessFail, trackWorkspaceProcessStart, trackWorkspaceView, type WorkspaceInputSource,
+} from "@/lib/analytics/workspace";
+
+const TOOL = { toolId: "workspace-pdf", toolCategory: "pdf" as const, toolName: "PDFワークスペース" };
 
 const MB = 1024 * 1024;
 
@@ -35,6 +42,8 @@ const DPI_OPTIONS = [
 interface Rejected {
   name: string;
   reason: string;
+  /** 計測用の理由の種類（ファイル名は送らない） */
+  code: string;
 }
 
 function formatBytes(n: number) {
@@ -92,7 +101,9 @@ export function PdfWorkspace() {
   const totalBytes = sources.reduce((s, f) => s + f.bytes.length, 0);
   const totalSourcePages = sources.reduce((s, f) => s + f.pages.length, 0);
 
-  const addFiles = useCallback(async (list: FileList | File[]) => {
+  useEffect(() => { trackWorkspaceView("pdf"); }, []);
+
+  const addFiles = useCallback(async (list: FileList | File[], source: WorkspaceInputSource) => {
     const files = Array.from(list);
     if (!files.length) return;
     setNotice(null);
@@ -105,12 +116,12 @@ export function PdfWorkspace() {
     let images = 0;
     for (const file of files) {
       if (/^image\//.test(file.type) || /\.(jpe?g|png|webp|heic|heif|gif|bmp|avif)$/i.test(file.name)) { images++; continue; }
-      if (sources.length + added.length >= PDF_LIMITS.maxFiles) { bad.push({ name: file.name, reason: `一度に入れられるのは${PDF_LIMITS.maxFiles}件までです。` }); continue; }
-      if (bytes + file.size > PDF_LIMITS.maxTotalBytes) { bad.push({ name: file.name, reason: `合計${formatBytes(PDF_LIMITS.maxTotalBytes)}を超えるため受け付けませんでした（${formatBytes(file.size)}）。` }); continue; }
+      if (sources.length + added.length >= PDF_LIMITS.maxFiles) { bad.push({ name: file.name, code: "too_many_files", reason: `一度に入れられるのは${PDF_LIMITS.maxFiles}件までです。` }); continue; }
+      if (bytes + file.size > PDF_LIMITS.maxTotalBytes) { bad.push({ name: file.name, code: "too_large", reason: `合計${formatBytes(PDF_LIMITS.maxTotalBytes)}を超えるため受け付けませんでした（${formatBytes(file.size)}）。` }); continue; }
       try {
         const pdf = await loadPdf(file);
         if (pageCount + pdf.pages.length > PDF_LIMITS.maxPages) {
-          bad.push({ name: file.name, reason: `合計${PDF_LIMITS.maxPages}ページを超えるため受け付けませんでした（このPDFは${pdf.pages.length}ページ）。` });
+          bad.push({ name: file.name, code: "too_many_pages", reason: `合計${PDF_LIMITS.maxPages}ページを超えるため受け付けませんでした（このPDFは${pdf.pages.length}ページ）。` });
           await closePdfs([pdf]);
           continue;
         }
@@ -118,11 +129,18 @@ export function PdfWorkspace() {
         bytes += file.size;
         pageCount += pdf.pages.length;
       } catch (e) {
-        bad.push({ name: file.name, reason: LOAD_ERROR[e instanceof PdfLoadError ? e.code : "broken"] });
+        const code = e instanceof PdfLoadError ? e.code : "broken";
+        bad.push({ name: file.name, code, reason: LOAD_ERROR[code] });
       }
     }
     if (images) setNotice(`画像が${images}件ありました。画像の作業は画像ワークスペースをお使いください。`);
     setRejected((r) => [...r, ...bad]);
+    trackWorkspaceFilesAdded("pdf", {
+      source,
+      acceptedCount: added.length,
+      rejectedCount: bad.length + images,
+      rejectReason: bad[0]?.code ?? (images ? "image_file" : undefined),
+    });
     if (added.length) {
       const nextSources = [...sources, ...added];
       const offset = sources.length;
@@ -143,7 +161,7 @@ export function PdfWorkspace() {
     if (handOffDone.current) return;
     handOffDone.current = true;
     const files = takeHandOff("pdf");
-    if (files.length) void addFiles(files);
+    if (files.length) void addFiles(files, "handoff");
   }, [addFiles]);
 
   const update = (next: PageItem[]) => {
@@ -197,6 +215,13 @@ export function PdfWorkspace() {
     if (!pages.length) return;
     setMessage(null);
     cancelRef.current = false;
+    const startedAt = trackToolStarted(TOOL);
+    trackWorkspaceProcessStart("pdf", { purpose, itemCount: pages.length });
+    const done = (output: "pdf" | "zip" | "file", fileCount: number, itemCount: number) => {
+      trackWorkspaceProcessComplete("pdf", { purpose, itemCount, durationMs: Date.now() - startedAt });
+      trackToolCompleted({ ...TOOL, completionType: "processed", durationMs: Date.now() - startedAt, itemCount });
+      trackWorkspaceDownload("pdf", { purpose, output, fileCount });
+    };
     try {
       if (purpose === "to-image") {
         setBusy({ done: 0, total: pages.length });
@@ -208,9 +233,14 @@ export function PdfWorkspace() {
           setBusy({ done: i + 1, total: pages.length });
           await new Promise((r) => setTimeout(r, 0));
         }
-        if (cancelRef.current) { setMessage(`中断しました（${files.length}ページ分は保存していません）。`); return; }
+        if (cancelRef.current) {
+          trackWorkspaceCancel("pdf", { purpose });
+          setMessage(`中断しました（${files.length}ページ分は保存していません）。`);
+          return;
+        }
         if (files.length === 1) saveBlob(files[0].blob, files[0].name);
         else saveBlob(await toZip(files), pdfOutputName(baseName, "_images", "zip"));
+        done(files.length === 1 ? "file" : "zip", files.length, files.length);
         setMessage(`${files.length}ページを画像にしました。`);
         return;
       }
@@ -236,12 +266,19 @@ export function PdfWorkspace() {
         outputs.push({ name: pdfOutputName(baseName, suffix), blob, width: 0, height: 0 });
         setBusy({ done: i + 1, total: groups.length });
       }
-      if (cancelRef.current) { setMessage("中断しました。"); return; }
+      if (cancelRef.current) {
+        trackWorkspaceCancel("pdf", { purpose });
+        setMessage("中断しました。");
+        return;
+      }
       if (outputs.length === 1) saveBlob(outputs[0].blob, outputs[0].name);
       else saveBlob(await toZip(outputs), pdfOutputName(baseName, "_split", "zip"));
       const pageTotal = groups.reduce((s, g) => s + g.length, 0);
+      done(outputs.length === 1 ? "pdf" : "zip", outputs.length, pageTotal);
       setMessage(outputs.length === 1 ? `${pageTotal}ページのPDFを保存しました。` : `${outputs.length}個のPDFをZIPにまとめて保存しました。`);
-    } catch {
+    } catch (e) {
+      trackWorkspaceProcessFail("pdf", { purpose, errorCode: e instanceof Error ? e.name.slice(0, 40) : "unknown" });
+      trackToolFailed({ ...TOOL, errorStage: "export" });
       setMessage("書き出しに失敗しました。ページ数を減らすか、別のPDFでお試しください。");
     } finally {
       setBusy(null);
@@ -274,7 +311,7 @@ export function PdfWorkspace() {
         onClick={() => inputRef.current?.click()}
         onDragOver={(e) => { e.preventDefault(); if (!dragKey) setDragOver(true); }}
         onDragLeave={() => setDragOver(false)}
-        onDrop={(e) => { e.preventDefault(); setDragOver(false); if (!running && e.dataTransfer.files.length) void addFiles(e.dataTransfer.files); }}
+        onDrop={(e) => { e.preventDefault(); setDragOver(false); if (!running && e.dataTransfer.files.length) void addFiles(e.dataTransfer.files, "drop"); }}
         disabled={running || loading}
         className={`w-full rounded-2xl border-2 border-dashed ${hasPdf ? "p-5" : "p-8 sm:p-10"} text-center transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 disabled:opacity-60 ${
           dragOver ? "border-blue-400 bg-blue-50 dark:bg-blue-950/30" : "border-slate-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 hover:border-blue-300"
@@ -285,7 +322,7 @@ export function PdfWorkspace() {
         {!hasPdf && <span className="block text-[13px] text-slate-400 dark:text-zinc-500 mt-1">1回{PDF_LIMITS.maxFiles}件・合計{formatBytes(PDF_LIMITS.maxTotalBytes)}・{PDF_LIMITS.maxPages}ページまで</span>}
       </button>
       <input ref={inputRef} id="workspace-pdf-input" type="file" multiple accept="application/pdf,.pdf" className="hidden"
-        onChange={(e) => { if (e.target.files) void addFiles(e.target.files); e.target.value = ""; }} />
+        onChange={(e) => { if (e.target.files) void addFiles(e.target.files, "picker"); e.target.value = ""; }} />
 
       {notice && (
         <p role="status" className="rounded-xl bg-sky-50 dark:bg-sky-950/30 border border-sky-200 dark:border-sky-800 p-3.5 text-[13px] text-sky-800 dark:text-sky-300 flex gap-2">

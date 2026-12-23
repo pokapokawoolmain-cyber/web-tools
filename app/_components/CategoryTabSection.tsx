@@ -74,7 +74,7 @@ const TABS = [
       { name: "見積書作成", href: "/tools/estimate-generator" },
       { name: "業務委託契約書", href: "/tools/business-contract-generator" },
       { name: "NDA作成", href: "/tools/nda-generator" },
-      { name: "履歴書・職務経歴書", href: "/tools/resume-builder" },
+      { name: "職務経歴書作成", href: "/tools/resume-builder" },
     ],
     cta: { label: "書類ツールをすべて見る", href: "/business" },
   },

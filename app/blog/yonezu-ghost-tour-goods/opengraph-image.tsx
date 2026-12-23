@@ -9,7 +9,7 @@ export const contentType = "image/png";
 export default function OpengraphImage() {
   return renderMochicoArticleOg({
     kicker: "推し活ガイド｜ライブ物販",
-    title: "GHOSTツアーグッズ全20アイテム",
-    subLines: ["価格一覧・整理券・会場受け取り・", "支払い方法をまとめて"],
+    title: "GHOSTツアーグッズ全21アイテム",
+    subLines: ["受注生産は12/20締切・", "事後通販は12/24 19時から"],
   });
 }

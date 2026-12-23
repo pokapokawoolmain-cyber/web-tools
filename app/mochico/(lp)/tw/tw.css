@@ -1,0 +1,222 @@
+/* モチコ 台湾版の紹介ページ（/mochico/tw）だけの見た目。すべて .mtw の中に限定しているので、他のページには影響しない */
+.mtw{--v:#5b2be0;--vd:#2a0f63;--ink:#1b0b42;--y:#fff021;--p:#ff2d7f;--num:var(--mtw-num),Impact,"Arial Black",sans-serif;--hand:var(--mtw-hand),"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;--ease:cubic-bezier(.2,1.5,.4,1);background:var(--v);color:var(--ink);font:500 16px/1.7 "PingFang TC","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+:where(.mtw) *{box-sizing:border-box;min-width:0}
+:where(.mtw) :is(h1,h2,h3,p,ul,dl,dd){margin:0;padding:0}
+:where(.mtw) ul{list-style:none}
+:where(.mtw) button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+:where(.mtw) a{color:inherit}
+:where(.mtw) :focus-visible{outline:4px solid var(--p);outline-offset:3px}
+:where(.mtw) #board{scroll-margin-top:57px}
+:where(.mtw) .in{max-width:1180px;margin:0 auto;padding-inline:max(16px,4vw)}
+:where(.mtw) h2{font:400 clamp(38px,8.6vw,84px)/1.08 var(--hand);text-wrap:balance}
+:where(.mtw) h1,:where(.mtw) h2,:where(.mtw) h3,:where(.mtw) .lab,:where(.mtw) .st b,:where(.mtw) .all,:where(.mtw) .tape div{-webkit-text-stroke:.04em currentColor}
+
+/* 帯（既存ヘッダーの位置） */
+:where(.mtw) .top{position:sticky;top:0;z-index:20;background:#fff;height:57px;border-bottom:1px solid #ebe6f6}
+:where(.mtw) .top .in{height:100%;display:flex;align-items:center;gap:10px;font-weight:700}
+:where(.mtw) .top svg{width:32px;height:32px}
+:where(.mtw) .top b{font-size:19px;font-weight:800}
+:where(.mtw) .top .lang{margin-left:auto;font-size:14px;display:flex;align-items:center;gap:6px;min-height:44px;color:#3e3756}
+
+/* 1. ヒーロー */
+:where(.mtw) .hero{position:relative;background:var(--v);color:#fff;overflow:clip;padding:22px 0 76px}
+:where(.mtw) .hero .in{display:grid;gap:4px}
+:where(.mtw) .show{display:inline-flex;flex-wrap:wrap;gap:4px 10px;align-items:center;font-weight:700;font-size:15px}
+:where(.mtw) .show i{font:400 15px/1 var(--num);background:#e00f63;color:#fff;padding:7px 9px 6px;transform:rotate(-2deg)}
+:where(.mtw) h1{font:400 clamp(40px,11.6vw,96px)/1.04 var(--hand);margin-top:10px}
+:where(.mtw) h1 span{display:block;font-size:.56em;line-height:1.25;-webkit-text-stroke:.015em currentColor}
+:where(.mtw) .card{position:relative;container-type:inline-size;margin:14px -4px 0;color:var(--ink);transform:rotate(-3deg)}
+:where(.mtw) .card .paper{background:var(--y);clip-path:polygon(0 6%,5% 0,12% 5%,20% 0,29% 5%,38% 1%,48% 5%,57% 0,66% 5%,75% 0,84% 5%,93% 0,100% 7%,97% 20%,100% 34%,97% 48%,100% 62%,97% 77%,100% 93%,92% 100%,83% 95%,74% 100%,64% 95%,55% 100%,45% 95%,36% 100%,26% 95%,17% 100%,8% 95%,0 100%,3% 84%,0 70%,3% 55%,0 40%,3% 23%);padding:30px 22px 30px;text-align:center}
+:where(.mtw) .card .lab{font:400 clamp(19px,5.4vw,30px)/1.2 var(--hand)}
+:where(.mtw) .card .big{display:flex;justify-content:center;align-items:flex-start;gap:4px;font-family:var(--num);line-height:.95;color:var(--p);margin:8px 0 4px;white-space:nowrap}
+:where(.mtw) .card .big small{font-size:6.4cqw;line-height:1.1;color:var(--ink)}
+:where(.mtw) .card .big b{font-weight:400;font-size:19.5cqw;letter-spacing:-.045em;text-shadow:.045em .045em 0 var(--ink)}
+:where(.mtw) .card .yen{font-weight:800;font-size:15px}
+:where(.mtw) .stick{position:absolute;width:23%;max-width:130px;filter:none}
+:where(.mtw) .stick svg{width:100%;display:block}
+:where(.mtw) .s1{right:-1%;top:-15%;rotate:14deg}
+:where(.mtw) .s2{left:-3%;bottom:-19%;rotate:-14deg}
+:where(.mtw) .s3{right:2%;bottom:-23%;rotate:9deg}
+:where(.mtw) .s4,:where(.mtw) .s5{display:none}
+:where(.mtw) .fine{font-size:13px;line-height:1.6;margin-top:34px;color:#e9e1ff}
+:where(.mtw) .go{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:58px;padding:0 26px;border-radius:14px;font-weight:800;font-size:18px;text-decoration:none;background:#fff;color:var(--ink);box-shadow:0 6px 0 var(--vd);transition:transform .1s,box-shadow .1s}
+:where(.mtw) .go:active{transform:translateY(5px);box-shadow:0 1px 0 var(--vd)}
+:where(.mtw) .go.pk{background:#e00f63;color:#fff}
+:where(.mtw) .go svg{width:20px;height:20px;flex:none}
+:where(.mtw) .hero .go{margin-top:16px;width:100%}
+
+/* 斜めのテープ */
+:where(.mtw) .tape{position:relative;z-index:3;height:0;overflow-x:clip}
+:where(.mtw) .tape div{position:absolute;left:-6vw;width:112vw;top:-32px;background:var(--ink);color:var(--y);transform:rotate(-2.4deg);overflow:hidden;white-space:nowrap;font:400 24px/1 var(--hand);padding:14px 0}
+:where(.mtw) .tape.b div{transform:rotate(2deg);background:var(--p);color:#fff}
+:where(.mtw) .tape p{display:inline-block;animation:mtw-run 26s linear infinite;will-change:transform}
+:where(.mtw) .tape.b p{animation-direction:reverse}
+:where(.mtw) .tape span{margin:0 18px}
+@keyframes mtw-run{to{transform:translateX(-50%)}}
+
+/* 2. 叩く売り場 */
+:where(.mtw) .board{background:var(--y);padding:78px 0 90px}
+:where(.mtw) .board h2{max-width:12em}
+:where(.mtw) .lead{font-weight:700;font-size:17px;margin-top:10px;max-width:34em}
+:where(.mtw) .tools{position:sticky;top:57px;z-index:9;background:var(--y);padding:12px 16px 10px;margin:14px -16px 0;display:flex;flex-wrap:wrap;gap:8px}
+:where(.mtw) .seg{display:flex;flex:1 1 150px;max-width:380px;background:var(--ink);border-radius:14px;padding:4px}
+:where(.mtw) .seg button{flex:1;min-height:48px;border-radius:11px;color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;gap:7px}
+:where(.mtw) .seg [aria-pressed=true]{background:#fff;color:var(--ink)}
+:where(.mtw) .seg [aria-pressed=true][data-m=want]{background:#e00f63;color:#fff}
+:where(.mtw) .seg [aria-pressed=true][data-m=own]{background:#6f3ff0;color:#fff}
+:where(.mtw) .all{min-height:56px;padding:0 12px;border-radius:14px;background:#fff;font:400 21px/1 var(--hand);border:3px solid var(--ink)}
+:where(.mtw) .rst{min-height:56px;min-width:44px;padding:0 4px;font-weight:700;text-decoration:underline;text-underline-offset:4px}
+:where(.mtw) .cols{display:grid;gap:44px}
+:where(.mtw) .wall{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 8px;margin-top:16px}
+:where(.mtw) .g{position:relative;display:flex;flex-direction:column;align-items:center;width:100%;height:100%;padding:8px 5px 10px;background:#fff;border:3px solid var(--ink);border-radius:12px;text-align:center;transition:background .12s}
+:where(.mtw) .g svg.a{width:78%;max-width:104px}
+:where(.mtw) .g .n{font-size:13px;font-weight:700;line-height:1.35;display:block;flex:1}
+:where(.mtw) .g .t{font:400 17px/1 var(--num);display:block;margin-top:7px;letter-spacing:-.02em}
+:where(.mtw) .g .y{font-size:13px;line-height:1.3;color:#51456f}
+:where(.mtw) .g.want{background:#ffd9e8}
+:where(.mtw) .g.own{background:#e2d8ff}
+:where(.mtw) .st{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}
+:where(.mtw) .st b{position:absolute;right:-7px;top:-9px;font:400 20px/1 var(--hand);white-space:nowrap;padding:7px 8px 6px;border:3px solid currentColor;border-radius:8px;rotate:9deg;background:#fff;visibility:hidden}
+:where(.mtw) .want .st b,:where(.mtw) .own .st b{visibility:visible}
+:where(.mtw) .want .st b{color:#e00f63}
+:where(.mtw) .own .st b{color:#5a2fd2}
+:where(.mtw) .pop{position:absolute;left:50%;top:0;z-index:12;font:400 21px/1 var(--num);color:#fff;background:#e00f63;padding:7px 10px 6px;pointer-events:none;white-space:nowrap}
+:where(.mtw) .pop.o{background:#5a2fd2}
+
+/* レシート */
+:where(.mtw) .rc{align-self:start}
+:where(.mtw) .paper2{background:#fff;padding:22px 20px 40px;font-variant-numeric:tabular-nums;clip-path:polygon(0 0,100% 0,100% calc(100% - 12px),95% 100%,90% calc(100% - 12px),85% 100%,80% calc(100% - 12px),75% 100%,70% calc(100% - 12px),65% 100%,60% calc(100% - 12px),55% 100%,50% calc(100% - 12px),45% 100%,40% calc(100% - 12px),35% 100%,30% calc(100% - 12px),25% 100%,20% calc(100% - 12px),15% 100%,10% calc(100% - 12px),5% 100%,0 calc(100% - 12px))}
+:where(.mtw) .paper2 h3{font:400 34px/1.1 var(--hand);text-align:center}
+:where(.mtw) .paper2>p{text-align:center;font-size:14px}
+:where(.mtw) .ls{border-block:2px dashed var(--ink);margin:14px 0;padding:10px 0;min-height:92px;max-height:310px;overflow-y:auto;font-size:15px}
+:where(.mtw) .ls li{display:flex;gap:10px;justify-content:space-between;line-height:1.75}
+:where(.mtw) .ls .o{color:#5a2fd2}
+:where(.mtw) .ls .e{display:block;text-align:center;padding-top:20px;font-weight:700}
+:where(.mtw) .sum{display:flex;justify-content:space-between;align-items:baseline;font-weight:800;gap:8px}
+:where(.mtw) .sum b{font:400 34px/1.1 var(--num);color:#e00f63;letter-spacing:-.03em}
+:where(.mtw) .sum.s{font-size:15px;font-weight:600}
+:where(.mtw) .meter{height:30px;background:#e8e1fb;margin-top:12px;position:relative;overflow:hidden}
+:where(.mtw) .meter i{position:absolute;inset:0;background:#7c4dff;transform-origin:left;transform:scaleX(0);transition:transform .45s var(--ease)}
+:where(.mtw) .rate{display:flex;justify-content:space-between;font-weight:800;margin-top:6px}
+:where(.mtw) .rc .go{width:100%;margin-top:18px}
+:where(.mtw) .rc .fine{color:var(--ink);margin-top:14px;text-align:center}
+
+/* 3. 使いどころ */
+:where(.mtw) .use{background:var(--v);color:#fff;padding:88px 0 40px}
+:where(.mtw) .use ul{margin-top:30px;border-top:4px solid #fff}
+:where(.mtw) .use li{border-bottom:4px solid #fff;padding:24px 0 26px;display:grid;gap:14px 32px}
+:where(.mtw) .use h3{font:400 clamp(32px,7.6vw,60px)/1.12 var(--hand);color:var(--y)}
+:where(.mtw) .use p{font-size:17px;max-width:32em}
+:where(.mtw) .mini{background:#fff;color:var(--ink);border-radius:14px;padding:14px;font-weight:700;font-size:15px;align-self:center}
+:where(.mtw) .mini .r{display:flex;align-items:center;gap:10px;min-height:44px;border-top:1px solid #ebe6f6}
+:where(.mtw) .mini .r:first-of-type{border-top:0}
+:where(.mtw) .mini .r .a{width:36px;height:36px;flex:none}
+:where(.mtw) .mini .r em{margin-left:auto;font-style:normal;color:#5a2fd2;white-space:nowrap}
+:where(.mtw) .tabs{display:flex;gap:6px;margin-bottom:6px;font-size:14px}
+:where(.mtw) .tabs span{padding:6px 12px;border-radius:99px;background:#efe9ff}
+:where(.mtw) .tabs .on{background:#5a2fd2;color:#fff}
+:where(.mtw) .q{margin-left:auto;display:flex;align-items:center;gap:4px}
+:where(.mtw) .q button{width:44px;height:44px;border-radius:10px;background:#efe9ff;font-size:22px;font-weight:800;color:#5a2fd2}
+:where(.mtw) .q b{min-width:28px;text-align:center;font:400 20px/1 var(--num)}
+
+/* 4. 公演 */
+:where(.mtw) .info{background:#e00f63;color:#fff;padding:88px 0 96px}
+:where(.mtw) .dates{display:grid;gap:14px;margin-top:24px}
+:where(.mtw) .tk{background:#fff;color:var(--ink);display:grid;grid-template-columns:auto 1fr;align-items:center;gap:18px;padding:16px 18px;-webkit-mask:radial-gradient(circle 12px at 0 50%,#0000 98%,#000) 0/51% 100% no-repeat,radial-gradient(circle 12px at 100% 50%,#0000 98%,#000) 100%/51% 100% no-repeat;mask:radial-gradient(circle 12px at 0 50%,#0000 98%,#000) 0/51% 100% no-repeat,radial-gradient(circle 12px at 100% 50%,#0000 98%,#000) 100%/51% 100% no-repeat}
+:where(.mtw) .tk b{font:400 clamp(44px,13vw,76px)/.9 var(--num);letter-spacing:-.04em;padding-left:10px}
+:where(.mtw) .tk p{font-weight:800;line-height:1.5}
+:where(.mtw) .tk p span{display:block;font-weight:600;font-size:15px}
+:where(.mtw) .facts{margin-top:26px;display:grid;gap:18px}
+:where(.mtw) .facts dt{font:400 25px/1.2 var(--hand)}
+:where(.mtw) .facts dd{font-size:16px;margin-top:5px;font-weight:600}
+:where(.mtw) .facts a,:where(.mtw) .foot a,:where(.mtw) .faq a{text-decoration:underline;text-underline-offset:4px;font-weight:700}
+
+/* 5. FAQ */
+:where(.mtw) .faq{background:#fff;padding:84px 0 60px}
+:where(.mtw) .faq h2{font-size:clamp(34px,7vw,60px)}
+:where(.mtw) details{border-bottom:3px solid var(--ink)}
+:where(.mtw) .faq .d{margin-top:20px;border-top:3px solid var(--ink)}
+:where(.mtw) summary{font-weight:800;font-size:18px;min-height:64px;display:flex;align-items:center;justify-content:space-between;gap:14px;cursor:pointer;list-style:none;line-height:1.45;padding:10px 0}
+:where(.mtw) summary::-webkit-details-marker{display:none}
+:where(.mtw) summary::after{content:"";width:16px;height:16px;border:solid var(--p);border-width:0 4px 4px 0;rotate:45deg;flex:none;margin-right:6px;transition:rotate .15s}
+:where(.mtw) details[open] summary::after{rotate:225deg}
+:where(.mtw) details p{padding:0 0 18px;max-width:44em}
+
+/* 6. 最後 */
+:where(.mtw) .end{background:var(--y);padding:74px 0 84px;text-align:center;overflow:clip}
+:where(.mtw) .end h2{font-size:clamp(46px,12vw,120px)}
+:where(.mtw) .end .m{width:clamp(120px,26vw,190px);display:block;margin:0 auto 4px}
+:where(.mtw) .end p{font-weight:700;margin:14px auto 22px;max-width:26em}
+:where(.mtw) .end .go{min-width:min(100%,360px)}
+:where(.mtw) .foot{background:var(--vd);color:#e9e1ff;padding:34px 0 130px;font-size:14px}
+:where(.mtw) .foot nav{display:flex;flex-wrap:wrap;gap:4px 20px}
+:where(.mtw) .foot nav a{min-height:44px;display:flex;align-items:center}
+:where(.mtw) .foot p{margin-top:12px;max-width:60em}
+
+/* 下部バー（既存の一覧ページと同じ並び） */
+:where(.mtw) .bar{position:fixed;inset:auto 0 0;z-index:30;background:#fff;border-top:1px solid #e2dcf3;padding:9px 0 max(9px,env(safe-area-inset-bottom));transform:translateY(110%);transition:transform .25s}
+:where(.mtw) .bar.on{transform:none}
+:where(.mtw) .bar .in{display:flex;align-items:center;gap:12px;justify-content:space-between}
+:where(.mtw) .bar p{font-size:13px;line-height:1.35;font-weight:600;color:#3e3756}
+:where(.mtw) .bar b{display:block;font:400 25px/1.1 var(--num);color:var(--ink);letter-spacing:-.03em;white-space:nowrap}
+:where(.mtw) .bar a{background:#7340f2;color:#fff;border-radius:12px;min-height:50px;padding:0 20px;display:flex;align-items:center;gap:8px;font-weight:800;text-decoration:none;white-space:nowrap}
+:where(.mtw) .bar a svg{width:18px}
+@media(min-width:760px){
+:where(.mtw) .wall{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 12px}
+:where(.mtw) .g .n{font-size:14px}
+:where(.mtw) .g .t{font-size:20px}
+:where(.mtw) .wall li:last-child{grid-column:1/-1}
+:where(.mtw) .wall li:last-child .g{flex-direction:row;justify-content:center;gap:22px;padding:4px 20px}
+:where(.mtw) .wall li:last-child svg.a{width:84px}
+:where(.mtw) .wall li:last-child .n{flex:none;font-size:17px}
+:where(.mtw) .wall li:last-child .t{margin:0;font-size:24px}
+:where(.mtw) .use li{grid-template-columns:1fr minmax(0,380px);padding:34px 0}
+:where(.mtw) .dates{grid-template-columns:1fr 1fr}
+:where(.mtw) .facts{grid-template-columns:repeat(2,1fr);gap:28px 48px}
+:where(.mtw) .hero .go{width:auto;justify-self:start}
+}
+@media(min-width:1000px){
+:where(.mtw) .hero{padding:80px 0 128px}
+:where(.mtw) .hero .in{grid-template-columns:minmax(0,.9fr) minmax(0,1fr);column-gap:30px;align-items:center;grid-template-rows:auto auto 1fr}
+:where(.mtw) .hero .hd{grid-column:1;align-self:end}
+:where(.mtw) .hero .card{grid-column:2;grid-row:1/4;margin:0 -30px 0 0}
+:where(.mtw) .hero .ac{grid-column:1}
+:where(.mtw) h1{font-size:clamp(52px,4.5vw,65px);white-space:nowrap}
+:where(.mtw) .card .paper{padding:66px 30px 70px}
+:where(.mtw) .card .yen{font-size:18px}
+:where(.mtw) .s4,:where(.mtw) .s5{display:block}
+:where(.mtw) .s4{left:3%;top:-15%;rotate:-10deg}
+:where(.mtw) .s5{left:42%;bottom:-21%;rotate:4deg}
+:where(.mtw) .fine{margin-top:18px}
+:where(.mtw) .cols{grid-template-columns:minmax(0,1fr) 350px;gap:34px}
+:where(.mtw) .rc{position:sticky;top:146px}
+:where(.mtw) .wall{grid-template-columns:repeat(5,minmax(0,1fr))}
+:where(.mtw) .ls{max-height:210px}
+}
+@media(prefers-reduced-motion:no-preference){
+:where(.mtw) .card{animation:mtw-slam .5s cubic-bezier(.2,1.6,.4,1) both}
+:where(.mtw) .stick{animation:mtw-hit .42s var(--ease) both}
+:where(.mtw) .s1{animation-delay:.24s}
+:where(.mtw) .s2{animation-delay:.34s}
+:where(.mtw) .s3{animation-delay:.44s}
+:where(.mtw) .s4{animation-delay:.5s}
+:where(.mtw) .s5{animation-delay:.58s}
+:where(.mtw) .end .m{animation:mtw-hop .7s cubic-bezier(.3,0,.5,1) infinite alternate}
+@supports(animation-timeline:view()){
+:where(.mtw) .use li h3{animation:mtw-slide linear both;animation-timeline:view();animation-range:entry 0% cover 28%}
+:where(.mtw) .end h2{animation:mtw-grow linear both;animation-timeline:view();animation-range:entry 0% cover 40%}
+}
+}
+@keyframes mtw-slam{0%{transform:rotate(9deg) scale(1.5)}100%{transform:rotate(-3deg)}}
+@keyframes mtw-hit{0%{transform:scale(1.9) rotate(40deg)}100%{transform:none}}
+@keyframes mtw-hop{to{transform:translateY(-26px)}}
+@keyframes mtw-slide{0%{transform:translateX(-22%)}100%{transform:none}}
+@keyframes mtw-grow{0%{transform:scale(.7) rotate(-5deg)}100%{transform:none}}
+@media(prefers-reduced-motion:reduce){
+:where(.mtw) *,:where(.mtw) *::before,:where(.mtw) *::after{animation:none!important;transition:none!important}
+}
+:where(.mtw) .brand{display:flex;align-items:center;gap:10px;min-height:44px;text-decoration:none}
+:where(.mtw) .end .m svg{width:100%;height:auto;display:block}
+:where(.mtw) .mini em.dim{color:#51456f}
+:where(.mtw) .sum{text-align:left}
+:where(.mtw) .paper2>p.sum,:where(.mtw) .paper2>p.rate{text-align:left}

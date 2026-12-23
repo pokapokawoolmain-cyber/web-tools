@@ -3,7 +3,7 @@ import Link from "next/link";
 import { generateMeta } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { getSiteUrl } from "@/lib/utils";
-import { calcTakehome } from "@/lib/takehome";
+import { calcTakehome, calcRequiredIncome } from "@/lib/takehome";
 import { BottomAd } from "@/components/ads/presets";
 
 export const metadata: Metadata = generateMeta({
@@ -15,6 +15,9 @@ export const metadata: Metadata = generateMeta({
 
 // 月収（額面・万円）→ 年収×12 → 手取り。ツールと同一ロジック（独身・基礎控除・賞与なし）
 const MONTHLY_MAN = [25, 30, 34, 40, 50, 60, 70, 80, 90, 100];
+
+// 月の手取り（万円）→ 必要な額面。手取り逆算ツールと同一ロジック（独身・基礎控除のみ・賞与なし）
+const NET_MONTHLY_MAN = [15, 18, 20, 23, 25, 28, 30, 35, 40, 45, 50];
 
 // 年収（額面・万円）の早見表。ツールと同一ロジック（独身・基礎控除のみ・令和8年分）
 const ANNUAL_MAN = [200, 250, 300, 350, 400, 450, 500, 550, 600, 650, 700, 750, 800, 900, 1000, 1200, 1500];
@@ -34,7 +37,13 @@ const FAQ_ITEMS = [300, 500, 700, 1000].map((man) => {
     q: `年収${man}万円の手取りはいくらですか？`,
     a: `独身・会社員の場合、年間の手取りは約${man0(r.annualNet)}万円、月あたり約${man1(r.monthlyNet)}万円が目安です（2026年分の税制）。社会保険料が約${man0(r.socialInsurance)}万円、所得税が約${man1(r.incomeTax)}万円、住民税が約${man1(r.residenceTax)}万円引かれます。`,
   };
-}).concat([
+}).concat([30, 40].map((man) => {
+  const required = calcRequiredIncome(man * 10000 * 12);
+  return {
+    q: `手取り${man}万円の額面はいくらですか？`,
+    a: `独身・会社員で年間の手取りを月平均${man}万円（年${man * 12}万円）にするには、額面の月収で約${man1(required / 12)}万円（年収で約${man0(required)}万円）が目安です（2026年分の所得税と2027年度の住民税で計算・賞与なし）。月々の振込額は、住民税の金額や年末調整で月ごとに少し変わります。額面から社会保険料・所得税・住民税が引かれて手取りになります。`,
+  };
+})).concat([
   {
     q: "配偶者や子どもを扶養していると手取りはどれくらい増えますか？",
     a: "配偶者控除（所得税38万円・住民税33万円）や、16歳以上の子どもの扶養控除が使えるため、所得税と住民税が下がります。年収500万円なら配偶者控除で年約5万円、高校生の子どもがいるとさらに約5万円増えるのが目安です。15歳以下の子どもは扶養控除の対象外です。",
@@ -199,6 +208,42 @@ export default function SalaryPage() {
               ※ 独身・基礎控除のみ・賞与なしの月収ベースの概算です。賞与込みの年収で見たい場合や、扶養がある場合は
               <Link href="/tools/net-income" className="text-blue-600 dark:text-blue-400 hover:underline">手取り計算ツール</Link>
               で正確に試算できます。
+            </p>
+          </section>
+
+          {/* 手取りから額面の目安（「手取り40万 額面」需要の受け皿） */}
+          <section className="mt-12" id="gakumen">
+            <h2 className="text-lg font-bold text-slate-900 dark:text-white mb-1">手取りから額面の目安（逆引き）</h2>
+            <p className="text-[13px] text-slate-500 dark:text-zinc-400 mb-4">
+              「手取り◯万円なら額面はいくら？」を逆に引ける表です。年間の手取りを12で割った「月平均の手取り」に必要な額面（月収・年収）を、上の早見表と同じ計算（2026年分の所得税と2027年度の住民税）で求めています。実際の毎月の振込額は、住民税の金額や年末調整で月ごとに少し変わります。
+            </p>
+            <div className="overflow-x-auto">
+              <table className="w-full border-collapse text-sm">
+                <thead>
+                  <tr className="bg-slate-100 dark:bg-zinc-800">
+                    <th className="border border-slate-200 dark:border-zinc-700 px-3 py-2 text-left">手取り（月平均）</th>
+                    <th className="border border-slate-200 dark:border-zinc-700 px-3 py-2 text-left">額面の月収目安</th>
+                    <th className="border border-slate-200 dark:border-zinc-700 px-3 py-2 text-left">額面の年収目安</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {NET_MONTHLY_MAN.map((man, i) => {
+                    const required = calcRequiredIncome(man * 10000 * 12);
+                    return (
+                      <tr key={man} className={i % 2 === 1 ? "bg-slate-50 dark:bg-zinc-900" : ""}>
+                        <td className="border border-slate-200 dark:border-zinc-700 px-3 py-2 font-medium whitespace-nowrap">{man}万円</td>
+                        <td className="border border-slate-200 dark:border-zinc-700 px-3 py-2 text-blue-600 dark:text-blue-400 font-medium">約{man1(required / 12)}万円</td>
+                        <td className="border border-slate-200 dark:border-zinc-700 px-3 py-2">約{man0(required)}万円</td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+            <p className="mt-3 text-[13px] text-slate-500 dark:text-zinc-500">
+              ※ 独身・基礎控除のみ・賞与なしの概算です。手取りの金額を自由に入れて調べるなら
+              <Link href="/tools/takehome-reverse" className="text-blue-600 dark:text-blue-400 hover:underline mx-1">手取りから年収を逆算</Link>
+              を使ってください。
             </p>
           </section>
 

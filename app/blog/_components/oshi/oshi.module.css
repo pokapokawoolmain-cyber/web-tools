@@ -1835,3 +1835,273 @@
 .venueBasics th[scope="row"] {
   white-space: nowrap;
 }
+
+/* 会場の地図（OpenStreetMap 埋め込み・VenueMap.tsx） */
+.mapFigure {
+  margin: 20px 0;
+}
+.mapFrame {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: 16px;
+  border: 1px solid var(--lavDeep, #e4dcff);
+  background: #eef2f5;
+}
+.mapFrame iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+.mapFigure figcaption {
+  margin-top: 6px;
+  font-size: 12px;
+  line-height: 1.7;
+  color: #5b5670;
+}
+.mapFigure figcaption a {
+  color: var(--accentInk, #5b3cc4);
+  font-weight: 700;
+}
+.mapCredit {
+  display: block;
+  font-size: 11px;
+  color: #77728a;
+}
+.mapCredit a {
+  font-weight: 400 !important;
+}
+
+/* BUMP OF CHICKEN Ratio Clavis：ツアーサイトの青緑と、鍵の紫・星の金 */
+.themeBump {
+  --accent: #0f8f88;
+  --accentInk: #3a2a6e;
+  --lav: #eaf7f5;
+  --lavDeep: #b9e3de;
+  --heroBg: radial-gradient(120% 90% at 80% 10%, #2bb8ad 0%, #128f88 38%, #1d4f6e 72%, #241c4d 100%);
+  --glow1: #e9c46a;
+  --glow2: #2bb8ad;
+  --glow3: #6b4fc8;
+  --markHi: rgba(255, 228, 140, 0.65);
+  --heroMuted: #e6fbf8;
+  background: #f7fcfb;
+}
+
+/* IGアリーナ（会場ガイド）：名城公園の緑と、夜のアリーナの紺 */
+.themeIgArena {
+  --accent: #2f7d4f;
+  --accentInk: #1f4f34;
+  --lav: #eef7f0;
+  --lavDeep: #c6e6cf;
+  --heroBg: linear-gradient(155deg, #10233a 0%, #1f4f6e 45%, #2f7d4f 85%, #8fd19e 100%);
+  --glow1: #8fd19e;
+  --glow2: #2f7d4f;
+  --glow3: #3f86c7;
+  --markHi: rgba(198, 230, 207, 0.8);
+  --heroMuted: #ecf8ef;
+  background: #fbfdfb;
+}
+
+/* NiziU「Who? U! NiziU Fes.」：花の写真に白いゴシック文字。くすんだ青と、花びらのピンク */
+.themeNiziu {
+  --accent: #6d7fb8;
+  --accentInk: #2c3566;
+  --lav: #f1f3fb;
+  --lavDeep: #d5dbf0;
+  --heroBg: radial-gradient(110% 80% at 15% 10%, #f3c6d3 0%, rgba(243, 198, 211, 0) 45%), radial-gradient(90% 90% at 90% 20%, #9fb6d6 0%, rgba(159, 182, 214, 0) 55%), linear-gradient(160deg, #3b4a7a 0%, #1c2440 70%, #141a30 100%);
+  --glow1: #f3c6d3;
+  --glow2: #9fb6d6;
+  --glow3: #c9b8e8;
+  --markHi: rgba(243, 198, 211, 0.6);
+  --heroMuted: #eef1fb;
+  background: #fbfbfe;
+}
+.themeNiziu .h1 {
+  font-family: "Times New Roman", "Hiragino Mincho ProN", "Yu Mincho", serif;
+  letter-spacing: 0.02em;
+}
+
+/* 北九州メッセ（会場ガイド）：小倉の港と関門海峡の青、夕方のオレンジ */
+.themeKitakyushu {
+  --accent: #1f6fb2;
+  --accentInk: #154a78;
+  --lav: #eef5fb;
+  --lavDeep: #c7def2;
+  --heroBg: linear-gradient(160deg, #0d2a4a 0%, #1f6fb2 55%, #f29a52 100%);
+  --glow1: #f2b880;
+  --glow2: #1f6fb2;
+  --glow3: #7cc4e8;
+  --markHi: rgba(242, 184, 128, 0.6);
+  --heroMuted: #eaf3fb;
+  background: #fbfdff;
+}
+
+/* &TEAM「Mark on You」：公式ラインナップのワインレッドとクリーム、筆記体のロゴ */
+.themeAndteam {
+  --accent: #7a1f2b;
+  --accentInk: #4a121a;
+  --lav: #fbf3ee;
+  --lavDeep: #ead3c8;
+  --heroBg: linear-gradient(165deg, #2a0b10 0%, #4a1a22 45%, #7a1f2b 80%, #a4554f 100%);
+  --glow1: #f4e3d3;
+  --glow2: #a4554f;
+  --glow3: #d8b4a0;
+  --markHi: rgba(244, 227, 211, 0.55);
+  --heroMuted: #f6e9e0;
+  background: #fdf9f6;
+}
+.themeAndteam .h1 {
+  font-family: "Didot", "Bodoni 72", "Times New Roman", "Hiragino Mincho ProN", serif;
+}
+
+/* ILLIT「PRESS START♥ ENCORE」：ゲーム画面のピンクとドット文字 */
+.themeIllit {
+  --accent: #e0447e;
+  --accentInk: #8a1d4b;
+  --lav: #fff0f6;
+  --lavDeep: #ffc9de;
+  --heroBg: linear-gradient(180deg, #f48bb3 0%, #ee6fa0 55%, #c94f86 100%);
+  --glow1: #ffe1ee;
+  --glow2: #ffffff;
+  --glow3: #d9c2ff;
+  --markHi: rgba(255, 255, 255, 0.45);
+  --heroMuted: #fff3f8;
+  background: #fffafc;
+}
+.themeIllit .h1 {
+  font-family: "Courier New", ui-monospace, "Hiragino Kaku Gothic ProN", monospace;
+  letter-spacing: 0.04em;
+  text-shadow: 3px 3px 0 #8a1d4b;
+}
+
+/* STARTO COUNTDOWN：年越しの夜空と金色の紙吹雪 */
+.themeStarto {
+  --accent: #b8860b;
+  --accentInk: #1c2554;
+  --lav: #f5f3ea;
+  --lavDeep: #e5dcb8;
+  --heroBg: radial-gradient(120% 90% at 50% 0%, #3a4a9a 0%, #1c2554 45%, #0b0f26 100%);
+  --glow1: #f5d76e;
+  --glow2: #ffffff;
+  --glow3: #c0c8ff;
+  --markHi: rgba(245, 215, 110, 0.5);
+  --heroMuted: #e9ecff;
+  background: #fcfbf6;
+}
+
+/* LaLa arena TOKYO-BAY（会場ガイド）：東京湾の青と、白いアリーナ */
+.themeLala {
+  --accent: #0a7bbf;
+  --accentInk: #0b4d78;
+  --lav: #eef7fc;
+  --lavDeep: #c5e3f4;
+  --heroBg: linear-gradient(160deg, #06345a 0%, #0a7bbf 60%, #7fd0f0 100%);
+  --glow1: #bfe8fa;
+  --glow2: #0a7bbf;
+  --glow3: #ffffff;
+  --markHi: rgba(191, 232, 250, 0.6);
+  --heroMuted: #eaf6fc;
+  background: #fbfdff;
+}
+
+/* UVERworld「危ない」TOUR：黒と警告の赤 */
+.themeUver {
+  --accent: #d62828;
+  --accentInk: #1a1a1a;
+  --lav: #f7f4f2;
+  --lavDeep: #e6d6d2;
+  --heroBg: linear-gradient(160deg, #050505 0%, #1d1d1d 55%, #5a0d0d 100%);
+  --glow1: #ff4d4d;
+  --glow2: #ffd166;
+  --glow3: #ffffff;
+  --markHi: rgba(214, 40, 40, 0.45);
+  --heroMuted: #f2e9e7;
+  background: #faf8f7;
+}
+.themeUver .h1 {
+  letter-spacing: 0.02em;
+  font-weight: 900;
+}
+
+/* 福山雅治 冬の大感謝祭：超新星の金と冬の夜空 */
+.themeFukuyama {
+  --accent: #b88a1b;
+  --accentInk: #1e2a44;
+  --lav: #f7f5ee;
+  --lavDeep: #e9dfbf;
+  --heroBg: radial-gradient(110% 90% at 70% 10%, #f6d77a 0%, #a87b1c 18%, #243458 52%, #0e1529 100%);
+  --glow1: #ffe9a8;
+  --glow2: #ffffff;
+  --glow3: #f2c14e;
+  --markHi: rgba(246, 215, 122, 0.45);
+  --heroMuted: #f3efe2;
+  background: #fbfaf6;
+}
+.themeFukuyama .h1 {
+  font-family: "Hiragino Mincho ProN", "Yu Mincho", serif;
+}
+
+/* Travis Japan「Jewelry Basket」：宝石箱のピンクとゴールド */
+.themeTravis {
+  --accent: #c2477a;
+  --accentInk: #5a1f3a;
+  --lav: #fff4f8;
+  --lavDeep: #f6d4e2;
+  --heroBg: linear-gradient(150deg, #ffd6e6 0%, #f2a7c4 35%, #c2477a 75%, #8f2f58 100%);
+  --glow1: #fff6d6;
+  --glow2: #ffffff;
+  --glow3: #e8c15a;
+  --markHi: rgba(255, 246, 214, 0.6);
+  --heroMuted: #fff5f9;
+  background: #fffafc;
+}
+
+/* BE:FIRST 5th Anniversary DOME TOUR：黒とイエロー */
+.themeBefirst {
+  --accent: #e3b800;
+  --accentInk: #141414;
+  --lav: #fbf9ef;
+  --lavDeep: #efe6b5;
+  --heroBg: linear-gradient(165deg, #0c0c0c 0%, #1f1f1f 55%, #3a3300 100%);
+  --glow1: #ffe14d;
+  --glow2: #ffffff;
+  --glow3: #ffd000;
+  --markHi: rgba(255, 225, 77, 0.5);
+  --heroMuted: #f3f0e0;
+  background: #fcfbf6;
+}
+.themeBefirst .h1 {
+  letter-spacing: 0.03em;
+}
+
+/* ＝LOVE 東京ドーム：パステルピンクと白 */
+.themeEqual {
+  --accent: #e8679a;
+  --accentInk: #7d2a4d;
+  --lav: #fff3f8;
+  --lavDeep: #fcd3e4;
+  --heroBg: linear-gradient(180deg, #f7a8c8 0%, #e8679a 55%, #c94a80 100%);
+  --glow1: #ffffff;
+  --glow2: #ffe9a8;
+  --glow3: #c8e7ff;
+  --markHi: rgba(255, 255, 255, 0.45);
+  --heroMuted: #fff3f8;
+  background: #fffafc;
+}
+
+/* Ado 歌ってみたツアー：深い青とバラの赤 */
+.themeAdo {
+  --accent: #2b4fd8;
+  --accentInk: #0d1a4a;
+  --lav: #f2f5ff;
+  --lavDeep: #cfd9ff;
+  --heroBg: linear-gradient(160deg, #060b26 0%, #13256e 50%, #2b4fd8 82%, #b3245a 100%);
+  --glow1: #7fa0ff;
+  --glow2: #ff5a8a;
+  --glow3: #ffffff;
+  --markHi: rgba(127, 160, 255, 0.45);
+  --heroMuted: #e9eeff;
+  background: #f9faff;
+}

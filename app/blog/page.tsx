@@ -83,6 +83,11 @@ export default function BlogIndexPage() {
               ))}
             </ul>
           </nav>
+          <nav aria-label="海外のファン向けブログ" className="mt-4 flex flex-wrap gap-x-4 gap-y-2 text-[14px] text-blue-700 dark:text-blue-400">
+            <Link href="/blog/tw" hrefLang="zh-TW" lang="zh-TW" className="underline">演唱會周邊（繁體中文）</Link>
+            <Link href="/blog/kr" hrefLang="ko" lang="ko" className="underline">콘서트 굿즈（한국어）</Link>
+            <Link href="/blog/en" hrefLang="en" lang="en" className="underline">Concert merch（English）</Link>
+          </nav>
         </div>
       </header>
 

@@ -1,12 +1,13 @@
 "use client";
 // ============================================================
-// 共有カタログの表示（閲覧専用）＋「自分の管理に追加」
-//   通常の Event Detail と同じ見た目の言語で、取得済み/未取得は表示しない。
+// 共有カタログの表示＋「自分の管理に追加」
+//   未ログイン（または未参加）でも「持ってる／欲しい」をつけられ、取得率と「欲しい」の合計がその場で分かる。
+//   チェックはこの端末に置き、保存（ログイン → 参加）のときにまとめてサーバーへ渡す。
 // ============================================================
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { CalendarDays, Check, Info, Loader2, Lock, Plus, X } from "lucide-react";
+import { CalendarDays, Check, Heart, Info, Loader2, Lock, Plus, X } from "lucide-react";
 import { formatEventDate, formatPrice } from "@/lib/goods/format";
 import { isScheduleEmpty } from "@/lib/goods/schedule";
 import { ScheduleDetail, ScheduleLine } from "./ScheduleInfo";
@@ -16,6 +17,9 @@ import { ImageFallback } from "./ImageFallback";
 import type { SharedCatalog, SharedGoods } from "@/lib/goods/share";
 import { catalogTotal } from "@/lib/goods/share-total";
 import { sendVisit } from "@/components/mochico/AcquisitionBeacon";
+import { useFx, useLocale, useT } from "@/lib/mochico/i18n/client";
+import { FX_SOURCE_URL, formatFx, fxRateLabel, type FxInfo } from "@/lib/mochico/i18n/fx";
+import { checksStorageKey, clearChecks, loadChecks, saveChecks, summarizeChecks, type ShareCheck, type ShareChecks } from "@/lib/goods/share-checks";
 
 export type ShareRelation =
   | { kind: "anonymous" }
@@ -31,8 +35,36 @@ export function ShareCatalogView({ catalog, relation, autoJoin }: { catalog: Sha
   const [joinState, setJoinState] = useState<JoinState>("idle");
   const inFlight = useRef(false);
   const { event, goods } = catalog;
-  const date = formatEventDate(event.startDate, event.endDate);
+  const locale = useLocale();
+  const t = useT().share;
+  const fx = useFx();
+  const date = formatEventDate(event.startDate, event.endDate, locale);
   const sum = catalogTotal(goods);
+  // 参加済み・作成者は自分のイベント画面で記録するので、ここではチェックを出さない
+  const canCheck = relation.kind === "anonymous" || relation.kind === "none";
+  const storageKey = useMemo(() => checksStorageKey(goods), [goods]);
+  const validKeys = useMemo(() => new Set(goods.map((g) => g.key)), [goods]);
+  const [checks, setChecks] = useState<ShareChecks>({});
+  useEffect(() => {
+    if (canCheck) setChecks(loadChecks(storageKey, validKeys));
+  }, [canCheck, storageKey, validKeys]);
+  const toggle = useCallback(
+    (key: string, c: ShareCheck) => {
+      setChecks((prev) => {
+        const next = { ...prev };
+        if (next[key] === c) delete next[key];
+        else next[key] = c;
+        saveChecks(storageKey, next);
+        return next;
+      });
+    },
+    [storageKey]
+  );
+  const resetChecks = useCallback(() => {
+    clearChecks(storageKey);
+    setChecks({});
+  }, [storageKey]);
+  const checked = Object.keys(checks).length > 0;
 
   const join = useCallback(async () => {
     // 連打・二重送信でも1回だけ送る（DB 側でも UNIQUE で重複しない）
@@ -40,13 +72,20 @@ export function ShareCatalogView({ catalog, relation, autoJoin }: { catalog: Sha
     inFlight.current = true;
     setJoinState("pending");
     try {
-      const res = await fetch("/mochico/s/join", { method: "POST" });
+      // ログイン前につけたチェックも一緒に渡す（ログイン後の自動追加でも読めるよう、保存場所から直接読む）
+      const pending = loadChecks(storageKey, validKeys);
+      const res = await fetch("/mochico/s/join", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ checks: pending }),
+      });
       const body = (await res.json().catch(() => ({}))) as { status?: string; eventId?: string };
       if (body.status === "login_required") {
         router.push(`/mochico/login?next=${encodeURIComponent("/mochico/s/view?join=1")}`);
         return;
       }
       if ((body.status === "joined" || body.status === "already" || body.status === "owner") && body.eventId) {
+        clearChecks(storageKey);
         router.replace(`/mochico/events/${body.eventId}?${body.status === "joined" ? "added=1" : "already=1"}`);
         router.refresh();
         return;
@@ -57,16 +96,16 @@ export function ShareCatalogView({ catalog, relation, autoJoin }: { catalog: Sha
     } finally {
       inFlight.current = false;
     }
-  }, [router]);
+  }, [router, storageKey, validKeys]);
 
   useEffect(() => {
     if (autoJoin) join();
   }, [autoJoin, join]);
 
   return (
-    <div className="mx-auto max-w-6xl px-4 pb-36 pt-4">
+    <div className={cn("mx-auto max-w-6xl px-4 pt-4", canCheck ? "pb-64" : "pb-36")}>
       <p className="mb-2 inline-flex items-center gap-1.5 rounded-full bg-pink-50 px-3 py-1 text-xs font-bold text-pink-700 dark:bg-pink-950/50 dark:text-pink-300">
-        共有されたグッズリスト
+        {t.badge}
       </p>
 
       {event.coverUrl && (
@@ -78,22 +117,27 @@ export function ShareCatalogView({ catalog, relation, autoJoin }: { catalog: Sha
       <h1 className="mt-3 text-xl font-bold leading-snug text-slate-900 sm:text-2xl dark:text-white">{event.title}</h1>
       {sum.priced > 0 && (
         <div className="mt-3 rounded-2xl border border-pink-200 bg-pink-50 px-4 py-3 dark:border-pink-900/60 dark:bg-pink-950/40">
-          <p className="text-sm font-bold text-pink-800 dark:text-pink-200">
-            グッズ全<span className="tabular-nums">{goods.length}</span>点を1つずつ買うと
-          </p>
-          <p className="mt-0.5 text-3xl font-extrabold tabular-nums tracking-tight text-slate-900 dark:text-white">
-            合計 {formatPrice(sum.total)}
-          </p>
-          {sum.unpriced > 0 && (
-            <p className="mt-1 text-xs text-slate-600 dark:text-slate-400">価格が登録されていない{sum.unpriced}点は合計に含みません。</p>
+          <p className="text-sm font-bold text-pink-800 dark:text-pink-200">{t.totalLead(goods.length)}</p>
+          <p className="mt-0.5 text-3xl font-extrabold tabular-nums tracking-tight text-slate-900 dark:text-white">{t.total(formatPrice(sum.total, locale))}</p>
+          {fx && (
+            <p className="mt-0.5 text-base font-bold tabular-nums text-slate-700 dark:text-slate-300">{t.fxApprox(formatFx(sum.total, fx))}</p>
+          )}
+          {sum.unpriced > 0 && <p className="mt-1 text-xs text-slate-600 dark:text-slate-400">{t.unpricedNote(sum.unpriced)}</p>}
+          {fx && (
+            <p className="mt-1 text-[11px] leading-relaxed text-slate-500 dark:text-slate-400">
+              {t.fxDisclaimer} {t.fxNote(fxRateLabel(fx), fx.date)} ·{" "}
+              <a href={FX_SOURCE_URL} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">
+                {t.fxSource}
+              </a>
+            </p>
           )}
         </div>
       )}
-      <TopJoin relation={relation} state={joinState} onJoin={join} />
+      {!canCheck && <TopJoin relation={relation} state={joinState} onJoin={join} />}
       {date && (
         <p className="mt-1 flex items-center gap-1 text-sm text-slate-600 dark:text-slate-400">
           <CalendarDays className="h-4 w-4" aria-hidden="true" />
-          <span className="sr-only">開催日</span>
+          <span className="sr-only">{t.eventDate}</span>
           {date}
         </p>
       )}
@@ -101,22 +145,35 @@ export function ShareCatalogView({ catalog, relation, autoJoin }: { catalog: Sha
       {event.description && <p className="mt-2 whitespace-pre-wrap text-sm leading-relaxed text-slate-700 dark:text-slate-300">{event.description}</p>}
 
       <p className="mt-5 text-sm font-bold text-slate-800 dark:text-slate-200">
-        グッズ <span className="tabular-nums">{goods.length}</span> 点
+        <span className="tabular-nums">{t.goodsCount(goods.length)}</span>
       </p>
+      {canCheck && goods.length > 0 && (
+        <p className="mt-1 flex items-start gap-1.5 text-xs leading-relaxed text-slate-600 dark:text-slate-400">
+          <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-pink-600 dark:text-pink-400" aria-hidden="true" />
+          {t.check.hint}
+        </p>
+      )}
 
       {goods.length === 0 ? (
         <p className="mt-6 rounded-2xl border border-dashed border-slate-300 bg-white px-6 py-10 text-center text-sm text-slate-600 dark:border-zinc-700 dark:bg-zinc-900 dark:text-slate-400">
-          まだグッズが登録されていません。
+          {t.empty}
         </p>
       ) : (
         <ul className="mt-2 grid grid-cols-2 gap-2.5 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
           {goods.map((g) => (
-            <ShareCard key={g.key} item={g} onOpen={() => setDetail(g)} />
+            <ShareCard key={g.key} item={g} onOpen={() => setDetail(g)} check={canCheck ? (checks[g.key] ?? null) : undefined} onToggle={(c) => toggle(g.key, c)} />
           ))}
         </ul>
       )}
 
-      <JoinBar relation={relation} state={joinState} onJoin={join} />
+      {canCheck && checked && (
+        <div className="mt-4 text-right">
+          <button type="button" onClick={resetChecks} className="text-xs font-medium text-slate-500 underline underline-offset-2 dark:text-slate-400">
+            {t.check.clear}
+          </button>
+        </div>
+      )}
+      <JoinBar relation={relation} state={joinState} onJoin={join} summary={canCheck ? { ...summarizeChecks(goods, checks), hasRandom: goods.some((g) => g.kind === "random" && checks[g.key] === "owned") } : null} fx={fx} />
       <ShareDetailSheet item={detail} onClose={() => setDetail(null)} />
     </div>
   );
@@ -130,8 +187,9 @@ function clickJoin(onJoin: () => void) {
 
 /** 上部の「このリストで記録する」導線。下の固定バーと同じ動作で、参加済み・作成者には出さない */
 function TopJoin({ relation, state, onJoin }: { relation: ShareRelation; state: JoinState; onJoin: () => void }) {
+  const t = useT().share;
   if (relation.kind === "owner" || relation.kind === "member" || state === "unavailable") return null;
-  const label = "このリストで自分の持ち物を記録する（無料）";
+  const label = t.topCta;
   return relation.kind === "anonymous" ? (
     <Link href={`/mochico/login?next=${encodeURIComponent("/mochico/s/view?join=1")}`} onClick={() => sendVisit("share_cta")} className={`${btn.primary} mt-3 w-full sm:w-auto`}>
       <Plus className="h-4 w-4" aria-hidden="true" />
@@ -140,20 +198,27 @@ function TopJoin({ relation, state, onJoin }: { relation: ShareRelation; state: 
   ) : (
     <button type="button" onClick={() => clickJoin(onJoin)} disabled={state === "pending"} className={`${btn.primary} mt-3 w-full sm:w-auto`}>
       {state === "pending" ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" /> : <Plus className="h-4 w-4" aria-hidden="true" />}
-      {state === "pending" ? "追加しています…" : label}
+      {state === "pending" ? t.adding : label}
     </button>
   );
 }
 
-function ShareCard({ item, onOpen }: { item: SharedGoods; onOpen: () => void }) {
+function ShareCard({ item, onOpen, check, onToggle }: { item: SharedGoods; onOpen: () => void; check?: ShareCheck | null; onToggle: (c: ShareCheck) => void }) {
   const [failed, setFailed] = useState(false);
+  const locale = useLocale();
+  const t = useT().share;
+  const owned = check === "owned";
+  const want = check === "want";
   return (
-    <li>
+    <li className={cn("flex flex-col overflow-hidden rounded-2xl", check !== undefined && "bg-white shadow-sm ring-1 ring-slate-200 dark:bg-zinc-900 dark:ring-zinc-800", owned && "ring-2 ring-pink-500 dark:ring-pink-500", want && "ring-2 ring-amber-400 dark:ring-amber-500")}>
       <button
         type="button"
         onClick={onOpen}
-        aria-label={`${item.name}、${formatPrice(item.price)}。詳細を見る`}
-        className="flex h-full w-full flex-col overflow-hidden rounded-2xl border-2 border-transparent bg-white text-left shadow-sm ring-1 ring-slate-200 transition active:scale-[0.97] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue-500/40 dark:bg-zinc-900 dark:ring-zinc-800"
+        aria-label={t.cardLabel(item.name, formatPrice(item.price, locale))}
+        className={cn(
+          "flex w-full flex-1 flex-col overflow-hidden bg-white text-left transition active:scale-[0.97] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue-500/40 dark:bg-zinc-900",
+          check === undefined ? "h-full rounded-2xl border-2 border-transparent shadow-sm ring-1 ring-slate-200 dark:ring-zinc-800" : "rounded-t-2xl"
+        )}
       >
         <div className="relative aspect-square w-full overflow-hidden bg-slate-100 dark:bg-zinc-800">
           {item.thumbUrl && !failed ? (
@@ -167,7 +232,7 @@ function ShareCard({ item, onOpen }: { item: SharedGoods; onOpen: () => void }) 
           </span>
           {item.kind === "random" && (
             <span className="absolute left-1.5 top-1.5 rounded-full border border-slate-300 bg-white/90 px-2 py-0.5 text-xs font-bold text-slate-600 dark:border-zinc-600 dark:bg-zinc-900/90 dark:text-slate-300">
-              全{item.variants.length}種
+              {t.variantsBadge(item.variants.length)}
             </span>
           )}
         </div>
@@ -175,54 +240,122 @@ function ShareCard({ item, onOpen }: { item: SharedGoods; onOpen: () => void }) 
           {item.category && <span className="line-clamp-1 text-[11px] font-medium text-slate-500 dark:text-slate-400">{item.category}</span>}
           <span className="line-clamp-2 min-h-[2.5em] text-[13px] font-bold leading-tight text-slate-900 dark:text-white">{item.name}</span>
           <span className={cn("mt-auto pt-1 text-sm font-bold tabular-nums", item.price === null ? "text-slate-500 dark:text-slate-400" : "text-slate-900 dark:text-slate-100")}>
-            {formatPrice(item.price)}
+            {formatPrice(item.price, locale)}
           </span>
           {item.scheduleOwn && !isScheduleEmpty(item.schedule) && <ScheduleLine schedule={item.schedule} compact className="pt-0.5 text-[11px]" />}
         </div>
       </button>
+      {check !== undefined && (
+        <div className="grid grid-cols-2 gap-1 px-1.5 pb-1.5">
+          <button
+            type="button"
+            onClick={() => onToggle("owned")}
+            aria-pressed={owned}
+            aria-label={t.check.ownedOf(item.name)}
+            className={cn(
+              "flex min-h-11 items-center justify-center gap-1 rounded-xl text-xs font-bold transition active:scale-95",
+              owned ? "bg-pink-600 text-white" : "bg-slate-100 text-slate-700 dark:bg-zinc-800 dark:text-slate-200"
+            )}
+          >
+            <Check className="h-4 w-4" aria-hidden="true" />
+            {t.check.owned}
+          </button>
+          <button
+            type="button"
+            onClick={() => onToggle("want")}
+            aria-pressed={want}
+            aria-label={t.check.wantOf(item.name)}
+            className={cn(
+              "flex min-h-11 items-center justify-center gap-1 rounded-xl text-xs font-bold transition active:scale-95",
+              want ? "bg-amber-400 text-slate-900" : "bg-slate-100 text-slate-700 dark:bg-zinc-800 dark:text-slate-200"
+            )}
+          >
+            <Heart className={cn("h-4 w-4", want && "fill-current")} aria-hidden="true" />
+            {t.check.want}
+          </button>
+        </div>
+      )}
     </li>
   );
 }
 
-function JoinBar({ relation, state, onJoin }: { relation: ShareRelation; state: JoinState; onJoin: () => void }) {
+type CheckSummary = ReturnType<typeof summarizeChecks> & { hasRandom: boolean };
+
+/** 下の固定バーに出す「取得率」と「欲しい」の合計 */
+function SummaryLine({ summary, fx }: { summary: CheckSummary; fx: FxInfo | null }) {
+  const t = useT().share;
+  const locale = useLocale();
+  return (
+    <div className="grid grid-cols-[auto_1fr] items-center gap-3" aria-live="polite">
+      <div className="flex flex-col items-center justify-center rounded-xl bg-pink-50 px-3 py-1.5 dark:bg-pink-950/50">
+        <span className="text-[10px] font-bold text-pink-700 dark:text-pink-300">{t.check.rate}</span>
+        <span className="text-xl font-extrabold tabular-nums leading-none text-pink-700 dark:text-pink-300">{summary.rate}%</span>
+        <span className="mt-0.5 text-[10px] tabular-nums text-pink-700/80 dark:text-pink-300/80">{t.check.ownedCount(summary.owned, summary.total)}</span>
+      </div>
+      <div className="min-w-0">
+        {summary.want > 0 ? (
+          <>
+            <p className="text-[11px] font-bold text-slate-600 dark:text-slate-400">
+              {t.check.wantTotal} · <span className="tabular-nums">{t.check.wantCount(summary.want)}</span>
+            </p>
+            <p className="text-lg font-extrabold tabular-nums leading-tight text-slate-900 dark:text-white">
+              {formatPrice(summary.wantTotal, locale)}
+              {fx && <span className="ml-1.5 text-xs font-bold text-slate-500 dark:text-slate-400">{t.fxApprox(formatFx(summary.wantTotal, fx))}</span>}
+            </p>
+            {summary.wantUnpriced > 0 && <p className="text-[10px] text-slate-500 dark:text-slate-400">{t.unpricedNote(summary.wantUnpriced)}</p>}
+          </>
+        ) : (
+          <p className="text-xs leading-snug text-slate-500 dark:text-slate-400">{t.check.wantNone}</p>
+        )}
+      </div>
+    </div>
+  );
+}
+
+function JoinBar({ relation, state, onJoin, summary, fx }: { relation: ShareRelation; state: JoinState; onJoin: () => void; summary: CheckSummary | null; fx: FxInfo | null }) {
+  const t = useT().share;
+  const checked = !!summary && summary.owned + summary.want > 0;
+  const cta = checked ? t.check.save : relation.kind === "anonymous" ? t.loginToAdd : t.add;
   let content: React.ReactNode;
   if (relation.kind === "owner" || relation.kind === "member") {
     content = (
       <>
         <p className="flex items-center gap-1.5 text-sm text-slate-700 dark:text-slate-300">
           <Check className="h-4 w-4 text-pink-600 dark:text-pink-400" aria-hidden="true" />
-          {relation.kind === "owner" ? "あなたが作成したイベントです" : "マイイベントに追加済みです"}
+          {relation.kind === "owner" ? t.ownerNote : t.memberNote}
         </p>
         <Link href={`/mochico/events/${relation.eventId}`} className={`${btn.primary} w-full`}>
-          マイイベントで開く
+          {t.openInMyEvents}
         </Link>
       </>
     );
   } else if (state === "unavailable") {
-    content = <p role="alert" className="text-sm font-medium text-amber-700 dark:text-amber-400">この共有リンクは利用できなくなりました。共有した人に確認してください。</p>;
+    content = <p role="alert" className="text-sm font-medium text-amber-700 dark:text-amber-400">{t.unavailableNow}</p>;
   } else {
     content = (
       <>
         {state === "error" && (
           <p role="alert" className="text-sm font-medium text-red-600 dark:text-red-400">
-            追加できませんでした。通信状況を確認して、もう一度お試しください。
+            {t.addError}
           </p>
         )}
+        {summary && <SummaryLine summary={summary} fx={fx} />}
         {relation.kind === "anonymous" ? (
           <Link href={`/mochico/login?next=${encodeURIComponent("/mochico/s/view?join=1")}`} onClick={() => sendVisit("share_cta")} className={`${btn.primary} w-full`}>
             <Plus className="h-4 w-4" aria-hidden="true" />
-            ログインして自分の管理に追加
+            {cta}
           </Link>
         ) : (
           <button type="button" onClick={() => clickJoin(onJoin)} disabled={state === "pending"} className={`${btn.primary} w-full`}>
             {state === "pending" ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" /> : <Plus className="h-4 w-4" aria-hidden="true" />}
-            {state === "pending" ? "追加しています…" : "自分の管理に追加"}
+            {state === "pending" ? t.adding : cta}
           </button>
         )}
-        <p className="flex items-start gap-1.5 text-xs leading-relaxed text-slate-500 dark:text-slate-400">
+        <p className="flex items-start gap-1.5 text-[11px] leading-relaxed text-slate-500 dark:text-slate-400">
           <Lock className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-          追加すると、このリストで自分の取得状況を記録できます。取得状況はあなた本人にしか表示されません。
+          {checked ? t.check.saveNote : t.privacyNote}
         </p>
+        {summary?.hasRandom && <p className="text-[11px] leading-relaxed text-slate-500 dark:text-slate-400">{t.check.randomNote}</p>}
       </>
     );
   }
@@ -239,6 +372,10 @@ function JoinBar({ relation, state, onJoin }: { relation: ShareRelation; state: 
 function ShareDetailSheet({ item, onClose }: { item: SharedGoods | null; onClose: () => void }) {
   const ref = useRef<HTMLDialogElement>(null);
   const [failed, setFailed] = useState(false);
+  const locale = useLocale();
+  const tt = useT();
+  const t = tt.share;
+  const fx = useFx();
   useEffect(() => {
     const d = ref.current;
     if (!d) return;
@@ -269,7 +406,7 @@ function ShareDetailSheet({ item, onClose }: { item: SharedGoods | null; onClose
             <button
               type="button"
               onClick={onClose}
-              aria-label="閉じる"
+              aria-label={tt.common.close}
               className="absolute right-2 top-2 flex h-11 w-11 items-center justify-center rounded-full bg-white/90 text-slate-700 shadow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:bg-zinc-900/90 dark:text-slate-200"
             >
               <X className="h-5 w-5" aria-hidden="true" />
@@ -280,13 +417,16 @@ function ShareDetailSheet({ item, onClose }: { item: SharedGoods | null; onClose
             <h2 id="share-detail-title" className="mt-0.5 text-lg font-bold leading-snug">
               {item.name}
             </h2>
-            <p className="mt-1 text-xl font-bold tabular-nums">{formatPrice(item.price)}</p>
+            <p className="mt-1 text-xl font-bold tabular-nums">
+              {formatPrice(item.price, locale)}
+              {fx && item.price !== null && <span className="ml-2 text-sm font-medium text-slate-500 dark:text-slate-400">{t.fxApprox(formatFx(item.price, fx))}</span>}
+            </p>
             <ScheduleDetail schedule={item.schedule} source={item.scheduleOwn ? "own" : "event"} className="mt-2" />
             {item.description && <p className="mt-3 whitespace-pre-wrap text-sm leading-relaxed text-slate-700 dark:text-slate-300">{item.description}</p>}
             {item.kind === "random" && item.variants.length > 0 && (
               <section className="mt-5" aria-labelledby="share-variants-title">
                 <h3 id="share-variants-title" className="text-sm font-bold">
-                  絵柄（全{item.variants.length}種）
+                  {t.variantsTitle(item.variants.length)}
                 </h3>
                 <ul className="mt-2 grid grid-cols-3 gap-2">
                   {item.variants.map((v, i) => (
@@ -296,7 +436,7 @@ function ShareDetailSheet({ item, onClose }: { item: SharedGoods | null; onClose
                           // eslint-disable-next-line @next/next/no-img-element -- 署名付きURLのサムネ
                           <img src={v.thumbUrl} alt="" loading="lazy" referrerPolicy="no-referrer" className="h-full w-full object-contain" />
                         ) : (
-                          <span className="flex h-full items-center justify-center text-[10px] text-slate-400">画像なし</span>
+                          <span className="flex h-full items-center justify-center text-[10px] text-slate-400">{tt.common.noImage}</span>
                         )}
                       </div>
                       <span className="line-clamp-2 text-xs font-medium">{v.name}</span>

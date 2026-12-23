@@ -7,7 +7,8 @@
 // ============================================================
 
 // /services/ec-csv-monthly-close・/orders は Product #01（月次CSV）の顧客向け画面（社内用 /pro/ops は対象外）
-const FORCED_LIGHT_PREFIXES = ["/sns-starter-kit", "/mochico/templates", "/services/ec-csv-monthly-close", "/orders"];
+// /mochico/l は /mochico?lang=… の内部の書き換え先（ここに無いと、サーバーとブラウザでヘッダーの表示が食い違う）
+const FORCED_LIGHT_PREFIXES = ["/sns-starter-kit", "/mochico/templates", "/mochico/tw", "/mochico/sg", "/mochico/kr", "/mochico/l", "/blog/tw", "/blog/kr", "/blog/en", "/services/ec-csv-monthly-close", "/orders"];
 /** Mochico 関連記事（ToolBoxJP ブログ内だが Mochico の白基調で表示する）。記事を増やしたらここに足す */
 export const MOCHICO_ARTICLE_PATHS = [
   "/blog/oshi-goods-management",
@@ -45,6 +46,40 @@ export const MOCHICO_ARTICLE_PATHS = [
   "/blog/aichi-sky-expo-guide",
   "/blog/hinatazaka46-hinakuri-2026-goods",
   "/blog/sakurazaka46-16th-backs-live-goods",
+  "/blog/bump-of-chicken-ratio-clavis-goods",
+  "/blog/ig-arena-guide",
+  "/blog/niziu-fes-2026-goods",
+  "/blog/kitakyushu-messe-guide",
+  "/blog/andteam-mark-on-you-goods",
+  "/blog/illit-press-start-encore-goods",
+  "/blog/starto-countdown-2026-goods",
+  "/blog/lala-arena-tokyo-bay-guide",
+  "/blog/uverworld-abunai-tour-2026-goods",
+  "/blog/fukuyama-kanshasai-2026-goods",
+  "/blog/travis-japan-jewelry-basket-goods",
+  "/blog/befirst-dome-tour-2027-goods",
+  "/blog/equal-love-tokyo-dome-goods",
+  "/blog/ado-utattemita-tour-2027-goods",
+  "/blog/pjsekai-colorful-live-6th-goods",
+  "/blog/jeonghan-joshua-dreaming-japan-goods",
+  "/blog/nexz-saucin-the-world-japan-goods",
+  "/blog/starglow-aurora-arena-tour-goods",
+  "/blog/nogizaka-star-tanjo-six-live-goods",
+  "/blog/glay-exofire-arena-tour-goods",
+  "/blog/king-gnu-kickoff-dome-goods",
+  "/blog/voltaction-evolve-goods",
+  "/blog/hololive-records-music-stage-2027-goods",
+  "/blog/laposta-2027-jo1-goods",
+  "/blog/laposta-2027-ini-goods",
+  "/blog/laposta-2027-dxteen-goods",
+  "/blog/laposta-2027-ko1keyz-goods",
+  "/blog/laposta-2027-mei-goods",
+  "/blog/laposta-2027-issue-goods",
+  "/blog/kawaii-lab-5th-tour-fruits-zipper-goods",
+  "/blog/kawaii-lab-5th-tour-candy-tune-goods",
+  "/blog/kawaii-lab-5th-tour-sweet-steady-goods",
+  "/blog/kawaii-lab-5th-tour-cutie-street-goods",
+  "/blog/kawaii-lab-5th-tour-more-star-goods",
   "/blog/kis-my-ft2-fan-is-kyocera-goods",
   "/blog/naniwa-danshi-nd5-plus-countdown-goods",
   "/blog/yoyogi-national-gymnasium-guide",

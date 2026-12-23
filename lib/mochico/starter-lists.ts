@@ -3,9 +3,10 @@ import "server-only";
 // 登録直後の「人気のリストから始める」に出す候補（E: 登録直後の活性化）
 //   * テンプレート（lib/mochico/templates.ts）: 自分のリストとしてコピーして作る
 //   * 記事で公開している共有リスト（app/blog/_components/oshi/live-lists.ts）: 参加して自分の取得状況をつける
+//   * 記事のない共有リスト（lib/mochico/featured-lists.ts）: 同じく参加
 //   開催日はテンプレートの値と、共有リストの元イベントに登録された値だけを使う（推測で埋めない）。
 //   開催日が無いもの・終わったもの・共有リンクが止まっているものは出さない。
-//   共有リストの読み込みは1時間キャッシュ（新規ユーザーの空の画面でだけ使う）
+//   共有リストの読み込みは10分キャッシュ（カバー画像・点数の変更は最大10分で反映）
 // ============================================================
 import { unstable_cache } from "next/cache";
 import { goodsAdminClient } from "@/lib/goods/supabase/admin";
@@ -15,6 +16,7 @@ import { IN_APP_CAMPAIGN } from "@/lib/goods/attribution";
 import { GOODS_BUCKET } from "@/lib/goods/env";
 import { GOODS_TEMPLATES } from "./templates";
 import { LIVE_LISTS } from "@/app/blog/_components/oshi/live-lists";
+import { FEATURED_LISTS } from "./featured-lists";
 
 export interface StarterList {
   /** 表示用のキー（トークンは含めない） */
@@ -36,7 +38,8 @@ export interface StarterList {
 type CatalogSummary = { title: string; startDate: string | null; endDate: string | null; count: number; total: number; coverPath: string | null } | null;
 
 /** 記事で公開している共有リスト → その記事（app/blog/<slug>） */
-const LIVE_LIST_ARTICLES: Record<keyof typeof LIVE_LISTS, string> = {
+/** 記事がまだないリストは載せない（カードに「記事を読む」を出さない） */
+const LIVE_LIST_ARTICLES: Partial<Record<keyof typeof LIVE_LISTS, string>> = {
   numberi: "number-i-no3-tour-goods",
   enhypen: "enhypen-blood-saga-tokyo-dome-goods",
   mga: "mrs-green-apple-shadows-kobe-goods",
@@ -51,6 +54,37 @@ const LIVE_LIST_ARTICLES: Record<keyof typeof LIVE_LISTS, string> = {
   kismy: "kis-my-ft2-fan-is-kyocera-goods",
   hinata: "hinatazaka46-hinakuri-2026-goods",
   naniwa: "naniwa-danshi-nd5-plus-countdown-goods",
+  bump: "bump-of-chicken-ratio-clavis-goods",
+  niziu: "niziu-fes-2026-goods",
+  andteam: "andteam-mark-on-you-goods",
+  illit: "illit-press-start-encore-goods",
+  starto: "starto-countdown-2026-goods",
+  uverworld: "uverworld-abunai-tour-2026-goods",
+  fukuyama: "fukuyama-kanshasai-2026-goods",
+  travisjapan: "travis-japan-jewelry-basket-goods",
+  befirst: "befirst-dome-tour-2027-goods",
+  equallove: "equal-love-tokyo-dome-goods",
+  ado: "ado-utattemita-tour-2027-goods",
+  pjsekai: "pjsekai-colorful-live-6th-goods",
+  jeonghanjoshua: "jeonghan-joshua-dreaming-japan-goods",
+  nexz: "nexz-saucin-the-world-japan-goods",
+  starglow: "starglow-aurora-arena-tour-goods",
+  nogistar: "nogizaka-star-tanjo-six-live-goods",
+  glay: "glay-exofire-arena-tour-goods",
+  kinggnu: "king-gnu-kickoff-dome-goods",
+  voltaction: "voltaction-evolve-goods",
+  hololive: "hololive-records-music-stage-2027-goods",
+  lapostajo1: "laposta-2027-jo1-goods",
+  lapostaini: "laposta-2027-ini-goods",
+  lapostadxteen: "laposta-2027-dxteen-goods",
+  lapostako1keyz: "laposta-2027-ko1keyz-goods",
+  lapostamei: "laposta-2027-mei-goods",
+  lapostaissue: "laposta-2027-issue-goods",
+  fruitszipper: "kawaii-lab-5th-tour-fruits-zipper-goods",
+  candytune: "kawaii-lab-5th-tour-candy-tune-goods",
+  sweetsteady: "kawaii-lab-5th-tour-sweet-steady-goods",
+  cutiestreet: "kawaii-lab-5th-tour-cutie-street-goods",
+  morestar: "kawaii-lab-5th-tour-more-star-goods",
 };
 
 const loadCatalogSummary = unstable_cache(
@@ -69,8 +103,9 @@ const loadCatalogSummary = unstable_cache(
       coverPath: res.event.cover_path ?? null,
     };
   },
-  ["mochico-starter-catalog-v3"],
-  { revalidate: 3600 }
+  ["mochico-starter-catalog-v4"],
+  // カバー画像や点数の変更を早めに反映する（10分）
+  { revalidate: 600 }
 );
 
 const withCampaign = (href: string) => `${href}${href.includes("?") ? "&" : "?"}utm_source=app&utm_campaign=${IN_APP_CAMPAIGN}`;
@@ -102,10 +137,17 @@ export async function getStarterLists(now: number = Date.now(), limit?: number):
     });
   }
 
+  const sources: { key: string; listUrl: string | null; articleSlug?: string }[] = [
+    ...Object.entries(LIVE_LISTS).map(([key, l]) => ({ key, listUrl: l.listUrl, articleSlug: LIVE_LIST_ARTICLES[key as keyof typeof LIVE_LISTS] })),
+    ...FEATURED_LISTS,
+  ];
+  const seen = new Set<string>();
   const shared = await Promise.all(
-    Object.entries(LIVE_LISTS).map(async ([key, l]) => {
+    sources.map(async ({ key, listUrl, articleSlug }) => {
+      const l = { listUrl };
       const token = l.listUrl?.match(/\/mochico\/s\/([^/?#]+)/)?.[1];
-      if (!token || !isShareTokenFormat(token)) return null;
+      if (!token || !isShareTokenFormat(token) || seen.has(token)) return null;
+      seen.add(token);
       try {
         const s = await loadCatalogSummary(token);
         if (!s) return null;
@@ -120,7 +162,7 @@ export async function getStarterLists(now: number = Date.now(), limit?: number):
           href: withCampaign(`/mochico/s/${token}`),
           thumbUrl: null,
           coverPath: s.coverPath,
-          articleHref: `/blog/${LIVE_LIST_ARTICLES[key as keyof typeof LIVE_LISTS]}`,
+          articleHref: articleSlug ? `/blog/${articleSlug}` : null,
         };
       } catch {
         return null; // 1件の失敗で画面全体を止めない

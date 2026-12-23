@@ -377,7 +377,7 @@ export default function Page() {
       </ul>
       <p>
         グッズの価格と、これまでの公演の様子は「
-        <Link href="/blog/yonezu-ghost-tour-goods">米津玄師「GHOST」ツアーグッズ全20アイテムと物販攻略</Link>
+        <Link href="/blog/yonezu-ghost-tour-goods">米津玄師「GHOST」ツアーグッズ全21アイテムと物販攻略</Link>
         」に、星街すいせいさんの福岡公演に行く人は「
         <Link href="/blog/vtuber-live-goods-guide">Vtuberのライブ・受注グッズで後悔しないためのガイド</Link>
         」にまとめています。
