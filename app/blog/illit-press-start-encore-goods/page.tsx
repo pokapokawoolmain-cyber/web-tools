@@ -36,6 +36,8 @@ export const metadata = mochicoArticleMeta(post, [
   "ILLIT LaLa arena TOKYO-BAY",
   "ILLIT 本人確認",
   "ILLIT ペンライト",
+  "ILLIT 物販 時間",
+  "ILLIT 整理券",
   "アイリット ライブ 2026",
 ]);
 
@@ -66,7 +68,7 @@ const VENUE_GOODS: BudgetItem[] = [
 const TOC: TocItem[] = [
   { id: "schedule", label: "4日間の開場・開演とチケット" },
   { id: "goods", label: "会場グッズ20種の価格と予算計算" },
-  { id: "buy", label: "会場での買い方（SMART ORDER・支払い・特典）" },
+  { id: "buy", label: "物販の時間・整理券・支払い・特典" },
   { id: "capsule", label: "カプセルトイ（1回600円）" },
   { id: "member", label: "GLLIT 会員の特典とお見送り会" },
   { id: "rules", label: "本人確認・禁止事項・ペンライト" },
@@ -84,8 +86,8 @@ export default function Page() {
           ILLIT「PRESS START♥ ENCORE」<mark>グッズ</mark>ガイド
         </>
       }
-      heroLead="12/23・24・26・27 に LaLa arena TOKYO-BAY で開かれる「ILLIT LIVE 'PRESS START♥' ENCORE in JAPAN」。会場で売られるグッズ20種の価格と合計、SMART ORDER の整理券、5,000円ごとのフォトカード特典、カプセルトイ、本人確認の3点セットを、公式の案内だけでまとめました。"
-      stickers={["PRESS START♥", "ENCORE", "グッズ20種", "ララアリーナ"]}
+      heroLead="12/23・24・26・27 に LaLa arena TOKYO-BAY で開かれる「ILLIT LIVE 'PRESS START♥' ENCORE in JAPAN」。会場で売られるグッズ20種の価格、物販の時間と整理券、5,000円ごとのフォトカード特典、カプセルトイ、本人確認の3点セットを、公式の案内だけでまとめました。"
+      stickers={["12/26・27 物販 11:00〜", "整理券 10:00〜", "グッズ20種", "ララアリーナ"]}
       heroExtra={
         <LiveCountdown
           shows={[
@@ -95,7 +97,7 @@ export default function Page() {
           ]}
         />
       }
-      unofficialNote="この記事は、ILLIT 日本公式サイトのお知らせ（会場販売・本人確認・注意事項・会員特典）と商品画像、HYBE JAPAN の公演特設ページをもとに ToolBoxJP 編集部がまとめた非公式のガイドです。アーティスト・主催者とは関係ありません。出かける前に必ず公式の最新情報を確認してください（2026年12月19日時点）。"
+      unofficialNote="この記事は、ILLIT 日本公式サイトのお知らせ（会場販売・本人確認・注意事項・会員特典）と商品画像、HYBE JAPAN の公演特設ページをもとに ToolBoxJP 編集部がまとめた非公式のガイドです。アーティスト・主催者とは関係ありません。出かける前に必ず公式の最新情報を確認してください（2026年12月24日時点）。"
     >
       <p>
         ILLIT の日本ツアー「PRESS START♥」のアンコール公演が、千葉・船橋の <strong>LaLa arena TOKYO-BAY</strong> で4日間開かれます。グッズは<span className={s.hl}>アンコールの新作14種に、前ツアーの再販4種と「ENCORE Official Merch.」2種</span>を合わせた20種です。
@@ -104,6 +106,7 @@ export default function Page() {
       <Tldr
         items={[
           <>12/23(水)・24(木)は開場17:00・開演18:30、12/26(土)・27(日)は開場15:30・開演17:00</>,
+          <>物販は12/26(土)・27(日)とも <strong>11:00〜16:30</strong>、整理券の発券は <strong>10:00〜16:20</strong>。チケットがなくても買えます</>,
           <>会場グッズ20種を1つずつ買うと合計 64,300円（メンバー違いは1つ、ランダムは1回分）</>,
           <>会場販売は SMART ORDER のデジタル整理券。支払いは現金・カード・交通系IC・電子マネー・QR</>,
           <>1回の会計で税込5,000円ごとに特典フォトカードを1枚プレゼント（カプセルトイは対象外）</>,
@@ -193,8 +196,35 @@ export default function Page() {
       </ul>
 
       <H2 id="buy" num={3}>
-        会場での買い方（SMART ORDER・支払い・特典）
+        物販の時間・整理券・支払い・特典
       </H2>
+      <div className={s.tableWrap} role="region" aria-label="物販の時間" tabIndex={0}>
+        <table className={s.table}>
+          <thead>
+            <tr>
+              <th scope="col">日にち</th>
+              <th scope="col">整理券の発券</th>
+              <th scope="col">グッズ販売</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">12/23(水)・24(木)</th>
+              <td>12:00〜17:50</td>
+              <td>13:00〜18:00</td>
+            </tr>
+            <tr>
+              <th scope="row">12/26(土)・27(日)</th>
+              <td>10:00〜16:20</td>
+              <td>11:00〜16:30</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p className={s.tableNote}>場所は LaLa arena TOKYO-BAY のサブアリーナ。混雑で開始時間が変わることがあります。出典：ILLIT 日本公式サイト（2026年12月24日確認）。</p>
+      <p>
+        <strong>その日のチケットを持っていない人も買えます</strong>。整理券は先着順で、順番が来るとメールで知らせが届きます。売り切れの情報は、12/24時点で公式サイトのお知らせには出ていません。
+      </p>
       <ul>
         <li>
           会場の <strong>OFFICIAL MERCHANDISE 会場販売ブース</strong>で販売。会場の QR コードから <strong>SMART ORDER のデジタル整理券</strong>を取ります。公演日ごとにメール認証が必要で、キャリアのメール（docomo・au・SoftBank）は使えません。
@@ -208,7 +238,16 @@ export default function Page() {
         </li>
         <li>交換は不良品のみ、購入当日にレシートを持って。開演直前に買うと開演に間に合わないことがあると注意されています。</li>
       </ul>
-      <Bubble>販売時間の表は公式のお知らせの画像に載っているよ。行く前にお知らせのページを開いて確認してね。</Bubble>
+      <Bubble>土日は整理券が10時、販売が11時から。開場は15時30分だから、グッズを先に買ってからゆっくり入場できるよ。整理券は呼ばれてから一定時間で無効になるから、会場の近くで待とう。</Bubble>
+      <h3>会場CDの特典</h3>
+      <p>
+        会場では 5th Mini Album ‘BREAK EVEN’ の CD も、グッズと同じ時間に売られる予定です。1枚買うごとに、会場限定絵柄のセルフィーフォトカード（全4種からランダム1枚）がもらえ、「メンバー全員撮影可能お見送り会」（各日50名、4人で実施予定）の抽選に1回参加できます。
+      </p>
+      <ul>
+        <li>価格は、BURNING・QUIET・MAD の3形態が3,300円、Photo Dump ver. が2,860円、GLLIT ver. が2,530円（税込）。</li>
+        <li>CD は会場で全額を払って予約する形です。受け取り方は当日案内されます。</li>
+        <li>CD の支払いは現金・クレジットカード・QRコード決済だけ。<strong>交通系ICなどの電子マネーは使えません。</strong></li>
+      </ul>
 
       <ArticleAd />
 
@@ -314,7 +353,8 @@ export default function Page() {
       <Sources
         items={[
           { href: "https://www.hybejapan.events/illit/press_start_encore", label: "HYBE JAPAN「ILLIT LIVE 'PRESS START♥' ENCORE in JAPAN」（日程・チケット・ペンライト）2026年12月19日確認" },
-          { href: "https://illit-official.jp/news/31c72d0ed470", label: "ILLIT 日本公式サイト「OFFICIAL MERCHANDISE 会場販売」と商品画像（2026年12月16日）" },
+          { href: "https://illit-official.jp/news/31c72d0ed470", label: "ILLIT 日本公式サイト「OFFICIAL MERCHANDISE 会場販売」と商品・販売時間の画像（2026年12月16日）" },
+          { href: "https://illit-official.jp/news/0e11088fd2db", label: "ILLIT 日本公式サイト「公演開催記念イベント」（会場CD・お見送り会の抽選）2026年12月24日確認" },
           { href: "https://illit-official.jp/news/48eee917a2ed", label: "ILLIT 日本公式サイト「Official Merch 事前予約」（2026年11月30日）" },
           { href: "https://illit-official.jp/news/232623b7489c", label: "ILLIT 日本公式サイト「注意・禁止事項」（2026年12月14日）" },
           { href: "https://illit-official.jp/news/f42dee250cf1", label: "ILLIT 日本公式サイト「チケット発券」（2026年12月14日）" },
