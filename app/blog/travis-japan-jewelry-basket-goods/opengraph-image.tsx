@@ -10,6 +10,6 @@ export default function OpengraphImage() {
   return renderMochicoArticleOg({
     kicker: "推し活ガイド｜Travis Japan",
     title: "Jewelry Basket グッズ",
-    subLines: ["全30公演の日程・", "グッズ10種の値段・購入制限"],
+    subLines: ["横浜アリーナ 1/4は10時から", "グッズ10種の値段・整理券"],
   });
 }

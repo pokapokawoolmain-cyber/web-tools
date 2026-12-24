@@ -10,6 +10,6 @@ export default function OpengraphImage() {
   return renderMochicoArticleOg({
     kicker: "推し活ガイド｜ライブ物販",
     title: "GHOSTツアーグッズ全21アイテム",
-    subLines: ["受注生産は12/20締切・", "事後通販は12/24 19時から"],
+    subLines: ["事後通販は在庫限りで販売中", "全アイテムの価格一覧"],
   });
 }
