@@ -137,7 +137,9 @@ export default function Page() {
         <li>
           <strong>販売場所</strong>：武道館・マリンメッセ福岡とも、公式グッズサイトに書かれていません（未発表）。
         </li>
-        <li>12/26(土) の日本武道館「UVERworld vs BE:FIRST」（VS シリーズ）も、公式グッズサイトでは 14:00 から販売と案内されています。</li>
+        <li>
+          <strong>12/26(土) の日本武道館「UVERworld vs BE:FIRST」</strong>は <strong>14:00</strong> から販売。限定品は TAKUYA∞ プロデュースの Collared French Terry T-shirt ver.Remember（6,800円）です。ダブルジップフーディー、トラックジャケット、ショルダーバッグ、がちゃがちゃなど、この日は売られない商品があります。
+        </li>
       </ul>
       <Stats
         items={[
@@ -258,6 +260,7 @@ export default function Page() {
       <Sources
         items={[
           { href: "https://www.uverworld.jp/feature/2026_live", label: "UVERworld 公式サイト「UVERworld LIVE “危ない” TOUR 2026」公演一覧 2026年12月22日確認" },
+          { href: "https://www.uverworld.jp/news/detail/3266", label: "UVERworld 公式サイト「12/26 日本武道館公演限定アイテム販売決定」2026年12月25日確認" },
           { href: "https://www.uverworld.jp/news/detail/3251", label: "UVERworld 公式サイト「グッズ・物販整理券のお知らせ」（2026年12月17日）" },
           { href: "https://store.plusmember.jp/uverworld/products/list.php?category_id=5331", label: "UVERworld OFFICIAL EC SHOP「危ない TOUR 2026」（会場販売時間・支払い方法・商品）2026年12月22日確認" },
         ]}

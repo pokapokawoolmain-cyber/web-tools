@@ -10,6 +10,6 @@ export default function OpengraphImage() {
   return renderMochicoArticleOg({
     kicker: "推し活ガイド｜BE:FIRST",
     title: "5th DOME TOUR グッズ",
-    subLines: ["5ドーム10公演の日程・", "グッズ19種・AnyPASS"],
+    subLines: ["整理券は12/25 18時〜27日", "グッズ19種・購入制限"],
   });
 }

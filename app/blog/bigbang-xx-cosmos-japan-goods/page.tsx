@@ -97,7 +97,7 @@ export default function Page() {
           BIGBANG「XX : COSMOS」<mark>日本ドームツアー</mark>のグッズ完全ガイド
         </>
       }
-      heroLead="デビュー20周年のワールドツアー、日本公演は大阪（11/27〜29）を終えて、次が名古屋（12/5・6）。名古屋はデジタル整理券制で、当落はすでに発表済みです。会場ごとに違う限定グッズ、25,000円ごとのフォトカード、20周年ペンライトの電池まで、東京・福岡も見すえて整理しました。"
+      heroLead="ツアーの締めくくりは、みずほPayPayドーム福岡の 12/26(土)・27(日)。グッズ売場は両日とも朝9:00から、デジタル整理券はなく、列に並んだ順に買えます。売場の場所、支払い方法、会場ごとに違う限定グッズ、25,000円ごとのフォトカード、20周年ペンライトの電池までまとめました。"
       stickers={["👑 XX : COSMOS", "🎉 20周年", "🛍️ 全34アイテム", "📅 11/27〜12/27"]}
       heroExtra={
         <LiveCountdown
@@ -112,10 +112,10 @@ export default function Page() {
           ]}
         />
       }
-      unofficialNote="この記事は、BIGBANG 20TH ANNIVERSARY 公式サイト（YGEX）・主催者の公演ページなどの公式発表をもとに ToolBoxJP 編集部がまとめた非公式のガイドです。出演者・主催者とは関係ありません。名古屋の会場販売は 11/26 に発表（12/2 に支払い方法などを追記）、東京・福岡の会場販売の詳細は 12/4 時点で未発表です。出かける前に必ず最新情報を確認してください（2026年11月29日時点）。"
+      unofficialNote="この記事は、BIGBANG 20TH ANNIVERSARY 公式サイト（YGEX）・主催者の公演ページなどの公式発表をもとに ToolBoxJP 編集部がまとめた非公式のガイドです。出演者・主催者とは関係ありません。福岡の会場販売は 12/23 の公式発表をもとにしています。出かける前に必ず最新情報を確認してください（2026年12月25日時点）。"
     >
       <p>
-        2006年のデビューから20周年。BIGBANG のワールドツアー「BIGBANG 2026-2027 WORLD TOUR &lt; XX : COSMOS &gt;」の日本公演は、<strong>大阪・名古屋・東京・福岡の4大ドームで全10公演</strong>。11/27〜29 の大阪公演に続いて、<strong>次は 12/5(土)・6(日) の名古屋・バンテリンドーム</strong>。12/27 の福岡まで続きます。11/20 には新曲「GiiiRIP」も配信されました。
+        2006年のデビューから20周年。BIGBANG のワールドツアー「BIGBANG 2026-2027 WORLD TOUR &lt; XX : COSMOS &gt;」の日本公演は、<strong>大阪・名古屋・東京・福岡の4大ドームで全10公演</strong>。大阪・名古屋・東京の8公演が終わり、<strong>残りは 12/26(土)・27(日) のみずほPayPayドーム福岡</strong>だけになりました。11/20 には新曲「GiiiRIP」も配信されました。
       </p>
       <p>
         グッズは、ツアー共通の34アイテムに加えて、<span className={s.hl}>会場ごとの限定アイテム</span>（スウェットセットアップ・キャップ・お守りなど）が用意されているのが特徴。どの会場で何を買うか、先に決めておきましょう。
@@ -123,7 +123,8 @@ export default function Page() {
 
       <Tldr
         items={[
-          <>日本は4都市10公演。大阪・名古屋は終了し、<strong>次は東京ドーム 12/13〜15</strong>、福岡 12/26・27（東京・福岡の会場販売は 12/8 時点で未発表）</>,
+          <><strong>福岡のグッズ売場は 12/26(土)・27(日) とも 9:00〜終演後（予定）</strong>。公演チケットがなくても買える</>,
+          <>福岡はデジタル整理券なし。待機列に並んだ順に案内。徹夜・早朝からの待機は禁止</>,
           <>会場のグッズ売場で 25,000円（税込）ごとにフォトカード1枚（ランダム全3種・ペンライトとカプセルトイは対象外）</>,
           <>20周年ペンライト（8,900円）は電池別売り・単4アルカリ3本。公式以外の応援グッズは使えない</>,
         ]}
@@ -255,12 +256,57 @@ export default function Page() {
       <H2 id="buy" num={5}>
         会場販売・オンライン（YGEX）の買い方
       </H2>
+      <h3>福岡（12/26・27）の売場と時間</h3>
+      <div className={s.tableWrap} role="region" aria-label="福岡公演の売場と販売時間" tabIndex={0}>
+        <table className={s.table}>
+          <thead>
+            <tr>
+              <th scope="col">売場</th>
+              <th scope="col">場所と時間</th>
+              <th scope="col">買えるもの</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">グッズ売場</th>
+              <td>ゲート5の前<br />9:00〜終演後</td>
+              <td>ツアーグッズ全般・ペンライト</td>
+            </tr>
+            <tr>
+              <th scope="row">カプセル<wbr />トイ</th>
+              <td>ゲート5と6の間<br />9:00〜終演後</td>
+              <td>カプセルトイだけ</td>
+            </tr>
+            <tr>
+              <th scope="row">臨時テント</th>
+              <td>正面大階段の下<br />14:00〜17:00</td>
+              <td>ペンライトだけ</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p className={s.tableNote}>
+        出典：BIGBANG 公式サイト（YGEX）「福岡会場グッズ販売に関するご案内」と会場マップ（2026年12月23日発表・12月25日確認）。時間はすべて予定で、混雑や天候で変わったり、早く終わったりすることがあります。
+      </p>
+      <ul>
+        <li>
+          <strong>デジタル整理券はありません</strong>。当日の待機列に並んで順に案内されます。係員の案内より前の列は無効で、あとからの合流や場所取りもできません。
+        </li>
+        <li>
+          <strong>公演チケットがなくても買えます</strong>。当日の状況で購入制限がつくことがあります。
+        </li>
+        <li>
+          <strong>支払い方法：</strong>現金、クレジットカード（一括のみ）、コード決済（PayPay・d払い・au PAY・楽天ペイ・WeChat Pay・Alipay・メルペイ・UnionPay）、電子マネー（iD・QUICPay・交通系IC）。現金とキャッシュレスの併用はできません。
+        </li>
+        <li>ペンライトは場内の売場でも販売予定ですが、外の売場で売り切れると場内では買えません。</li>
+      </ul>
+      <h3>オンラインと、これまでの会場</h3>
       <ul>
         <li>
           <strong>オンライン：</strong>YGEX OFFICIAL SHOP で 11/2 から販売（会員登録が必要・発送は11月中旬以降）。会場名入りの限定品やカプセルトイはオンラインでは買えません。
         </li>
         <li>
-          <strong>名古屋の会場販売：</strong>12/5(土)・6(日) とも <strong>9:00〜終演後（予定）</strong>。チケットがなくても買えます。売場は「グッズ売場」（ペンライト以外）と「ライトスティック・カプセルトイ売場」の2つです。
+          <strong>名古屋の会場販売（終了）：</strong>12/5(土)・6(日) とも <strong>9:00〜終演後（予定）</strong>。チケットがなくても買えます。売場は「グッズ売場」（ペンライト以外）と「ライトスティック・カプセルトイ売場」の2つです。
         </li>
         <li>
           <strong>名古屋のデジタル整理券：</strong>LINE か Web フォームで 11/26〜11/28 23:59 に受付済み。<strong>当落は 11/30(月) 18:00 に発表済み</strong>（当選した人は整理券の時間帯に、外れた人は呼び出し後のフリー入場・キャンセル待ちで案内）。整理券の時間帯は両日とも 9:00〜13:59 で、当日の整理券の配布はありません（時間帯の終わりごろから待機列を案内）。カプセルトイは整理券の対象外です。
@@ -268,17 +314,14 @@ export default function Page() {
         <li>
           <strong>名古屋の支払い方法（12/2 公式発表）：</strong>現金、クレジットカード（一括のみ）、コード決済（PayPay・d払い・au PAY・楽天ペイ・WeChat Pay・Alipay・メルペイ・UnionPay）、電子マネー（iD・QUICPay・交通系IC）。<strong>現金とキャッシュレスの併用はできません</strong>。
         </li>
-        <li>V.I.P SEAT・YG FAMILY SEAT のチケットを持つ人は、グッズ売場の優先レーンを1公演1回使えます（AnyPASS で確認）。</li>
+        <li>V.I.P SEAT・YG FAMILY SEAT のチケットを持つ人は、グッズ売場の優先レーンを当日1回だけ使えます（本人のみ・AnyPASS で確認）。カプセルトイ売場と福岡の臨時売場では使えません。</li>
         <li>
           <strong>大阪の会場販売（参考）：</strong>途中で「販売体制を拡大」と発表され、整理券がない人もフリー入場・キャンセル待ちで順に案内されました。
-        </li>
-        <li>
-          <strong>東京・福岡：</strong>会場販売の詳細は 12/4 時点で未発表です（発表され次第更新します）。東京は大丸東京店の POP-UP STORE（12/3〜12/16）とは別です。
         </li>
         <li>注文後のキャンセル・返品・支払方法や数量の変更はできません（オンライン）。</li>
       </ul>
       <Card kind="memo" label="会場のファンクラブブース">
-        <p>各会場に V.I.P (JP) 会員向けのファンクラブブースがあり、1公演1回の抽選が引けます。12/27 まで、新規入会・お友達紹介でオリジナルカイロがもらえるキャンペーンも行われています（なくなり次第終了）。大阪限定だったフード＆ドリンクは、ほかの会場ではまだ発表されていません。</p>
+        <p>各会場に V.I.P (JP) 会員向けのファンクラブブースがあり、1公演1回の抽選が引けます。12/27 まで、新規入会・お友達紹介でオリジナルカイロがもらえるキャンペーンも行われています（なくなり次第終了）。福岡でもオリジナルのドリンクとチュロスが、両日とも開場〜終演まで場内の8店舗で数量限定で売られます（オリジナルコースター付き）。</p>
       </Card>
 
       <H2 id="entry" num={6}>
@@ -316,6 +359,8 @@ export default function Page() {
           { href: "https://ygex.jp/bigbang/20th-anniv/", label: "BIGBANG 20TH ANNIVERSARY Official Website（日程・開場/開演・ニュース）" },
           { href: "https://ygex.jp/bigbang/20th-anniv/goods/items.php?id=1002866", label: "YGEX「JAPAN TOUR グッズ」（ラインナップ・価格・会場限定・フォトカード特典）" },
           { href: "https://ygex.jp/bigbang/20th-anniv/goods/items.php?id=1002869", label: "YGEX「BIGBANG OFFICIAL LIGHT STICK 20TH ANNIVERSARY EDITION」" },
+          { href: "https://ygex.jp/bigbang/20th-anniv/news/detail.php?id=1137954", label: "YGEX「福岡会場グッズ販売に関するご案内」（販売時間・売場・支払い方法）2026年12月25日確認" },
+          { href: "https://ygex.jp/bigbang/20th-anniv/news/detail.php?id=1137841", label: "YGEX「福岡会場 オリジナル FOOD&DRINK」2026年12月25日確認" },
           { href: "https://ygex.jp/bigbang/20th-anniv/news/detail.php?id=1137434", label: "YGEX「名古屋会場 グッズ販売のご案内」（販売時間・デジタル整理券・売場）" },
           { href: "https://ygex.jp/bigbang/20th-anniv/news/detail.php?id=1137218", label: "YGEX「AnyPASS 発券のご案内」" },
           { href: "https://ygex.jp/bigbang/20th-anniv/news/detail.php?id=1137151", label: "YGEX「ファンクラブブースのご案内」" },

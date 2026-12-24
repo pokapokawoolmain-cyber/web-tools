@@ -10,6 +10,6 @@ export default function OpengraphImage() {
   return renderMochicoArticleOg({
     kicker: "推し活ガイド｜なにわ男子",
     title: "ND5+ カウコンのグッズ",
-    subLines: ["価格一覧・通販の日程・", "年越しの帰り"],
+    subLines: ["12/31 15時〜・1/1 12時〜", "整理券・価格一覧"],
   });
 }

@@ -9,7 +9,7 @@ export const contentType = "image/png";
 export default function OpengraphImage() {
   return renderMochicoArticleOg({
     kicker: "推し活ガイド｜TXT",
-    title: "STEAL THE WIND 福岡のグッズ",
-    subLines: ["価格一覧・POP UP STORE・", "ハイタッチ会"],
+    title: "STEAL THE WIND グッズ",
+    subLines: ["東京ドーム 1/7・8", "会場CD特典・POP UP"],
   });
 }

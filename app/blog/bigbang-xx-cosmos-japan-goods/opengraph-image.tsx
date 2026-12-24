@@ -10,6 +10,6 @@ export default function OpengraphImage() {
   return renderMochicoArticleOg({
     kicker: "推し活ガイド｜BIGBANG",
     title: "XX : COSMOS 日本ドームのグッズ",
-    subLines: ["価格一覧・会場限定・", "20周年ペンライト"],
+    subLines: ["福岡 12/26・27 は朝9:00から", "価格一覧・会場限定"],
   });
 }

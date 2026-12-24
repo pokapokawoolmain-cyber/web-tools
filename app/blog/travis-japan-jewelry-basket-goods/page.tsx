@@ -70,7 +70,7 @@ export default function Page() {
           Travis Japan「Jewelry Basket」<mark>グッズ</mark>ガイド
         </>
       }
-      heroLead="2027年1月4日の横浜アリーナから5月23日のエコパアリーナまで、8会場30公演を回る「Travis Japan Concert Tour 2027 Jewelry Basket」。全公演の開演時間、グッズ10種の価格と合計、1商品2点までの購入制限、ツアー最終日から始まるオンライン販売を、STARTO ENTERTAINMENT の公式ページだけでまとめました。"
+      heroLead="2027年1月4日の横浜アリーナから5月23日のエコパアリーナまで、8会場30公演を回る「Travis Japan Concert Tour 2027 Jewelry Basket」。横浜アリーナのグッズ販売は 1/4 が10:00から（入場整理券が必要）。全公演の開演時間、グッズ10種の価格と合計、1商品2点までの購入制限、ツアー最終日から始まるオンライン販売を、STARTO ENTERTAINMENT の公式ページだけでまとめました。"
       stickers={["Jewelry Basket", "8会場30公演", "グッズ10種", "1商品2点まで"]}
       heroExtra={
         <LiveCountdown
@@ -81,10 +81,10 @@ export default function Page() {
           ]}
         />
       }
-      unofficialNote="この記事は、STARTO ENTERTAINMENT 公式サイトの公演ページ（SCHEDULE・TICKET・GOODS）をもとに ToolBoxJP 編集部がまとめた非公式のガイドです。アーティスト・主催者とは関係ありません。出かける前に必ず公式の最新情報を確認してください（2026年12月20日時点）。"
+      unofficialNote="この記事は、STARTO ENTERTAINMENT 公式サイトの公演ページ（SCHEDULE・TICKET・GOODS）をもとに ToolBoxJP 編集部がまとめた非公式のガイドです。アーティスト・主催者とは関係ありません。出かける前に必ず公式の最新情報を確認してください（2026年12月25日時点）。"
     >
       <p>
-        Travis Japan の4枚目のアルバム『Jewelry Basket』を引っさげたツアーは、<strong>2027年1/4(月) の横浜アリーナ</strong>で始まり、宮城・福岡・愛知・千葉・北海道・大阪を回って、<strong>5/23(日) の静岡・エコパアリーナ</strong>で終わります。公式に発表されたグッズは10種。会場販売の時間や場所は「決まり次第お知らせ」とされています。
+        Travis Japan の4枚目のアルバム『Jewelry Basket』を引っさげたツアーは、<strong>2027年1/4(月) の横浜アリーナ</strong>で始まり、宮城・福岡・愛知・千葉・北海道・大阪を回って、<strong>5/23(日) の静岡・エコパアリーナ</strong>で終わります。公式に発表されたグッズは10種。横浜アリーナの会場販売は時間が発表され、入場整理券の予約制です。宮城から先は「決まり次第お知らせ」とされています。
       </p>
 
       <Tldr
@@ -92,7 +92,7 @@ export default function Page() {
           <>8会場30公演。初日は 1/4(月) 18:00 の横浜アリーナ、最終日は 5/23(日) のエコパアリーナ</>,
           <>グッズは10種。メンバー別（7種）のアイテムも1つずつ数えると合計 {yen(TOTAL)}</>,
           <>会場・オンラインとも、1人1商品2点まで</>,
-          <>会場販売の開始時刻・場所は、まだ発表されていない</>,
+          <><strong>横浜の会場販売は 1/4・5・7 が 10:00〜18:30、1/6 が 12:00〜18:30</strong>。アプリの入場整理券（先着）が必要</>,
           <>オンライン（MERCH MARKET）は 2027/5/23(日) 19:00〜5/29(土) 23:00</>,
         ]}
       />
@@ -168,7 +168,37 @@ export default function Page() {
           <strong>会場・オンラインストアとも、1人1商品2点まで</strong>。会場販売の個数制限は変わることがあります。
         </li>
         <li>会場では十分な在庫を用意するとされていますが、数には限りがあります。</li>
-        <li>会場販売の開始時刻・場所・整理券の有無・支払い方法は、公式ページで「販売詳細は決まり次第、お知らせいたします」とされています。</li>
+      </ul>
+      <h3>横浜アリーナの販売時間と入場整理券</h3>
+      <div className={s.tableWrap} role="region" aria-label="横浜アリーナのグッズ販売時間" tabIndex={0}>
+        <table className={s.table}>
+          <thead>
+            <tr>
+              <th scope="col">日にち</th>
+              <th scope="col">グッズ販売時間</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">1/4(月)・5(火)・7(木)</th>
+              <td>10:00〜18:30</td>
+            </tr>
+            <tr>
+              <th scope="row">1/6(水)</th>
+              <td>12:00〜18:30</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p className={s.tableNote}>出典：STARTO ENTERTAINMENT「グッズ情報」（2026年12月25日確認）。販売場所は物販特設会場。当日の状況で時間が変わることがあります。</p>
+      <ul>
+        <li>
+          入場整理券は、アプリ「<strong>MERCH MARKET Goods App</strong>」から申し込みます（会員登録が必要・<strong>先着順</strong>）。1つの販売日につき1アカウント1回、入場する人1人につき1枚です。
+        </li>
+        <li>公演チケットがない人も申し込めます。</li>
+        <li>チケットを持っている人は、開場時間（開演の1時間前の予定）を避けて予約するよう案内されています。</li>
+        <li>アプリで「グッズリスト」を作っておくと、会場で二次元コードを見せるだけで会計できます。作らなくても買えますが、商品の取り置きではありません。</li>
+        <li>宮城公演から先の販売時間と整理券は「決まり次第お知らせ」です。支払い方法も 12/25 時点では書かれていません。</li>
       </ul>
       <Card kind="memo" label="会場ガイドもどうぞ">
         <p>
@@ -217,7 +247,7 @@ export default function Page() {
       <Sources
         items={[
           { href: "https://starto.jp/s/p/live/10616", label: "STARTO ENTERTAINMENT「Travis Japan Concert Tour 2027 Jewelry Basket」SCHEDULE 2026年12月20日確認" },
-          { href: "https://starto.jp/s/p/live/10616?tab=goods", label: "同「グッズ情報」（2026年12月14日掲載）2026年12月20日確認" },
+          { href: "https://starto.jp/s/p/live/10616?tab=goods", label: "同「グッズ情報」（横浜の販売時間・入場整理券・購入制限）2026年12月25日確認" },
           { href: "https://starto.jp/s/p/live/10616?tab=ticket", label: "同「TICKET」2026年12月20日確認" },
         ]}
       />

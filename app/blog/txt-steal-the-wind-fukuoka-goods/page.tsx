@@ -81,11 +81,11 @@ export default function Page() {
       theme="txt"
       heading={
         <>
-          TXT「STEAL THE WIND」<mark>福岡公演</mark>のグッズガイド
+          TXT「STEAL THE WIND」<mark>グッズ</mark>ガイド
         </>
       }
-      heroLead="TOMORROW X TOGETHER、3度目の日本ドームツアーは 12/19・12/20 のみずほPayPayドーム福岡から。予約販売の購入数、3都市の POP UP STORE、ハイタッチ会とライブビューイング。日程が細かく分かれているので、表と図で並べました。"
-      stickers={["🌬️ STEAL THE WIND", "🏟️ 4大ドーム", "🛍️ 全27アイテム", "📅 12/19・12/20 福岡"]}
+      heroLead="TOMORROW X TOGETHER、3度目の日本ドームツアーは福岡を終えて、次は 1/7(木)・8(金) の東京ドームへ。会場CDブースの時間と東京限定フォトカード、神宮前の POP UP STORE、グッズ27アイテムの価格を、公式の案内からまとめました。"
+      stickers={["🌬️ STEAL THE WIND", "🏟️ 4大ドーム", "🛍️ 全27アイテム", "📅 1/7・1/8 東京ドーム"]}
       heroExtra={
         <LiveCountdown
           shows={[
@@ -96,20 +96,20 @@ export default function Page() {
           ]}
         />
       }
-      unofficialNote="この記事は、TOMORROW X TOGETHER JAPAN OFFICIAL SITE・ライブビューイング公式サイトなどの公式発表をもとに ToolBoxJP 編集部がまとめた非公式のガイドです。出演者・主催者とは関係ありません。公演会場でのグッズ販売の詳細は 11/29 時点で発表前です。出かける前に必ず公式の最新情報を確認してください。"
+      unofficialNote="この記事は、TOMORROW X TOGETHER JAPAN OFFICIAL SITE・ライブビューイング公式サイトなどの公式発表をもとに ToolBoxJP 編集部がまとめた非公式のガイドです。出演者・主催者とは関係ありません。東京ドームの会場でのグッズ販売の詳細は 12/25 時点で確認できていません。出かける前に必ず公式の最新情報を確認してください。"
     >
       <p>
-        TOMORROW X TOGETHER の5度目のワールドツアー「TOMORROW X TOGETHER WORLD TOUR ＜STEAL THE WIND＞」。“風”をテーマに、「流れを自分のものにする」という意味をこめたツアーです。日本では3度目のドームツアーで、<strong>12月19日(土)・20日(日)のみずほPayPayドーム福岡</strong>から、東京・大阪・名古屋の4都市8公演を回ります。
+        TOMORROW X TOGETHER の5度目のワールドツアー「TOMORROW X TOGETHER WORLD TOUR ＜STEAL THE WIND＞」。“風”をテーマに、「流れを自分のものにする」という意味をこめたツアーです。日本では3度目のドームツアーで、福岡・東京・大阪・名古屋の4都市8公演を回ります。12/19・20 の福岡が終わり、<strong>次は 1/7(木)・8(金) の東京ドーム</strong>です。
       </p>
       <p>
-        グッズは27アイテム（公式ペンライト VER.2 とカプセルトイを含む）。<span className={s.hl}>Weverse Shop の予約販売は 11/29 17:59 で終わり</span>、次は 12/11 から福岡PARCOで始まる POP UP STORE と、公演会場での販売です。
+        グッズは27アイテム（公式ペンライト VER.2 とカプセルトイを含む）。<span className={s.hl}>Weverse Shop の予約販売は 11/29 17:59 で終わり</span>、いまは東京・神宮前の POP UP STORE（12/23〜1/11、12/31〜1/2は休業）が開いています。
       </p>
 
       <Tldr
         items={[
-          <>福岡は 12/19(土) 開場15:00・開演17:00、12/20(日) 開場14:00・開演16:00。指定席16,500円</>,
-          <>福岡PARCO の POP UP STORE は 12/11〜12/21（一般の先着予約は 12/4 18:00〜）</>,
-          <>12/20 の福岡公演は全国の映画館でライブビューイング。ハイタッチ会の第2回応募は 12/1 10:59 で終了、当落は 12/10 20:00 ごろ</>,
+          <>次の公演は<strong>東京ドーム 1/7(木)・8(金)</strong>。どちらも開場16:00・開演18:00</>,
+          <>東京ドームの<strong>会場CDブースは両日 9:30〜開演まで</strong>。東京限定のフォトカードと、ハイタッチ会が当たるスクラッチ</>,
+          <>東京の POP UP STORE は神宮前で 1/11 まで。福岡の POP UP は 12/21 で終了</>,
         ]}
       />
 
@@ -173,7 +173,23 @@ export default function Page() {
           <strong>購入数（予約販売）：</strong>各商品3個まで。PHOTO CARD・PHOTO CARD 10SET・INSTANT PHOTO CARD・MINI IMAGE PICKET KEYRING・CAN BADGE・LOCAL PPULBATU FIGURE KEYRING は各10個まで。
         </li>
         <li>
-          <strong>公演会場：</strong>POP UP STORE と公演会場での販売も予定されています。会場での時間・方法・支払い方法は<strong>12/4 時点で未発表</strong>です（発表され次第更新します）。
+          <strong>公演会場：</strong>POP UP STORE と公演会場での販売も予定されています。東京ドームのグッズ販売の時間と方法は、<strong>12/25 時点で公式サイトのお知らせに見当たりません</strong>。福岡では、Weverse Shop で時間を選んで先に払う「会場受取サービス」と、カプセルトイのブースで販売されました（公演の約1週間前に発表）。東京も同じ方法かは未発表です。
+        </li>
+      </ul>
+
+      <h3>東京ドームの会場CDブースと特典</h3>
+      <ul>
+        <li>
+          <strong>時間</strong>：1/7(木)・8(金) とも <strong>9:30〜開演まで</strong>。東京ドームの会場CD販売ブースです。
+        </li>
+        <li>
+          対象のCDを1枚買うごとに、東京公演限定のメンバー別フォトカード（全5種からランダム）1枚と、スクラッチカード1枚がもらえます。
+        </li>
+        <li>
+          スクラッチで「当たり」が出ると、終演後の<strong>メンバー全員ハイタッチ会</strong>に参加できます。当たったら、受付時間のうちに特典引換所へ持っていきます。過ぎると無効です。
+        </li>
+        <li>
+          「PERFECT STORM」と「7TH YEAR」を<strong>同時に</strong>1枚ずつ買うと、スクラッチがもう1枚増えます。別々の会計では増えません。2枚組の「公演記念セット」なら、スクラッチ3枚とフォトカード2枚です。
         </li>
       </ul>
 
@@ -270,6 +286,8 @@ export default function Page() {
       />
       <Sources
         items={[
+          { href: "https://txt-official.jp/news/789af395ac25", label: "TOMORROW X TOGETHER JAPAN OFFICIAL SITE「東京公演 会場CD販売限定購入特典のご案内」2026年12月25日確認" },
+          { href: "https://txt-official.jp/news/eb79577fc3f8", label: "TOMORROW X TOGETHER JAPAN OFFICIAL SITE「OFFICIAL MERCHANDISE 会場販売に関するご案内【福岡公演】」2026年12月25日確認" },
           { href: "https://txt-official.jp/news/4268e4e57ee0", label: "TOMORROW X TOGETHER JAPAN OFFICIAL SITE「日本公演 開催決定」（日程・開場/開演・チケット）" },
           { href: "https://txt-official.jp/news/250b79c331d9", label: "TOMORROW X TOGETHER JAPAN OFFICIAL SITE「OFFICIAL MERCHANDISE 予約販売」（ラインナップ・購入数・お届け）" },
           { href: "https://txt-official.jp/news/c770aef192cb", label: "TOMORROW X TOGETHER JAPAN OFFICIAL SITE「POP-UP STORE」（福岡・東京・大阪）" },
