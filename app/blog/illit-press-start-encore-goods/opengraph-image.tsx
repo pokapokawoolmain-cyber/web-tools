@@ -10,6 +10,6 @@ export default function OpengraphImage() {
   return renderMochicoArticleOg({
     kicker: "推し活ガイド｜ILLIT",
     title: "PRESS START♥ ENCORE グッズ",
-    subLines: ["全20種の値段・ララアリーナ物販", "特典・カプセルトイ・本人確認"],
+    subLines: ["全20種の値段・物販の時間", "12/26・27 11:00〜 ララアリーナ"],
   });
 }
