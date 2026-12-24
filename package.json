@@ -12,6 +12,7 @@
     "test:tax": "tsx scripts/test-tax-2026.ts",
     "test:workspace": "tsx scripts/test-workspace.ts",
     "test:mochico-i18n": "tsx scripts/test-mochico-i18n.ts",
+    "test:mochico-icons": "tsx scripts/test-mochico-icons.ts",
     "test:words": "tsx scripts/test-imikotoba.ts && tsx scripts/test-keigo.ts",
     "test:e2e:workspace": "playwright test -c playwright.workspace.config.ts",
     "gsc:fetch": "tsx scripts/gsc-weekly-fetch.ts",

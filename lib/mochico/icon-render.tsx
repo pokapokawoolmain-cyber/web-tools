@@ -7,9 +7,11 @@ const P = MASCOT_PALETTES.purple;
 const COLOR: Record<string, string> = { O: P.outline, B: P.base, H: P.highlight, S: P.shadow, C: P.cheek, E: P.eye, W: P.spark };
 const RUNS = rowRuns(BODY);
 
-export function MascotSvg({ size }: { size: number }) {
+/** halo: 濃い背景でも形が分かるように、1マス分の白いふちを付ける */
+export function MascotSvg({ size, halo = false }: { size: number; halo?: boolean }) {
   return (
-    <svg width={size} height={(size * 17) / 18} viewBox="0 0 18 17" style={{ shapeRendering: "crispEdges" } as never}>
+    <svg width={size} height={halo ? (size * 19) / 20 : (size * 17) / 18} viewBox={halo ? "-1 -1 20 19" : "0 0 18 17"} style={{ shapeRendering: "crispEdges" } as never}>
+      {halo && RUNS.map((r, i) => <rect key={`h${i}`} x={r.x - 1} y={r.y - 1} width={r.w + 2} height={3} fill="#ffffff" />)}
       {RUNS.map((r, i) => (
         <rect key={i} x={r.x} y={r.y} width={r.w + 0.02} height={1.06} fill={COLOR[r.c]} />
       ))}
@@ -20,8 +22,8 @@ export function MascotSvg({ size }: { size: number }) {
   );
 }
 
-/** 正方形アイコン（ラベンダーの背景にキャラクター） */
-export function MochicoIcon({ size, rounded = false, padding = 0.18 }: { size: number; rounded?: boolean; padding?: number }) {
+/** 正方形アイコン（背景にキャラクター。bg を渡すとページの色に合わせ、白いふちを付ける） */
+export function MochicoIcon({ size, rounded = false, padding = 0.18, bg }: { size: number; rounded?: boolean; padding?: number; bg?: readonly [string, string] }) {
   const inner = Math.round(size * (1 - padding * 2));
   return (
     <div
@@ -31,11 +33,11 @@ export function MochicoIcon({ size, rounded = false, padding = 0.18 }: { size: n
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
-        background: "linear-gradient(160deg, #f4efff 0%, #e4d9ff 100%)",
+        background: bg ? `linear-gradient(160deg, ${bg[0]} 0%, ${bg[1]} 100%)` : "linear-gradient(160deg, #f4efff 0%, #e4d9ff 100%)",
         borderRadius: rounded ? Math.round(size * 0.22) : 0,
       }}
     >
-      <MascotSvg size={inner} />
+      <MascotSvg size={inner} halo={!!bg} />
     </div>
   );
 }

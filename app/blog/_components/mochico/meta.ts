@@ -2,6 +2,7 @@
 import type { Metadata } from "next";
 import type { BlogPost } from "@/data/blog-posts";
 import { generateMeta } from "@/lib/seo";
+import { mochicoIcons } from "@/lib/mochico/page-icons";
 
 export function mochicoArticleMeta(post: BlogPost, keywords: string[], /** 海外版がある記事の hreflang（lib/overseas/alternates.ts） */ languages?: Record<string, string>): Metadata {
   const base = generateMeta({
@@ -14,6 +15,7 @@ export function mochicoArticleMeta(post: BlogPost, keywords: string[], /** 海�
   });
   return {
     ...base,
+    icons: mochicoIcons(post.slug),
     ...(languages ? { alternates: { ...base.alternates, languages } } : {}),
     openGraph: {
       ...base.openGraph,

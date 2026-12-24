@@ -1,6 +1,7 @@
 // 海外向けブログの一覧の中身（/blog/tw・/blog/kr・/blog/en の page.tsx から使う）
 import type { Metadata } from "next";
 import Link from "next/link";
+import { mochicoIcons } from "@/lib/mochico/page-icons";
 import { overseasPosts } from "@/lib/overseas/posts";
 import { REGION, REGIONS, type Region } from "@/lib/overseas/types";
 import { UI } from "@/lib/overseas/ui";
@@ -16,6 +17,7 @@ export function hubMetadata(region: Region): Metadata {
   return {
     title: { absolute: title },
     description: ui.hubDesc,
+    icons: mochicoIcons(region),
     alternates: { canonical: url, languages: { ...Object.fromEntries(REGIONS.map((r) => [REGION[r].hreflang, `${ORIGIN}/blog/${r}`])), "x-default": `${ORIGIN}/blog/en` } },
     openGraph: { type: "website", locale: REGION[region].ogLocale, siteName: "Mochico", url, title, description: ui.hubDesc },
     twitter: { card: "summary_large_image", title, description: ui.hubDesc },
