@@ -1,6 +1,7 @@
 // ========================================
 // 動的ファビコン生成
 // - ?tool=<slug>  : ツールのガラス風ネオンアイコン（tool-icons.tsと同一デザイン）
+// - ?mochi=<キー>&size=180 : モチコ関連ページ（キャラクター＋ページに合わせた背景。lib/mochico/page-icons.ts）
 // - ?emoji=<絵文字>&color=<hex> : カテゴリ・ブログ等の絵文字ファビコン
 // generateMeta() が path から自動でこのURLを icons に設定する。
 //
@@ -14,6 +15,8 @@ import { NextRequest } from "next/server";
 import { createElement } from "react";
 import { TOOL_ICONS } from "@/data/tool-icons";
 import { blogIconFor } from "@/data/blog-icons";
+import { MochicoIcon } from "@/lib/mochico/icon-render";
+import { DEFAULT_ICON_BG, PAGE_ICON_BG } from "@/lib/mochico/page-icons";
 
 export const runtime = "edge";
 
@@ -63,6 +66,16 @@ export async function GET(req: NextRequest) {
   const headers = {
     "Cache-Control": "public, max-age=604800, stale-while-revalidate=86400",
   };
+
+  // ── モチコ関連ページ: メインキャラクター ──
+  const mochi = searchParams.get("mochi");
+  if (mochi !== null) {
+    const bg = Object.hasOwn(PAGE_ICON_BG, mochi) ? PAGE_ICON_BG[mochi] : DEFAULT_ICON_BG;
+    // 180px はスマホのホーム画面用（端末が角丸に切り抜くので四角のまま）
+    const apple = searchParams.get("size") === "180";
+    const size = apple ? 180 : SIZE;
+    return new ImageResponse(<MochicoIcon size={size} rounded={!apple} padding={apple ? 0.12 : 0.05} bg={bg} />, { width: size, height: size, headers });
+  }
 
   // ── ツール・ブログ記事: lucideアイコン（輪郭のみ・ネオンカラー） ──
   const blog = searchParams.get("blog");

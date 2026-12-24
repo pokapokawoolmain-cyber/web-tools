@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { getBlogPost } from "@/data/blog-posts";
 import { generateMeta } from "@/lib/seo";
+import { mochicoIcons } from "@/lib/mochico/page-icons";
 import {
   ArticleAd,
   MochicoArticleLayout,
@@ -31,6 +32,7 @@ const base = generateMeta({
 
 export const metadata: Metadata = {
   ...base,
+  icons: mochicoIcons("oshi-goods-management"),
   openGraph: {
     ...base.openGraph,
     type: "article",

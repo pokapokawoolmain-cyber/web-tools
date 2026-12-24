@@ -5,6 +5,7 @@
 // ============================================================
 import type { Metadata } from "next";
 import { notFound, redirect } from "next/navigation";
+import { mochicoIcons } from "@/lib/mochico/page-icons";
 import { GOODS_TEMPLATES, getTemplate } from "@/lib/mochico/templates";
 import { TemplatePicker } from "./TemplatePicker";
 
@@ -18,6 +19,7 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
   return {
     title: { absolute: `${t.title}の買い物リスト｜Mochico` },
     description: t.lead,
+    ...(t.articleHref ? { icons: mochicoIcons(t.articleHref.replace("/blog/", "")) } : {}),
     robots: { index: false, follow: true },
   };
 }

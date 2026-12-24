@@ -2,6 +2,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getFx } from "@/lib/mochico/i18n/fx";
+import { mochicoIcons } from "@/lib/mochico/page-icons";
 import { clusterLanguages } from "@/lib/overseas/alternates";
 import { getOverseasPost, overseasPosts } from "@/lib/overseas/posts";
 import { REGION, type Region } from "@/lib/overseas/types";
@@ -20,6 +21,7 @@ export async function postMetadata(region: Region, params: SlugParams): Promise<
   return {
     title: { absolute: `${title} | Mochico` },
     description: post.description,
+    icons: mochicoIcons(`${region}/${slug}`),
     keywords: post.keywords.join(", "),
     alternates: { canonical: url, languages: clusterLanguages(post.cluster) },
     robots: { index: true, follow: true },
