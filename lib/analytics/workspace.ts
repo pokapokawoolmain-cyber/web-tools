@@ -1,4 +1,5 @@
 import { sendGAEvent } from "@next/third-parties/google";
+import { createGaQueue, isGaReady } from "@/lib/analytics/ga-queue";
 
 // ============================================================
 // PDF・画像ワークスペース（/workspace/pdf・/workspace/image）の利用ファネル。
@@ -62,11 +63,17 @@ export const WORKSPACE_EVENT_REGISTRY = {
 
 export type WorkspaceEventName = keyof typeof WORKSPACE_EVENT_REGISTRY;
 
+// 画面を開いた瞬間の workspace_view は GA の準備より先に起きるので、準備を待ってから送る
+const enqueue = createGaQueue<[WorkspaceEventName, Record<string, string | number>]>(
+  ([name, params]) => sendGAEvent("event", name, params),
+  { isReady: isGaReady },
+);
+
 /** 例外は投げない（計測の失敗で作業を止めない）。 */
 function send(name: WorkspaceEventName, workspace: WorkspaceId, params: Record<string, string | number> = {}): void {
   try {
     if (typeof window === "undefined") return;
-    sendGAEvent("event", name, { workspace, ...params });
+    enqueue([name, { workspace, ...params }]);
     // 開発・E2E 検証用：送ったイベントを window に記録する（GA が読み込まれていない環境でも確かめられる）
     const w = window as unknown as { __workspaceEvents?: { name: string; workspace: WorkspaceId; params: Record<string, string | number> }[] };
     (w.__workspaceEvents ??= []).push({ name, workspace, params });

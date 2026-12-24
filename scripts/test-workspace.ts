@@ -23,6 +23,7 @@ import {
   MAX_RECIPES, cleanRecipeName, describeSteps, parseRecipes, removeRecipe, sanitizeOptions, upsertRecipe, type SavedRecipe,
 } from "../lib/workspace/recipes";
 import { isToolboxPrivatePath } from "../lib/analytics/private-paths";
+import { createGaQueue } from "../lib/analytics/ga-queue";
 
 let passed = 0;
 function test(name: string, fn: () => void) {
@@ -434,5 +435,46 @@ test("極端に細長いページは1辺 16,384px 以内に抑える", () => {
   const k = clampRenderScale(100, 20000, 300 / 72);
   assert.ok(20000 * k <= 16384 + 0.001);
 });
+
+console.log("GA4 の準備を待つ待ち行列");
+{
+  // 時計とタイマーを手で進める
+  const run = (body: (ctx: { tick: (ms: number) => void; timers: () => number }) => void) => {
+    const real = { set: globalThis.setInterval, clear: globalThis.clearInterval, now: Date.now };
+    let now = 0;
+    const timers = new Map<number, () => void>();
+    let id = 0;
+    globalThis.setInterval = ((fn: () => void) => { timers.set(++id, fn); return id; }) as unknown as typeof setInterval;
+    globalThis.clearInterval = ((n: number) => { timers.delete(n); }) as unknown as typeof clearInterval;
+    Date.now = () => now;
+    try {
+      body({ tick: (ms) => { now += ms; for (const fn of [...timers.values()]) fn(); }, timers: () => timers.size });
+    } finally {
+      globalThis.setInterval = real.set; globalThis.clearInterval = real.clear; Date.now = real.now;
+    }
+  };
+  test("準備前のイベントは捨てず、準備ができたら起きた順に1回だけ送る", () => run(({ tick, timers }) => {
+    let ready = false; const got: string[] = [];
+    const push = createGaQueue<string>((x) => got.push(x), { isReady: () => ready });
+    push("view"); push("files_added");
+    tick(200); assert.deepEqual(got, []); assert.equal(timers(), 1);
+    ready = true; tick(200);
+    assert.deepEqual(got, ["view", "files_added"]); assert.equal(timers(), 0);
+    push("download"); tick(200);
+    assert.deepEqual(got, ["view", "files_added", "download"]);
+  }));
+  test("待っている間に準備ができ、次のイベントが来たら、先のイベントを先に送る", () => run(({ timers }) => {
+    let ready = false; const got: string[] = [];
+    const push = createGaQueue<string>((x) => got.push(x), { isReady: () => ready });
+    push("view"); ready = true; push("files_added");
+    assert.deepEqual(got, ["view", "files_added"]); assert.equal(timers(), 0);
+  }));
+  test("計測が無効な環境では時間切れで破棄し、タイマーを残さない", () => run(({ tick, timers }) => {
+    let ready = false; const got: string[] = [];
+    const push = createGaQueue<string>((x) => got.push(x), { isReady: () => ready, timeoutMs: 1000 });
+    push("view"); tick(1200); assert.equal(timers(), 0);
+    ready = true; push("later"); assert.deepEqual(got, ["later"]);
+  }));
+}
 
 console.log(`\n${passed} passed`);
