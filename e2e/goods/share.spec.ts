@@ -1,7 +1,7 @@
 // Phase 2 共有機能の E2E（Product Lead 指定の FLOW 1〜12）
 //   A = オーナー / B = 共有リンクから参加 / C = 連打確認用 / anonymous = 未ログイン
 import { expect, test, type Browser, type BrowserContext, type Page } from "@playwright/test";
-import { adminClient, fetchOtp, goodsCard, login, uniqueEmail, E2E_BASE } from "./helpers";
+import { adminClient, fetchOtp, goodsCard, login, uniqueEmail, E2E_BASE, SUPABASE_URL } from "./helpers";
 
 test.describe.configure({ mode: "serial" });
 test.beforeEach(({}, info) => {
@@ -81,7 +81,7 @@ test("FLOW 2: 未ログインで共有URLを開く → イベント・グッズ�
   const ctx = await newMobileContext(browser);
   const page = await ctx.newPage();
   await page.goto(shareUrl);
-  await page.waitForURL(/\/mochico\/s\/view$/);
+  await page.waitForURL(/\/mochico\/s\/view\?l=[0-9a-f]{12}$/);
   expect(page.url()).not.toContain(token); // 表示中の URL にトークンが残らない（解析・Referer 対策）
   await expect(page.getByRole("heading", { name: "共有E2Eライブ [TEST]" })).toBeVisible();
   for (const n of ["Goods A", "Goods B", "Goods C"]) await expect(page.getByText(n, { exact: true }).first()).toBeVisible();
@@ -94,14 +94,14 @@ test("FLOW 2: 未ログインで共有URLを開く → イベント・グッズ�
   expect(html).not.toContain(emailA);
   expect(await page.locator('meta[name="robots"]').getAttribute("content")).toContain("noindex");
   expect(await page.locator('meta[name="referrer"]').getAttribute("content")).toBe("no-referrer");
-  await expect(page.getByRole("link", { name: "ログインして自分の管理に追加" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "ログインして追加" })).toBeVisible();
   await ctx.close();
 });
 
 test("FLOW 3: B が共有URL → ログイン → 同じ共有イベントへ戻る → 追加 → マイイベントに表示", async () => {
   await pageB.goto(shareUrl);
-  await pageB.waitForURL(/\/mochico\/s\/view$/);
-  await pageB.getByRole("link", { name: "ログインして自分の管理に追加" }).click();
+  await pageB.waitForURL(/\/mochico\/s\/view\?l=[0-9a-f]{12}$/);
+  await pageB.getByRole("link", { name: "ログインして追加" }).click();
   await pageB.waitForURL(/\/mochico\/login/);
   await expect(pageB.getByText("共有されたグッズリストを自分の管理に追加できます")).toBeVisible();
   await loginHere(pageB, emailB);
@@ -229,7 +229,7 @@ test("FLOW 10: 「自分の管理に追加」を連打しても membership は1�
   const page = await ctx.newPage();
   await login(page, emailC, "/mochico/events");
   await page.goto(newUrl);
-  await page.waitForURL(/\/mochico\/s\/view$/);
+  await page.waitForURL(/\/mochico\/s\/view\?l=[0-9a-f]{12}$/);
   const add = page.getByRole("button", { name: "自分の管理に追加" });
   await expect(add).toBeVisible();
   // 連打（ボタン無効化前のクリックも含めて複数回）
@@ -244,6 +244,92 @@ test("FLOW 10: 「自分の管理に追加」を連打しても membership は1�
   // 追加済みで共有URLを開き直すと「追加済み」表示
   await page.goto(newUrl);
   await expect(page.locator("#main-content").getByText("マイイベントに追加済みです")).toBeVisible();
+  await ctx.close();
+});
+
+test("共有ページ: 別タブのリストと混ざらない・開き直せる・チェックが消えない・友だちに送れる", async ({ browser }) => {
+  test.setTimeout(120_000);
+  const admin = await adminClient();
+  const mkList = async (title: string, names: string[]) => {
+    const { data: owner } = await admin.auth.admin.createUser({ email: uniqueEmail("list-owner"), email_confirm: true });
+    const { data: ev, error } = await admin.from("events").insert({ owner_id: owner.user!.id, title }).select("id").single();
+    expect(error).toBeNull();
+    const { error: gErr } = await admin.from("goods").insert(names.map((name, i) => ({ event_id: ev!.id, name, price: 1000, sort_order: i })));
+    expect(gErr).toBeNull();
+    const t = Array.from({ length: 43 }, () => "abcdefghijkmnpqrstuvwxyz23456789"[Math.floor(Math.random() * 32)]).join("");
+    const { error: sErr } = await admin.from("share_links").insert({ event_id: ev!.id, token: t, created_by: owner.user!.id });
+    expect(sErr).toBeNull();
+    return { id: ev!.id as string, url: `/mochico/s/${t}`, token: t };
+  };
+  const one = await mkList("リスト1 [TEST]", ["いち", "に"]);
+  const two = await mkList("リスト2 [TEST]", ["さん"]);
+  const ctx = await newMobileContext(browser, { permissions: ["clipboard-read", "clipboard-write"] });
+  await ctx.addInitScript(() => Object.defineProperty(navigator, "share", { value: undefined, configurable: true }));
+  const tab1 = await ctx.newPage();
+  const tab2 = await ctx.newPage();
+  const pressed = tab1.locator('[aria-pressed="true"]');
+
+  await tab1.goto(one.url);
+  await tab1.getByRole("button", { name: "いちを持ってる" }).click();
+  await tab1.getByRole("button", { name: "にが欲しい" }).click();
+  await expect(pressed).toHaveCount(2);
+
+  // 別のタブで別のリストを開いても、元のタブは元のリストのまま（1時間後を想定して保存期間も確認）
+  await tab2.goto(two.url);
+  await expect(tab2.getByRole("heading", { name: "リスト2 [TEST]" })).toBeVisible();
+  const kept = (await ctx.cookies()).filter((c) => c.name.startsWith("goods_share_"));
+  expect(kept).toHaveLength(2);
+  for (const c of kept) {
+    expect(c.httpOnly).toBe(true);
+    expect(c.expires * 1000 - Date.now()).toBeGreaterThan(29 * 24 * 3600 * 1000);
+  }
+
+  // 作成者がグッズを足し、並べ替えても、付けたチェックは残る
+  await admin.from("goods").update({ sort_order: 5 }).eq("event_id", one.id).eq("name", "いち");
+  await admin.from("goods").insert({ event_id: one.id, name: "あとから追加", price: 500, sort_order: 9 });
+  await tab1.reload();
+  await expect(tab1.getByRole("heading", { name: "リスト1 [TEST]" })).toBeVisible();
+  await expect(tab1.getByText("あとから追加").first()).toBeVisible();
+  await expect(pressed).toHaveCount(2);
+
+  // 言語を変えても同じリストのまま
+  await tab1.getByRole("link", { name: "English" }).click();
+  await tab1.waitForURL(/lang=en/);
+  await expect(tab1.getByRole("heading", { name: "リスト1 [TEST]" })).toBeVisible();
+  await tab1.getByRole("link", { name: "日本語" }).click();
+  await tab1.waitForURL(/lang=ja/);
+
+  // 友だちに送る = 元の共有 URL（画面の HTML には出さない）
+  expect(await tab1.content()).not.toContain(one.token);
+  await tab1.getByRole("button", { name: "友だちに送る" }).click();
+  await expect(tab1.getByText("共有リンクをコピーしました")).toBeVisible();
+  expect(new URL(await tab1.evaluate(() => navigator.clipboard.readText())).pathname).toBe(one.url);
+
+  // 目印だけの URL は、ほかの端末では開けない
+  const other = await newMobileContext(browser);
+  const stranger = await other.newPage();
+  await stranger.goto(tab1.url());
+  await expect(stranger.locator("#main-content").getByText("この共有リンクは利用できません")).toBeVisible();
+  expect((await other.request.post("/mochico/s/link", { data: { list: new URL(tab1.url()).searchParams.get("l") } })).status()).toBe(400);
+  await other.close();
+
+  // タブ1で保存 → コードではなくメール内のリンクでログイン → リスト1が追加され、チェックも入る
+  await tab1.getByRole("link", { name: "保存する（無料）" }).click();
+  await tab1.waitForURL(/\/mochico\/login/);
+  const email = uniqueEmail("mail-link");
+  await tab1.getByLabel("メールアドレス").fill(email);
+  await tab1.getByRole("button", { name: "ログインコードを送る" }).click();
+  await expect(tab1.getByLabel("ログインコード")).toBeVisible();
+  const { data: link, error: lErr } = await admin.auth.admin.generateLink({ type: "magiclink", email });
+  expect(lErr).toBeNull();
+  await tab1.goto(`/mochico/auth/callback?token_hash=${link.properties!.hashed_token}&type=email`);
+  await tab1.waitForURL(new RegExp(`/mochico/events/${one.id}\\?added=1$`), { timeout: 20_000 });
+  await expect(goodsCard(tab1, "いち")).toHaveAttribute("aria-pressed", "true");
+  await expect(tab1.getByText(/予定\s*1$/).filter({ visible: true }).first()).toBeVisible(); // 「欲しい」は購入予定に入る
+
+  // 参加したあとも共有ページを開ける
+  await tab2.goto(two.url);
+  await expect(tab2.getByRole("button", { name: "自分の管理に追加" })).toBeVisible();
   await ctx.close();
 });
 
@@ -268,17 +354,17 @@ test("CACHE: 同じ端末でユーザーが切り替わっても、オフライ�
   await ctx.clearCookies();
   await login(page, emailB, "/mochico/events");
 
-  docker("stop supabase_rest_toolboxjp-goods");
+  docker(`stop supabase_rest_${process.env.GOODS_E2E_STACK ?? "toolboxjp-goods"}`);
   try {
     await page.goto(eventPath);
     await expect(page.locator("#main-content").getByText("閲覧のみ")).toBeVisible({ timeout: 20_000 });
     // 最新のスナップショット（A）ではなく、ログイン中の B 本人のものが出る
     expect(await progress()).toBe(bProgress);
   } finally {
-    docker("start supabase_rest_toolboxjp-goods");
+    docker(`start supabase_rest_${process.env.GOODS_E2E_STACK ?? "toolboxjp-goods"}`);
   }
   await expect
-    .poll(async () => (await fetch("http://127.0.0.1:55321/rest/v1/", { headers: { apikey: "x" } }).catch(() => null))?.status ?? 0, { timeout: 30_000 })
+    .poll(async () => (await fetch(`${SUPABASE_URL}/rest/v1/`, { headers: { apikey: "x" } }).catch(() => null))?.status ?? 0, { timeout: 30_000 })
     .not.toBe(0);
   await page.waitForTimeout(1500);
   await ctx.close();

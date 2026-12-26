@@ -1,7 +1,7 @@
 // ============================================================
 // 共有URL /mochico/s/<token> の入口
 //
-// ページを描画せず、トークンを HttpOnly Cookie に移して /mochico/s/view へ 303 リダイレクトする。
+// ページを描画せず、トークンをリストごとの HttpOnly Cookie に移して /mochico/s/view?l=<目印> へ 303 リダイレクトする。
 //   * この応答には HTML もスクリプトも無い → アクセス解析がトークン入り URL を記録しない
 //   * 以降の画面（閲覧・ログイン・参加）の URL にトークンが出ない
 // トークンの正否はここでは判定しない（/mochico/s/view でサーバー側検証）。ログにも出さない。
@@ -11,7 +11,7 @@
 // ============================================================
 import type { NextRequest } from "next/server";
 import { redirectTo } from "@/lib/goods/http";
-import { SHARE_COOKIE, SHARE_COOKIE_MAX_AGE, SHARE_COOKIE_PATH, getSharedCatalog, isShareTokenFormat } from "@/lib/goods/share";
+import { INVALID_LIST_ID, SHARE_COOKIE_MAX_AGE, SHARE_COOKIE_PATH, getSharedCatalog, isShareTokenFormat, shareCookieName, shareListId, staleShareCookies } from "@/lib/goods/share";
 import { isLinkPreviewBot, sharePreviewHtml } from "@/lib/goods/share-preview";
 import { IN_APP_CAMPAIGN, SRC_COOKIE, SRC_COOKIE_MAX_AGE, SRC_COOKIE_PATH, cleanValue, encodeSrc, isBotUa } from "@/lib/goods/attribution";
 import { goodsAdminClient } from "@/lib/goods/supabase/admin";
@@ -47,17 +47,22 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
     });
   }
 
-  const res = redirectTo("/mochico/s/view");
+  const listId = isShareTokenFormat(shareToken) ? shareListId(shareToken) : INVALID_LIST_ID;
+  const res = redirectTo(`/mochico/s/view?l=${listId}`);
   res.headers.set("Referrer-Policy", "no-referrer");
   res.headers.set("Cache-Control", "private, no-store");
   res.headers.set("X-Robots-Tag", "noindex, nofollow");
-  res.cookies.set(SHARE_COOKIE, isShareTokenFormat(shareToken) ? shareToken : "invalid", {
-    httpOnly: true,
-    sameSite: "lax",
-    secure: request.nextUrl.protocol === "https:",
-    path: SHARE_COOKIE_PATH,
-    maxAge: SHARE_COOKIE_MAX_AGE,
-  });
+  if (listId !== INVALID_LIST_ID) {
+    const name = shareCookieName(listId);
+    for (const old of staleShareCookies(request.cookies, name)) res.cookies.set(old, "", { path: SHARE_COOKIE_PATH, maxAge: 0 });
+    res.cookies.set(name, shareToken, {
+      httpOnly: true,
+      sameSite: "lax",
+      secure: request.nextUrl.protocol === "https:",
+      path: SHARE_COOKIE_PATH,
+      maxAge: SHARE_COOKIE_MAX_AGE,
+    });
+  }
 
   // 流入元の計測（件数と記事slugだけ。トークンは渡さない）。失敗してもリダイレクトは止めない
   if (!isBotUa(request.headers.get("user-agent"))) {

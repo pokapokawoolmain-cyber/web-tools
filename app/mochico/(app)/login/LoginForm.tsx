@@ -7,10 +7,17 @@ import { useRouter } from "next/navigation";
 import { Loader2, Mail } from "lucide-react";
 import { goodsBrowserClient } from "@/lib/goods/supabase/browser";
 import { btn, field } from "@/lib/goods/ui";
+import { LOGIN_NEXT_COOKIE, LOGIN_NEXT_COOKIE_PATH } from "@/lib/goods/validation";
 import { useT } from "@/lib/mochico/i18n/client";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const RESEND_WAIT = 60;
+
+/** メール内のリンクには戻り先が入らないので、同じブラウザで押したときに元の画面へ戻れるよう残しておく */
+function rememberNext(next: string) {
+  const secure = window.location.protocol === "https:" ? "; Secure" : "";
+  document.cookie = `${LOGIN_NEXT_COOKIE}=${encodeURIComponent(next)}; Path=${LOGIN_NEXT_COOKIE_PATH}; Max-Age=3600; SameSite=Lax${secure}`;
+}
 
 export function LoginForm({ next, googleEnabled }: { next: string; googleEnabled: boolean }) {
   const router = useRouter();
@@ -44,6 +51,7 @@ export function LoginForm({ next, googleEnabled }: { next: string; googleEnabled
       return;
     }
     setBusy(true);
+    rememberNext(next);
     const { error: err } = await goodsBrowserClient().auth.signInWithOtp({
       email: addr,
       options: { shouldCreateUser: true, emailRedirectTo: callbackUrl() },

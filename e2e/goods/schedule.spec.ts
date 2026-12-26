@@ -151,14 +151,14 @@ test("共有メンバー: 予約・販売スケジュールは見えるが変更
   const anon = await pageB.context().browser()!.newContext({ baseURL: E2E_BASE, serviceWorkers: "block" });
   const ap = await anon.newPage();
   await ap.goto(`/mochico/s/${token}`);
-  await ap.waitForURL(/\/mochico\/s\/view$/);
+  await ap.waitForURL(/\/mochico\/s\/view\?l=[0-9a-f]{12}$/);
   await expect(ap.getByTestId("schedule-detail").first()).toContainText("予約受付中・あと3日");
   await expect(ap.getByRole("button", { name: /^個別グッズ、/ })).toContainText("予約受付中");
   await anon.close();
   // 参加
   await login(pageB, emailB);
   await pageB.goto(`/mochico/s/${token}`);
-  await pageB.waitForURL(/\/mochico\/s\/view$/);
+  await pageB.waitForURL(/\/mochico\/s\/view\?l=[0-9a-f]{12}$/);
   await pageB.getByRole("button", { name: "自分の管理に追加" }).click();
   await pageB.waitForURL(new RegExp(`${eventPath}\\?added=1$`), { timeout: 20_000 });
   await expect(pageB.getByTestId("schedule-detail").first()).toContainText("予約受付中・あと3日");
