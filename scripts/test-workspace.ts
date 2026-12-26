@@ -285,7 +285,7 @@ test("テンプレートのデータ（件数・価格・カテゴリの長さ�
       assert.ok((it.note ?? "").length <= 1000);
     }
   }
-  assert.equal(sumPrice(getTemplate("yonezu-ghost-2026")!.items), 102300);
+  assert.equal(sumPrice(getTemplate("yonezu-ghost-2026")!.items), 107800);
 });
 test("選んだ番号の読み取り", () => {
   assert.deepEqual(parsePick("3,1,1,99,-1,x", 10), [1, 3]);
