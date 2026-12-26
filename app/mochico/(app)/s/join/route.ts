@@ -2,16 +2,13 @@
 //   event / goods はコピーしない。event_memberships に本人の1行を作るだけ（重複は DB が防ぐ）。
 //   本文に未ログイン時の「持ってる／欲しい」（共有カタログのキー → owned|want）があれば、参加後に本人の記録として入れる。
 //   書き込みは本人のセッション（RLS: 本人の行・参加中のイベントのグッズだけ）。すでにある記録は上書きしない。
-import { createHash } from "node:crypto";
 import { NextResponse, type NextRequest } from "next/server";
 import { cookies } from "next/headers";
 import { goodsServerClient } from "@/lib/goods/supabase/server";
 import { SHARE_COOKIE, SHARE_COOKIE_PATH, isShareTokenFormat } from "@/lib/goods/share";
 import { isSameOrigin } from "@/lib/goods/http";
+import { shareKey } from "@/lib/goods/share-records";
 import { sanitizeChecks, type ShareChecks } from "@/lib/goods/share-checks";
-
-/** 共有カタログの goods.key と同じ作り方（sort_order + md5(id) の先頭8文字） */
-const shareKey = (sortOrder: number, id: string) => `${sortOrder}-${createHash("md5").update(id).digest("hex").slice(0, 8)}`;
 
 type Client = Awaited<ReturnType<typeof goodsServerClient>>;
 

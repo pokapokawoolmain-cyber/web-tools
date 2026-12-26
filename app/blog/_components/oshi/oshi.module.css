@@ -1386,6 +1386,13 @@
   --heroMuted: #e5e7eb;
   background: #f7f8fa;
 }
+/* 海外向けブログの共通テーマ：夜の会場の藍と紫 */
+.themeOverseas {
+  --heroBg: linear-gradient(160deg, #0d0a26 0%, #251857 55%, #3a1450 100%);
+  --glow1: #7c4dff;
+  --glow2: #3b82f6;
+  --glow3: #d9468f;
+}
 /* 超惑星：宇宙の藍と、星の黄・ピンク・水色 */
 .themeYoasobi {
   --accent: #6d28d9;

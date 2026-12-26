@@ -8,6 +8,7 @@ import { cache } from "react";
 import { cookies } from "next/headers";
 import { Clock, Link2Off, SearchX, WifiOff } from "lucide-react";
 import { SHARE_COOKIE, getSharedCatalog as fetchSharedCatalog, isShareTokenFormat } from "@/lib/goods/share";
+import { loadMyShareRecords, type MyShareRecords } from "@/lib/goods/share-records";
 import { catalogTotal } from "@/lib/goods/share-total";
 import { getSessionUser } from "@/lib/goods/data";
 import { StateMessage } from "../../_components/StateMessage";
@@ -58,14 +59,18 @@ export default async function ShareViewPage({ searchParams }: { searchParams: Pr
 
   const { supabase, user } = await getSessionUser();
   let relation: ShareRelation = { kind: "anonymous" };
+  let records: MyShareRecords | null = null;
   if (user) {
     const { data } = await supabase.rpc("goods_share_relation", { p_token: token });
     const rel = data as { status: string; relation?: "owner" | "member" | "none"; event_id?: string } | null;
-    if (rel?.relation === "owner" || rel?.relation === "member") relation = { kind: rel.relation, eventId: rel.event_id! };
-    else relation = { kind: "none" };
+    if (rel?.relation === "owner" || rel?.relation === "member") {
+      const eventId = rel.event_id!;
+      relation = { kind: rel.relation, eventId };
+      records = await loadMyShareRecords(supabase, user.id, eventId);
+    } else relation = { kind: "none" };
   }
 
-  return <ShareCatalogView catalog={catalog} relation={relation} autoJoin={join === "1" && relation.kind === "none"} />;
+  return <ShareCatalogView catalog={catalog} relation={relation} records={records} autoJoin={join === "1" && relation.kind === "none"} />;
 }
 
 function ShareUnavailable({ status, t, about }: { status: string; t: AppDict["share"]; about: { href: string; label: string } }) {
