@@ -207,7 +207,7 @@ test("共有URLからログインした直後は案内を出さず、マイイ�
   const ctx = await phone(browser, UA.iosSafari);
   const p = await ctx.newPage();
   await p.goto(url);
-  await p.getByRole("link", { name: "ログインして自分の管理に追加" }).click();
+  await p.getByRole("link", { name: "ログインして追加" }).click();
   await p.waitForURL(/login/);
   const { fetchOtp } = await import("./helpers");
   const email = uniqueEmail("pwa-join");

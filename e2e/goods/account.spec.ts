@@ -50,7 +50,7 @@ test("オーナーが退会しても、参加者のリストは読み取り専�
 
   // B: 参加して1つ取得済み
   await b.goto(shareUrl);
-  await b.getByRole("link", { name: "ログインして自分の管理に追加" }).click();
+  await b.getByRole("link", { name: "ログインして追加" }).click();
   await b.waitForURL(/login/);
   await loginHere(b, emailB);
   await b.waitForURL(new RegExp(`${eventPath}\\?added=1$`), { timeout: 20_000 });
@@ -71,7 +71,7 @@ test("オーナーが退会しても、参加者のリストは読み取り専�
 
   // B: 読み取り専用で残る
   await b.reload();
-  await expect(b.getByText("このリストの作成者は退会しています")).toBeVisible();
+  await expect(b.getByText("このリストの作成者は退会しています").filter({ visible: true })).toBeVisible();
   await expect(goodsCard(b, "退会グッズ1")).toHaveAttribute("aria-pressed", "true");
   await expect(b.getByRole("button", { name: "共有" })).toHaveCount(0);
   await expect(b.getByRole("link", { name: "イベントを編集" })).toHaveCount(0);

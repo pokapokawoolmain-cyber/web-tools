@@ -8,13 +8,14 @@ import type { NextRequest } from "next/server";
 import { redirectTo } from "@/lib/goods/http";
 import type { EmailOtpType } from "@supabase/supabase-js";
 import { goodsServerClient } from "@/lib/goods/supabase/server";
-import { safeNextPath } from "@/lib/goods/validation";
+import { LOGIN_NEXT_COOKIE, LOGIN_NEXT_COOKIE_PATH, safeNextPath } from "@/lib/goods/validation";
 
 const EMAIL_TYPES: EmailOtpType[] = ["email", "magiclink", "signup"];
 
 export async function GET(request: NextRequest) {
   const url = request.nextUrl;
-  const next = safeNextPath(url.searchParams.get("next"));
+  // メール内のリンクには next が無い。コードを送ったときに残した戻り先（同じブラウザのときだけある）を使う
+  const next = safeNextPath(url.searchParams.get("next") ?? request.cookies.get(LOGIN_NEXT_COOKIE)?.value);
   const code = url.searchParams.get("code");
   const tokenHash = url.searchParams.get("token_hash");
   const type = url.searchParams.get("type") as EmailOtpType | null;
@@ -30,5 +31,7 @@ export async function GET(request: NextRequest) {
   }
 
   // 相対パスでリダイレクト（`next` は safeNextPath で /goods 配下の相対パスに限定済み）
-  return redirectTo(ok ? next : `/mochico/login?error=link&next=${encodeURIComponent(next)}`, 302);
+  const res = redirectTo(ok ? next : `/mochico/login?error=link&next=${encodeURIComponent(next)}`, 302);
+  if (ok) res.cookies.set(LOGIN_NEXT_COOKIE, "", { path: LOGIN_NEXT_COOKIE_PATH, maxAge: 0 });
+  return res;
 }

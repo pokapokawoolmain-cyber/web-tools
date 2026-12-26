@@ -10,6 +10,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { Copy, Link2, Link2Off, Loader2, Share2, X } from "lucide-react";
 import { goodsBrowserClient } from "@/lib/goods/supabase/browser";
 import { btn } from "@/lib/goods/ui";
+import { copyText } from "@/lib/goods/copy-text";
 import { cn } from "@/lib/utils";
 import { ConfirmDialog } from "./ConfirmDialog";
 import { useToast } from "./Toast";
@@ -27,32 +28,6 @@ type Expiry = "none" | "7" | "30";
 function formatUntil(iso: string) {
   const d = new Date(iso);
   return `${d.getFullYear()}/${d.getMonth() + 1}/${d.getDate()} ${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`;
-}
-
-/** Clipboard API は HTTPS でしか使えないため、使えない環境では選択範囲コピーにフォールバック */
-async function copyText(text: string): Promise<boolean> {
-  try {
-    if (navigator.clipboard && window.isSecureContext) {
-      await navigator.clipboard.writeText(text);
-      return true;
-    }
-  } catch {
-    /* フォールバックへ */
-  }
-  try {
-    const ta = document.createElement("textarea");
-    ta.value = text;
-    ta.setAttribute("readonly", "");
-    ta.style.position = "fixed";
-    ta.style.opacity = "0";
-    document.body.appendChild(ta);
-    ta.select();
-    const ok = document.execCommand("copy");
-    document.body.removeChild(ta);
-    return ok;
-  } catch {
-    return false;
-  }
 }
 
 export function ShareButton({ eventId, eventTitle }: { eventId: string; eventTitle: string }) {

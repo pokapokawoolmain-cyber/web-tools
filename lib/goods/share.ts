@@ -9,15 +9,45 @@ import "server-only";
 //   Analytics の page_view）・Referer・ログイン後の戻り先にトークンが乗らないようにするため。
 //   トークンはログにも出さない。
 // ============================================================
+import { createHash } from "node:crypto";
 import { GOODS_BUCKET } from "./env";
 import { goodsAdminClient } from "./supabase/admin";
 
-export const SHARE_COOKIE = "goods_share";
+/** 以前の形（全リスト共通の1つ・1時間）。切り替え直後に開いている画面のためだけに読む */
+const LEGACY_SHARE_COOKIE = "goods_share";
+/** リストごとに1つ（goods_share_<リストの目印>）。別のタブで別のリストを開いても混ざらない */
+const SHARE_COOKIE_PREFIX = "goods_share_";
 export const SHARE_COOKIE_PATH = "/mochico/s";
-export const SHARE_COOKIE_MAX_AGE = 60 * 60; // 1時間（参加・閲覧の導線に必要な間だけ）
+/** 30日。あとで開き直したり、ログインに時間がかかったりしても同じリストに戻れる長さ。有効かどうかは毎回 DB で確かめる */
+export const SHARE_COOKIE_MAX_AGE = 60 * 60 * 24 * 30;
+/** 残しておくリストの数（Cookie が増えすぎないように、古いものから消す） */
+export const MAX_SHARE_COOKIES = 20;
+/** トークンの形が正しくないときの目印（どの Cookie とも一致しない） */
+export const INVALID_LIST_ID = "invalid";
 
 const TOKEN_RE = /^[A-Za-z0-9_-]{43}$/;
 export const isShareTokenFormat = (t: string | undefined | null): t is string => !!t && TOKEN_RE.test(t);
+
+/** URL に出してよいリストの目印。トークンの一方向ハッシュなので、これだけではリストを開けない */
+export const shareListId = (token: string) => createHash("sha256").update(token).digest("hex").slice(0, 12);
+export const shareCookieName = (listId: string) => SHARE_COOKIE_PREFIX + listId;
+
+type CookieReader = { get(name: string): { value: string } | undefined; getAll(): { name: string }[] };
+
+/** 目印（?l=）に対応するトークン。目印が無い古い URL は、以前の Cookie だけを見る */
+export function readShareToken(store: CookieReader, listId: unknown): string | null {
+  const legacy = store.get(LEGACY_SHARE_COOKIE)?.value;
+  if (listId === undefined || listId === null) return isShareTokenFormat(legacy) ? legacy : null;
+  if (typeof listId !== "string" || !/^[0-9a-f]{12}$/.test(listId)) return null;
+  const token = store.get(shareCookieName(listId))?.value ?? legacy;
+  return isShareTokenFormat(token) && shareListId(token) === listId ? token : null;
+}
+
+/** 新しく1つ足すときに消す Cookie の名前（ブラウザは古いものから順に送ってくる） */
+export function staleShareCookies(store: CookieReader, adding: string): string[] {
+  const names = store.getAll().map((c) => c.name).filter((n) => n.startsWith(SHARE_COOKIE_PREFIX) && n !== adding);
+  return names.slice(0, Math.max(0, names.length - (MAX_SHARE_COOKIES - 1)));
+}
 
 export type ShareStatus = "ok" | "invalid" | "revoked" | "expired" | "unavailable" | "error";
 
