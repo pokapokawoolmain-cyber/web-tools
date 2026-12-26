@@ -54,6 +54,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${siteUrl}/about/reprint`, lastModified: new Date("2026-06-04"), changeFrequency: "yearly", priority: 0.4 },
     { url: `${siteUrl}/contact`, lastModified: new Date("2026-06-04"), changeFrequency: "yearly", priority: 0.6 },
     { url: `${siteUrl}/release-notes`, lastModified: new Date(), changeFrequency: "weekly", priority: 0.7 },
+    // ChatGPT・Claude から使う方法
+    { url: `${siteUrl}/ai-tools`, lastModified: new Date("2026-12-27"), changeFrequency: "monthly", priority: 0.7 },
     // 商品ページ（販売中）と活用ガイド
     { url: `${siteUrl}/sns-starter-kit`, lastModified: new Date("2026-11-05"), changeFrequency: "weekly", priority: 0.8 },
     { url: `${siteUrl}/sns-starter-kit/guide`, lastModified: new Date("2026-11-08"), changeFrequency: "monthly", priority: 0.8 },
