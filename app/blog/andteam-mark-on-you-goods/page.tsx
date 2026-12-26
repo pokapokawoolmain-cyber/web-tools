@@ -91,22 +91,33 @@ export default function Page() {
           &amp;TEAM「Mark on You」<mark>グッズ</mark>ガイド
         </>
       }
-      heroLead="2026年10月から2027年3月まで全国を回る「2026-2027 &TEAM CONCERT TOUR 'Mark on You'」。松山・札幌から始まる後半戦に向けて、グッズ20種の価格と合計、SMART ORDER の整理券での買い方、1回600円の ONLINE KUJI、電源を入れるだけのペンライト、本人確認のルールを公式の案内だけでまとめました。"
+      heroLead="2026年10月から2027年3月まで全国を回る「2026-2027 &TEAM CONCERT TOUR 'Mark on You'」。1月は熊本・宮城・新潟・大阪・岡山・沖縄へ。グッズ20種の価格と合計、SMART ORDER の整理券での買い方、1回600円の ONLINE KUJI、電源を入れるだけのペンライト、本人確認のルールを公式の案内だけでまとめました。"
       stickers={["Mark on You", "グッズ20種", "ONLINE KUJI", "全国ツアー"]}
       heroExtra={
         <LiveCountdown
           shows={[
             { label: "札幌 hitaru 12/26 開演", start: "2026-12-26T18:00:00+09:00" },
+            { label: "札幌 hitaru 12/27 開演", start: "2026-12-27T17:00:00+09:00" },
+            { label: "熊本城ホール 1/5 開演", start: "2027-01-05T18:00:00+09:00" },
             { label: "IGアリーナ 2/6 開演", start: "2027-02-06T18:00:00+09:00" },
             { label: "ツアー最終 セキスイハイム スーパーアリーナ", start: "2027-03-27T16:00:00+09:00" },
           ]}
         />
       }
-      unofficialNote="この記事は、&TEAM 公式サイトとツアー特設ページ（日程・チケット・OFFICIAL MERCHANDISE・ONLINE KUJI・注意事項）、商品一覧の画像をもとに ToolBoxJP 編集部がまとめた非公式のガイドです。アーティスト・主催者とは関係ありません。出かける前に必ず公式の最新情報を確認してください（2026年12月19日時点）。"
+      unofficialNote="この記事は、&TEAM 公式サイトとツアー特設ページ（日程・チケット・OFFICIAL MERCHANDISE・ONLINE KUJI・注意事項）、商品一覧の画像をもとに ToolBoxJP 編集部がまとめた非公式のガイドです。アーティスト・主催者とは関係ありません。出かける前に必ず公式の最新情報を確認してください（グッズは2026年12月19日、札幌公演のお知らせは12月26日に確認）。"
     >
       <p>
         &amp;TEAM のツアー「<strong>Mark on You</strong>」は、2026年10月の東京ガーデンシアターから始まったホールツアーに、2027年2月からのアリーナ公演が続く全国ツアーです。12/19・20 の<strong>松山</strong>、12/26・27 の<strong>札幌</strong>を経て、2027年3/27 の<strong>宮城・セキスイハイム スーパーアリーナ</strong>まで続きます。
       </p>
+
+      <Card kind="caution" label="12/26 札幌公演に行けなかった人へ">
+        <p>
+          12/26(土) の札幌（北海道追加公演）は<strong>予定どおりの開催</strong>と発表されました。大雪による交通機関の運休などで来場が難しかった人には、<strong>チケット代の払い戻し</strong>があります。方法は「後日改めてご案内」とされているので、<strong>チケットは捨てずに保管</strong>してください（入場済みのチケットは対象外）。
+        </p>
+        <p>
+          この日のメンバー全員ハイタッチ会に当選し、受付をしていない人などは、別の日・別の会場のハイタッチ会に参加できると案内されています。対象と受付時間は公式のお知らせで確認してください。
+        </p>
+      </Card>
 
       <Tldr
         items={[
@@ -269,6 +280,8 @@ export default function Page() {
       />
       <Sources
         items={[
+          { href: "https://www.andteam-official.jp/news/f079c1f8efd1", label: "&TEAM 公式サイト「12月26日(土)北海道追加公演 開催判断および希望者払戻のご案内」（2026年12月26日）" },
+          { href: "https://www.andteam-official.jp/news/f08faf0eb7e9", label: "&TEAM 公式サイト「12月26日(土)札幌文化芸術劇場 hitaru 会場 メンバー全員ハイタッチ会の開催に関しまして」（2026年12月26日）" },
           { href: "https://www.hybejapan-concert.com/statics/andteam_mark_on_you", label: "&TEAM ツアー特設ページ（SCHEDULE・TICKET・OFFICIAL MERCHANDISE・ONLINE KUJI・LIGHT STICK）と商品一覧画像 2026年12月19日確認" },
           { href: "https://www.andteam-official.jp/news/891f690874d2", label: "&TEAM 公式サイト「本人確認および注意事項」（2026年10月8日）" },
           { href: "https://www.andteam-official.jp/news/914fd6075b24", label: "&TEAM 公式サイト「OFFICIAL MERCHANDISE 会場販売・LIGHT STICK サポートブース」（2026年10月14日）" },

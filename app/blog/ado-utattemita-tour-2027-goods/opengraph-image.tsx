@@ -10,6 +10,6 @@ export default function OpengraphImage() {
   return renderMochicoArticleOg({
     kicker: "推し活ガイド｜Ado",
     title: "歌ってみたツアー2027 グッズ",
-    subLines: ["Cloud Nine 整理券・", "価格・会場限定ポーチ"],
+    subLines: ["整理券・価格・会場限定ポーチ", "双眼鏡など持ち込みのルール"],
   });
 }

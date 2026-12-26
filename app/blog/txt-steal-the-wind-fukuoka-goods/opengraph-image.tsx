@@ -10,6 +10,6 @@ export default function OpengraphImage() {
   return renderMochicoArticleOg({
     kicker: "推し活ガイド｜TXT",
     title: "STEAL THE WIND グッズ",
-    subLines: ["東京ドーム 1/7・8", "会場CD特典・POP UP"],
+    subLines: ["1/7は10時・1/8は11時から予約", "会場受取・カプセルトイ・価格"],
   });
 }
