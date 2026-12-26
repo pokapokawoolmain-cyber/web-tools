@@ -43,7 +43,7 @@ const TOC: TocItem[] = [
   { id: "buy", label: "買い方：予約販売・POP UP STORE・会場販売" },
   { id: "popup", label: "POP UP STORE（福岡・東京・大阪）" },
   { id: "events", label: "ハイタッチ会・ライブビューイング" },
-  { id: "day", label: "福岡公演の持ち物" },
+  { id: "day", label: "公演の持ち物" },
 ];
 
 const SHOWS = [
@@ -84,7 +84,7 @@ export default function Page() {
           TXT「STEAL THE WIND」<mark>グッズ</mark>ガイド
         </>
       }
-      heroLead="TOMORROW X TOGETHER、3度目の日本ドームツアーは福岡を終えて、次は 1/7(木)・8(金) の東京ドームへ。会場CDブースの時間と東京限定フォトカード、神宮前の POP UP STORE、グッズ27アイテムの価格を、公式の案内からまとめました。"
+      heroLead="TOMORROW X TOGETHER、3度目の日本ドームツアーは福岡を終えて、次は 1/7(木)・8(金) の東京ドームへ。Weverse Shop の会場受取とカプセルトイの時間、会場CDブースと東京限定フォトカード、神宮前の POP UP STORE、グッズ27アイテムの価格を、公式の案内からまとめました。"
       stickers={["🌬️ STEAL THE WIND", "🏟️ 4大ドーム", "🛍️ 全27アイテム", "📅 1/7・1/8 東京ドーム"]}
       heroExtra={
         <LiveCountdown
@@ -96,7 +96,7 @@ export default function Page() {
           ]}
         />
       }
-      unofficialNote="この記事は、TOMORROW X TOGETHER JAPAN OFFICIAL SITE・ライブビューイング公式サイトなどの公式発表をもとに ToolBoxJP 編集部がまとめた非公式のガイドです。出演者・主催者とは関係ありません。東京ドームの会場でのグッズ販売の詳細は 12/25 時点で確認できていません。出かける前に必ず公式の最新情報を確認してください。"
+      unofficialNote="この記事は、TOMORROW X TOGETHER JAPAN OFFICIAL SITE・ライブビューイング公式サイトなどの公式発表をもとに ToolBoxJP 編集部がまとめた非公式のガイドです。出演者・主催者とは関係ありません。東京ドームの会場販売は 12/25 の公式発表をもとにしています（2026年12月26日確認）。出かける前に必ず公式の最新情報を確認してください。"
     >
       <p>
         TOMORROW X TOGETHER の5度目のワールドツアー「TOMORROW X TOGETHER WORLD TOUR ＜STEAL THE WIND＞」。“風”をテーマに、「流れを自分のものにする」という意味をこめたツアーです。日本では3度目のドームツアーで、福岡・東京・大阪・名古屋の4都市8公演を回ります。12/19・20 の福岡が終わり、<strong>次は 1/7(木)・8(金) の東京ドーム</strong>です。
@@ -108,6 +108,8 @@ export default function Page() {
       <Tldr
         items={[
           <>次の公演は<strong>東京ドーム 1/7(木)・8(金)</strong>。どちらも開場16:00・開演18:00</>,
+          <>東京ドームのグッズは <strong>Weverse Shop の「会場受取サービス」</strong>。商品と受取時間の予約は 1/7 が10:00〜17:20、1/8 が11:00〜17:20。商品ページは 1/6(水) 17:00 公開予定</>,
+          <>カプセルトイは1回600円、東京ドームの 22G常設テント。予約も整理券もいらない</>,
           <>東京ドームの<strong>会場CDブースは両日 9:30〜開演まで</strong>。東京限定のフォトカードと、ハイタッチ会が当たるスクラッチ</>,
           <>東京の POP UP STORE は神宮前で 1/11 まで。福岡の POP UP は 12/21 で終了</>,
         ]}
@@ -173,8 +175,69 @@ export default function Page() {
           <strong>購入数（予約販売）：</strong>各商品3個まで。PHOTO CARD・PHOTO CARD 10SET・INSTANT PHOTO CARD・MINI IMAGE PICKET KEYRING・CAN BADGE・LOCAL PPULBATU FIGURE KEYRING は各10個まで。
         </li>
         <li>
-          <strong>公演会場：</strong>POP UP STORE と公演会場での販売も予定されています。東京ドームのグッズ販売の時間と方法は、<strong>12/25 時点で公式サイトのお知らせに見当たりません</strong>。福岡では、Weverse Shop で時間を選んで先に払う「会場受取サービス」と、カプセルトイのブースで販売されました（公演の約1週間前に発表）。東京も同じ方法かは未発表です。
+          <strong>公演会場：</strong>東京ドームは、Weverse Shop で先に払う「会場受取サービス」とカプセルトイのブースで販売されます（下の表）。大阪・名古屋は「後日別途ご案内」とされています。
         </li>
+      </ul>
+
+      <h3>東京ドームのグッズ販売（1/7・8）</h3>
+      <div className={s.tableWrap} role="region" aria-label="東京ドームのグッズ販売の時間" tabIndex={0}>
+        <table className={s.table}>
+          <thead>
+            <tr>
+              <th scope="col">ブース</th>
+              <th scope="col">1/7(木)</th>
+              <th scope="col">1/8(金)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">会場受取（注文・時間の予約）</th>
+              <td>10:00〜17:20</td>
+              <td>11:00〜17:20</td>
+            </tr>
+            <tr>
+              <th scope="row">会場受取（受け取り）</th>
+              <td>11:00〜17:30</td>
+              <td>12:00〜17:30</td>
+            </tr>
+            <tr>
+              <th scope="row">カプセルトイ（コイン購入）</th>
+              <td>10:30〜17:20</td>
+              <td>11:30〜17:20</td>
+            </tr>
+            <tr>
+              <th scope="row">カプセルトイ（受け取り）</th>
+              <td>11:00〜17:30</td>
+              <td>12:00〜17:30</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <ol>
+        <li>
+          <strong>前もって</strong> Weverse Shop に会員登録（無料）し、アプリを最新にしておく。会員でないと使えません。
+        </li>
+        <li>
+          <strong>1/6(水) 17:00 公開予定</strong>の商品ページで、ラインナップと購入制限を見る。
+        </li>
+        <li>
+          <strong>当日</strong>、商品と受取時間を選んで支払う。支払いは PayPal・クレジットカード・スマホ決済（PayPay・メルペイ・au PAY・楽天ペイ）。
+        </li>
+        <li>
+          <strong>予約した時間</strong>に会場のブースで受け取る。受け取らなかった注文は、その日のブース終了後に自動でキャンセルされます。
+        </li>
+      </ol>
+      <ul>
+        <li>
+          <strong>その日のチケットがなくても使えます</strong>。注文する場所の制限もありません。
+        </li>
+        <li>
+          <strong>購入制限</strong>：1人各3個まで（種類違いはそれぞれ3個）。PHOTO CARD・INSTANT PHOTO CARD・MINI IMAGE PICKET KEYRING・CAN BADGE は各10個、LOCAL PPULBATU FIGURE KEYRING は5個まで。
+        </li>
+        <li>
+          <strong>カプセルトイ</strong>：1回600円。会場の QR から専用サイトを開き、クレジットカードか QR 決済でメダルを買います。1回20枚まで、1日3回（合計60枚）まで。場所は東京ドームの <strong>22G常設テント</strong>です。
+        </li>
+        <li>受け取りブースの場所は、公式のお知らせの本文には書かれていません（12/26 確認）。</li>
       </ul>
 
       <h3>東京ドームの会場CDブースと特典</h3>
@@ -238,8 +301,8 @@ export default function Page() {
         <li>1回の入店につき1会計まで。支払いは現金・クレジットカード・電子マネー（端末の状況で現金のみになる場合あり）。</li>
         <li>カプセルトイは専用コイン（レジで購入）が必要です。</li>
       </ul>
-      <Card kind="point" label="福岡公演の前に POP UP へ">
-        <p>福岡の POP UP は公演の1週間前から始まります。遠征組は公演の前日に天神の PARCO に寄ってグッズをそろえておくと、当日は会場まわりで慌てずにすみます。</p>
+      <Card kind="point" label="東京ドームの前に POP UP へ">
+        <p>神宮前の POP UP は 1/11 まで開いているので、東京ドーム公演（1/7・8）の前後に寄れます。12/31〜1/2 は休業です。</p>
       </Card>
 
       <H2 id="events" num={5}>
@@ -260,20 +323,21 @@ export default function Page() {
       </ul>
 
       <H2 id="day" num={6}>
-        福岡公演の持ち物
+        公演の持ち物
       </H2>
       <Checklist
-        title="STEAL THE WIND 福岡の持ち物"
+        title="STEAL THE WIND の持ち物"
         icon="🌬️"
         items={[
           { must: true, text: "チケット（スマホ）と身分証", why: "主催者の案内に従う" },
-          { text: "OFFICIAL LIGHT STICK" },
-          { text: "Weverse Spot の POP UP 予約画面", why: "福岡PARCO に寄る人" },
-          { text: "防寒着", why: "ドームは博多湾のそば。12月の夜は海風が冷たい" },
+          { must: true, text: "Weverse Shop に会員登録したスマホ", why: "会場受取の注文・受け取りに使う" },
+          { text: "OFFICIAL LIGHT STICK と単4アルカリ電池3本", why: "VER.2 は電池が付いていない" },
+          { text: "Weverse Spot の POP UP 予約画面", why: "神宮前の POP UP に寄る人" },
+          { text: "防寒着", why: "1月の夜は冷える" },
           { text: "モバイルバッテリー", why: "チケット・Meet Pass・決済でスマホを使う" },
         ]}
       />
-      <p>ドームの行き方・帰りの混雑は「<Link href="/blog/paypay-dome-fukuoka-guide">みずほPayPayドーム福岡 完全ガイド</Link>」にまとめています。</p>
+      <p>ドームの行き方・帰りの混雑は「<Link href="/blog/tokyo-dome-guide">東京ドームのガイド</Link>」にまとめています。</p>
       <MochicoListCard items={list.items} campaign="txt-steal-the-wind-fukuoka-goods" placement="footer" href={list.listUrl} tour="TXT「STEAL THE WIND」" goodsCount={list.items.length} note="予約で頼んだもの・POP UPで買ったもの・会場で買ったものを、Mochicoのリスト1つでまとめてチェックできます。" />
 
       <OfficialLinks
@@ -286,6 +350,7 @@ export default function Page() {
       />
       <Sources
         items={[
+          { href: "https://txt-official.jp/news/4e690faf065f", label: "TOMORROW X TOGETHER JAPAN OFFICIAL SITE「OFFICIAL MERCHANDISE会場販売に関するご案内【東京公演】」（2026年12月25日）" },
           { href: "https://txt-official.jp/news/789af395ac25", label: "TOMORROW X TOGETHER JAPAN OFFICIAL SITE「東京公演 会場CD販売限定購入特典のご案内」2026年12月25日確認" },
           { href: "https://txt-official.jp/news/eb79577fc3f8", label: "TOMORROW X TOGETHER JAPAN OFFICIAL SITE「OFFICIAL MERCHANDISE 会場販売に関するご案内【福岡公演】」2026年12月25日確認" },
           { href: "https://txt-official.jp/news/4268e4e57ee0", label: "TOMORROW X TOGETHER JAPAN OFFICIAL SITE「日本公演 開催決定」（日程・開場/開演・チケット）" },

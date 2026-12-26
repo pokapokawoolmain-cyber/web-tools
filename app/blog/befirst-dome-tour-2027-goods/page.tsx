@@ -251,7 +251,10 @@ export default function Page() {
         <li>
           <strong>SS席は全員の本人確認</strong>があります。運転免許証・マイナンバーカード・パスポートなど、顔写真付き身分証の原本を持っていきます（同行者も）。
         </li>
-        <li>申込時の氏名・連絡先と来場者が一致しないと入場できません。後日、公式リセールが予定されています。</li>
+        <li>申込時の氏名・連絡先と来場者が一致しないと入場できません。</li>
+        <li>
+          <strong>公式リセール「AnyPASS STORE」</strong>：行けなくなった人のチケットを定価で買えます（先着順）。東京 1/11 は 12/29(火) 12:00〜1/11 8:59、1/12 は 12/30(水) 12:00〜1/12 8:59。大阪 1/16 は 1/3(日) 12:00〜1/16 8:59、1/17 は 1/4(月) 12:00〜1/17 8:59。福岡 2/13 は 1/31(日)、2/14 は 2/1(月)、ベルーナドーム 3/6 は 2/21(日)、3/7 は 2/22(月) の各 12:00 から公演日の 8:59 まで。ナゴヤは後日案内です。SS席を買えるのは BESTY か B-Town〈Architect / Resident〉の会員だけ（同行者も）。
+        </li>
       </ul>
 
       <H2 id="rules" num={5}>
@@ -299,6 +302,7 @@ export default function Page() {
       />
       <Sources
         items={[
+          { href: "https://befirst.tokyo/tour/dometour2027/news/124/", label: "BE:FIRST 公式サイト「公式リセールサービス『AnyPASS STORE』のご案内」（2026年12月25日）" },
           { href: "https://befirst.tokyo/tour/dometour2027/", label: "BE:FIRST 公式サイト「5th Anniversary DOME TOUR 2027」（SCHEDULE・TICKET・MERCHANDISE・NOTES・FAQ）2026年12月20日確認" },
           { href: "https://befirst.tokyo/tour/dometour2027/news/113/", label: "BE:FIRST 公式サイト「OFFICIAL MERCHANDISE 会場販売と東京・大阪公演の整理券配布について」2026年12月25日確認" },
           { href: "https://befirst.tokyo/tour/dometour2027/news/121/", label: "BE:FIRST 公式サイト「AnyPASSチケット発券・ご入場に関するご案内」2026年12月25日確認" },

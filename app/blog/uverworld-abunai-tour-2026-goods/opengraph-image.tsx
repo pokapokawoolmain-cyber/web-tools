@@ -10,6 +10,6 @@ export default function OpengraphImage() {
   return renderMochicoArticleOg({
     kicker: "推し活ガイド｜UVERworld",
     title: "危ない TOUR グッズと物販整理券",
-    subLines: ["横浜・武道館・福岡の販売時間", "LINE整理券・限定アイテム"],
+    subLines: ["福岡 12/30・31 は11時から", "整理券は12/27 21時から先着"],
   });
 }

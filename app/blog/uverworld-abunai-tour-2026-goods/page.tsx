@@ -5,7 +5,6 @@ import { mochicoArticleMeta } from "../_components/mochico/meta";
 import {
   ArticleAd,
   Bubble,
-  Card,
   Checklist,
   H2,
   MochicoListCard,
@@ -32,8 +31,8 @@ export const metadata = mochicoArticleMeta(post, [
   "UVERworld グッズ 2026",
   "UVERworld 危ない ツアー グッズ",
   "UVERworld 物販 整理券 LINE",
-  "UVERworld 武道館 グッズ 何時から",
-  "UVERworld 武道館 グッズ",
+  "UVERworld マリンメッセ福岡 グッズ 何時から",
+  "UVERworld 福岡 グッズ",
   "UVERworld マリンメッセ グッズ",
   "TAKUYA∞ 生誕祭 限定",
   "UVERworld 通販",
@@ -50,7 +49,6 @@ const TOC: TocItem[] = [
 
 type Row = { date: string; venue: string; time: string; sale: string; ticket: string; free: string; apply: string; href?: string };
 const ROWS: Row[] = [
-  { date: "12/25(金)", venue: "日本武道館 ～PREMIUM LIVE on Xmas～（昼・夜）", time: "昼 13:00／14:00・夜 18:00／19:00", sale: "10:00〜", ticket: "10:00-12:00", free: "12:00〜", apply: "12/22(火) 21:00〜" },
   { date: "12/30(水)", venue: "マリンメッセ福岡 A館", time: "16:00／17:00", sale: "11:00〜", ticket: "11:00-13:00", free: "13:00〜", apply: "12/27(日) 21:00〜", href: "/blog/marine-messe-fukuoka-guide" },
   { date: "12/31(木)", venue: "マリンメッセ福岡 A館", time: "15:00／16:00", sale: "11:00〜", ticket: "11:00-13:00", free: "13:00〜", apply: "12/27(日) 21:00〜", href: "/blog/marine-messe-fukuoka-guide" },
 ];
@@ -67,29 +65,30 @@ export default function Page() {
           UVERworld「危ない」TOUR <mark>グッズ</mark>と物販整理券
         </>
       }
-      heroLead="12/25 の日本武道館と 12/30・31 のマリンメッセ福岡で締めくくる「UVERworld LIVE “危ない” TOUR 2026」。物販の開始時刻、LINE の物販整理券の受付日、グッズ28種の価格、会場ごとに色が違うソックスまで、公式の案内だけでまとめました。"
+      heroLead="12/30・31 のマリンメッセ福岡で締めくくる「UVERworld LIVE “危ない” TOUR 2026」。物販は両日11:00から、LINE の物販整理券は 12/27(日) 21:00 から先着で申し込めます。グッズ28種の価格、会場ごとに色が違うソックスまで、公式の案内だけでまとめました。"
       stickers={["危ない TOUR", "LINE 整理券", "グッズ28種", "生誕祭限定"]}
       heroExtra={
         <LiveCountdown
           shows={[
-            { label: "日本武道館 12/25 昼公演 開演", start: "2026-12-25T14:00:00+09:00" },
+            { label: "福岡の物販整理券 申込開始", start: "2026-12-27T21:00:00+09:00" },
+            { label: "マリンメッセ福岡 12/30 開演", start: "2026-12-30T17:00:00+09:00" },
             { label: "マリンメッセ福岡 12/31 開演", start: "2026-12-31T16:00:00+09:00" },
           ]}
         />
       }
-      unofficialNote="この記事は、UVERworld 公式サイト（公演一覧・お知らせ）と公式グッズサイト（UVERworld OFFICIAL EC SHOP）の案内をもとに ToolBoxJP 編集部がまとめた非公式のガイドです。アーティスト・主催者とは関係ありません。出かける前に必ず公式の最新情報を確認してください（2026年12月22日時点）。"
+      unofficialNote="この記事は、UVERworld 公式サイト（公演一覧・お知らせ）と公式グッズサイト（UVERworld OFFICIAL EC SHOP）の案内をもとに ToolBoxJP 編集部がまとめた非公式のガイドです。アーティスト・主催者とは関係ありません。出かける前に必ず公式の最新情報を確認してください（2026年12月26日時点）。"
     >
       <p>
-        9月の KT Zepp Yokohama から始まった「UVERworld LIVE “危ない” TOUR 2026」は、全11公演。12/20・21 の横浜アリーナ（21日は TAKUYA∞ 生誕祭）を終え、残りは <strong>12/25 の日本武道館 ～PREMIUM LIVE on Xmas～（昼・夜）</strong>と <strong>12/30・31 のマリンメッセ福岡 A館</strong>の4公演です。
+        9月の KT Zepp Yokohama から始まった「UVERworld LIVE “危ない” TOUR 2026」は、全11公演。12/20・21 の横浜アリーナ（21日は TAKUYA∞ 生誕祭）、12/25 の日本武道館を経て、残りは <strong>12/30・31 のマリンメッセ福岡 A館</strong>の2公演です。
       </p>
 
       <Tldr
         items={[
-          <>物販は 12/25 の武道館が10:00から、12/30・31 の福岡が11:00から</>,
+          <>福岡の物販は 12/30・31 とも11:00から</>,
           <>最初の2時間は LINE の物販整理券の時間。整理券がなくても、そのあとの「フリー販売」で買える</>,
-          <>整理券の申し込みは先着順。武道館は 12/22(火) 21:00 から、福岡は 12/27(日) 21:00 から</>,
+          <>福岡の整理券は <strong>12/27(日) 21:00 から先着順</strong>で申し込み</>,
           <>チケットがなくても買える。グッズ28種を1つずつ買うと {yen(TOTAL)}</>,
-          <>ソックスは会場ごとに色が違う（東京はグリーン×レッド、福岡はネイビー）</>,
+          <>ソックスは会場ごとに色が違う（福岡はネイビー）</>,
         ]}
       />
 
@@ -135,15 +134,12 @@ export default function Page() {
       </p>
       <ul>
         <li>
-          <strong>販売場所</strong>：武道館・マリンメッセ福岡とも、公式グッズサイトに書かれていません（未発表）。
-        </li>
-        <li>
-          <strong>12/26(土) の日本武道館「UVERworld vs BE:FIRST」</strong>は <strong>14:00</strong> から販売。限定品は TAKUYA∞ プロデュースの Collared French Terry T-shirt ver.Remember（6,800円）です。ダブルジップフーディー、トラックジャケット、ショルダーバッグ、がちゃがちゃなど、この日は売られない商品があります。
+          <strong>販売場所</strong>：マリンメッセ福岡のどこで売るかは、公式グッズサイトに書かれていません（未発表・12/26 確認）。
         </li>
       </ul>
       <Stats
         items={[
-          { num: <>4<small>公演</small></>, label: "12/25 からの残り（武道館・福岡）" },
+          { num: <>2<small>公演</small></>, label: "12/30・31 の残り（福岡）" },
           { num: <>28<small>種</small></>, label: "Mochico のリストのグッズ（色違いは1つ）" },
           { num: yen(TOTAL), label: "1つずつ買ったときの合計（ガチャは1回）" },
         ]}
@@ -157,7 +153,7 @@ export default function Page() {
       </p>
       <ol>
         <li>UVERworld 公式 LINE アカウントを友だち追加する。</li>
-        <li>会場ごとの申込開始時刻（武道館は 12/22、福岡は 12/27 のいずれも 21:00）に申し込む。整理番号は<strong>申し込みの先着順</strong>です。</li>
+        <li>申込開始時刻（福岡は 12/27(日) 21:00）に申し込む。整理番号は<strong>申し込みの先着順</strong>です。</li>
         <li>当日は整理券の時間帯に販売場所へ。整理券がない人は、フリー販売の時間から買えます。</li>
       </ol>
       <Bubble>21時ちょうどの先着順。スマホのアラームを 20:55 にセットしておくと安心だよ。</Bubble>
@@ -245,7 +241,7 @@ export default function Page() {
         ]}
       />
 
-      <MochicoListCard items={list.items} campaign={CAMPAIGN} placement="footer" href={list.listUrl} tour={TOUR} goodsCount={list.items.length} note="武道館・福岡で買ったものを記録しておくと、ツアー後の通販で持っていないものだけを確認できます。" />
+      <MochicoListCard items={list.items} campaign={CAMPAIGN} placement="footer" href={list.listUrl} tour={TOUR} goodsCount={list.items.length} note="福岡で買ったものを記録しておくと、ツアー後の通販で持っていないものだけを確認できます。" />
 
       <MochicoNudge title="ガチャも限定品も記録" campaign={CAMPAIGN}>
         <p>Mochico（モチコ）は、ライブのグッズを公演ごとに記録できる無料のツールです。会場ごとに色が違うソックスも、どこで買ったか分かります。</p>

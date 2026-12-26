@@ -112,7 +112,7 @@ export default function Page() {
           ]}
         />
       }
-      unofficialNote="この記事は、BIGBANG 20TH ANNIVERSARY 公式サイト（YGEX）・主催者の公演ページなどの公式発表をもとに ToolBoxJP 編集部がまとめた非公式のガイドです。出演者・主催者とは関係ありません。福岡の会場販売は 12/23 の公式発表をもとにしています。出かける前に必ず最新情報を確認してください（2026年12月25日時点）。"
+      unofficialNote="この記事は、BIGBANG 20TH ANNIVERSARY 公式サイト（YGEX）・主催者の公演ページなどの公式発表をもとに ToolBoxJP 編集部がまとめた非公式のガイドです。出演者・主催者とは関係ありません。福岡の会場販売は 12/23 の公式発表をもとにしています。出かける前に必ず最新情報を確認してください（2026年12月26日時点）。"
     >
       <p>
         2006年のデビューから20周年。BIGBANG のワールドツアー「BIGBANG 2026-2027 WORLD TOUR &lt; XX : COSMOS &gt;」の日本公演は、<strong>大阪・名古屋・東京・福岡の4大ドームで全10公演</strong>。大阪・名古屋・東京の8公演が終わり、<strong>残りは 12/26(土)・27(日) のみずほPayPayドーム福岡</strong>だけになりました。11/20 には新曲「GiiiRIP」も配信されました。
@@ -165,6 +165,14 @@ export default function Page() {
         </table>
       </div>
       <p className={s.tableNote}>東京の開場は 13日 15:00、14・15日 16:00。大阪 11/27 は開場16:00・開演18:00。出演メンバー・開場/開演時間は予告なく変わることがあります。</p>
+      <Card kind="point" label="福岡公演の当日券（現金のみ）">
+        <p>
+          福岡公演は当日券があります。<strong>各公演日の開場時間（15:00）から開演まで</strong>、みずほPayPayドーム福岡 5ゲートの「当日券売場」で販売（予定枚数に達し次第終了）。支払いは<strong>現金だけ</strong>で、買ったらそのまま入場するため、全員そろって行きます。S指定席・注釈付S指定席は 24,000円、注釈付A指定席は 17,500円（税込）。各公演1人4枚までです。
+        </p>
+      </Card>
+      <p>
+        東京ドーム公演の模様は、WOWOW での放送・配信と、Lemino での配信も発表されています（12/26）。
+      </p>
 
       <H2 id="goods" num={2}>
         グッズ全34アイテムと予算計算
@@ -356,6 +364,8 @@ export default function Page() {
       />
       <Sources
         items={[
+          { href: "https://ygex.jp/bigbang/20th-anniv/news/detail.php?id=1137997", label: "YGEX「福岡公演、当日券販売のご案内」（2026年12月26日）" },
+          { href: "https://ygex.jp/bigbang/20th-anniv/news/detail.php?id=1137980", label: "YGEX「東京ドーム公演の模様をWOWOWでTV放送&配信、Leminoでも配信決定！」（2026年12月26日）" },
           { href: "https://ygex.jp/bigbang/20th-anniv/", label: "BIGBANG 20TH ANNIVERSARY Official Website（日程・開場/開演・ニュース）" },
           { href: "https://ygex.jp/bigbang/20th-anniv/goods/items.php?id=1002866", label: "YGEX「JAPAN TOUR グッズ」（ラインナップ・価格・会場限定・フォトカード特典）" },
           { href: "https://ygex.jp/bigbang/20th-anniv/goods/items.php?id=1002869", label: "YGEX「BIGBANG OFFICIAL LIGHT STICK 20TH ANNIVERSARY EDITION」" },

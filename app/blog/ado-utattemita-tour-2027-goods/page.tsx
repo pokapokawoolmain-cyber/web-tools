@@ -52,6 +52,7 @@ const TOC: TocItem[] = [
   { id: "goods", label: "会場で買えるグッズと予算計算" },
   { id: "limits", label: "購入数の上限と会場限定アイテム" },
   { id: "online", label: "通販限定・会員限定のアイテム" },
+  { id: "rules", label: "持ち込み・ペンライト・服装のルール" },
   { id: "items", label: "持ち物チェックリスト" },
 ];
 
@@ -82,7 +83,7 @@ export default function Page() {
           ]}
         />
       }
-      unofficialNote="この記事は、Ado 公式ファンクラブサイト「Adoのドキドキ秘密基地」のニュース（グッズ会場販売・物販整理券・先行販売）、Ado Official Shop、UNIVERSAL MUSIC の Ado 公式ページの情報をもとに ToolBoxJP 編集部がまとめた非公式のガイドです。アーティスト・主催者とは関係ありません。出かける前に必ず公式の最新情報を確認してください（2026年12月20日時点）。"
+      unofficialNote="この記事は、Ado 公式ファンクラブサイト「Adoのドキドキ秘密基地」のニュース（グッズ会場販売・物販整理券・先行販売）、Ado Official Shop、UNIVERSAL MUSIC の Ado 公式ページの情報をもとに ToolBoxJP 編集部がまとめた非公式のガイドです。アーティスト・主催者とは関係ありません。出かける前に必ず公式の最新情報を確認してください（グッズは2026年12月20日、公演の注意事項とリセールは12月26日に確認）。"
     >
       <p>
         「Adoの歌ってみたツアー2027」は全3都市6公演。どの会場も<strong>1日目は開場15:30・開演17:00、2日目は開場14:30・開演16:00</strong>です。物販は<strong>10:00から</strong>で、最初の数時間は Cloud Nine アプリの<strong>物販整理券（無料）</strong>が必要です。
@@ -95,6 +96,7 @@ export default function Page() {
           <>会場で売られる16種（秘密基地会員限定3種を含む）を1つずつ買うと {yen(VENUE_TOTAL)}</>,
           <>各会場限定の「思い出も一緒に詰め詰めポーチ」は会場ごとに絵柄が違い、1人1点まで</>,
           <>カプセルトイ（全18種）は整理券なしで買える</>,
+          <><strong>双眼鏡は種類を問わず持ち込めない</strong>。ペンライトは Ado 公式のものだけ</>,
         ]}
       />
 
@@ -273,7 +275,37 @@ export default function Page() {
       </ul>
       <Bubble>Mochico のリストは通販限定と会員限定も入れた全20点。会場で買うもの・通販で買ったものを分けて記録できるよ。</Bubble>
 
-      <H2 id="items" num={6}>
+      <H2 id="rules" num={6}>
+        持ち込み・ペンライト・服装のルール
+      </H2>
+      <Card kind="caution" label="双眼鏡は持ち込めない">
+        <p>
+          録画機能つき双眼鏡での盗撮が問題になっているため、<strong>双眼鏡は種類を問わず持ち込めません</strong>。入場時に手荷物検査があります。
+        </p>
+      </Card>
+      <ul>
+        <li>
+          <strong>ペンライト</strong>：使えるのは Ado 公式のものだけ。今回のキラキラペンライトのほか、ローズペンライト、夜空を照らすペンライト、クールにキメてこっ★ペンライト、流石に多いカナ？でもかわいいでしょう⁈ペンライトを持ち込めます。連動演出はなく、サイリウムや非公式のものは使えません。
+        </li>
+        <li>
+          <strong>応援ボード・うちわ</strong>：視界を妨げるおそれのある応援グッズは使用を控えるよう案内されています。
+        </li>
+        <li>
+          <strong>荷物</strong>：キャリーケースなどの大きな荷物は持ち込めず、会場でも預かってもらえません。近くや駅のコインロッカーへ。
+        </li>
+        <li>
+          <strong>服装</strong>：ドレスコードは「薔薇」（強制ではありません）。コスプレは「なりきりお衣装 part.1」だけ着て来場できます。会場に着替えの場所はありません。
+        </li>
+        <li>
+          <strong>入場</strong>：チケプラアプリの電子チケットと顔認証。座席は公演の5日前に表示されます。再入場はできません。
+        </li>
+        <li>会場まわりでのグッズのトレーディングや、グッズを並べることは禁止です。</li>
+        <li>
+          <strong>東京公演の公式リセール</strong>（定価・抽選）：1/10(日) は 12/27(日) 18:00〜1/9(土) 11:59、1/11(月・祝) は 12/28(月) 18:00〜1/10(日) 11:59。毎日12時に抽選があります。VIP席は秘密基地の有料会員だけが申し込めます。1/10 は売り切れ、1/11 は注釈付指定席が若干数販売中と案内されています（12/26 確認）。
+        </li>
+      </ul>
+
+      <H2 id="items" num={7}>
         持ち物チェックリスト
       </H2>
       <Checklist
@@ -281,7 +313,9 @@ export default function Page() {
         icon={<Mic size={18} strokeWidth={2} />}
         items={[
           { must: true, text: "Cloud Nine アプリを入れたスマホとモバイルバッテリー", why: "整理券はアプリでしか使えない" },
-          { must: true, text: "キラキラペンライト" },
+          { must: true, text: "チケプラアプリの電子チケット", why: "入場は顔認証" },
+          { text: "Ado 公式ペンライト", why: "非公式のペンライト・サイリウムは使えない" },
+          { text: "薔薇のアクセサリーなど", why: "ドレスコードは薔薇（強制ではない）" },
           { text: "大きめのバッグ", why: "トレーナーやトートはかさばる" },
           { text: "防寒着", why: "1〜2月の物販列" },
         ]}
@@ -302,6 +336,8 @@ export default function Page() {
       />
       <Sources
         items={[
+          { href: "https://ado-dokidokihimitsukichi-daigakuimo.com/articles/news/araRT8KnX2uFpwR4Btj8HZBN", label: "Adoのドキドキ秘密基地「公演案内及び注意・禁止事項についてのご案内」（2026年12月26日）" },
+          { href: "https://ado-dokidokihimitsukichi-daigakuimo.com/articles/news/armarSsi7r6aWz7xeuWAo9nU", label: "Adoのドキドキ秘密基地「東京公演 リセール受付のご案内」（2026年12月26日）" },
           { href: "https://ado-dokidokihimitsukichi-daigakuimo.com/articles/news/ariFxi3wsv7WKaupASZdU2gZ", label: "Adoのドキドキ秘密基地「オフィシャルグッズ会場販売に関するお知らせ」（2026年12月14日）" },
           { href: "https://ado-dokidokihimitsukichi-daigakuimo.com/articles/news/ar2Ynzs2zjZcwixyAFEHoavc", label: "Adoのドキドキ秘密基地「各会場の物販整理券に関するお知らせ」（2026年12月14日）" },
           { href: "https://ado-dokidokihimitsukichi-daigakuimo.com/articles/news/arNfEocs4NembLxxm4hp465i", label: "Adoのドキドキ秘密基地「オフィシャル先行販売（通販）ラインナップ」（2026年12月4日）" },
