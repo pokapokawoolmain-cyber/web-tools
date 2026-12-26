@@ -1,13 +1,13 @@
 // ============================================================
 // 共有カタログの閲覧ページ（URL にトークンを含まない）
-//   トークンは /mochico/s/<token> で HttpOnly Cookie に移されている。ここでサーバー側検証。
+//   トークンは /mochico/s/<token> でリストごとの HttpOnly Cookie に移されている（?l= はその目印）。ここでサーバー側検証。
 //   表示するのはカタログ（イベント・グッズ）だけ。作成者や他ユーザーの所持状態は出さない。
 // ============================================================
 import type { Metadata } from "next";
 import { cache } from "react";
 import { cookies } from "next/headers";
 import { Clock, Link2Off, SearchX, WifiOff } from "lucide-react";
-import { SHARE_COOKIE, getSharedCatalog as fetchSharedCatalog, isShareTokenFormat } from "@/lib/goods/share";
+import { getSharedCatalog as fetchSharedCatalog, readShareToken, shareListId } from "@/lib/goods/share";
 import { loadMyShareRecords, type MyShareRecords } from "@/lib/goods/share-records";
 import { catalogTotal } from "@/lib/goods/share-total";
 import { getSessionUser } from "@/lib/goods/data";
@@ -26,11 +26,11 @@ const BASE_META: Metadata = {
 };
 
 /** タブのタイトル：「{イベント名} グッズ一覧 全{点数}点・合計{金額}円」（読めないときは汎用） */
-export async function generateMetadata(): Promise<Metadata> {
+export async function generateMetadata({ searchParams }: { searchParams: Promise<{ l?: string }> }): Promise<Metadata> {
   const locale = await getRequestLocale();
   const t = appDict(locale).share;
-  const token = (await cookies()).get(SHARE_COOKIE)?.value;
-  if (!isShareTokenFormat(token)) return { ...BASE_META, title: t.metaFallback };
+  const token = readShareToken(await cookies(), (await searchParams).l);
+  if (!token) return { ...BASE_META, title: t.metaFallback };
   const catalog = await getSharedCatalog(token);
   if (catalog.status !== "ok") return { ...BASE_META, title: t.metaFallback };
   const sum = catalogTotal(catalog.goods);
@@ -39,14 +39,14 @@ export async function generateMetadata(): Promise<Metadata> {
   return { ...BASE_META, title: t.metaTitle(catalog.event.title, catalog.goods.length, sum.priced > 0 ? (locale === "ja" ? `${n}円` : `¥${n}`) : null) };
 }
 
-export default async function ShareViewPage({ searchParams }: { searchParams: Promise<{ join?: string }> }) {
-  const { join } = await searchParams;
-  const token = (await cookies()).get(SHARE_COOKIE)?.value;
+export default async function ShareViewPage({ searchParams }: { searchParams: Promise<{ l?: string; join?: string }> }) {
+  const { l, join } = await searchParams;
+  const token = readShareToken(await cookies(), l);
   const locale = await getRequestLocale();
   const t = appDict(locale);
   const about = { href: withLang("/mochico", locale), label: t.common.aboutMochico };
 
-  if (!isShareTokenFormat(token)) {
+  if (!token) {
     return (
       <StateMessage icon={<SearchX className="h-7 w-7" />} title={t.share.invalidTitle} action={about}>
         {t.share.invalidBody}
@@ -54,8 +54,9 @@ export default async function ShareViewPage({ searchParams }: { searchParams: Pr
     );
   }
 
+  const listId = shareListId(token);
   const catalog = await getSharedCatalog(token);
-  if (catalog.status !== "ok") return <ShareUnavailable status={catalog.status} t={t.share} about={about} />;
+  if (catalog.status !== "ok") return <ShareUnavailable status={catalog.status} t={t.share} about={about} reloadHref={`/mochico/s/view?l=${listId}`} />;
 
   const { supabase, user } = await getSessionUser();
   let relation: ShareRelation = { kind: "anonymous" };
@@ -70,10 +71,10 @@ export default async function ShareViewPage({ searchParams }: { searchParams: Pr
     } else relation = { kind: "none" };
   }
 
-  return <ShareCatalogView catalog={catalog} relation={relation} records={records} autoJoin={join === "1" && relation.kind === "none"} />;
+  return <ShareCatalogView key={listId} listId={listId} catalog={catalog} relation={relation} records={records} autoJoin={join === "1" && relation.kind === "none"} />;
 }
 
-function ShareUnavailable({ status, t, about }: { status: string; t: AppDict["share"]; about: { href: string; label: string } }) {
+function ShareUnavailable({ status, t, about, reloadHref }: { status: string; t: AppDict["share"]; about: { href: string; label: string }; reloadHref: string }) {
   if (status === "expired") {
     return (
       <StateMessage icon={<Clock className="h-7 w-7" />} title={t.expiredTitle} tone="warning" action={about}>
@@ -90,7 +91,7 @@ function ShareUnavailable({ status, t, about }: { status: string; t: AppDict["sh
   }
   if (status === "error") {
     return (
-      <StateMessage icon={<WifiOff className="h-7 w-7" />} title={t.errorTitle} tone="danger" action={{ href: "/mochico/s/view", label: t.reload }}>
+      <StateMessage icon={<WifiOff className="h-7 w-7" />} title={t.errorTitle} tone="danger" action={{ href: reloadHref, label: t.reload }}>
         {t.errorBody}
       </StateMessage>
     );

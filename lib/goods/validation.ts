@@ -62,6 +62,10 @@ export function validateGoods(v: GoodsInput): FieldErrors {
   return e;
 }
 
+/** メール内のリンクでログインしたときの戻り先（1時間だけ残す。読むときに safeNextPath を通す） */
+export const LOGIN_NEXT_COOKIE = "mochico_login_next";
+export const LOGIN_NEXT_COOKIE_PATH = "/mochico/auth";
+
 /** ログイン後の遷移先。オープンリダイレクトを防ぐため /goods 配下の相対パスのみ許可 */
 export function safeNextPath(next: string | null | undefined): string {
   if (!next) return "/mochico/events";
