@@ -92,7 +92,7 @@ test("準備: A がログインしてカタログを用意、B が共有から�
   }
   const { data: link } = await admin.from("share_links").insert({ event_id: eventId }).select("token").single();
   await pageB.goto(`/mochico/s/${link!.token}`);
-  await pageB.waitForURL(/\/mochico\/s\/view$/);
+  await pageB.waitForURL(/\/mochico\/s\/view\?l=[0-9a-f]{12}$/);
   await pageB.getByRole("button", { name: "自分の管理に追加" }).click();
   await pageB.waitForURL(new RegExp(`${eventPath}\\?added=1$`), { timeout: 20_000 });
   await pageA.goto(eventPath);

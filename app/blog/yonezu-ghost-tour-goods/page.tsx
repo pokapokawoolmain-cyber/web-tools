@@ -239,7 +239,7 @@ export default function Page() {
 
       <Stats
         items={[
-          { num: <>20<small>アイテム</small></>, label: "ツアーグッズの種類（色違いを除く）" },
+          { num: <>{BUDGET_ITEMS.length}<small>アイテム</small></>, label: "ツアーグッズの種類（色違いを除く）" },
           { num: <>3<small>点まで</small></>, label: "1アイテムあたり1人の購入上限" },
           { num: yen(TOTAL_ONE_EACH), label: "全アイテムを1点ずつ買った場合" },
           { num: <>14<small>公演</small></>, label: "国内6都市（11/6〜12/17）" },
@@ -643,7 +643,7 @@ export default function Page() {
         campaign="yonezu-ghost-tour-goods"
         placement="footer"
         tour="米津玄師「GHOST」"
-        goodsCount={21}
+        goodsCount={BUDGET_ITEMS.length}
         note="ツアーのグッズを Mochico のリストで公開中。買ったものをチェックしておけば、ツアー後の通販で買い足すものがすぐ分かります。"
       />
       <p>

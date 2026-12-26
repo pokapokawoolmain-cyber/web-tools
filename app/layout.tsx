@@ -4,6 +4,7 @@
 // ========================================
 import type { Metadata } from "next";
 import { Inter, Noto_Sans_JP } from "next/font/google";
+import { MochicoNoVignette } from "@/components/analytics/MochicoNoVignette";
 import { VercelAnalytics } from "@/components/analytics/VercelAnalytics";
 import { PrivateAppGuard } from "@/components/analytics/PrivateAppGuard";
 import { AnalyticsScript } from "@/components/analytics/AnalyticsScript";
@@ -132,6 +133,7 @@ export default function RootLayout({
             <Footer />
           </HideOnStandalone>
         </ThemeProvider>
+        <MochicoNoVignette />
         <VercelAnalytics />
       </body>
       <AnalyticsScript />

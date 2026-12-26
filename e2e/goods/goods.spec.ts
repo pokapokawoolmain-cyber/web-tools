@@ -16,7 +16,7 @@ test("A: イベント作成 → 10商品登録 → 3つ取得済み → reload /
 
   // 空状態
   await expect(page.getByText("人気のリストから始める")).toBeVisible();
-  await page.getByRole("link", { name: "ゼロからイベントを作る" }).first().click();
+  await page.getByRole("link", { name: /ゼロからイベントを作る|イベントを作成/ }).first().click();
 
   // 必須チェック
   await page.getByRole("button", { name: "作成してグッズを登録" }).click();

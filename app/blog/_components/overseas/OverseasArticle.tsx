@@ -175,7 +175,7 @@ export function OverseasArticle({ post, fx }: { post: OverseasPost; fx: FxInfo |
     <Shell region={post.region} langPaths={clusterPaths(post.cluster)}>
       <JsonLd data={schemas} />
       <ArticleLinkTracker slug={campaign}>
-        <div className={`${s.page} ${post.theme === "yoasobi" ? `${s.themeYoasobi} ${s.liveTheme}` : ""}`}>
+        <div className={`${s.page} ${post.theme === "yoasobi" ? s.themeYoasobi : s.themeOverseas} ${s.liveTheme}`}>
           <nav aria-label="Breadcrumb" className={s.crumbs}>
             <ol>
               <li><Link href={`/blog/${post.region}`}>{ui.blog}</Link></li>
@@ -184,7 +184,7 @@ export function OverseasArticle({ post, fx }: { post: OverseasPost; fx: FxInfo |
           </nav>
           <article>
             <header className={s.hero}>
-              {post.theme && <span className={s.heroGlow} aria-hidden="true"><i /><i /><i /></span>}
+              <span className={s.heroGlow} aria-hidden="true"><i /><i /><i /></span>
               <div className={s.stickers}>{post.stickers.map((t) => <span key={t} className={s.sticker}>{t}</span>)}</div>
               <h1 className={s.h1}>{post.h1}</h1>
               <p className={s.lead}>{fill(post.lead)}</p>

@@ -13,6 +13,13 @@ import { cn } from "@/lib/utils";
 
 const href = (path: string, l: Locale) => `${path}?lang=${LOCALE_PARAM[l]}`;
 
+/** 開いている画面の ?l=（共有リスト）や ?next=（ログイン後の戻り先）を、言語を変えても失わないようにする */
+function keepQuery(a: HTMLAnchorElement, l: Locale) {
+  const q = new URLSearchParams(window.location.search);
+  q.set("lang", LOCALE_PARAM[l]);
+  a.search = q.toString();
+}
+
 export function LangSwitcher({ current, basePath, className, tone = "light" }: { current: Locale; basePath?: string; className?: string; tone?: "light" | "lp" }) {
   const pathname = usePathname() ?? "/mochico";
   const path = basePath ?? pathname;
@@ -23,6 +30,8 @@ export function LangSwitcher({ current, basePath, className, tone = "light" }: {
         <a
           key={l}
           href={href(path, l)}
+          onPointerDown={basePath ? undefined : (e) => keepQuery(e.currentTarget, l)}
+          onClick={basePath ? undefined : (e) => keepQuery(e.currentTarget, l)}
           hrefLang={LOCALE_HTML_LANG[l]}
           lang={LOCALE_HTML_LANG[l]}
           aria-current={l === current ? "true" : undefined}

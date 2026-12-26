@@ -22,7 +22,7 @@ if (!["127.0.0.1", "localhost"].includes(host)) {
 
 /** ローカル Mailpit（supabase-goods の local_smtp）から最新のログインコードを取得 */
 export async function fetchOtp(email: string, notBefore: number): Promise<string> {
-  const mailpit = "http://127.0.0.1:55324";
+  const mailpit = process.env.GOODS_E2E_MAILPIT ?? "http://127.0.0.1:55324";
   for (let i = 0; i < 30; i++) {
     const res = await fetch(`${mailpit}/api/v1/search?query=${encodeURIComponent(`to:${email}`)}`);
     const data = (await res.json()) as { messages: { Created: string; Snippet: string }[] };

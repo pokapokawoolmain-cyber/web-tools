@@ -3,7 +3,7 @@
 //   R2: DB 無応答時に約47秒 Loading のままになる問題
 import { execSync } from "node:child_process";
 import { expect, test, type Page } from "@playwright/test";
-import { adminClient, goodsCard, login, uniqueEmail } from "./helpers";
+import { adminClient, goodsCard, login, uniqueEmail, SUPABASE_URL } from "./helpers";
 
 test.describe.configure({ mode: "serial" });
 // 通信を差し替える（page.route）テストのため Service Worker を無効化（SW 管理下では page.route が一部を捕捉できない: Playwright の仕様）
@@ -222,7 +222,7 @@ test("R2: DB が応答しないとき、Loading のまま待たせずに前回�
 
   const docker = (cmd: string) =>
     execSync(`docker ${cmd}`, { env: { ...process.env, PATH: `/Applications/Docker.app/Contents/Resources/bin:${process.env.PATH}` } });
-  docker("stop supabase_rest_toolboxjp-goods");
+  docker(`stop supabase_rest_${process.env.GOODS_E2E_STACK ?? "toolboxjp-goods"}`);
   try {
     const t0 = Date.now();
     await page.reload();
@@ -234,11 +234,11 @@ test("R2: DB が応答しないとき、Loading のまま待たせずに前回�
     await goodsCard(page, "連打グッズ").click({ force: true }); // aria-disabled のため強制クリック
     await expect(page.getByRole("alert").filter({ hasText: "変更できません" })).toBeVisible();
   } finally {
-    docker("start supabase_rest_toolboxjp-goods");
+    docker(`start supabase_rest_${process.env.GOODS_E2E_STACK ?? "toolboxjp-goods"}`);
   }
   // 復旧後は通常表示に戻る
   await expect
-    .poll(async () => (await fetch("http://127.0.0.1:55321/rest/v1/", { headers: { apikey: "x" } }).catch(() => null))?.status ?? 0, {
+    .poll(async () => (await fetch(`${SUPABASE_URL}/rest/v1/`, { headers: { apikey: "x" } }).catch(() => null))?.status ?? 0, {
       timeout: 30_000,
     })
     .not.toBe(0);

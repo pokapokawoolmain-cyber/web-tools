@@ -2,16 +2,13 @@
 //   event / goods はコピーしない。event_memberships に本人の1行を作るだけ（重複は DB が防ぐ）。
 //   本文に未ログイン時の「持ってる／欲しい」（共有カタログのキー → owned|want）があれば、参加後に本人の記録として入れる。
 //   書き込みは本人のセッション（RLS: 本人の行・参加中のイベントのグッズだけ）。すでにある記録は上書きしない。
-import { createHash } from "node:crypto";
 import { NextResponse, type NextRequest } from "next/server";
 import { cookies } from "next/headers";
 import { goodsServerClient } from "@/lib/goods/supabase/server";
-import { SHARE_COOKIE, SHARE_COOKIE_PATH, isShareTokenFormat } from "@/lib/goods/share";
+import { readShareToken } from "@/lib/goods/share";
 import { isSameOrigin } from "@/lib/goods/http";
+import { shareKey } from "@/lib/goods/share-records";
 import { sanitizeChecks, type ShareChecks } from "@/lib/goods/share-checks";
-
-/** 共有カタログの goods.key と同じ作り方（sort_order + md5(id) の先頭8文字） */
-const shareKey = (sortOrder: number, id: string) => `${sortOrder}-${createHash("md5").update(id).digest("hex").slice(0, 8)}`;
 
 type Client = Awaited<ReturnType<typeof goodsServerClient>>;
 
@@ -39,11 +36,11 @@ export async function POST(request: NextRequest) {
   if (!isSameOrigin(request)) {
     return NextResponse.json({ status: "forbidden" }, { status: 403 });
   }
-  const store = await cookies();
-  const token = store.get(SHARE_COOKIE)?.value;
-  if (!isShareTokenFormat(token)) return NextResponse.json({ status: "invalid" }, { status: 400 });
+  const payload = (await request.json().catch(() => null)) as { list?: unknown; checks?: unknown } | null;
+  // 画面に出ているリストの目印で選ぶ（別のタブで開いた別のリストを追加しない）
+  const token = readShareToken(await cookies(), payload?.list);
+  if (!token) return NextResponse.json({ status: "invalid" }, { status: 400 });
 
-  const payload = (await request.json().catch(() => null)) as { checks?: unknown } | null;
   const checks = sanitizeChecks(payload?.checks);
 
   const supabase = await goodsServerClient();
@@ -58,13 +55,9 @@ export async function POST(request: NextRequest) {
     await importChecks(supabase, auth.user.id, result.event_id, checks);
   }
 
-  const res = NextResponse.json(
+  // Cookie は消さない（参加したあとに共有ページへ戻っても開けるように）
+  return NextResponse.json(
     { status: result.status, eventId: result.event_id ?? null },
     { headers: { "Cache-Control": "private, no-store" } }
   );
-  // 参加できた（または既に参加済み）ならトークンはもう不要
-  if (["joined", "already", "owner"].includes(result.status)) {
-    res.cookies.set(SHARE_COOKIE, "", { path: SHARE_COOKIE_PATH, maxAge: 0 });
-  }
-  return res;
 }
