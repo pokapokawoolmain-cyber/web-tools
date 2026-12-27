@@ -2219,3 +2219,18 @@
   --heroMuted: #effbe8;
   background: #fbfef9;
 }
+
+/* すとぷり Dear⇌You：郵便屋さんの深い青緑と、封ろうの赤 */
+.themeStpr {
+  --accent: #b8234a;
+  --accentInk: #851533;
+  --lav: #fdf0f2;
+  --lavDeep: #f6ccd6;
+  --heroBg: linear-gradient(165deg, #102f33 0%, #1f5558 55%, #2f7472 100%);
+  --glow1: #ff8fa6;
+  --glow2: #ffd98a;
+  --glow3: #8fd0ff;
+  --markHi: rgba(255, 110, 140, 0.55);
+  --heroMuted: #fdf3e4;
+  background: #fffcf9;
+}
