@@ -7,7 +7,7 @@ import type { BudgetItem } from "./LiveWidgets";
 
 export type LiveList = { tour: string; listUrl: string | null; items: BudgetItem[] };
 
-export const LIVE_LISTS: Record<"enhypen" | "snowman" | "mga" | "numberi" | "yoasobi" | "bigbang" | "lesserafim" | "kawaiilab" | "milk" | "jump" | "txt" | "kismy" | "hinata" | "naniwa" | "bump" | "niziu" | "andteam" | "illit" | "starto" | "uverworld" | "fukuyama" | "travisjapan" | "befirst" | "equallove" | "ado" | "pjsekai" | "jeonghanjoshua" | "nexz" | "starglow" | "nogistar" | "glay" | "kinggnu" | "voltaction" | "hololive" | "hololiveseoul" | "chiikawa9090" | "genshin" | "lapostajo1" | "lapostaini" | "lapostadxteen" | "lapostako1keyz" | "lapostamei" | "lapostaissue" | "fruitszipper" | "candytune" | "sweetsteady" | "cutiestreet" | "morestar" | "bts" | "rofmao" | "bluearchive" | "haikyu" | "rayearth" | "heroaca", LiveList> = {
+export const LIVE_LISTS: Record<"enhypen" | "snowman" | "mga" | "numberi" | "yoasobi" | "bigbang" | "lesserafim" | "kawaiilab" | "milk" | "jump" | "txt" | "kismy" | "hinata" | "naniwa" | "bump" | "niziu" | "andteam" | "illit" | "starto" | "uverworld" | "fukuyama" | "travisjapan" | "befirst" | "equallove" | "ado" | "pjsekai" | "jeonghanjoshua" | "nexz" | "starglow" | "nogistar" | "glay" | "kinggnu" | "voltaction" | "hololive" | "hololiveseoul" | "chiikawa9090" | "genshin" | "lapostajo1" | "lapostaini" | "lapostadxteen" | "lapostako1keyz" | "lapostamei" | "lapostaissue" | "fruitszipper" | "candytune" | "sweetsteady" | "cutiestreet" | "morestar" | "bts" | "rofmao" | "bluearchive" | "haikyu" | "rayearth" | "heroaca" | "fujiikaze", LiveList> = {
   numberi: {
     tour: "Number_i LIVE TOUR No.Ⅲ",
     listUrl: "https://www.toolboxjp.com/mochico/s/G6ptUDKSAeSWh62YdHchf24YdHc8Xr7EZggdAR5pslI",
@@ -1461,6 +1461,27 @@ export const LIVE_LISTS: Record<"enhypen" | "snowman" | "mga" | "numberi" | "yoa
       { name: "額装高精細デジタルカラー キービジュアル「緑谷出久・死柄木弔」", price: 52800 },
       { name: "額装高精細デジタルカラー キービジュアル「ヒーローVS敵(ヴィラン)」", price: 71500 },
       { name: "アクリルフィギュアオールスターセット KEY VISUAL HEROES VS VILLAINS", price: 55000 },
+    ],
+  },
+  fujiikaze: {
+    tour: "藤井風 Prema World Tour",
+    listUrl: "https://www.toolboxjp.com/mochico/s/KTry0rY4vAGxWiZne7ypfEnFgtq_llGIw1vGWrNedUY",
+    items: [
+      { name: "Prema World Tour Tee", price: 5000 },
+      { name: "Kaze's Hands Tee", price: 5000 },
+      { name: "Tie-Dye Tee", price: 6500 },
+      { name: "Kaze's Eye Hoodie Tee", price: 7000 },
+      { name: "Kaze's Eye Hoodie", price: 9000 },
+      { name: "Prema Knit Bag", price: 5000 },
+      { name: "Prema Laundry Bag", price: 3500 },
+      { name: "Beanie", price: 7000 },
+      { name: "Face Towel", price: 2800 },
+      { name: "Blanket", price: 5000 },
+      { name: "Karabiner", price: 2000 },
+      { name: "Gyaru Kaze Charm?", price: 800, random: true },
+      { name: "ご当地マグネット", price: 1000 },
+      { name: "Flame Tee", price: 6000 },
+      { name: "Photo Tee", price: 6000 },
     ],
   },
 };
