@@ -7,7 +7,7 @@ import type { BudgetItem } from "./LiveWidgets";
 
 export type LiveList = { tour: string; listUrl: string | null; items: BudgetItem[] };
 
-export const LIVE_LISTS: Record<"enhypen" | "snowman" | "mga" | "numberi" | "yoasobi" | "bigbang" | "lesserafim" | "kawaiilab" | "milk" | "jump" | "txt" | "kismy" | "hinata" | "naniwa" | "bump" | "niziu" | "andteam" | "illit" | "starto" | "uverworld" | "fukuyama" | "travisjapan" | "befirst" | "equallove" | "ado" | "pjsekai" | "jeonghanjoshua" | "nexz" | "starglow" | "nogistar" | "glay" | "kinggnu" | "voltaction" | "hololive" | "hololiveseoul" | "chiikawa9090" | "genshin" | "lapostajo1" | "lapostaini" | "lapostadxteen" | "lapostako1keyz" | "lapostamei" | "lapostaissue" | "fruitszipper" | "candytune" | "sweetsteady" | "cutiestreet" | "morestar" | "bts" | "rofmao" | "bluearchive" | "haikyu" | "rayearth" | "heroaca" | "fujiikaze" | "stpr" | "irumakun", LiveList> = {
+export const LIVE_LISTS: Record<"enhypen" | "snowman" | "mga" | "numberi" | "yoasobi" | "bigbang" | "lesserafim" | "kawaiilab" | "milk" | "jump" | "txt" | "kismy" | "hinata" | "naniwa" | "bump" | "niziu" | "andteam" | "illit" | "starto" | "uverworld" | "fukuyama" | "travisjapan" | "befirst" | "equallove" | "ado" | "pjsekai" | "jeonghanjoshua" | "nexz" | "starglow" | "nogistar" | "glay" | "kinggnu" | "voltaction" | "hololive" | "hololiveseoul" | "chiikawa9090" | "genshin" | "lapostajo1" | "lapostaini" | "lapostadxteen" | "lapostako1keyz" | "lapostamei" | "lapostaissue" | "fruitszipper" | "candytune" | "sweetsteady" | "cutiestreet" | "morestar" | "bts" | "rofmao" | "bluearchive" | "haikyu" | "rayearth" | "heroaca" | "fujiikaze" | "stpr" | "irumakun" | "snowmiku", LiveList> = {
   numberi: {
     tour: "Number_i LIVE TOUR No.Ⅲ",
     listUrl: "https://www.toolboxjp.com/mochico/s/G6ptUDKSAeSWh62YdHchf24YdHc8Xr7EZggdAR5pslI",
@@ -1520,6 +1520,18 @@ export const LIVE_LISTS: Record<"enhypen" | "snowman" | "mga" | "numberi" | "yoa
       { name: "コマアートトートバッグ", price: 3300 },
       { name: "コマアートフラットポーチ", price: 2200 },
       { name: "ヘアアクセサリーセット", price: 2200 },
+    ],
+  },
+  snowmiku: {
+    tour: "SNOW MIKU LIVE! 2027",
+    listUrl: "https://www.toolboxjp.com/mochico/s/ze1vcbglCO7P304YzK-1Wk8i_N-XahIb3y2IyddHiwc",
+    items: [
+      { name: "SNOW MIKU 2027 ペンライト", price: 4000 },
+      { name: "SNOW MIKU 2027 リングライト", price: 1500 },
+      { name: "SNOW MIKU 2027 Tシャツ", price: 4000 },
+      { name: "SNOW MIKU 2027 ハッピ", price: 7000 },
+      { name: "SNOW MIKU 2027 マフラータオル", price: 2300 },
+      { name: "ねんどろいど 雪ミク Snow Metamorph Ver.", price: 8300 },
     ],
   },
 };

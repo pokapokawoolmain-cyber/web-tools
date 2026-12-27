@@ -97,6 +97,7 @@ const LIVE_LIST_ARTICLES: Partial<Record<keyof typeof LIVE_LISTS, string>> = {
   fujiikaze: "fujii-kaze-prema-world-tour-2027-goods",
   stpr: "sutopuri-dear-you-fanmeeting-2027-goods",
   irumakun: "irumakun-10th-anniversary-popup-2027-goods",
+  snowmiku: "snow-miku-2027-goods",
 };
 
 const loadCatalogSummary = unstable_cache(
