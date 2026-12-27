@@ -2234,3 +2234,18 @@
   --heroMuted: #fdf3e4;
   background: #fffcf9;
 }
+
+/* 入間くん 10周年：青い礼装と、魔界の夜の紺 */
+.themeIrumakun {
+  --accent: #3a49b0;
+  --accentInk: #28337f;
+  --lav: #eff2fd;
+  --lavDeep: #cdd5f6;
+  --heroBg: linear-gradient(165deg, #11163f 0%, #28358a 55%, #3b62b8 100%);
+  --glow1: #7cc8ff;
+  --glow2: #ff6f7d;
+  --glow3: #b7ea5a;
+  --markHi: rgba(255, 95, 115, 0.5);
+  --heroMuted: #edf2ff;
+  background: #fbfcff;
+}
