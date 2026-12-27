@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Megaphone, ShoppingBag, Ticket } from "lucide-react";
 import { getBlogPost } from "@/data/blog-posts";
+import { clusterLanguages } from "@/lib/overseas/alternates";
 import { mochicoArticleMeta } from "../_components/mochico/meta";
 import { ArticleAd, Bubble, Card, Checklist, H2, MochicoNudge, OfficialLinks, OshiArticleLayout, Sources, Timeline, Tldr, Toc, type TocItem } from "../_components/oshi/OshiArticle";
 import { GoodsBudget } from "../_components/oshi/LiveWidgets";
@@ -23,7 +24,7 @@ export const metadata = mochicoArticleMeta(post, [
   "BTS うちわ 値段",
   "BTS ARIRANG 物販",
   "BTS ベアブリック 1000%",
-]);
+], clusterLanguages("bts-arirang-japan"));
 
 const BEAR = "BTS × BE@RBRICK 1000% (BTS)";
 const TOTAL = sumItems(items);
@@ -351,7 +352,7 @@ export default function Page() {
       </ListCta>
       <MochicoNudge title="次のツアーのグッズも、同じ場所に" campaign={SLUG}>
         <p>
-          Mochico（モチコ）は、ライブごとにグッズを記録できる無料のツールです。チケットの準備は <Link href="/blog/live-ensei-checklist">遠征の持ち物チェックリスト</Link>、ランダムの整理は <Link href="/blog/random-goods-management">ランダムグッズの管理方法</Link> もどうぞ。
+          Mochico（モチコ）は、ライブごとにグッズを記録できる無料のツールです。チケットの準備は <Link href="/blog/live-ensei-checklist">遠征の持ち物チェックリスト</Link>、ランダムの整理は <Link href="/blog/random-goods-management">ランダムグッズの管理方法</Link> もどうぞ。海外から来る友だちには、<Link href="/blog/kr/bts-arirang-japan-concert-goods">韓国語版</Link>と<Link href="/blog/en/bts-arirang-japan-merch-tickets">英語版</Link>の記事もあります。
         </p>
       </MochicoNudge>
 

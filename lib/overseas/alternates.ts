@@ -14,6 +14,11 @@ const CLUSTERS: Record<string, Record<string, string>> = {
     ko: "/blog/kr/yoasobi-super-planet-goyang-goods",
     en: "/blog/en/yoasobi-super-planet-singapore-merch",
   },
+  "bts-arirang-japan": {
+    ja: "/blog/bts-arirang-japan-goods",
+    ko: "/blog/kr/bts-arirang-japan-concert-goods",
+    en: "/blog/en/bts-arirang-japan-merch-tickets",
+  },
   "fujii-kaze-prema": {
     ja: "/blog/fujii-kaze-prema-world-tour-2027-goods",
     ko: "/blog/kr/fujii-kaze-prema-seoul-goods",
