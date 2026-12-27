@@ -3,23 +3,20 @@
 //   参加中のリストの中身は持ち主しか変えられないので、記録ごと自分用にコピーし、元のリストからは抜ける。
 //   写真が一部でも写せなかったときは、元のリストを残す（見比べて足せるように）
 import { useEffect, useRef, useState } from "react";
-import { useRouter } from "next/navigation";
 import { Loader2, Pencil } from "lucide-react";
 import { copyEventToMine } from "@/lib/goods/copy-event";
 import { goodsBrowserClient } from "@/lib/goods/supabase/browser";
 import { friendlyDbError } from "@/lib/goods/validation";
 import { btn } from "@/lib/goods/ui";
 import { useTr } from "@/lib/mochico/i18n/app-client";
-import { useToast } from "./Toast";
 import { useOnline } from "./useOnline";
 
 export function CopyToEditButton({ eventId, userId }: { eventId: string; userId: string }) {
   const tr = useTr();
-  const router = useRouter();
-  const toast = useToast();
   const online = useOnline();
   const ref = useRef<HTMLDialogElement>(null);
   const running = useRef(false);
+  const finished = useRef(false);
   const [busy, setBusy] = useState(false);
   const [progress, setProgress] = useState<{ done: number; total: number } | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -27,7 +24,9 @@ export function CopyToEditButton({ eventId, userId }: { eventId: string; userId:
   // コピーの途中でページを閉じようとしたら確認を出す
   useEffect(() => {
     if (!busy) return;
-    const warn = (e: BeforeUnloadEvent) => e.preventDefault();
+    const warn = (e: BeforeUnloadEvent) => {
+      if (!finished.current) e.preventDefault();
+    };
     window.addEventListener("beforeunload", warn);
     return () => window.removeEventListener("beforeunload", warn);
   }, [busy]);
@@ -45,17 +44,9 @@ export function CopyToEditButton({ eventId, userId }: { eventId: string; userId:
         const { error: leaveError } = await supabase.from("event_memberships").delete().eq("event_id", eventId).eq("user_id", userId).eq("role", "member");
         left = !leaveError;
       }
-      toast.show(
-        failedImages > 0
-          ? tr("自分のリストにしました。写真{n}枚はコピーできなかったため、元のリストも残しています。", { n: failedImages })
-          : left
-            ? tr("自分のリストにしました。グッズの追加や編集ができます。")
-            : tr("自分のリストにしました。元のリストもマイイベントに残っています。"),
-        failedImages > 0 ? { tone: "error", duration: 10000 } : undefined
-      );
-      ref.current?.close();
-      router.replace(`/mochico/events/${copyId}`);
-      router.refresh();
+      // 画面ごと開き直す（画面内の移動だと、前のリストの表示が残ることがある）。結果は移動先の画面で知らせる
+      finished.current = true;
+      window.location.replace(`/mochico/events/${copyId}?${failedImages > 0 ? `missing=${failedImages}` : `mine=${left ? "ok" : "kept"}`}`);
     } catch (err) {
       setError(tr.any(friendlyDbError(err as { code?: string; message?: string; hint?: string })));
       setBusy(false);

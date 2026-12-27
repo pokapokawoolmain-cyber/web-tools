@@ -32,21 +32,29 @@ export const isShareTokenFormat = (t: string | undefined | null): t is string =>
 export const shareListId = (token: string) => createHash("sha256").update(token).digest("hex").slice(0, 12);
 export const shareCookieName = (listId: string) => SHARE_COOKIE_PREFIX + listId;
 
-type CookieReader = { get(name: string): { value: string } | undefined; getAll(): { name: string }[] };
+/** Cookie の値は「トークン.開いた時刻」。時刻は、古いものから消すために使う */
+export const shareCookieValue = (token: string, now: number = Date.now()) => `${token}.${now.toString(36)}`;
+const cookieToken = (v: string | undefined) => v?.split(".")[0];
+const cookieTime = (v: string) => parseInt(v.split(".")[1] ?? "", 36) || 0;
+
+type CookieReader = { get(name: string): { value: string } | undefined; getAll(): { name: string; value: string }[] };
 
 /** 目印（?l=）に対応するトークン。目印が無い古い URL は、以前の Cookie だけを見る */
 export function readShareToken(store: CookieReader, listId: unknown): string | null {
   const legacy = store.get(LEGACY_SHARE_COOKIE)?.value;
   if (listId === undefined || listId === null) return isShareTokenFormat(legacy) ? legacy : null;
   if (typeof listId !== "string" || !/^[0-9a-f]{12}$/.test(listId)) return null;
-  const token = store.get(shareCookieName(listId))?.value ?? legacy;
+  const token = cookieToken(store.get(shareCookieName(listId))?.value) ?? legacy;
   return isShareTokenFormat(token) && shareListId(token) === listId ? token : null;
 }
 
-/** 新しく1つ足すときに消す Cookie の名前（ブラウザは古いものから順に送ってくる） */
+/** 新しく1つ足すときに消す Cookie の名前（最後に開いたのが古いものから。同じ Cookie を入れ直してもブラウザの並びは変わらないので、並びには頼らない） */
 export function staleShareCookies(store: CookieReader, adding: string): string[] {
-  const names = store.getAll().map((c) => c.name).filter((n) => n.startsWith(SHARE_COOKIE_PREFIX) && n !== adding);
-  return names.slice(0, Math.max(0, names.length - (MAX_SHARE_COOKIES - 1)));
+  const kept = store.getAll().filter((c) => c.name.startsWith(SHARE_COOKIE_PREFIX) && c.name !== adding);
+  return kept
+    .sort((a, b) => cookieTime(a.value) - cookieTime(b.value))
+    .slice(0, Math.max(0, kept.length - (MAX_SHARE_COOKIES - 1)))
+    .map((c) => c.name);
 }
 
 export type ShareStatus = "ok" | "invalid" | "revoked" | "expired" | "unavailable" | "error";
