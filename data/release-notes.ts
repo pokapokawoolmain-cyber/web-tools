@@ -23,6 +23,14 @@ export type ReleaseNote = {
 // 新しい順に並べる
 export const RELEASE_NOTES: ReleaseNote[] = [
   {
+    date: "2026-12-27",
+    type: "NEW",
+    target: "AIで使う",
+    href: "/ai-tools",
+    title: "ChatGPTやClaudeの会話から、ToolBoxJPの計算を使えるように",
+    body: "手取り、ふるさと納税、住民税、消費税、四十九日、和暦などの12種類を、AIとの会話の中から使えるようにしました。接続用のURLを登録するだけで、会員登録は要りません。",
+  },
+  {
     date: "2026-12-23",
     type: "UPDATE",
     target: "忌み言葉チェッカー",

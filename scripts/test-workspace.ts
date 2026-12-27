@@ -272,7 +272,7 @@ console.log("Mochico テンプレート");
 test("テンプレートのデータ（件数・価格・カテゴリの長さ）", () => {
   const ids = GOODS_TEMPLATES.map((t) => t.id);
   assert.deepEqual(ids, ["yonezu-ghost-2026", "jump-festa-2027", "disney-christmas-2026"]);
-  assert.equal(getTemplate("yonezu-ghost-2026")!.items.length, 20);
+  assert.equal(getTemplate("yonezu-ghost-2026")!.items.length, 21);
   assert.equal(getTemplate("jump-festa-2027")!.items.length, 109);
   assert.equal(getTemplate("disney-christmas-2026")!.items.length, 20);
   for (const t of GOODS_TEMPLATES) {
@@ -285,7 +285,7 @@ test("テンプレートのデータ（件数・価格・カテゴリの長さ�
       assert.ok((it.note ?? "").length <= 1000);
     }
   }
-  assert.equal(sumPrice(getTemplate("yonezu-ghost-2026")!.items), 102300);
+  assert.equal(sumPrice(getTemplate("yonezu-ghost-2026")!.items), 107800);
 });
 test("選んだ番号の読み取り", () => {
   assert.deepEqual(parsePick("3,1,1,99,-1,x", 10), [1, 3]);
