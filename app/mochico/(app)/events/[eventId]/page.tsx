@@ -5,6 +5,7 @@ import { getEventDetail, requireUser } from "@/lib/goods/data";
 import { EventHeader } from "../../_components/EventHeader";
 import { GoodsBoard } from "../../_components/GoodsBoard";
 import { StateMessage } from "../../_components/StateMessage";
+import { CopyToEditButton } from "../../_components/CopyToEditButton";
 import { LeaveEventButton } from "../../_components/LeaveEventButton";
 import { getTr } from "@/lib/mochico/i18n/app-server";
 
@@ -47,6 +48,7 @@ export default async function EventDetailPage({
         </p>
       )}
       <EventHeader event={detail.event} isOwner={detail.isOwner} />
+      {!detail.isOwner && <CopyToEditButton eventId={eventId} userId={user.id} />}
       <GoodsBoard
         userId={user.id}
         event={detail.event}
