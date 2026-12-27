@@ -2144,3 +2144,63 @@
   --heroMuted: #efe9ff;
   background: #fbf9ff;
 }
+
+/* ブルーアーカイブ POP UP SHOP：青空と、振袖の桜色 */
+.themeBluearchive {
+  --accent: #1f78c8;
+  --accentInk: #0f4f8c;
+  --lav: #ebf5ff;
+  --lavDeep: #c4e1fb;
+  --heroBg: linear-gradient(165deg, #0b2f5e 0%, #15599f 55%, #2c86d3 100%);
+  --glow1: #7fd0ff;
+  --glow2: #ff9ec4;
+  --glow3: #ffe08a;
+  --markHi: rgba(255, 158, 196, 0.5);
+  --heroMuted: #eaf5ff;
+  background: #f8fcff;
+}
+
+/* ハイキュー!! 全国遠征：黒のユニフォームに、オレンジの光 */
+.themeHaikyu {
+  --accent: #c95a00;
+  --accentInk: #8a3c00;
+  --lav: #fff3e6;
+  --lavDeep: #ffd9b0;
+  --heroBg: linear-gradient(165deg, #15120f 0%, #3b2007 55%, #8a4300 100%);
+  --glow1: #ff8a1f;
+  --glow2: #ffc42e;
+  --glow3: #ff5a2b;
+  --markHi: rgba(255, 150, 40, 0.55);
+  --heroMuted: #fff1e0;
+  background: #fffcf8;
+}
+
+/* 魔法騎士レイアース：深い赤と金の、男装スーツ */
+.themeRayearth {
+  --accent: #a3243f;
+  --accentInk: #741329;
+  --lav: #fbeef0;
+  --lavDeep: #efccd3;
+  --heroBg: linear-gradient(165deg, #2a0710 0%, #64142a 55%, #96293f 100%);
+  --glow1: #e9b85a;
+  --glow2: #e0486a;
+  --glow3: #4f8fd6;
+  --markHi: rgba(233, 184, 90, 0.5);
+  --heroMuted: #fff0ec;
+  background: #fffbfa;
+}
+
+/* ヒロアカ原画展：緑のコスチュームに、火花の黄と赤 */
+.themeHeroaca {
+  --accent: #157a4a;
+  --accentInk: #0c5432;
+  --lav: #e9f7ef;
+  --lavDeep: #bfe6cf;
+  --heroBg: linear-gradient(165deg, #071d1c 0%, #0d4032 55%, #16704a 100%);
+  --glow1: #3ddc84;
+  --glow2: #ffd23d;
+  --glow3: #ff5a3d;
+  --markHi: rgba(255, 210, 61, 0.45);
+  --heroMuted: #e6fbef;
+  background: #f9fefb;
+}

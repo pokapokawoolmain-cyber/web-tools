@@ -90,6 +90,10 @@ const LIVE_LIST_ARTICLES: Partial<Record<keyof typeof LIVE_LISTS, string>> = {
   morestar: "kawaii-lab-5th-tour-more-star-goods",
   bts: "bts-arirang-japan-goods",
   rofmao: "rof-mao-3rd-live-tri-all-in-goods",
+  bluearchive: "bluearchive-popup-shop-2027-goods",
+  haikyu: "haikyu-zenkoku-ensei-second-lap-goods",
+  rayearth: "rayearth-popup-yurakucho-2027-goods",
+  heroaca: "heroaca-exhibition-sendai-goods",
 };
 
 const loadCatalogSummary = unstable_cache(
