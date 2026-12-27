@@ -161,7 +161,7 @@ const ja = {
     compareItem: "項目",
     compare: [
       ["リストの持ち主", "自分（自分専用の新しいリストができる）", "運営（Mochico 公式アカウントのリストに入る）"],
-      ["グッズの追加・削除・価格の修正", "自分でできる", "できない（持ち主だけ）"],
+      ["グッズの追加・削除・価格の修正", "自分でできる", "そのままではできない（あとから自分のリストにすればできる）"],
       ["元のリストが更新されたとき", "反映されない（コピーした時点の内容のまま）", "自動で反映される（価格の修正や追加グッズがそのまま見える）"],
       ["「持ってる」チェック・購入予定", "できる", "できる"],
       ["自分のチェックが他人に見えるか", "見えない", "見えない（持ち主にも見えない）"],
@@ -325,7 +325,7 @@ const en: AppDict = {
     compareItem: "Feature",
     compare: [
       ["Who owns the list", "You (a new list just for you)", "Mochico (you join the official list)"],
-      ["Add / remove items, fix prices", "Yes, freely", "No (owner only)"],
+      ["Add / remove items, fix prices", "Yes, freely", "Not as is (make it your own list later to edit)"],
       ["When the original list is updated", "Not reflected (stays as copied)", "Updated automatically (price fixes and new items show up)"],
       ["“Got it” checks & shopping plan", "Yes", "Yes"],
       ["Can others see your checks?", "No", "No (not even the owner)"],
@@ -487,7 +487,7 @@ const zhTW: AppDict = {
     compareItem: "項目",
     compare: [
       ["清單擁有者", "自己（建立一份專屬於你的新清單）", "營運方（加入 Mochico 官方帳號的清單）"],
-      ["新增・刪除周邊、修改價格", "可以自己修改", "不行（僅擁有者）"],
+      ["新增・刪除周邊、修改價格", "可以自己修改", "無法直接修改（之後可改成自己的清單再編輯）"],
       ["原清單更新時", "不會同步（維持複製當下的內容）", "自動同步（價格修正和新增周邊會直接顯示）"],
       ["「已入手」勾選・購買計畫", "可以", "可以"],
       ["別人看得到你的勾選嗎", "看不到", "看不到（擁有者也看不到）"],
@@ -649,7 +649,7 @@ const ko: AppDict = {
     compareItem: "항목",
     compare: [
       ["리스트 주인", "나 (나만의 새 리스트가 생겨요)", "운영팀 (Mochico 공식 계정의 리스트에 참여)"],
-      ["굿즈 추가・삭제・가격 수정", "직접 할 수 있어요", "할 수 없어요 (주인만 가능)"],
+      ["굿즈 추가・삭제・가격 수정", "직접 할 수 있어요", "그대로는 안 돼요 (나중에 내 리스트로 만들면 가능)"],
       ["원래 리스트가 업데이트되면", "반영되지 않아요 (복사한 시점 그대로)", "자동으로 반영돼요 (가격 수정・추가 굿즈가 그대로 보여요)"],
       ["'보유' 체크・구매 예정", "가능", "가능"],
       ["내 체크가 다른 사람에게 보이나요", "안 보여요", "안 보여요 (주인에게도 안 보여요)"],

@@ -129,7 +129,7 @@ const ja: LpDict = {
     h2: ["ゼロから作らなくても、", "始められる。"],
     lead: "「みんなのリスト」には、グッズがすでに入ったリストがあります。使い方は2通り。",
     copy: { k: "コピーして使う", h3: "自分専用のリストに", p: "新しいリストを自分のものとして作ります。", li: ["グッズの追加・削除・価格の修正が自由", "元のリストがあとで更新されても反映されない", "やめるときはリストを削除"] },
-    join: { k: "参加して使う", h3: "公式のリストに参加", p: "Mochico 公式アカウントのリストを一緒に使います。", li: ["価格の訂正や追加グッズが自動で反映", "グッズの追加・修正はできない", "やめるときはリストから抜けるだけ"] },
+    join: { k: "参加して使う", h3: "公式のリストに参加", p: "Mochico 公式アカウントのリストを一緒に使います。", li: ["価格の訂正や追加グッズが自動で反映", "追加・修正したくなったら、あとから自分のリストにできる", "やめるときはリストから抜けるだけ"] },
     note: "どちらも「持ってる」のチェックと購入予定が使えて、あなたのチェックは他の人には見えません。",
     steps: [
       { h3: "ブラウザで開く", p: "アプリのダウンロードは不要。ホーム画面に追加すれば、次からアイコンで開けます。" },
@@ -237,7 +237,7 @@ const en: LpDict = {
     h2: ["No need to start ", "from scratch."],
     lead: "“Community Lists” has ready-made lists with the merch already filled in. Use them in two ways.",
     copy: { k: "Copy & use", h3: "Make it your own", p: "Creates a new list that belongs to you.", li: ["Add, remove and fix prices freely", "Later updates to the original won't show up", "To stop, just delete the list"] },
-    join: { k: "Join & use", h3: "Join the official list", p: "Use a list run by the official Mochico account, together with others.", li: ["Price fixes and new items show up automatically", "You can't add or edit items", "To stop, just leave the list"] },
+    join: { k: "Join & use", h3: "Join the official list", p: "Use a list run by the official Mochico account, together with others.", li: ["Price fixes and new items show up automatically", "Want to edit? Make it your own list anytime", "To stop, just leave the list"] },
     note: "Both let you use “Got it” checks and your shopping plan — and nobody else can see your checks.",
     steps: [
       { h3: "Open it in your browser", p: "No app to download. Add it to your Home Screen to open it with an icon next time." },
@@ -250,8 +250,8 @@ const en: LpDict = {
   faq: [
     { q: "Do I need to download an app?", a: "No. Mochico is a web app that runs in your browser. Add it to your phone's Home Screen and you can open it from an icon like a regular app." },
     { q: "If I share a list, can others see which items I have?", a: "No. Only the event and the merch list (photos, names, prices, etc.) are shared. Your “Got it / Still need” checks are saved separately for each person — not even the list's creator can see them." },
-    { q: "Can I add or edit items in a list someone shared with me?", a: "Only the person who created the list can add or edit items. When they do, the changes show up in everyone's shared list." },
-    { q: "What's the difference between “Copy & use” and “Join & use” in Community Lists?", a: "“Copy & use” creates a new list just for you. You own it, so you can add or remove items and fix prices freely — but later updates to the original won't show up. “Join & use” lets you join a list run by the official Mochico account. You can't add or edit items, but price fixes and new items show up automatically. Both let you use “Got it” checks and your shopping plan, and nobody else (including the list owner) can see your checks. To stop, delete the copied list, or simply leave the joined list." },
+    { q: "Can I add or edit items in a list someone shared with me?", a: "Only its creator can edit the shared list itself, and their changes show up for everyone. To edit it yourself, tap “Make it mine and edit” on the list's page — photos and your own checks come along, and the original isn't affected." },
+    { q: "What's the difference between “Copy & use” and “Join & use” in Community Lists?", a: "“Copy & use” creates a new list just for you. You own it, so you can add or remove items and fix prices freely — but later updates to the original won't show up. “Join & use” lets you join a list run by the official Mochico account. Price fixes and new items show up automatically. You can't edit it as is, but you can make it your own list later from the list's page. Both let you use “Got it” checks and your shopping plan, and nobody else (including the list owner) can see your checks. To stop, delete the copied list, or simply leave the joined list." },
     { q: "How do I avoid buying the same item twice?", a: "Tap “Got it” right when you buy something. Check your list in the merch line or before ordering online, and you'll see what you have and what you still need, with photos." },
     { q: "Will my photos and data disappear if I change phones?", a: "No. Your data is saved to your account, so you can log in from another phone and see the same lists. Photos are resized automatically before upload, and location data is not saved." },
     { q: "How do I log in?", a: "Enter your email address and log in with the 6-digit code we send you. No password needed. (The email is in Japanese — look for the 6-digit number.)" },
@@ -354,7 +354,7 @@ const zhTW: LpDict = {
     h2: ["不用從零開始，", "也能馬上用。"],
     lead: "「大家的清單」裡有已經填好周邊的清單。使用方式有兩種。",
     copy: { k: "複製使用", h3: "變成自己專屬的清單", p: "建立一份屬於你的新清單。", li: ["可以自由新增・刪除周邊、修改價格", "原清單之後更新也不會同步", "不用時刪除清單即可"] },
-    join: { k: "加入使用", h3: "加入官方清單", p: "和大家一起使用 Mochico 官方帳號的清單。", li: ["價格修正和新增周邊會自動同步", "無法新增・修改周邊", "不用時退出清單即可"] },
+    join: { k: "加入使用", h3: "加入官方清單", p: "和大家一起使用 Mochico 官方帳號的清單。", li: ["價格修正和新增周邊會自動同步", "想修改時，之後可改成自己的清單", "不用時退出清單即可"] },
     note: "兩種都能使用「已入手」勾選和購買計畫，你的勾選其他人都看不到。",
     steps: [
       { h3: "用瀏覽器開啟", p: "不用下載 App。加入主畫面後，下次點圖示就能開啟。" },
@@ -367,8 +367,8 @@ const zhTW: LpDict = {
   faq: [
     { q: "需要下載 App 嗎？", a: "不需要。Mochico 是用瀏覽器就能使用的網頁 App。加入手機主畫面後，之後就能像 App 一樣從圖示開啟。" },
     { q: "分享清單後，對方會看到我入手了哪些嗎？", a: "看不到。分享的只有活動和周邊清單（照片・名稱・價格等）。「已入手」「未入手」的狀態是每個人分開儲存的，連建立清單的人也看不到。" },
-    { q: "別人分享的清單，我可以自己新增或編輯周邊嗎？", a: "只有建立清單的人可以新增或編輯周邊。建立者新增或修改後，會直接反映在分享對象的清單上。" },
-    { q: "「大家的清單」的「複製使用」和「加入使用」有什麼不同？", a: "「複製使用」會建立一份你專屬的新清單。擁有者是你，可以自由新增・刪除周邊或修改價格，但原清單之後更新不會同步。「加入使用」是加入 Mochico 官方帳號的清單。無法新增・修改周邊，但價格修正和新增周邊會自動同步。兩種都能使用「已入手」勾選和購買計畫，你的勾選其他人（包括清單擁有者）都看不到。不用時，複製的刪除清單、加入的退出清單即可。" },
+    { q: "別人分享的清單，我可以自己新增或編輯周邊嗎？", a: "分享的清單本身只有建立者能編輯，修改後會直接反映給所有人。想自己編輯時，在清單頁面點「改成自己的清單來編輯」，就會連同照片和你的紀錄變成你專屬的清單，不影響原清單。" },
+    { q: "「大家的清單」的「複製使用」和「加入使用」有什麼不同？", a: "「複製使用」會建立一份你專屬的新清單。擁有者是你，可以自由新增・刪除周邊或修改價格，但原清單之後更新不會同步。「加入使用」是加入 Mochico 官方帳號的清單。價格修正和新增周邊會自動同步。雖然無法直接修改，但之後可以在清單頁面改成自己的清單再編輯。兩種都能使用「已入手」勾選和購買計畫，你的勾選其他人（包括清單擁有者）都看不到。不用時，複製的刪除清單、加入的退出清單即可。" },
     { q: "要怎麼用才能避免重複購買周邊？", a: "建議買到的當下就點「已入手」。排周邊或網購下單前看一下清單，有哪些、缺哪些，附照片一目了然。" },
     { q: "換手機的話，登錄的照片和資料會消失嗎？", a: "不會。資料存在帳號裡，用別的手機登入也能使用同樣的清單。照片上傳前會自動縮小，也不會儲存拍攝地點等位置資訊。" },
     { q: "要怎麼登入？", a: "輸入電子郵件地址後，用寄來的 6 位數驗證碼登入，不用記密碼。（郵件內容為日文，請找出信中的 6 位數字。）" },
@@ -471,7 +471,7 @@ const ko: LpDict = {
     h2: ["처음부터 만들지 않아도 ", "시작할 수 있어요."],
     lead: "'모두의 리스트'에는 굿즈가 미리 들어 있는 리스트가 있어요. 쓰는 방법은 두 가지.",
     copy: { k: "복사해서 쓰기", h3: "나만의 리스트로", p: "새 리스트를 내 것으로 만들어요.", li: ["굿즈 추가・삭제・가격 수정 자유", "원래 리스트가 나중에 업데이트되어도 반영 안 됨", "그만둘 땐 리스트 삭제"] },
-    join: { k: "참여해서 쓰기", h3: "공식 리스트에 참여", p: "Mochico 공식 계정의 리스트를 함께 써요.", li: ["가격 수정・추가 굿즈가 자동 반영", "굿즈 추가・수정은 불가", "그만둘 땐 리스트에서 나가기만 하면 끝"] },
+    join: { k: "참여해서 쓰기", h3: "공식 리스트에 참여", p: "Mochico 공식 계정의 리스트를 함께 써요.", li: ["가격 수정・추가 굿즈가 자동 반영", "수정하고 싶으면 나중에 내 리스트로 만들 수 있어요", "그만둘 땐 리스트에서 나가기만 하면 끝"] },
     note: "둘 다 '보유' 체크와 구매 예정을 쓸 수 있고, 내 체크는 다른 사람에게 보이지 않아요.",
     steps: [
       { h3: "브라우저로 열기", p: "앱 다운로드 필요 없어요. 홈 화면에 추가하면 다음부터 아이콘으로 열 수 있어요." },
@@ -484,8 +484,8 @@ const ko: LpDict = {
   faq: [
     { q: "앱을 다운로드해야 하나요?", a: "필요 없어요. Mochico는 브라우저에서 쓰는 웹앱이에요. 스마트폰 홈 화면에 추가하면 다음부터 앱처럼 아이콘으로 열 수 있어요." },
     { q: "리스트를 공유하면 내가 가진 굿즈도 상대에게 보이나요?", a: "보이지 않아요. 공유되는 건 이벤트와 굿즈 리스트(사진・이름・가격 등)뿐이에요. '보유'・'미보유' 상태는 각자 따로 저장되고, 리스트를 만든 사람에게도 보이지 않아요." },
-    { q: "공유받은 리스트에 굿즈를 직접 추가・수정할 수 있나요?", a: "굿즈 추가・수정은 리스트를 만든 사람만 할 수 있어요. 만든 사람이 굿즈를 추가・수정하면 공유받은 사람의 리스트에도 그대로 반영돼요." },
-    { q: "'모두의 리스트'의 '복사해서 쓰기'와 '참여해서 쓰기'는 뭐가 다른가요?", a: "'복사해서 쓰기'는 나만의 새 리스트를 만들어요. 주인이 나라서 굿즈 추가・삭제나 가격 수정을 자유롭게 할 수 있지만, 원래 리스트가 나중에 업데이트되어도 반영되지 않아요. '참여해서 쓰기'는 Mochico 공식 계정의 리스트에 참여해요. 굿즈 추가・수정은 할 수 없지만 가격 수정이나 추가 굿즈는 자동으로 반영돼요. 둘 다 '보유' 체크와 구매 예정을 쓸 수 있고, 내 체크는 다른 사람(리스트 주인 포함)에게 보이지 않아요. 그만두고 싶을 땐 복사는 리스트 삭제, 참여는 리스트에서 나가기만 하면 돼요." },
+    { q: "공유받은 리스트에 굿즈를 직접 추가・수정할 수 있나요?", a: "공유받은 리스트 자체는 만든 사람만 수정할 수 있고, 수정하면 모두에게 그대로 반영돼요. 직접 수정하고 싶다면 리스트 화면에서 '내 리스트로 만들어 수정하기'를 누르세요. 사진과 내 기록까지 나만의 리스트로 가져오고, 원래 리스트에는 영향이 없어요." },
+    { q: "'모두의 리스트'의 '복사해서 쓰기'와 '참여해서 쓰기'는 뭐가 다른가요?", a: "'복사해서 쓰기'는 나만의 새 리스트를 만들어요. 주인이 나라서 굿즈 추가・삭제나 가격 수정을 자유롭게 할 수 있지만, 원래 리스트가 나중에 업데이트되어도 반영되지 않아요. '참여해서 쓰기'는 Mochico 공식 계정의 리스트에 참여해요. 가격 수정이나 추가 굿즈는 자동으로 반영돼요. 그대로는 수정할 수 없지만, 나중에 리스트 화면에서 내 리스트로 만들면 수정할 수 있어요. 둘 다 '보유' 체크와 구매 예정을 쓸 수 있고, 내 체크는 다른 사람(리스트 주인 포함)에게 보이지 않아요. 그만두고 싶을 땐 복사는 리스트 삭제, 참여는 리스트에서 나가기만 하면 돼요." },
     { q: "굿즈 중복 구매를 막으려면 어떻게 쓰면 좋나요?", a: "산 그 자리에서 '보유'를 탭해 두는 걸 추천해요. MD 줄이나 온라인 주문 전에 리스트를 보면 가진 것과 없는 것을 사진으로 한눈에 알 수 있어요." },
     { q: "기기를 바꾸면 등록한 사진과 데이터가 사라지나요?", a: "사라지지 않아요. 데이터는 계정에 저장되어 다른 스마트폰으로 로그인해도 같은 리스트를 쓸 수 있어요. 사진은 업로드 전에 자동으로 줄어들고, 촬영 장소 같은 위치 정보는 저장되지 않아요." },
     { q: "어떻게 로그인하나요?", a: "이메일 주소를 입력하면 오는 6자리 코드로 로그인해요. 비밀번호를 외울 필요 없어요. (메일은 일본어로 와요. 메일 안의 6자리 숫자를 찾아 주세요.)" },
