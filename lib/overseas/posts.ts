@@ -2,11 +2,12 @@
 import type { OverseasPost } from "./types";
 import { BTS_POSTS } from "./content/bts-arirang";
 import { BLUEARCHIVE_POSTS } from "./content/bluearchive";
+import { SNOW_MIKU_POSTS } from "./content/snow-miku";
 import { TW_POSTS } from "./content/tw";
 import { KR_POSTS } from "./content/kr";
 import { EN_POSTS } from "./content/en";
 
-export const OVERSEAS_POSTS: OverseasPost[] = [...BLUEARCHIVE_POSTS, ...BTS_POSTS, ...TW_POSTS, ...KR_POSTS, ...EN_POSTS];
+export const OVERSEAS_POSTS: OverseasPost[] = [...SNOW_MIKU_POSTS, ...BLUEARCHIVE_POSTS, ...BTS_POSTS, ...TW_POSTS, ...KR_POSTS, ...EN_POSTS];
 export const overseasPosts = (region: string) => OVERSEAS_POSTS.filter((p) => p.region === region);
 export const getOverseasPost = (region: string, slug: string) => OVERSEAS_POSTS.find((p) => p.region === region && p.slug === slug);
 
