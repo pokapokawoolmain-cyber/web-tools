@@ -4,7 +4,7 @@ import { useState, useMemo, useCallback } from "react";
 import { Plus, Trash2, ChevronDown, ChevronUp } from "lucide-react";
 
 type Unit = "g" | "ml" | "個" | "枚" | "本";
-type TaxRate = "10" | "8";
+type TaxRate = "10" | "8" | "1";
 type PriceDisplay = "tax_in" | "tax_out";
 
 interface Ingredient {
@@ -219,6 +219,7 @@ export function FoodCostCalculator() {
                 [
                   { value: "10", label: "10%（標準）" },
                   { value: "8", label: "8%（軽減）" },
+                  { value: "1", label: "1%（食品）" },
                 ] as { value: TaxRate; label: string }[]
               ).map(({ value, label }) => (
                 <button
@@ -234,6 +235,7 @@ export function FoodCostCalculator() {
                 </button>
               ))}
             </div>
+            <p className="text-[11px] text-slate-400 dark:text-zinc-500 mt-1.5">1%は2027年4月1日〜2029年3月31日の飲食料品（持ち帰り・出前を含む。酒類・店内飲食は10%）の税率です。</p>
           </div>
         </div>
 

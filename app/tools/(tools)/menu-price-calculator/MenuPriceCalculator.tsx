@@ -3,7 +3,7 @@
 import { useState, useMemo } from "react";
 import { ChevronDown, ChevronUp } from "lucide-react";
 
-type TaxRate = "10" | "8";
+type TaxRate = "10" | "8" | "1";
 type RoundingMode = "none" | "round10" | "round50" | "round100" | "common";
 
 const COMMON_PRICES = [
@@ -198,6 +198,7 @@ export function MenuPriceCalculator() {
               [
                 { value: "10", label: "10%（標準）" },
                 { value: "8", label: "8%（軽減）" },
+                { value: "1", label: "1%（食品）" },
               ] as { value: TaxRate; label: string }[]
             ).map(({ value, label }) => (
               <button
@@ -213,6 +214,7 @@ export function MenuPriceCalculator() {
               </button>
             ))}
           </div>
+          <p className="text-[11px] text-slate-400 dark:text-zinc-500 mt-1.5">1%は2027年4月1日〜2029年3月31日の飲食料品（持ち帰り・出前を含む。酒類・店内飲食は10%）の税率です。</p>
         </div>
 
         {/* 端数調整 */}
