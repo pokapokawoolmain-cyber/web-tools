@@ -7,7 +7,7 @@ import type { BudgetItem } from "./LiveWidgets";
 
 export type LiveList = { tour: string; listUrl: string | null; items: BudgetItem[] };
 
-export const LIVE_LISTS: Record<"enhypen" | "snowman" | "mga" | "numberi" | "yoasobi" | "bigbang" | "lesserafim" | "kawaiilab" | "milk" | "jump" | "txt" | "kismy" | "hinata" | "naniwa" | "bump" | "niziu" | "andteam" | "illit" | "starto" | "uverworld" | "fukuyama" | "travisjapan" | "befirst" | "equallove" | "ado" | "pjsekai" | "jeonghanjoshua" | "nexz" | "starglow" | "nogistar" | "glay" | "kinggnu" | "voltaction" | "hololive" | "hololiveseoul" | "chiikawa9090" | "genshin" | "lapostajo1" | "lapostaini" | "lapostadxteen" | "lapostako1keyz" | "lapostamei" | "lapostaissue" | "fruitszipper" | "candytune" | "sweetsteady" | "cutiestreet" | "morestar" | "bts" | "rofmao" | "bluearchive" | "haikyu" | "rayearth" | "heroaca" | "fujiikaze", LiveList> = {
+export const LIVE_LISTS: Record<"enhypen" | "snowman" | "mga" | "numberi" | "yoasobi" | "bigbang" | "lesserafim" | "kawaiilab" | "milk" | "jump" | "txt" | "kismy" | "hinata" | "naniwa" | "bump" | "niziu" | "andteam" | "illit" | "starto" | "uverworld" | "fukuyama" | "travisjapan" | "befirst" | "equallove" | "ado" | "pjsekai" | "jeonghanjoshua" | "nexz" | "starglow" | "nogistar" | "glay" | "kinggnu" | "voltaction" | "hololive" | "hololiveseoul" | "chiikawa9090" | "genshin" | "lapostajo1" | "lapostaini" | "lapostadxteen" | "lapostako1keyz" | "lapostamei" | "lapostaissue" | "fruitszipper" | "candytune" | "sweetsteady" | "cutiestreet" | "morestar" | "bts" | "rofmao" | "bluearchive" | "haikyu" | "rayearth" | "heroaca" | "fujiikaze" | "stpr", LiveList> = {
   numberi: {
     tour: "Number_i LIVE TOUR No.Ⅲ",
     listUrl: "https://www.toolboxjp.com/mochico/s/G6ptUDKSAeSWh62YdHchf24YdHc8Xr7EZggdAR5pslI",
@@ -1482,6 +1482,24 @@ export const LIVE_LISTS: Record<"enhypen" | "snowman" | "mga" | "numberi" | "yoa
       { name: "ご当地マグネット", price: 1000 },
       { name: "Flame Tee", price: 6000 },
       { name: "Photo Tee", price: 6000 },
+    ],
+  },
+  stpr: {
+    tour: "すとぷり FAN MEETING TOUR 2027「Dear⇌You」",
+    listUrl: "https://www.toolboxjp.com/mochico/s/nuZFARYRiRCUl3N0hoBTV_AwM3zDzLtmkrl-nmfsujE",
+    items: [
+      { name: "すとぷり 缶バッジくじ", price: 500, random: true },
+      { name: "すとぷり クリアカードくじ", price: 400, random: true },
+      { name: "すとぷり アクリルチャームくじ", price: 500, random: true },
+      { name: "すとぷりあくきー", price: 800 },
+      { name: "すとぷり アクリルスタンド", price: 1500 },
+      { name: "すとぷり クリアファイル", price: 600 },
+      { name: "すとぷり フェイスタオル", price: 2200 },
+      { name: "すとぷり アクリルペンライト", price: 3000 },
+      { name: "すとぷり タイルシール", price: 1200 },
+      { name: "すとぷり ロングスリーブTシャツ", price: 5700 },
+      { name: "すとぷり ぬいぐるみキーホルダー", price: 2900 },
+      { name: "2層アクリルパネル", price: 3500 },
     ],
   },
 };

@@ -114,6 +114,7 @@ export const BLOG_ICONS: Record<string, BlogIcon> = {
   "rayearth-popup-yurakucho-2027-goods": { icon: Gem, color: "#a3243f" },
   "heroaca-exhibition-sendai-goods": { icon: Palette, color: "#1c8f57" },
   "fujii-kaze-prema-world-tour-2027-goods": { icon: Music, color: "#2f7f6f" },
+  "sutopuri-dear-you-fanmeeting-2027-goods": { icon: Mail, color: "#c22b4f" },
   "chiikawa-9090-popup-2027-goods": { icon: Sparkles, color: "#d6337f" },
   "genshin-yukiguni-fantasia-popup-goods": { icon: Sparkles, color: "#0a7bbf" },
   "laposta-2027-jo1-goods": { icon: Users, color: "#b8860b" },

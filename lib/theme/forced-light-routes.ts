@@ -64,6 +64,7 @@ export const MOCHICO_ARTICLE_PATHS = [
   "/blog/rayearth-popup-yurakucho-2027-goods",
   "/blog/heroaca-exhibition-sendai-goods",
   "/blog/fujii-kaze-prema-world-tour-2027-goods",
+  "/blog/sutopuri-dear-you-fanmeeting-2027-goods",
   "/blog/befirst-dome-tour-2027-goods",
   "/blog/equal-love-tokyo-dome-goods",
   "/blog/ado-utattemita-tour-2027-goods",
