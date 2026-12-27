@@ -34,6 +34,8 @@ export const PAGE_ICON_BG: Record<string, IconBg> = {
   "andteam-mark-on-you-goods": ["#a4554f", "#4a1a22"],
   "befirst-dome-tour-2027-goods": ["#f2cf1d", "#1f1f1f"],
   "bigbang-xx-cosmos-japan-goods": ["#facc15", "#3a2c05"],
+  "bts-arirang-japan-goods": ["#c81e3a", "#1a0a12"],
+  "rof-mao-3rd-live-tri-all-in-goods": ["#6d3bff", "#150a33"],
   "bump-of-chicken-ratio-clavis-goods": ["#2bb8ad", "#1d4f6e"],
   "chiikawa-9090-popup-2027-goods": KAWAII,
   "comiket-109-ticket-guide": ["#eaf1ff", "#ffb3cb"],

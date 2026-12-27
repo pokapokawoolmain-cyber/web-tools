@@ -7,7 +7,7 @@ import type { BudgetItem } from "./LiveWidgets";
 
 export type LiveList = { tour: string; listUrl: string | null; items: BudgetItem[] };
 
-export const LIVE_LISTS: Record<"enhypen" | "snowman" | "mga" | "numberi" | "yoasobi" | "bigbang" | "lesserafim" | "kawaiilab" | "milk" | "jump" | "txt" | "kismy" | "hinata" | "naniwa" | "bump" | "niziu" | "andteam" | "illit" | "starto" | "uverworld" | "fukuyama" | "travisjapan" | "befirst" | "equallove" | "ado" | "pjsekai" | "jeonghanjoshua" | "nexz" | "starglow" | "nogistar" | "glay" | "kinggnu" | "voltaction" | "hololive" | "hololiveseoul" | "chiikawa9090" | "genshin" | "lapostajo1" | "lapostaini" | "lapostadxteen" | "lapostako1keyz" | "lapostamei" | "lapostaissue" | "fruitszipper" | "candytune" | "sweetsteady" | "cutiestreet" | "morestar", LiveList> = {
+export const LIVE_LISTS: Record<"enhypen" | "snowman" | "mga" | "numberi" | "yoasobi" | "bigbang" | "lesserafim" | "kawaiilab" | "milk" | "jump" | "txt" | "kismy" | "hinata" | "naniwa" | "bump" | "niziu" | "andteam" | "illit" | "starto" | "uverworld" | "fukuyama" | "travisjapan" | "befirst" | "equallove" | "ado" | "pjsekai" | "jeonghanjoshua" | "nexz" | "starglow" | "nogistar" | "glay" | "kinggnu" | "voltaction" | "hololive" | "hololiveseoul" | "chiikawa9090" | "genshin" | "lapostajo1" | "lapostaini" | "lapostadxteen" | "lapostako1keyz" | "lapostamei" | "lapostaissue" | "fruitszipper" | "candytune" | "sweetsteady" | "cutiestreet" | "morestar" | "bts" | "rofmao", LiveList> = {
   numberi: {
     tour: "Number_i LIVE TOUR No.Ⅲ",
     listUrl: "https://www.toolboxjp.com/mochico/s/G6ptUDKSAeSWh62YdHchf24YdHc8Xr7EZggdAR5pslI",
@@ -1219,6 +1219,58 @@ export const LIVE_LISTS: Record<"enhypen" | "snowman" | "mga" | "numberi" | "yoa
       { name: "5EVER KAWAII OSHI API TOWEL", price: 2500 },
       { name: "5EVER KAWAII Tee", price: 4500 },
       { name: "5EVER KAWAII TOWEL", price: 2500 },
+    ],
+  },
+  bts: {
+    tour: "BTS WORLD TOUR 'ARIRANG' IN JAPAN",
+    listUrl: "https://www.toolboxjp.com/mochico/s/HmlH5MR1wDjBkrztOKD7d7BabIkYbLXS_GXAnmukQbQ",
+    items: [
+      { name: "Tour Jersey_Japan", price: 7500 },
+      { name: "Slogan Towel_Japan", price: 2500 },
+      { name: "Local Pins_Japan", price: 1000 },
+      { name: "Strap Keyring", price: 2800 },
+      { name: "Metal Keyring", price: 2000 },
+      { name: "Metal Charm (Random)", price: 1000, random: true },
+      { name: "Bandana (Random)", price: 1800, random: true },
+      { name: "S/S T-Shirt_Japan (Black)", price: 6300 },
+      { name: "S/S T-Shirt (White)", price: 6900 },
+      { name: "S/S T-Shirt_Japan (Blue)", price: 6900 },
+      { name: "S/S Crop T-Shirt (Black)", price: 6300 },
+      { name: "Hoodie (Blue)", price: 16900 },
+      { name: "L/S Layered T-Shirt (Black)", price: 7500 },
+      { name: "L/S Crop T-Shirt (Off-white)", price: 8900 },
+      { name: "Zip-up Crop Hoodie (Black)", price: 16900 },
+      { name: "Denim Shirt", price: 18000 },
+      { name: "Stadium Jacket_Japan", price: 28000 },
+      { name: "Ball Cap (Gray)", price: 5900 },
+      { name: "Rain Poncho", price: 4500 },
+      { name: "Big Towel", price: 5500 },
+      { name: "Tote Bag", price: 2300 },
+      { name: "S/S Jersey (Blue)", price: 8800 },
+      { name: "Image Picket Ver.2（うちわ）", price: 1800 },
+      { name: "BTS × BE@RBRICK 1000% (BTS)", price: 88000 },
+    ],
+  },
+  rofmao: {
+    tour: "ROF-MAO 3rd LIVE - TRI Λll IN",
+    listUrl: "https://www.toolboxjp.com/mochico/s/d8iSawyE3p-vgwmHWISQvwLAjEORFuWZtWcX2kIXrt0",
+    items: [
+      { name: "ペンライト", price: 4500 },
+      { name: "マフラータオル", price: 3000 },
+      { name: "タオルホルダー", price: 1500 },
+      { name: "ショルダーバッグ", price: 4000 },
+      { name: "Tシャツ", price: 4500 },
+      { name: "パーカー", price: 9500 },
+      { name: "エコバッグ", price: 2500 },
+      { name: "モチーフチャーム", price: 2300 },
+      { name: "アクリルスタンド", price: 1900 },
+      { name: "ランダムフォト風カード", price: 400, random: true },
+      { name: "缶バッジセット", price: 1300 },
+      { name: "にじぱぺっと", price: 1700 },
+      { name: "ステッカーセット", price: 1200 },
+      { name: "クリアファイル＆ミニポスター", price: 1200 },
+      { name: "箔押しアクリルパネル", price: 4500 },
+      { name: "おみやげクッキー", price: 2500 },
     ],
   },
 };

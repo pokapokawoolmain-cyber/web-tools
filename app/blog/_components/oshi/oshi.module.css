@@ -2114,3 +2114,33 @@
   --heroMuted: #e9eeff;
   background: #f9faff;
 }
+
+/* BTS ARIRANG 日本公演：黒と赤に、紫の光 */
+.themeBts {
+  --accent: #c81e3a;
+  --accentInk: #8f1027;
+  --lav: #fdeff1;
+  --lavDeep: #f6cdd4;
+  --heroBg: linear-gradient(165deg, #12060b 0%, #3a0a18 55%, #7a1026 100%);
+  --glow1: #c81e3a;
+  --glow2: #7a3cff;
+  --glow3: #ff5a4f;
+  --markHi: rgba(255, 90, 110, 0.55);
+  --heroMuted: #ffe9ec;
+  background: #fffafa;
+}
+
+/* ROF-MAO 3rd LIVE：夜の紺紫に、ネオンの光 */
+.themeRofmao {
+  --accent: #6d3bff;
+  --accentInk: #4a1fc4;
+  --lav: #f1ecff;
+  --lavDeep: #d8caff;
+  --heroBg: linear-gradient(165deg, #0d0724 0%, #24105c 55%, #43189a 100%);
+  --glow1: #ff3fa4;
+  --glow2: #29b6ff;
+  --glow3: #ff9a3d;
+  --markHi: rgba(255, 63, 164, 0.5);
+  --heroMuted: #efe9ff;
+  background: #fbf9ff;
+}
