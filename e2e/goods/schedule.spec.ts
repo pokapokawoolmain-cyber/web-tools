@@ -99,7 +99,7 @@ test("並び替え: 予約期限が近い順（個別の明日締切 → イベ�
   for (let i = 0; i < 7; i++) await admin.from("goods").insert({ event_id: eventId, name: `追加グッズ${i}`, sort_order: 10 + i, schedule_override: true, reserve_end_date: jstDay(-2) });
   await pageA.reload();
   await pageA.getByRole("combobox", { name: "並び替え" }).selectOption("deadline");
-  const names = await pageA.locator("ul.grid > li > button[aria-label]").evaluateAll((els) => els.map((e) => e.getAttribute("aria-label")!.split("、")[0]).filter((n) => !n.endsWith("の詳細")));
+  const names = await pageA.locator('ul.grid > li > button[aria-label*="、"]').evaluateAll((els) => els.map((e) => e.getAttribute("aria-label")!.split("、")[0]).filter((n) => !n.endsWith("の詳細")));
   expect(names.slice(0, 2)).toEqual(["個別グッズ", "通常グッズ"]);
   expect(names.at(-1)).toMatch(/^追加グッズ/); // 受付終了は最後
   // 検索との併用

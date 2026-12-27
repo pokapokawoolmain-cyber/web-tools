@@ -5,7 +5,7 @@
 //   ギャラリーと絵柄は見た目でも分ける（紹介用の写真 ≠ 持っている絵柄）
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { Loader2, Pencil, X } from "lucide-react";
+import { Heart, Loader2, Pencil, X } from "lucide-react";
 import { goodsBrowserClient } from "@/lib/goods/supabase/browser";
 import { signImages } from "@/lib/goods/image/storage";
 import { formatPrice } from "@/lib/goods/format";
@@ -29,10 +29,13 @@ interface Props {
   disabled: boolean;
   /** variantId が null なら通常商品 */
   onQuantity: (item: GoodsItem, variantId: string | null, next: number) => void;
+  /** 自分の「欲しい（購入予定）」。渡されないとき（オフライン表示）は出さない */
+  planned?: boolean;
+  onTogglePlan?: (item: GoodsItem, on: boolean) => void;
   onClose: () => void;
 }
 
-export function GoodsDetailSheet({ item, eventSchedule = EMPTY_SCHEDULE, quantities, isOwner, disabled, onQuantity, onClose }: Props) {
+export function GoodsDetailSheet({ item, eventSchedule = EMPTY_SCHEDULE, quantities, isOwner, disabled, onQuantity, planned = false, onTogglePlan, onClose }: Props) {
   const tr = useTr();
   const locale = useLocale();
   const ref = useRef<HTMLDialogElement>(null);
@@ -151,8 +154,27 @@ export function GoodsDetailSheet({ item, eventSchedule = EMPTY_SCHEDULE, quantit
             })()}
             {item.description && <p className="mt-3 whitespace-pre-wrap text-sm leading-relaxed text-slate-700 dark:text-slate-300">{item.description}</p>}
 
+            {onTogglePlan && (
+              <button
+                type="button"
+                onClick={() => onTogglePlan(item, !planned)}
+                disabled={disabled}
+                aria-pressed={planned}
+                className={cn(
+                  "mt-5 flex min-h-12 w-full items-center gap-3 rounded-2xl border px-4 py-2.5 text-left transition focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-violet-500/40 disabled:opacity-50",
+                  planned ? "border-violet-600 bg-violet-600 text-white" : "border-slate-200 hover:bg-violet-50 dark:border-zinc-700 dark:hover:bg-zinc-800"
+                )}
+              >
+                <Heart className={cn("h-5 w-5 shrink-0", planned ? "fill-current" : "text-violet-600 dark:text-violet-300")} aria-hidden="true" />
+                <span className="min-w-0">
+                  <span className="block text-sm font-bold">{tr("欲しい")}</span>
+                  <span className={cn("block text-xs", planned ? "text-violet-100" : "text-slate-500 dark:text-slate-400")}>{planned ? tr("購入予定に入っています") : tr("購入予定に入れて、必要な金額に足します")}</span>
+                </span>
+              </button>
+            )}
+
             {item.kind === "normal" ? (
-              <div className="mt-6 flex items-center justify-between gap-3 rounded-2xl border border-slate-200 p-4 dark:border-zinc-700">
+              <div className="mt-3 flex items-center justify-between gap-3 rounded-2xl border border-slate-200 p-4 dark:border-zinc-700">
                 <div>
                   <p className="text-sm font-bold">{tr("所持数")}</p>
                   <p className="text-xs text-slate-500 dark:text-slate-400" aria-live="polite">
@@ -162,7 +184,7 @@ export function GoodsDetailSheet({ item, eventSchedule = EMPTY_SCHEDULE, quantit
                 <QuantityStepper value={total} disabled={disabled} label={tr("{name}の所持数", { name: item.name })} onChange={(n) => onQuantity(item, null, n)} />
               </div>
             ) : (
-              <section className="mt-6" aria-labelledby="variants-title">
+              <section className="mt-5" aria-labelledby="variants-title">
                 <div className="flex items-baseline justify-between gap-2">
                   <h3 id="variants-title" className="text-sm font-bold">
                     {tr("絵柄ごとの所持数")}
