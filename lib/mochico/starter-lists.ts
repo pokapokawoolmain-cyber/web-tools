@@ -94,6 +94,7 @@ const LIVE_LIST_ARTICLES: Partial<Record<keyof typeof LIVE_LISTS, string>> = {
   haikyu: "haikyu-zenkoku-ensei-second-lap-goods",
   rayearth: "rayearth-popup-yurakucho-2027-goods",
   heroaca: "heroaca-exhibition-sendai-goods",
+  fujiikaze: "fujii-kaze-prema-world-tour-2027-goods",
 };
 
 const loadCatalogSummary = unstable_cache(

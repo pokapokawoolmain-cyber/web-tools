@@ -40,6 +40,7 @@ export const PAGE_ICON_BG: Record<string, IconBg> = {
   "haikyu-zenkoku-ensei-second-lap-goods": ["#ffb52e", "#1b1b1f"],
   "rayearth-popup-yurakucho-2027-goods": ["#e9b85a", "#8e1f34"],
   "heroaca-exhibition-sendai-goods": ["#22a565", "#0d2f3a"],
+  "fujii-kaze-prema-world-tour-2027-goods": ["#dcff8f", "#2f7f6f"],
   "bump-of-chicken-ratio-clavis-goods": ["#2bb8ad", "#1d4f6e"],
   "chiikawa-9090-popup-2027-goods": KAWAII,
   "comiket-109-ticket-guide": ["#eaf1ff", "#ffb3cb"],

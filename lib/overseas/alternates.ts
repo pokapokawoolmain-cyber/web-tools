@@ -14,17 +14,21 @@ const CLUSTERS: Record<string, Record<string, string>> = {
     ko: "/blog/kr/yoasobi-super-planet-goyang-goods",
     en: "/blog/en/yoasobi-super-planet-singapore-merch",
   },
+  "fujii-kaze-prema": {
+    ja: "/blog/fujii-kaze-prema-world-tour-2027-goods",
+    ko: "/blog/kr/fujii-kaze-prema-seoul-goods",
+  },
 };
 
 /** 言語コード → パス（ページ内の言語リンク用） */
 export const clusterPaths = (key: string | undefined): Record<string, string> => (key ? (CLUSTERS[key] ?? {}) : {});
 
-/** metadata.alternates.languages 用。どの言語にも当てはまらない人には英語版を出す */
+/** metadata.alternates.languages 用。どの言語にも当てはまらない人には英語版（なければ日本語版）を出す */
 export function clusterLanguages(key: string | undefined): Record<string, string> | undefined {
   const c = key ? CLUSTERS[key] : undefined;
   if (!c) return undefined;
   const out: Record<string, string> = {};
   for (const [l, p] of Object.entries(c)) out[l] = `${ORIGIN}${p}`;
-  out["x-default"] = `${ORIGIN}${c.en}`;
+  out["x-default"] = `${ORIGIN}${c.en ?? c.ja}`;
   return out;
 }

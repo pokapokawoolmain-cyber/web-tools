@@ -2204,3 +2204,18 @@
   --heroMuted: #e6fbef;
   background: #f9fefb;
 }
+
+/* 藤井風 Prema World Tour：黄緑のハートと、深い緑の風 */
+.themeFujiikaze {
+  --accent: #24715f;
+  --accentInk: #174f43;
+  --lav: #eff8ec;
+  --lavDeep: #cfe8c6;
+  --heroBg: linear-gradient(165deg, #0b2b2b 0%, #17534a 55%, #2a7a62 100%);
+  --glow1: #d6ff7a;
+  --glow2: #ffb37a;
+  --glow3: #7ad6e0;
+  --markHi: rgba(190, 240, 90, 0.42);
+  --heroMuted: #effbe8;
+  background: #fbfef9;
+}
