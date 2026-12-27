@@ -12,7 +12,7 @@ export const UI = {
     fx: "台幣為參考換算：{rate}（{rateDate} 匯率，不含手續費・運費）。匯率來源：", rateFrom: "ExchangeRate-API", terms: "使用條款（日文）", privacy: "隱私權政策（日文）", aside: "ToolBoxJP 的工具",
   },
   kr: {
-    blog: "덕질 가이드", hubTitle: "내한 공연 굿즈・공연장 가이드", hubLead: "요네즈 켄시, YOASOBI, 후지이 카제 등 일본 아티스트의 내한 공연 굿즈 가격과 공연장 정보를 정리했습니다. 공식 발표가 확인된 내용만 쓰고, 아직 발표되지 않은 것은 ‘미발표’라고 적습니다.",
+    blog: "덕질 가이드", hubTitle: "내한 공연 굿즈・공연장 가이드", hubLead: "요네즈 켄시, YOASOBI, 후지이 카제 등 일본 아티스트의 내한 공연 굿즈 가격과 공연장 정보, 일본 원정 공연 정보를 정리했습니다. 공식 발표가 확인된 내용만 쓰고, 아직 발표되지 않은 것은 ‘미발표’라고 적습니다.",
     hubDesc: "일본 아티스트 내한 공연의 굿즈 가격과 공연장 가는 길. 공식 발표 기준으로 정리하고 엔화 가격에 원화 환산을 함께 적었습니다.",
     published: "작성", updated: "업데이트", by: "글: ToolBoxJP 편집부", tldr: "3줄 요약", toc: "목차", faq: "자주 묻는 질문", sources: "참고한 공식 정보와 보도", related: "함께 보면 좋은 글",
     live: "굿즈", venue: "공연장", langs: "다른 언어", home: "Mochico 소개", footer: "Mochico는 ToolBoxJP가 만든 굿즈 관리 도구이며 아티스트, 주최사, 공연장과 관계가 없습니다. 정보는 바뀔 수 있으니 출발 전에 공식 공지를 다시 확인해 주세요.",
@@ -21,7 +21,7 @@ export const UI = {
     fx: "원화는 참고용 환산입니다: {rate} ({rateDate} 환율, 수수료・배송비 제외). 환율 출처: ", rateFrom: "ExchangeRate-API", terms: "이용약관(일본어)", privacy: "개인정보처리방침(일본어)", aside: "ToolBoxJP의 도구",
   },
   en: {
-    blog: "Fan guides", hubTitle: "J-pop tour merch and venue guides", hubLead: "Merch prices, sale details and venue tips for Japanese artists on tour outside Japan. We only write what has been officially announced. If something isn't out yet, we say so.",
+    blog: "Fan guides", hubTitle: "J-pop tour merch and venue guides", hubLead: "Merch prices, sale details and venue tips for Japanese artists on tour outside Japan, plus shows in Japan that overseas fans travel for. We only write what has been officially announced. If something isn't out yet, we say so.",
     hubDesc: "Merch prices, sale details and venue guides for J-pop world tours, checked against official announcements, with yen prices converted to US dollars.",
     published: "Published", updated: "Updated", by: "By ToolBoxJP", tldr: "The short version", toc: "Contents", faq: "FAQ", sources: "Official sources and reports", related: "Read next",
     live: "Merch", venue: "Venue", langs: "Other languages", home: "About Mochico", footer: "Mochico is a merch tracker made by ToolBoxJP. It is not connected to any artist, promoter or venue. Details can change, so check the official announcement again before you go.",

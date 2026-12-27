@@ -118,11 +118,13 @@ export const PAGE_ICON_BG: Record<string, IconBg> = {
   "tw/yoasobi-super-planet-taipei-goods": YOASOBI,
   "tw/taipei-dome-guide": VENUE,
   "kr/yonezu-ghost-korea-goods": GHOST,
+  "kr/bts-arirang-japan-concert-goods": ["#c81e3a", "#1a0a12"],
   "kr/fujii-kaze-prema-seoul-goods": ["#ffe3a3", "#e39a2d"],
   "kr/yoasobi-super-planet-goyang-goods": YOASOBI,
   "kr/inspire-arena-guide": VENUE,
   "kr/gocheok-sky-dome-guide": VENUE,
   "en/kenshi-yonezu-ghost-world-tour-merch": GHOST,
+  "en/bts-arirang-japan-merch-tickets": ["#c81e3a", "#1a0a12"],
   "en/yoasobi-super-planet-singapore-merch": YOASOBI,
   "en/the-kallang-concert-guide": VENUE,
 };
