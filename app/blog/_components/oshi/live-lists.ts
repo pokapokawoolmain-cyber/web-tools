@@ -7,7 +7,7 @@ import type { BudgetItem } from "./LiveWidgets";
 
 export type LiveList = { tour: string; listUrl: string | null; items: BudgetItem[] };
 
-export const LIVE_LISTS: Record<"enhypen" | "snowman" | "mga" | "numberi" | "yoasobi" | "bigbang" | "lesserafim" | "kawaiilab" | "milk" | "jump" | "txt" | "kismy" | "hinata" | "naniwa" | "bump" | "niziu" | "andteam" | "illit" | "starto" | "uverworld" | "fukuyama" | "travisjapan" | "befirst" | "equallove" | "ado" | "pjsekai" | "jeonghanjoshua" | "nexz" | "starglow" | "nogistar" | "glay" | "kinggnu" | "voltaction" | "hololive" | "hololiveseoul" | "chiikawa9090" | "genshin" | "lapostajo1" | "lapostaini" | "lapostadxteen" | "lapostako1keyz" | "lapostamei" | "lapostaissue" | "fruitszipper" | "candytune" | "sweetsteady" | "cutiestreet" | "morestar" | "bts" | "rofmao" | "bluearchive" | "haikyu" | "rayearth" | "heroaca" | "fujiikaze" | "stpr", LiveList> = {
+export const LIVE_LISTS: Record<"enhypen" | "snowman" | "mga" | "numberi" | "yoasobi" | "bigbang" | "lesserafim" | "kawaiilab" | "milk" | "jump" | "txt" | "kismy" | "hinata" | "naniwa" | "bump" | "niziu" | "andteam" | "illit" | "starto" | "uverworld" | "fukuyama" | "travisjapan" | "befirst" | "equallove" | "ado" | "pjsekai" | "jeonghanjoshua" | "nexz" | "starglow" | "nogistar" | "glay" | "kinggnu" | "voltaction" | "hololive" | "hololiveseoul" | "chiikawa9090" | "genshin" | "lapostajo1" | "lapostaini" | "lapostadxteen" | "lapostako1keyz" | "lapostamei" | "lapostaissue" | "fruitszipper" | "candytune" | "sweetsteady" | "cutiestreet" | "morestar" | "bts" | "rofmao" | "bluearchive" | "haikyu" | "rayearth" | "heroaca" | "fujiikaze" | "stpr" | "irumakun", LiveList> = {
   numberi: {
     tour: "Number_i LIVE TOUR No.Ⅲ",
     listUrl: "https://www.toolboxjp.com/mochico/s/G6ptUDKSAeSWh62YdHchf24YdHc8Xr7EZggdAR5pslI",
@@ -1500,6 +1500,26 @@ export const LIVE_LISTS: Record<"enhypen" | "snowman" | "mga" | "numberi" | "yoa
       { name: "すとぷり ロングスリーブTシャツ", price: 5700 },
       { name: "すとぷり ぬいぐるみキーホルダー", price: 2900 },
       { name: "2層アクリルパネル", price: 3500 },
+    ],
+  },
+  irumakun: {
+    tour: "魔入りました！入間くん 10th Anniversary Collection POP UP SHOP",
+    listUrl: "https://www.toolboxjp.com/mochico/s/Lr1DWYAW_jY8AhQoCerW5V4E4wO3oMheeBV8DVaKSWg",
+    items: [
+      { name: "10th Anniversary Collection アクリルスタンド", price: 1980 },
+      { name: "10th Anniversary Collection アクリルキーホルダー", price: 1100 },
+      { name: "10th Anniversary Collection クリアファイルセット", price: 1100 },
+      { name: "10th Anniversary Collection 缶バッジコレクション", price: 550, random: true },
+      { name: "10th Anniversary Collection カードセレクション", price: 330, random: true },
+      { name: "10th Anniversary Collection アクリルパネル", price: 3300 },
+      { name: "ぴよぴよぬいぐるみキーホルダーふわふわVer.", price: 2310 },
+      { name: "B3布ポスター", price: 2200 },
+      { name: "Tシャツ", price: 4400 },
+      { name: "名場面缶バッジコレクション第2弾", price: 440, random: true },
+      { name: "名場面ステッカーセレクション第2弾", price: 330, random: true },
+      { name: "コマアートトートバッグ", price: 3300 },
+      { name: "コマアートフラットポーチ", price: 2200 },
+      { name: "ヘアアクセサリーセット", price: 2200 },
     ],
   },
 };

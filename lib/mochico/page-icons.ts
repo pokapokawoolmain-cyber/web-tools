@@ -42,6 +42,7 @@ export const PAGE_ICON_BG: Record<string, IconBg> = {
   "heroaca-exhibition-sendai-goods": ["#22a565", "#0d2f3a"],
   "fujii-kaze-prema-world-tour-2027-goods": ["#dcff8f", "#2f7f6f"],
   "sutopuri-dear-you-fanmeeting-2027-goods": ["#ffd0da", "#23605f"],
+  "irumakun-10th-anniversary-popup-2027-goods": ["#9fd3ff", "#27348f"],
   "bump-of-chicken-ratio-clavis-goods": ["#2bb8ad", "#1d4f6e"],
   "chiikawa-9090-popup-2027-goods": KAWAII,
   "comiket-109-ticket-guide": ["#eaf1ff", "#ffb3cb"],
