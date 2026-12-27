@@ -215,6 +215,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${siteUrl}/blog/uverworld-abunai-tour-2026-goods`, lastModified: blogDate("uverworld-abunai-tour-2026-goods"), changeFrequency: "weekly", priority: 0.8 },
     { url: `${siteUrl}/blog/fukuyama-kanshasai-2026-goods`, lastModified: blogDate("fukuyama-kanshasai-2026-goods"), changeFrequency: "weekly", priority: 0.8 },
     { url: `${siteUrl}/blog/travis-japan-jewelry-basket-goods`, lastModified: blogDate("travis-japan-jewelry-basket-goods"), changeFrequency: "weekly", priority: 0.8 },
+    { url: `${siteUrl}/blog/bts-arirang-japan-goods`, lastModified: blogDate("bts-arirang-japan-goods"), changeFrequency: "weekly", priority: 0.8 },
+    { url: `${siteUrl}/blog/rof-mao-3rd-live-tri-all-in-goods`, lastModified: blogDate("rof-mao-3rd-live-tri-all-in-goods"), changeFrequency: "weekly", priority: 0.8 },
     { url: `${siteUrl}/blog/befirst-dome-tour-2027-goods`, lastModified: blogDate("befirst-dome-tour-2027-goods"), changeFrequency: "weekly", priority: 0.8 },
     { url: `${siteUrl}/blog/equal-love-tokyo-dome-goods`, lastModified: blogDate("equal-love-tokyo-dome-goods"), changeFrequency: "weekly", priority: 0.8 },
     { url: `${siteUrl}/blog/ado-utattemita-tour-2027-goods`, lastModified: blogDate("ado-utattemita-tour-2027-goods"), changeFrequency: "weekly", priority: 0.8 },

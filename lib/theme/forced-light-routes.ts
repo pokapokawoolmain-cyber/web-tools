@@ -57,6 +57,8 @@ export const MOCHICO_ARTICLE_PATHS = [
   "/blog/uverworld-abunai-tour-2026-goods",
   "/blog/fukuyama-kanshasai-2026-goods",
   "/blog/travis-japan-jewelry-basket-goods",
+  "/blog/bts-arirang-japan-goods",
+  "/blog/rof-mao-3rd-live-tri-all-in-goods",
   "/blog/befirst-dome-tour-2027-goods",
   "/blog/equal-love-tokyo-dome-goods",
   "/blog/ado-utattemita-tour-2027-goods",

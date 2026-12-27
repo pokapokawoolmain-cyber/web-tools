@@ -88,6 +88,8 @@ const LIVE_LIST_ARTICLES: Partial<Record<keyof typeof LIVE_LISTS, string>> = {
   sweetsteady: "kawaii-lab-5th-tour-sweet-steady-goods",
   cutiestreet: "kawaii-lab-5th-tour-cutie-street-goods",
   morestar: "kawaii-lab-5th-tour-more-star-goods",
+  bts: "bts-arirang-japan-goods",
+  rofmao: "rof-mao-3rd-live-tri-all-in-goods",
 };
 
 const loadCatalogSummary = unstable_cache(
