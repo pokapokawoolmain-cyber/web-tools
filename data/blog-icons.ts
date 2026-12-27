@@ -116,6 +116,7 @@ export const BLOG_ICONS: Record<string, BlogIcon> = {
   "fujii-kaze-prema-world-tour-2027-goods": { icon: Music, color: "#2f7f6f" },
   "sutopuri-dear-you-fanmeeting-2027-goods": { icon: Mail, color: "#c22b4f" },
   "irumakun-10th-anniversary-popup-2027-goods": { icon: Crown, color: "#3a49b0" },
+  "snow-miku-2027-goods": { icon: Snowflake, color: "#8a4fc4" },
   "chiikawa-9090-popup-2027-goods": { icon: Sparkles, color: "#d6337f" },
   "genshin-yukiguni-fantasia-popup-goods": { icon: Sparkles, color: "#0a7bbf" },
   "laposta-2027-jo1-goods": { icon: Users, color: "#b8860b" },

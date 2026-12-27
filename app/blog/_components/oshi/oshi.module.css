@@ -2249,3 +2249,18 @@
   --heroMuted: #edf2ff;
   background: #fbfcff;
 }
+
+/* SNOW MIKU 2027：夜空の紫と、変身のハートのピンク */
+.themeSnowmiku {
+  --accent: #8a4fc4;
+  --accentInk: #5f3399;
+  --lav: #f8f1fd;
+  --lavDeep: #e4d0f5;
+  --heroBg: linear-gradient(165deg, #231449 0%, #5a3699 55%, #9c4fae 100%);
+  --glow1: #8fe3ff;
+  --glow2: #ff8fcb;
+  --glow3: #ffe3f4;
+  --markHi: rgba(255, 130, 195, 0.5);
+  --heroMuted: #f8eeff;
+  background: #fefcff;
+}
