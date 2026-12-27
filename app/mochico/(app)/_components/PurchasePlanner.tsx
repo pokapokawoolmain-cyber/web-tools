@@ -7,7 +7,7 @@
 //   * 通知は送らない。カレンダー登録（.ics）は本人が押したときだけ作る
 // ============================================================
 import { useEffect, useMemo, useRef, useState } from "react";
-import { CalendarPlus, Check, ExternalLink, ListChecks, ShoppingBag, X } from "lucide-react";
+import { CalendarPlus, Check, ChevronDown, ExternalLink, ListChecks, ShoppingBag, X } from "lucide-react";
 import { formatPrice } from "@/lib/goods/format";
 import { buildEventIcs } from "@/lib/goods/ics";
 import { liveCountdown, nextStep, planTotals } from "@/lib/goods/planner";
@@ -36,6 +36,8 @@ export function PurchasePlanner({ event, goods, quantities, plans, now, readOnly
   const tr = useTr();
   const locale = useLocale();
   const [sheet, setSheet] = useState(false);
+  // ふだんは2行の要約だけ（グッズをすぐ見られるように）。押すと詳しい内容と操作を開く
+  const [expanded, setExpanded] = useState(false);
   const totals = useMemo(() => planTotals(goods, quantities, plans), [goods, quantities, plans]);
   const live = liveCountdown(event.startDate, event.endDate, now, locale);
   const step = useMemo(() => nextStep(event.schedule ?? EMPTY_SCHEDULE, goods, quantities, plans, now, locale), [event.schedule, goods, quantities, plans, now, locale]);
@@ -70,22 +72,51 @@ export function PurchasePlanner({ event, goods, quantities, plans, now, readOnly
   }
 
   return (
-    <section aria-label={tr("当日までのチェック")} className="mt-5 rounded-2xl border border-violet-200 bg-gradient-to-b from-violet-50 to-white p-4 dark:border-violet-900/60 dark:from-violet-950/40 dark:to-zinc-900">
-      {/* 開催までの日数と、次にやること */}
-      <div className="flex flex-wrap items-center gap-2">
+    <section aria-label={tr("当日までのチェック")} className="mt-3 rounded-2xl border border-violet-200 bg-gradient-to-b from-violet-50 to-white dark:border-violet-900/60 dark:from-violet-950/40 dark:to-zinc-900">
+      {/* 要約: 開催までの日数・次にやること・金額 */}
+      <button
+        type="button"
+        onClick={() => setExpanded((v) => !v)}
+        aria-expanded={expanded}
+        aria-controls="planner-body"
+        className="flex w-full items-center gap-2 rounded-2xl px-3 py-2.5 text-left focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-violet-500/40"
+      >
+        <span className="min-w-0 flex-1">
+          <span className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
         {live && (
           <span
             className={cn(
-              "inline-flex items-center rounded-full px-3 py-1 text-sm font-bold",
+              "inline-flex shrink-0 items-center rounded-full px-2.5 py-0.5 text-xs font-bold",
               live.state === "after" ? "bg-slate-100 text-slate-600 dark:bg-zinc-800 dark:text-slate-300" : "bg-violet-600 text-white"
             )}
           >
             {live.label}
           </span>
         )}
-      </div>
+            {!expanded && step && (
+              <span className={cn("min-w-0 text-[13px] font-bold leading-snug", step.tone === "urgent" ? "text-amber-800 dark:text-amber-200" : "text-slate-800 dark:text-slate-100")}>{step.title}</span>
+            )}
+            {(expanded || !step) && !live && <span className="text-[13px] font-bold text-slate-800 dark:text-slate-100">{tr("当日までのチェック")}</span>}
+          </span>
+          {!expanded && goods.length > 0 && (
+            <span className="mt-1 flex flex-wrap gap-x-3 text-xs tabular-nums text-slate-600 dark:text-slate-400">
+              <span>
+                {tr("これから買う")} <b className="text-violet-700 dark:text-violet-300">{yen(totals.needYen)}</b> {tr("{n}点", { n: totals.toBuy })}
+              </span>
+              <span>
+                {tr("購入済み")} <b className="text-slate-900 dark:text-white">{yen(totals.spentYen)}</b> {tr("{n}点", { n: totals.owned })}
+              </span>
+            </span>
+          )}
+        </span>
+        <span className="flex shrink-0 items-center gap-0.5 text-xs font-bold text-violet-700 dark:text-violet-300">
+          {expanded ? tr("閉じる") : tr("くわしく")}
+          <ChevronDown className={cn("h-4 w-4 transition-transform", expanded && "rotate-180")} aria-hidden="true" />
+        </span>
+      </button>
+      <div id="planner-body" hidden={!expanded} className="px-3 pb-3">
       {step && (
-        <div className={cn("mt-3 rounded-xl px-3 py-2.5", step.tone === "urgent" ? "bg-amber-50 ring-1 ring-amber-200 dark:bg-amber-950/40 dark:ring-amber-900" : "bg-white ring-1 ring-violet-100 dark:bg-zinc-900 dark:ring-zinc-800")}>
+        <div className={cn("rounded-xl px-3 py-2.5", step.tone === "urgent" ? "bg-amber-50 ring-1 ring-amber-200 dark:bg-amber-950/40 dark:ring-amber-900" : "bg-white ring-1 ring-violet-100 dark:bg-zinc-900 dark:ring-zinc-800")}>
           <p className="text-[11px] font-bold text-violet-700 dark:text-violet-300">{tr("次にやること")}</p>
           <p className={cn("mt-0.5 font-bold", step.tone === "urgent" ? "text-amber-900 dark:text-amber-200" : "text-slate-900 dark:text-white")}>
             {step.tone === "done" && <Check className="mr-1 inline h-4 w-4 text-pink-600" aria-hidden="true" />}
@@ -157,6 +188,7 @@ export function PurchasePlanner({ event, goods, quantities, plans, now, readOnly
         )}
       </div>
       {ics && <p className="mt-2 text-[11px] leading-relaxed text-slate-500 dark:text-slate-400">{tr("開催日と予約・販売の日時を、スマホのカレンダーに入れられます（通知はカレンダーの設定で）。")}</p>}
+      </div>
 
       <PlanSheet open={sheet} goods={goods} quantities={quantities} plans={plans} readOnly={readOnly} onToggle={onTogglePlan} onClose={() => setSheet(false)} />
     </section>

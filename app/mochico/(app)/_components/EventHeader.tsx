@@ -19,28 +19,30 @@ export function EventHeader({ event, isOwner, fromCache = false }: { event: Good
 
   return (
     <header>
-      <Link
-        href="/mochico/events"
-        className="-ml-2 inline-flex min-h-10 items-center gap-0.5 rounded-lg px-2 text-sm font-medium text-slate-600 hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:text-slate-400 dark:hover:bg-zinc-800"
-      >
-        <ChevronLeft className="h-4 w-4" aria-hidden="true" />
-        {tr("マイイベント")}
-      </Link>
+      <div className="flex items-center justify-between gap-2">
+        <Link
+          href="/mochico/events"
+          className="-ml-2 inline-flex min-h-10 items-center gap-0.5 rounded-lg px-2 text-sm font-medium text-slate-600 hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:text-slate-400 dark:hover:bg-zinc-800"
+        >
+          <ChevronLeft className="h-4 w-4" aria-hidden="true" />
+          {tr("マイイベント")}
+        </Link>
+        {!isOwner && (
+          <p className="inline-flex shrink-0 items-center rounded-full bg-pink-50 px-2.5 py-0.5 text-xs font-bold text-pink-700 dark:bg-pink-950/50 dark:text-pink-300">
+            {tr("共有されたリスト")}
+          </p>
+        )}
+      </div>
 
       {event.coverUrl && (
-        <div className="mt-2 aspect-[5/2] w-full overflow-hidden rounded-2xl bg-slate-200 sm:aspect-[4/1] dark:bg-zinc-800">
+        <div className="mt-1 aspect-[7/2] w-full overflow-hidden rounded-2xl bg-slate-200 sm:aspect-[4/1] dark:bg-zinc-800">
           {/* eslint-disable-next-line @next/next/no-img-element -- 署名付きURL */}
           <img src={event.coverUrl} alt="" className="h-full w-full object-cover" fetchPriority="high" />
         </div>
       )}
 
-      <div className="mt-3 flex items-start gap-3">
+      <div className="mt-2 flex items-start gap-3">
         <div className="min-w-0 flex-1">
-          {!isOwner && (
-            <p className="mb-1 inline-flex items-center rounded-full bg-pink-50 px-2.5 py-0.5 text-xs font-bold text-pink-700 dark:bg-pink-950/50 dark:text-pink-300">
-              {tr("共有されたリスト")}
-            </p>
-          )}
           <h1 className="text-xl font-bold leading-snug text-slate-900 sm:text-2xl dark:text-white">{event.title}</h1>
           {date && (
             <p className="mt-1 flex items-center gap-1 text-sm text-slate-600 dark:text-slate-400">

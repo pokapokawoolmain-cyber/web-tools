@@ -432,3 +432,48 @@ test("iPhone 幅: イベント画面・登録フォームで横はみ出しな�
     expect(w, path).toBeLessThanOrEqual(390);
   }
 });
+
+test("イベント画面: チェックの要約はたたまれ、カードと詳細の「欲しい」が購入予定に保存される", async () => {
+  await pageA.setViewportSize({ width: 375, height: 667 });
+  await pageA.goto(eventPath);
+  // ふだんは要約だけ。押すと操作が出て、もう一度押すとたたむ
+  const planner = pageA.getByRole("region", { name: "当日までのチェック" });
+  const pick = planner.getByRole("button", { name: /買うものを選ぶ|購入予定を見直す/ });
+  await expect(pick).toBeHidden();
+  await planner.getByRole("button", { name: /くわしく/ }).click();
+  await expect(pick).toBeVisible();
+  await planner.getByRole("button", { expanded: true }).click();
+  await expect(pick).toBeHidden();
+
+  // 未取得の通常グッズを1つ作って、カードの「欲しい」を押す（取得状況は変わらない）
+  const admin = await adminClient();
+  const { error } = await admin.from("goods").insert({ event_id: eventPath.split("/").pop()!, name: "欲しいテスト", price: 1234, sort_order: 999 });
+  expect(error).toBeNull();
+  await pageA.reload();
+  const want = pageA.getByRole("button", { name: "欲しいテストを購入予定に入れる" });
+  await expect(want).toHaveAttribute("aria-pressed", "false");
+  await want.click();
+  await expect(want).toHaveAttribute("aria-pressed", "true");
+  await expect(goodsCard(pageA, "欲しいテスト")).toHaveAttribute("aria-pressed", "false");
+  await expect(planner).toContainText("1,234");
+  // 続けて何度押しても、最後の状態が保存される
+  for (let i = 0; i < 4; i++) await want.click();
+  await expect(want).toHaveAttribute("aria-pressed", "true");
+  await pageA.waitForTimeout(1500);
+  await pageA.reload();
+  await expect(want).toHaveAttribute("aria-pressed", "true");
+
+  // 詳細からも切り替えられる
+  await openDetail(pageA, "欲しいテスト");
+  const inSheet = pageA.locator("dialog[open]").locator("button[aria-pressed]").filter({ hasText: "欲しい" });
+  await expect(inSheet).toHaveAttribute("aria-pressed", "true");
+  await inSheet.click();
+  await expect(inSheet).toHaveAttribute("aria-pressed", "false");
+  await closeDetail(pageA);
+  await expect(want).toHaveAttribute("aria-pressed", "false");
+
+  // 取得済みにしたら「欲しい」は出さない
+  await goodsCard(pageA, "欲しいテスト").click();
+  await expect(goodsCard(pageA, "欲しいテスト")).toHaveAttribute("aria-pressed", "true");
+  await expect(want).toHaveCount(0);
+});

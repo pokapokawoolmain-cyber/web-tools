@@ -34,7 +34,36 @@ export async function fetchOtp(email: string, notBefore: number): Promise<string
   throw new Error(`OTP mail not found for ${email}`);
 }
 
+/**
+ * ストリーミングで届いた中身が画面に差し込まれるまで待つ。
+ * 差し込み前は、同じ中身が隠れた div（id="S:…"）にもあり、要素が二重に見えてテストが不安定になる。
+ * 差し込まれないまま残る不具合なら、ここで時間切れになって分かる
+ */
+async function settle(page: Page) {
+  await page.waitForFunction(() => !document.querySelector('div[hidden][id^="S:"]'), null, { timeout: 15_000 });
+}
+
+/** このページの goto / reload のあとに、必ず settle を待つようにする */
+const settled = new WeakSet<Page>();
+function settleAfterNavigation(page: Page) {
+  if (settled.has(page)) return;
+  settled.add(page);
+  const goto = page.goto.bind(page);
+  const reload = page.reload.bind(page);
+  page.goto = async (...args) => {
+    const res = await goto(...args);
+    await settle(page);
+    return res;
+  };
+  page.reload = async (...args) => {
+    const res = await reload(...args);
+    await settle(page);
+    return res;
+  };
+}
+
 export async function login(page: Page, email: string, next = "/mochico/events", landing?: RegExp) {
+  settleAfterNavigation(page);
   await page.goto(`/mochico/login?next=${encodeURIComponent(next)}`);
   await page.getByLabel("メールアドレス").fill(email);
   const sentAt = Date.now();
@@ -44,6 +73,7 @@ export async function login(page: Page, email: string, next = "/mochico/events",
   await page.getByLabel("ログインコード").fill(code);
   await page.getByRole("button", { name: "ログイン", exact: true }).click();
   await page.waitForURL(landing ?? ((u) => u.pathname === next));
+  await settle(page);
 }
 
 export async function logout(page: Page) {

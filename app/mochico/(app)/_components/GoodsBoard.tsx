@@ -14,7 +14,7 @@
 // ============================================================
 import { useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
-import { ArrowDownUp, Check, Info, Layers, Plus, Search, Settings2, X } from "lucide-react";
+import { ArrowDownUp, Check, Heart, Info, Layers, Plus, Search, Settings2, X } from "lucide-react";
 import { AppMascot } from "@/components/mochico/MascotColorContext";
 import { goodsBrowserClient } from "@/lib/goods/supabase/browser";
 import { loadUiState, saveSnapshot, saveUiState } from "@/lib/goods/cache/idb";
@@ -217,6 +217,9 @@ export function GoodsBoard({ userId, event, goods, categories, initialQuantities
   }, [fromCache, readOnly, toast, tr]);
 
   // 購入予定（purchase_plans）: その場で保存。失敗したら元に戻す
+  //   グッズごとに順番に送り、続けて押したときは最後の状態だけを残す（追加と取り消しの順番が入れ替わらないように）
+  const planWanted = useRef<Record<string, boolean>>({});
+  const planQueue = useRef<Record<string, Promise<void>>>({});
   const togglePlan = useCallback(
     async (item: GoodsItem, on: boolean) => {
       if (guardReadOnly()) return;
@@ -227,19 +230,25 @@ export function GoodsBoard({ userId, event, goods, categories, initialQuantities
         return n;
       });
       if (own === "planned") setSticky((s) => new Set(s).add(item.id));
-      const client = goodsBrowserClient();
-      const { error } = on
-        ? await client.from("purchase_plans").upsert({ user_id: userId, goods_id: item.id }, { onConflict: "user_id,goods_id", ignoreDuplicates: true })
-        : await client.from("purchase_plans").delete().eq("user_id", userId).eq("goods_id", item.id);
-      if (error) {
-        setPlans((s) => {
-          const n = new Set(s);
-          if (on) n.delete(item.id);
-          else n.add(item.id);
-          return n;
-        });
-        toast.show(navigator.onLine ? tr("「{name}」の購入予定を保存できませんでした。もう一度お試しください。", { name: item.name }) : tr("オフラインのため保存できませんでした。"), { tone: "error" });
-      }
+      planWanted.current[item.id] = on;
+      const before = planQueue.current[item.id] ?? Promise.resolve();
+      planQueue.current[item.id] = before.then(async () => {
+        if (planWanted.current[item.id] !== on) return; // 待っている間に押し直された
+        const client = goodsBrowserClient();
+        const { error } = on
+          ? await client.from("purchase_plans").upsert({ user_id: userId, goods_id: item.id }, { onConflict: "user_id,goods_id", ignoreDuplicates: true })
+          : await client.from("purchase_plans").delete().eq("user_id", userId).eq("goods_id", item.id);
+        if (error && planWanted.current[item.id] === on) {
+          setPlans((s) => {
+            const n = new Set(s);
+            if (on) n.delete(item.id);
+            else n.add(item.id);
+            return n;
+          });
+          toast.show(navigator.onLine ? tr("「{name}」の購入予定を保存できませんでした。もう一度お試しください。", { name: item.name }) : tr("オフラインのため保存できませんでした。"), { tone: "error" });
+        }
+      });
+      await planQueue.current[item.id];
     },
     [guardReadOnly, own, toast, tr, userId]
   );
@@ -302,20 +311,20 @@ export function GoodsBoard({ userId, event, goods, categories, initialQuantities
       <PurchasePlanner event={event} goods={goods} quantities={quantities} plans={plans} now={now} readOnly={readOnly} onTogglePlan={togglePlan} />
 
       {/* 進捗（イベント全体） */}
-      <section aria-label={tr("取得状況")} className="mt-5 rounded-2xl border border-slate-200 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-900">
-        <div className="flex items-end justify-between gap-3">
-          <p className="text-slate-900 dark:text-white">
-            <span className="text-3xl font-bold tabular-nums">{ownedCount}</span>
-            <span className="mx-1 text-lg text-slate-400">/</span>
-            <span className="text-lg font-bold tabular-nums">{total}</span>
-            <span className="ml-1.5 text-sm text-slate-500 dark:text-slate-400">{tr("取得")}</span>
+      <section aria-label={tr("取得状況")} className="mt-3 px-1">
+        <div className="flex items-center gap-3">
+          <p className="shrink-0 text-slate-900 dark:text-white">
+            <span className="text-xl font-bold tabular-nums">{ownedCount}</span>
+            <span className="mx-0.5 text-sm text-slate-400">/</span>
+            <span className="text-sm font-bold tabular-nums">{total}</span>
+            <span className="ml-1 text-xs text-slate-500 dark:text-slate-400">{tr("取得")}</span>
           </p>
-          <p className={cn("text-2xl font-bold tabular-nums", total > 0 && ownedCount === total ? "text-pink-600 dark:text-pink-400" : "text-slate-700 dark:text-slate-200")}>
+          <div className="min-w-0 flex-1">
+            <ProgressBar owned={ownedCount} total={total} />
+          </div>
+          <p className={cn("shrink-0 text-base font-bold tabular-nums", total > 0 && ownedCount === total ? "text-pink-600 dark:text-pink-400" : "text-slate-700 dark:text-slate-200")}>
             {pct}%
           </p>
-        </div>
-        <div className="mt-2.5">
-          <ProgressBar owned={ownedCount} total={total} />
         </div>
         {total > 0 && ownedCount === total && (
           <p className="mt-3 flex items-center gap-2 text-sm font-bold text-pink-600 dark:text-pink-400">
@@ -483,7 +492,7 @@ export function GoodsBoard({ userId, event, goods, categories, initialQuantities
       ) : (
         <ul className="mt-2 grid grid-cols-2 gap-2.5 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
           {visible.map((g) => (
-            <GoodsCard key={g.id} item={g} quantities={quantities} planned={plans.has(g.id)} pop={popId === g.id} disabled={readOnly} onTap={() => tap(g)} onInfo={() => setDetailId(g.id)} />
+            <GoodsCard key={g.id} item={g} quantities={quantities} planned={plans.has(g.id)} pop={popId === g.id} disabled={readOnly} onTap={() => tap(g)} onInfo={() => setDetailId(g.id)} onPlan={fromCache ? undefined : () => togglePlan(g, !plans.has(g.id))} />
           ))}
         </ul>
       )}
@@ -500,7 +509,7 @@ export function GoodsBoard({ userId, event, goods, categories, initialQuantities
         </Link>
       )}
 
-      <GoodsDetailSheet item={detail} eventSchedule={eventSchedule} quantities={quantities} isOwner={isOwner && !fromCache} disabled={readOnly} onQuantity={setQuantity} onClose={() => setDetailId(null)} />
+      <GoodsDetailSheet item={detail} eventSchedule={eventSchedule} quantities={quantities} isOwner={isOwner && !fromCache} disabled={readOnly} onQuantity={setQuantity} planned={!!detail && plans.has(detail.id)} onTogglePlan={fromCache ? undefined : togglePlan} onClose={() => setDetailId(null)} />
       {isOwner && !fromCache && (
         <CategoryEditor open={editCategories} eventId={event.id} categories={categories} counts={categoryCounts} onClose={() => setEditCategories(false)} />
       )}
@@ -534,6 +543,7 @@ function GoodsCard({
   disabled,
   onTap,
   onInfo,
+  onPlan,
 }: {
   item: GoodsItem;
   quantities: Quantities;
@@ -543,6 +553,8 @@ function GoodsCard({
   disabled: boolean;
   onTap: () => void;
   onInfo: () => void;
+  /** 「欲しい（購入予定）」の切り替え。オフライン表示では渡さない */
+  onPlan?: () => void;
 }) {
   const tr = useTr();
   const locale = useLocale();
@@ -616,10 +628,6 @@ function GoodsCard({
               {tr("未取得")}
             </span>
           )}
-          {/* 購入予定（まだ取得していないものだけ。取得したら「取得済み」が優先） */}
-          {planned && !owned && (
-            <span className="absolute bottom-1.5 right-1.5 rounded-full bg-violet-600 px-2 py-0.5 text-[11px] font-bold text-white shadow-sm">{tr("購入予定")}</span>
-          )}
           {/* 数量（2個以上、またはランダムで合計がある場合だけ。カードの情報量を増やしすぎない） */}
           {(qty >= 2 || (random && qty > 0)) && (
             <span className="absolute bottom-1.5 right-1.5 rounded-full bg-slate-900/80 px-2 py-0.5 text-xs font-bold tabular-nums text-white" aria-hidden="true">
@@ -635,11 +643,12 @@ function GoodsCard({
         <div className="flex flex-1 flex-col gap-0.5 px-2.5 pb-2.5 pt-2">
           {item.category && <span className="line-clamp-1 text-[11px] font-medium text-slate-500 dark:text-slate-400">{item.category}</span>}
           <span className="line-clamp-2 min-h-[2.5em] text-[13px] font-bold leading-tight text-slate-900 dark:text-white">{item.name}</span>
-          <span className={cn("mt-auto pt-1 text-sm font-bold tabular-nums", item.price === null ? "text-slate-500 dark:text-slate-400" : "text-slate-900 dark:text-slate-100")}>
-            {price}
-          </span>
           {/* イベントと違う個別の予約・販売があるグッズだけ表示（イベント全体の期間は見出しに1回だけ） */}
           {item.scheduleOverride && !isScheduleEmpty(item.ownSchedule ?? EMPTY_SCHEDULE) && <ScheduleLine schedule={item.ownSchedule} compact className="pt-0.5 text-[11px]" />}
+          {/* 価格の行の右に「欲しい」を重ねるので、その高さと幅を空けておく */}
+          <span className={cn("mt-auto text-sm font-bold tabular-nums", onPlan && !owned ? "flex min-h-8 items-center pr-9 pt-0.5 leading-tight min-[375px]:pr-[62px]" : "pt-1", item.price === null ? "text-slate-500 dark:text-slate-400" : "text-slate-900 dark:text-slate-100")}>
+            {price}
+          </span>
         </div>
       </button>
       <button
@@ -652,6 +661,27 @@ function GoodsCard({
           <Info className="h-4 w-4" aria-hidden="true" />
         </span>
       </button>
+      {/* 「欲しい」= 購入予定。まだ取得していないものだけに出す（取得したら「取得済み」が優先。変更は詳細から） */}
+      {onPlan && !owned && (
+        <button
+          type="button"
+          onClick={onPlan}
+          aria-pressed={planned}
+          aria-disabled={disabled || undefined}
+          aria-label={tr("{name}を購入予定に入れる", { name: item.name })}
+          className="absolute bottom-0 right-0 flex min-h-11 min-w-11 items-end justify-end p-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500"
+        >
+          <span
+            className={cn(
+              "flex h-8 items-center gap-0.5 whitespace-nowrap rounded-full px-2 text-xs font-bold transition",
+              planned ? "bg-violet-600 text-white" : "border border-slate-300 bg-white text-slate-700 dark:border-zinc-600 dark:bg-zinc-900 dark:text-slate-200"
+            )}
+          >
+            <Heart className={cn("h-3.5 w-3.5 shrink-0", planned && "fill-current")} aria-hidden="true" />
+            <span className="hidden min-[375px]:inline">{tr("欲しい")}</span>
+          </span>
+        </button>
+      )}
     </li>
   );
 }
