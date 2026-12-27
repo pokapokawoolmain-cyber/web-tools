@@ -10,6 +10,6 @@ export default function OpengraphImage() {
   return renderMochicoArticleOg({
     kicker: "推し活ガイド｜プロジェクトセカイ",
     title: "セカライ6th グッズ",
-    subLines: ["神戸の物販整理券・", "購入制限・会場受取"],
+    subLines: ["横浜の会場受取は1/15 17時から", "グッズ24点の値段・購入制限"],
   });
 }

@@ -54,17 +54,17 @@ export default function Page() {
           hololive RECORDS MUSIC STAGE 2027 <mark>グッズ</mark>
         </>
       }
-      heroLead="2027年1月9日・10日に K-Arena Yokohama で開かれる「hololive RECORDS MUSIC STAGE 2027」。応援セットとペンライト・Tシャツ・タオルなどライブグッズ6点の価格、販売期間、チケットの一般発売を、公式サイトの案内だけでまとめました。"
-      stickers={["K-Arena Yokohama", "応援セット", "グッズ6点", "一般発売 12/26"]}
+      heroLead="2027年1月9日・10日に K-Arena Yokohama で開かれる「hololive RECORDS MUSIC STAGE 2027」。応援セットとペンライト・Tシャツ・タオルなどライブグッズ6点の価格、販売期間、発売中の一般チケットを、公式サイトの案内だけでまとめました。"
+      stickers={["K-Arena Yokohama", "応援セット", "グッズ6点", "一般発売中（先着）"]}
       unofficialNote="この記事は、hololive RECORDS 公式サイト（MUSIC STAGE 2027 特設ページ・お知らせ）の案内をもとに ToolBoxJP 編集部がまとめた非公式のガイドです。カバー株式会社とは関係ありません。出かける前に必ず公式の最新情報を確認してください（2026年12月22日時点）。"
     >
       <Tldr
         items={[
           <>1/9(土) DAY1・1/10(日) DAY2、会場は K-Arena Yokohama</>,
-          <>ライブグッズの販売（オンライン）は 12/7(月) 18:00 で終了。会場での販売は 12/22 時点で公式に書かれていません（未発表）</>,
+          <>ライブグッズの販売（オンライン）は 12/7(月) 18:00 で終了。会場での販売は 12/28 時点で公式に書かれていません（未発表）</>,
           <>応援セット（10,400円）はペンライト・Tシャツ・タオルのセット。リストの合計 {yen(TOTAL)} は、このセットと単品を両方足した数字です</>,
           <>単品だけ（ペンライト・Tシャツ・タオル・リュック・キャップ）なら {yen(SINGLES)}</>,
-          <>チケットの一般発売はローチケで 12/26(土) 12:00 から</>,
+          <>チケットの一般発売は、ローチケで 12/26(土) 12:00 に始まった（先着・1人2枚まで）</>,
         ]}
       />
 
@@ -101,9 +101,12 @@ export default function Page() {
           <strong>現地チケット</strong>：S席・バルコニー席 15,000円、A席 11,000円、B席 9,000円（税込）。
         </li>
         <li>
-          <strong>一般発売</strong>：ローチケで 2026年12月26日(土) 12:00 から。1人2枚まで、チケットに氏名が印字されます。
+          <strong>一般発売</strong>：ローチケで 2026年12月26日(土) 12:00 に始まりました（先着順）。残りはローチケで確認してください。1人2枚まで、チケットに氏名が印字されます。
         </li>
         <li>配信チケット（SPWN・ZAIKO）もあり、アーカイブは 2027年2月10日 23:59 まで見られます。</li>
+        <li>
+          <strong>海外の映画館でのライブビューイング</strong>（両日とも日本時間 18:30〜）が、オーストラリア・韓国・香港・インドネシア・マカオ・マレーシア・タイ・台湾で行われます。このお知らせに日本の映画館は入っていません。
+        </li>
       </ul>
 
       <H2 id="goods" num={2}>
@@ -137,7 +140,7 @@ export default function Page() {
         <li>発送は2026年12月下旬までの予定です。</li>
         <li>特設ページには「後日再販売を行う可能性がある」とだけ書かれています。再販の日程は発表されていません。</li>
         <li>
-          <strong>会場での販売</strong>：12/22 の時点で、特設ページに会場販売の案内はありません（未発表）。
+          <strong>会場での販売</strong>：12/28 の時点で、特設ページに会場販売の案内はありません（未発表）。
         </li>
         <li>11/18 には「デジタルメッセージボード」の販売も始まっています（詳細は特設ページ）。</li>
       </ul>
@@ -169,7 +172,8 @@ export default function Page() {
       />
       <Sources
         items={[
-          { href: SITE, label: "hololive RECORDS MUSIC STAGE 2027 特設ページ（出演・チケット・MERCH）2026年12月22日確認" },
+          { href: SITE, label: "hololive RECORDS MUSIC STAGE 2027 特設ページ（出演・チケット・MERCH）2026年12月28日確認" },
+          { href: "https://hololive-records.com/news/261223/", label: "hololive RECORDS「hololive RECORDS MUSIC STAGE 2027：ライブビューイング」（2026年12月23日）" },
           { href: "https://hololive-records.com/news/261117/", label: "hololive RECORDS「ライブグッズの販売がスタート！」（2026年11月17日）" },
           { href: "https://hololive-records.com/news/261209/", label: "hololive RECORDS「現地チケット追加3次先行申込が決定！」（2026年12月9日）" },
         ]}

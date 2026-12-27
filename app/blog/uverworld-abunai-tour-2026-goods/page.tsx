@@ -5,6 +5,7 @@ import { mochicoArticleMeta } from "../_components/mochico/meta";
 import {
   ArticleAd,
   Bubble,
+  Card,
   Checklist,
   H2,
   MochicoListCard,
@@ -65,12 +66,11 @@ export default function Page() {
           UVERworld「危ない」TOUR <mark>グッズ</mark>と物販整理券
         </>
       }
-      heroLead="12/30・31 のマリンメッセ福岡で締めくくる「UVERworld LIVE “危ない” TOUR 2026」。物販は両日11:00から、LINE の物販整理券は 12/27(日) 21:00 から先着で申し込めます。グッズ28種の価格、会場ごとに色が違うソックスまで、公式の案内だけでまとめました。"
+      heroLead="12/30・31 のマリンメッセ福岡で締めくくる「UVERworld LIVE “危ない” TOUR 2026」。物販は両日11:00から、LINE の物販整理券は 12/27(日) 21:00 に先着順の受付が始まりました（申し込めるのは2日のうち1日だけ）。グッズ28種の価格、会場ごとに色が違うソックスまで、公式の案内だけでまとめました。"
       stickers={["危ない TOUR", "LINE 整理券", "グッズ28種", "生誕祭限定"]}
       heroExtra={
         <LiveCountdown
           shows={[
-            { label: "福岡の物販整理券 申込開始", start: "2026-12-27T21:00:00+09:00" },
             { label: "マリンメッセ福岡 12/30 開演", start: "2026-12-30T17:00:00+09:00" },
             { label: "マリンメッセ福岡 12/31 開演", start: "2026-12-31T16:00:00+09:00" },
           ]}
@@ -86,7 +86,7 @@ export default function Page() {
         items={[
           <>福岡の物販は 12/30・31 とも11:00から</>,
           <>最初の2時間は LINE の物販整理券の時間。整理券がなくても、そのあとの「フリー販売」で買える</>,
-          <>福岡の整理券は <strong>12/27(日) 21:00 から先着順</strong>で申し込み</>,
+          <>福岡の整理券は 12/27(日) 21:00 に受付開始・先着順。<strong>12/30 と 31 のどちらか1日だけ</strong>申し込める</>,
           <>チケットがなくても買える。グッズ28種を1つずつ買うと {yen(TOTAL)}</>,
           <>ソックスは会場ごとに色が違う（福岡はネイビー）</>,
         ]}
@@ -153,10 +153,17 @@ export default function Page() {
       </p>
       <ol>
         <li>UVERworld 公式 LINE アカウントを友だち追加する。</li>
-        <li>申込開始時刻（福岡は 12/27(日) 21:00）に申し込む。整理番号は<strong>申し込みの先着順</strong>です。</li>
+        <li>トーク画面の下の「物販整理券」から、行く日を選んで申し込む（福岡は 12/27(日) 21:00 に受付開始）。整理番号は<strong>申し込みの先着順</strong>で、すぐに表示されます。友だち追加だけでは申し込みになりません。</li>
         <li>当日は整理券の時間帯に販売場所へ。整理券がない人は、フリー販売の時間から買えます。</li>
       </ol>
-      <Bubble>21時ちょうどの先着順。スマホのアラームを 20:55 にセットしておくと安心だよ。</Bubble>
+      <ul>
+        <li>
+          <strong>申し込めるのは1人1枚、12/30 か 12/31 のどちらか1日だけ</strong>です。公演のチケットがない人も申し込めます。
+        </li>
+        <li>呼び出しのあとは、整理券の時間（11:00〜13:00）の中ならいつでも入れます。<strong>13:00 を過ぎると整理券は表示されなくなります</strong>。</li>
+        <li>申し込みは、当日持っていくスマホの LINE アプリから。小学生以下の子どもなどは、1枚の整理券で1人まで一緒に入れます。</li>
+      </ul>
+      <Bubble>整理券が取れなくても、13時からは整理券なしの「フリー販売」。LINE を使えない人もこの時間に買えるよ。</Bubble>
 
       <ArticleAd />
 
@@ -227,6 +234,12 @@ export default function Page() {
       </ul>
 
 
+      <Card kind="memo" label="2027年4月はヤンマースタジアム長居と東京ドーム">
+        <p>
+          「UVERworld LIVE 2027」が、<strong>4/10(土) ヤンマースタジアム長居・4/25(日) 東京ドーム</strong>（どちらも開場16:00・開演18:00）に決まりました。指定席・ファミリー席は 12,000円（税込）。ファンクラブの最速先行は <strong>1/11(月・祝) 23:59 まで</strong>、当選発表は 1/16(土) 18:00 ごろです。グッズの案内は、12/20 のお知らせにはありません（未発表）。
+        </p>
+      </Card>
+
       <H2 id="items" num={6}>
         持ち物チェックリスト
       </H2>
@@ -256,6 +269,8 @@ export default function Page() {
       <Sources
         items={[
           { href: "https://www.uverworld.jp/feature/2026_live", label: "UVERworld 公式サイト「UVERworld LIVE “危ない” TOUR 2026」公演一覧 2026年12月22日確認" },
+          { href: "https://info.mogily.me/uverworld-tour-2026/", label: "「UVERworld LIVE “危ない” TOUR 2026 物販整理券のご案内」（申し込み方・1人1日まで）2026年12月28日確認" },
+          { href: "https://www.uverworld.jp/news/detail/3261", label: "UVERworld 公式サイト「UVERworld LIVE 2027 ヤンマースタジアム長居＆東京ドーム」（2026年12月20日）" },
           { href: "https://www.uverworld.jp/news/detail/3266", label: "UVERworld 公式サイト「12/26 日本武道館公演限定アイテム販売決定」2026年12月25日確認" },
           { href: "https://www.uverworld.jp/news/detail/3251", label: "UVERworld 公式サイト「グッズ・物販整理券のお知らせ」（2026年12月17日）" },
           { href: "https://store.plusmember.jp/uverworld/products/list.php?category_id=5331", label: "UVERworld OFFICIAL EC SHOP「危ない TOUR 2026」（会場販売時間・支払い方法・商品）2026年12月22日確認" },

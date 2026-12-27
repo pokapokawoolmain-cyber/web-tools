@@ -10,6 +10,6 @@ export default function OpengraphImage() {
   return renderMochicoArticleOg({
     kicker: "推し活ガイド｜UVERworld",
     title: "危ない TOUR グッズと物販整理券",
-    subLines: ["福岡 12/30・31 は11時から", "整理券は12/27 21時から先着"],
+    subLines: ["福岡 12/30・31 は11時から", "整理券は2日のうち1日だけ"],
   });
 }

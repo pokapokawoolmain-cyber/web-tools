@@ -10,6 +10,6 @@ export default function OpengraphImage() {
   return renderMochicoArticleOg({
     kicker: "推し活ガイド｜Kis-My-Ft2",
     title: "fan IS ドームツアーのグッズ",
-    subLines: ["価格一覧・通販12/1しめきり・", "ペンライト"],
+    subLines: ["次は東京ドーム 2/21〜23", "価格一覧・通販②は2/23 19時から"],
   });
 }

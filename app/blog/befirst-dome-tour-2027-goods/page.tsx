@@ -69,20 +69,19 @@ export default function Page() {
           BE:FIRST 5周年ドームツアー <mark>グッズ</mark>ガイド
         </>
       }
-      heroLead="会場グッズの整理券（抽選）の受付は 12/25(金) 18:00〜12/27(日) 23:59。東京ドームは11:00、京セラドーム大阪は10:00から販売です。「BE:FIRST 5th Anniversary DOME TOUR 2027」のグッズの買い方、19種の価格、購入制限、AnyPASS の発券日を、公式の案内だけでまとめました。"
-      stickers={["整理券 12/25 18:00〜", "5ドーム10公演", "グッズ19種", "AnyPASS"]}
+      heroLead="東京・大阪公演のグッズ整理券（抽選）は 12/27(日) で受付が終わり、結果は 12/29(火) 15:00 の予定です。整理券がない人も、案内が終わったあとに買える予定。東京ドームは11:00、京セラドーム大阪は10:00から販売です。「BE:FIRST 5th Anniversary DOME TOUR 2027」のグッズの買い方、19種の価格、購入制限、AnyPASS の発券日を、公式の案内だけでまとめました。"
+      stickers={["整理券の結果 12/29 15:00", "5ドーム10公演", "グッズ19種", "AnyPASS"]}
       heroExtra={
         <LiveCountdown
           shows={[
-            { label: "グッズ整理券 受付開始", start: "2026-12-25T18:00:00+09:00" },
-            { label: "グッズ整理券 受付しめきり", start: "2026-12-27T23:59:00+09:00" },
+            { label: "グッズ整理券 抽選結果（予定）", start: "2026-12-29T15:00:00+09:00" },
             { label: "東京ドーム 1/11 開演", start: "2027-01-11T17:00:00+09:00" },
             { label: "京セラドーム大阪 1/16 開演", start: "2027-01-16T17:00:00+09:00" },
             { label: "バンテリンドーム 4/4 開演", start: "2027-04-04T17:00:00+09:00" },
           ]}
         />
       }
-      unofficialNote="この記事は、BE:FIRST 公式サイトのツアーページ（SCHEDULE・TICKET・MERCHANDISE・NOTES）と BMSG 公式ショップの情報をもとに ToolBoxJP 編集部がまとめた非公式のガイドです。アーティスト・主催者とは関係ありません。出かける前に必ず公式の最新情報を確認してください（2026年12月25日時点）。"
+      unofficialNote="この記事は、BE:FIRST 公式サイトのツアーページ（SCHEDULE・TICKET・MERCHANDISE・NOTES）と BMSG 公式ショップの情報をもとに ToolBoxJP 編集部がまとめた非公式のガイドです。アーティスト・主催者とは関係ありません。出かける前に必ず公式の最新情報を確認してください（2026年12月28日時点）。"
     >
       <p>
         デビュー5周年の BE:FIRST が回るドームツアーは、<strong>2027年1/11・12 の東京ドーム</strong>から始まり、京セラドーム大阪・みずほPayPayドーム福岡・ベルーナドームを経て、<strong>4/3・4 のバンテリンドーム ナゴヤ</strong>まで5会場10公演。チケットの一般発売は 12/19(土) 10:00 から始まっています（先着順）。
@@ -90,7 +89,7 @@ export default function Page() {
 
       <Tldr
         items={[
-          <><strong>会場グッズの整理券は LINE で抽選</strong>。東京・大阪の受付は 12/25(金) 18:00〜12/27(日) 23:59、結果は 12/29(火) 15:00 ごろ</>,
+          <><strong>会場グッズの整理券は LINE で抽選</strong>。東京・大阪の受付は 12/27(日) 23:59 で終了。結果は 12/29(火) 15:00 の予定</>,
           <>販売開始は東京ドーム 11:00、京セラドーム大阪 10:00。<strong>チケットがない人は開演時間のあと</strong>から買える</>,
           <>5ドーム10公演。東京・大阪・福岡は開場15:00・開演17:00、ベルーナドームは14:30／17:00</>,
           <>ツアーグッズ18種＋ライトスティック VER.2（5,500円）。1つずつ買うと {yen(TOTAL)}</>,
@@ -195,17 +194,20 @@ export default function Page() {
         </table>
       </div>
       <p className={s.tableNote}>出典：BE:FIRST 公式サイト「会場販売と東京・大阪公演の整理券配布について」（2026年12月23日発表・12月25日確認）。</p>
-      <h3>整理券の申し込み方</h3>
+      <h3>整理券の流れ（東京・大阪の受付は終了）</h3>
       <ol>
         <li>LINE で「BMSG 整理券」を友だち追加する。</li>
         <li>
-          <strong>12/25(金) 18:00〜12/27(日) 23:59</strong> に、自分がチケットを持っている公演を申し込む。いくつかの枠に申し込めますが、当選は1公演につき1枚までです。
+          <strong>12/25(金) 18:00〜12/27(日) 23:59</strong> に、自分がチケットを持っている公演を申し込む形でした（<strong>受付は終了</strong>）。当選は1公演につき1枚までです。
         </li>
         <li>
           抽選結果は <strong>12/29(火) 15:00（予定）</strong>。
         </li>
         <li>当日は呼出番号を LINE で確認し、入場できるようになると届く QR コードを見せて入ります。</li>
       </ol>
+      <p>
+        <strong>申し込めなかった人・外れた人</strong>も、その日のチケットを持っていれば、整理券の人の案内が終わったあとに買える予定です。始まる時刻は決まっていないので、時間に余裕を持って向かいましょう。
+      </p>
       <Card kind="caution" label="チケットの有無で買える時間が違う">
         <p>
           整理券で買えるのは、<strong>その日のチケットを持っている人だけ</strong>です。整理券の案内が終わると、整理券がないチケット所持者への販売が始まる予定です。<strong>チケットがない人は、その公演の開演時間のあと</strong>から買えます。終演後の販売もあります。
@@ -227,7 +229,12 @@ export default function Page() {
         <li>会場で買えなくても、メンバープロデュースグッズは1月中旬ごろに BMSG SHOP で受注販売が予定されています。</li>
       </ul>
       <Card kind="memo" label="まだ発表されていないこと">
-        <p>会場の支払い方法は「後日ご案内」とされています。福岡・ベルーナドーム・ナゴヤの販売時間と整理券も、12/25 時点では案内がありません。</p>
+        <p>会場の支払い方法は「後日ご案内」とされています。福岡・ベルーナドーム・ナゴヤの販売時間と整理券も、12/28 時点では案内がありません。</p>
+      </Card>
+      <Card kind="memo" label="ファンクラブ・B-Town のブース">
+        <p>
+          各公演日、物販ブースが始まってから終演の30分後まで、ドームの会場にファンクラブ「BESTY」と「B-Town」のブースが出ます。<strong>その日のチケットがなくても行けます</strong>。12/27〜4/4 に入会した人と、紹介した会員には特典があります（BESTY はアクリルカラビナかアクリルキーリングのどちらか。全公演を通して1回だけ・なくなり次第終了）。
+        </p>
       </Card>
 
       <ArticleAd />
@@ -304,6 +311,7 @@ export default function Page() {
         items={[
           { href: "https://befirst.tokyo/tour/dometour2027/news/124/", label: "BE:FIRST 公式サイト「公式リセールサービス『AnyPASS STORE』のご案内」（2026年12月25日）" },
           { href: "https://befirst.tokyo/tour/dometour2027/", label: "BE:FIRST 公式サイト「5th Anniversary DOME TOUR 2027」（SCHEDULE・TICKET・MERCHANDISE・NOTES・FAQ）2026年12月20日確認" },
+          { href: "https://befirst.tokyo/tour/dometour2027/news/128/", label: "BE:FIRST 公式サイト「BE:FIRST Official Fan Club / B-Town ブースのご案内」（2026年12月27日）2026年12月28日確認" },
           { href: "https://befirst.tokyo/tour/dometour2027/news/113/", label: "BE:FIRST 公式サイト「OFFICIAL MERCHANDISE 会場販売と東京・大阪公演の整理券配布について」2026年12月25日確認" },
           { href: "https://befirst.tokyo/tour/dometour2027/news/121/", label: "BE:FIRST 公式サイト「AnyPASSチケット発券・ご入場に関するご案内」2026年12月25日確認" },
           { href: "https://befirst.tokyo/tour/dometour2027/news/107/", label: "BE:FIRST 公式サイト「一般発売のお知らせ」2026年12月20日確認" },

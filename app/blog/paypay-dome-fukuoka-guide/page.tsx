@@ -252,9 +252,9 @@ export default function Page() {
           </li>
         </ul>
       </Card>
-      <Card kind="memo" label="12/26・27 は BIGBANG">
+      <Card kind="memo" label="12/26・27 の BIGBANG（終了）">
         <p>
-          年末の 12/26(土)・27(日) は BIGBANG「XX : COSMOS」の福岡公演（開場15:00・開演17:00）。福岡限定グッズもあります。「<Link href="/blog/bigbang-xx-cosmos-japan-goods">BIGBANG「XX : COSMOS」グッズ完全ガイド</Link>」
+          12/26(土)・27(日) は BIGBANG「XX : COSMOS」の福岡公演でした（終了）。グッズの価格と通販は「<Link href="/blog/bigbang-xx-cosmos-japan-goods">BIGBANG「XX : COSMOS」グッズ完全ガイド</Link>」
         </p>
       </Card>
       <MochicoNudge title="遠征で買ったグッズを、公演ごとに残すなら">
