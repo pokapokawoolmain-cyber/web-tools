@@ -106,7 +106,7 @@ export default function AiToolsPage() {
               <li>AIとの会話そのものは、お使いのAIサービスの規約に従って扱われます。</li>
             </ul>
             <p className={`${BODY} mt-4`}>
-              サイト全体の方針は<Link href="/privacy" className={LINK}>プライバシーポリシー</Link>、ご質問は<Link href="/contact" className={LINK}>お問い合わせ</Link>をご覧ください。
+              サイト全体の方針は<Link href="/privacy#ai-tools" className={LINK}>プライバシーポリシー</Link>、ご質問は<Link href="/contact" className={LINK}>お問い合わせ</Link>をご覧ください。
             </p>
           </section>
 
