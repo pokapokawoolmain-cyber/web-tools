@@ -8,7 +8,7 @@
 // ============================================================
 
 /** プライバシーポリシーの施行日（= Production 公開日）。YYYY-MM-DD */
-export const PRIVACY_EFFECTIVE_DATE = "2026-12-08";
+export const PRIVACY_EFFECTIVE_DATE = "2026-12-28";
 
 /** 画面表示用（例: 2026年10月2日） */
 export function privacyEffectiveDateLabel(): string {
