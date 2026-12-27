@@ -4,6 +4,7 @@
 //   * コピーして使う = テンプレートから自分のイベントを作る（作成者は自分）
 //   * 参加して使う = 記事で公開している共有リストに参加する（自分の取得状況は自分だけに見える）
 //   カード: サムネ → リスト名 → 日付・点数・合計 → 記事へのリンク（カード本体とは別のリンク）
+import type { ReactNode } from "react";
 import Link from "next/link";
 import { BookOpen, CalendarDays, Copy, Plus, Users } from "lucide-react";
 import { formatEventDate } from "@/lib/goods/format";
@@ -12,6 +13,22 @@ import { cn } from "@/lib/utils";
 import type { StarterList } from "@/lib/mochico/starter-lists";
 import { AppMascot } from "@/components/mochico/MascotColorContext";
 import { useLocale, useT } from "@/lib/mochico/i18n/client";
+
+/**
+ * カード本体のリンク。共有リスト（/mochico/s/<token>）はページではなく、開いた記録を Cookie に入れて移動させる入口なので、
+ * <Link> にしない（先読みで全リストが「開いた」ことになり、開きたいリストの Cookie が押し出される・閲覧数も増える）
+ */
+function CardLink({ list, className, children }: { list: StarterList; className: string; children: ReactNode }) {
+  return list.kind === "join" ? (
+    <a href={list.href} className={className}>
+      {children}
+    </a>
+  ) : (
+    <Link href={list.href} className={className}>
+      {children}
+    </Link>
+  );
+}
 
 export function StarterListGrid({ lists }: { lists: StarterList[] }) {
   const locale = useLocale();
@@ -23,8 +40,8 @@ export function StarterListGrid({ lists }: { lists: StarterList[] }) {
         const copy = l.kind === "copy";
         return (
           <li key={l.key} className="flex flex-col overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-slate-200 dark:bg-zinc-900 dark:ring-zinc-800">
-            <Link
-              href={l.href}
+            <CardLink
+              list={l}
               className="group flex flex-1 flex-col focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-inset focus-visible:ring-violet-500/40"
             >
               <div className="relative aspect-[4/3] w-full overflow-hidden bg-gradient-to-br from-violet-100 to-pink-100 dark:from-violet-950 dark:to-pink-950">
@@ -58,7 +75,7 @@ export function StarterListGrid({ lists }: { lists: StarterList[] }) {
                   {locale === "ja" ? `全${l.count}点・合計${l.total.toLocaleString("ja-JP")}円` : t.countTotal(l.count, `¥${l.total.toLocaleString("ja-JP")}`)}
                 </p>
               </div>
-            </Link>
+            </CardLink>
             {l.articleHref && (
               <Link
                 href={l.articleHref}

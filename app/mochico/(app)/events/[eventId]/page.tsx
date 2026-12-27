@@ -16,11 +16,11 @@ export default async function EventDetailPage({
   searchParams,
 }: {
   params: Promise<{ eventId: string }>;
-  searchParams: Promise<{ added?: string; already?: string }>;
+  searchParams: Promise<{ added?: string; already?: string; mine?: string; missing?: string }>;
 }) {
   const tr = await getTr();
   const { eventId } = await params;
-  const { added, already } = await searchParams;
+  const { added, already, mine, missing } = await searchParams;
   const { supabase, user } = await requireUser(`/mochico/events/${eventId}`);
   const detail = await getEventDetail(supabase, user.id, eventId);
   if (!detail) notFound();
@@ -45,6 +45,16 @@ export default async function EventDetailPage({
       {(added || already) && (
         <p role="status" className="mb-3 rounded-xl bg-pink-50 px-4 py-3 text-sm font-medium text-pink-800 dark:bg-pink-950/40 dark:text-pink-200">
           {added ? tr("マイイベントに追加しました。グッズをタップして、自分の取得状況を記録できます。") : tr("このイベントはすでにマイイベントにあります。")}
+        </p>
+      )}
+      {/* 「自分のリストにして編集する」の結果 */}
+      {detail.isOwner && (mine || Number(missing) > 0) && (
+        <p role="status" className="mb-3 rounded-xl bg-pink-50 px-4 py-3 text-sm font-medium text-pink-800 dark:bg-pink-950/40 dark:text-pink-200">
+          {Number(missing) > 0
+            ? tr("自分のリストにしました。写真{n}枚はコピーできなかったため、元のリストも残しています。", { n: Number(missing) })
+            : mine === "kept"
+              ? tr("自分のリストにしました。元のリストもマイイベントに残っています。")
+              : tr("自分のリストにしました。グッズの追加や編集ができます。")}
         </p>
       )}
       <EventHeader event={detail.event} isOwner={detail.isOwner} />

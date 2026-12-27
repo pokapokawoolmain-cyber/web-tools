@@ -18,7 +18,7 @@ async function seed(opts: { missingFile?: boolean } = {}) {
     if (r.error) throw r.error;
     return r.data as NonNullable<T>;
   };
-  const owner = must(await admin.auth.admin.createUser({ email: uniqueEmail("copy-owner"), email_confirm: true })).user!.id;
+  const owner = must(await admin.auth.admin.createUser({ email: uniqueEmail("copy-owner"), email_confirm: true }) as { data: { user: { id: string } | null }; error: unknown }).user!.id;
   const eventId = randomUUID();
   const [shirt, badge, gone, towel] = [randomUUID(), randomUUID(), randomUUID(), randomUUID()];
   const file = await sharp({ create: { width: 60, height: 60, channels: 3, background: "#c2f" } }).webp().toBuffer();
@@ -72,12 +72,23 @@ test("参加中のリストを、写真と自分の記録ごと自分のリス�
 
   await page.getByRole("button", { name: "自分のリストにして編集する" }).click();
   const dialog = page.getByRole("dialog", { name: "自分のリストにして編集しますか？" });
+  // 通信が遅くても、進み具合が出て、終わったら自動で編集できる画面に替わる
+  await page.route("**/storage/v1/object/copy", async (route) => {
+    await new Promise((ok) => setTimeout(ok, 500));
+    await route.continue();
+  });
   await dialog.getByRole("button", { name: "自分のリストにする" }).click();
+  await expect(dialog.getByText(/写真をコピー中（\d+\/\d+）/)).toBeVisible();
   await page.waitForURL((u) => /\/mochico\/events\/[0-9a-f-]{36}$/.test(u.pathname) && !u.pathname.includes(s.eventId));
   const copyId = new URL(page.url()).pathname.split("/").pop()!;
-  await expect(page.getByText("自分のリストにしました。グッズの追加や編集ができます。")).toBeVisible();
+  await expect(page.getByRole("status").filter({ hasText: "自分のリストにしました。グッズの追加や編集ができます。" })).toBeVisible();
   await expect(page.getByRole("link", { name: "イベントを編集" })).toBeVisible();
   await expect(page.getByRole("button", { name: "自分のリストにして編集する" })).toHaveCount(0);
+
+  // コピーした写真が画面に実際に表示される
+  const photo = page.locator(`img[src*="${copyId}"]`).last();
+  await photo.scrollIntoViewIfNeeded();
+  await expect.poll(() => photo.evaluate((i: HTMLImageElement) => i.naturalWidth)).toBeGreaterThan(0);
 
   const { data: ev } = await s.admin.from("events").select("*").eq("id", copyId).single();
   expect(ev).toMatchObject({ owner_id: me, title: "コピー元ライブ [TEST]", start_date: "2030-01-10", end_date: "2030-01-11", sale_start_date: "2030-01-05", official_url: "https://example.com/goods" });
@@ -120,7 +131,7 @@ test("写真の一部が写せないときは、元のリストを残して枚�
   const me = await joinAndRecord(page, s);
   await page.getByRole("button", { name: "自分のリストにして編集する" }).click();
   await page.getByRole("button", { name: "自分のリストにする", exact: true }).click();
-  await expect(page.getByText("写真1枚はコピーできなかったため、元のリストも残しています。")).toBeVisible({ timeout: 20_000 });
+  await expect(page.getByRole("status").filter({ hasText: "写真1枚はコピーできなかったため、元のリストも残しています。" })).toBeVisible({ timeout: 20_000 });
   expect((await s.admin.from("event_memberships").select("id").eq("event_id", s.eventId).eq("user_id", me)).data).toHaveLength(1);
 });
 

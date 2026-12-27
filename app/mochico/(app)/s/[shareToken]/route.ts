@@ -11,7 +11,7 @@
 // ============================================================
 import type { NextRequest } from "next/server";
 import { redirectTo } from "@/lib/goods/http";
-import { INVALID_LIST_ID, SHARE_COOKIE_MAX_AGE, SHARE_COOKIE_PATH, getSharedCatalog, isShareTokenFormat, shareCookieName, shareListId, staleShareCookies } from "@/lib/goods/share";
+import { INVALID_LIST_ID, SHARE_COOKIE_MAX_AGE, SHARE_COOKIE_PATH, getSharedCatalog, isShareTokenFormat, shareCookieName, shareCookieValue, shareListId, staleShareCookies } from "@/lib/goods/share";
 import { isLinkPreviewBot, sharePreviewHtml } from "@/lib/goods/share-preview";
 import { IN_APP_CAMPAIGN, SRC_COOKIE, SRC_COOKIE_MAX_AGE, SRC_COOKIE_PATH, cleanValue, encodeSrc, isBotUa } from "@/lib/goods/attribution";
 import { goodsAdminClient } from "@/lib/goods/supabase/admin";
@@ -55,7 +55,7 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
   if (listId !== INVALID_LIST_ID) {
     const name = shareCookieName(listId);
     for (const old of staleShareCookies(request.cookies, name)) res.cookies.set(old, "", { path: SHARE_COOKIE_PATH, maxAge: 0 });
-    res.cookies.set(name, shareToken, {
+    res.cookies.set(name, shareCookieValue(shareToken), {
       httpOnly: true,
       sameSite: "lax",
       secure: request.nextUrl.protocol === "https:",
