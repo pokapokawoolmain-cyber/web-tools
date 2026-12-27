@@ -19,6 +19,11 @@ const CLUSTERS: Record<string, Record<string, string>> = {
     ko: "/blog/kr/bts-arirang-japan-concert-goods",
     en: "/blog/en/bts-arirang-japan-merch-tickets",
   },
+  "bluearchive-popup-2027": {
+    ja: "/blog/bluearchive-popup-shop-2027-goods",
+    "zh-TW": "/blog/tw/blue-archive-pop-up-shop-taipei-2027",
+    ko: "/blog/kr/blue-archive-pop-up-shop-seoul-busan-2027",
+  },
   "fujii-kaze-prema": {
     ja: "/blog/fujii-kaze-prema-world-tour-2027-goods",
     ko: "/blog/kr/fujii-kaze-prema-seoul-goods",

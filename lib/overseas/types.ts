@@ -66,6 +66,8 @@ export interface OverseasPost {
   theme?: "yoasobi";
   /** 同じ公演を扱う各国版（hreflang でつなぐ）。lib/overseas/alternates.ts のキー */
   cluster?: string;
+  /** 冒頭の「非公式」の注意書き。アーティスト以外（ゲームなど）の記事で差し替える */
+  unofficial?: string;
   og: { kicker: string; title: string; lines: string[] };
   tldr: string[];
   sections: Section[];
