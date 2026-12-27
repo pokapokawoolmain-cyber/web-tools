@@ -23,13 +23,13 @@ export function priceOf(items: BudgetItem[], name: string): number {
 export const expectedDraws = (kinds: number) => Array.from({ length: kinds }, (_, i) => kinds / (i + 1)).reduce((a, b) => a + b, 0);
 
 /** ヒーローの数字カード（全◯点・合計◯円・あと◯日） */
-export function HeroNumbers({ count, total, days, totalNote }: { count: number; total: number; days: DaysTarget[]; totalNote?: string }) {
+export function HeroNumbers({ count, total, days, totalNote, countLabel }: { count: number; total: number; days: DaysTarget[]; totalNote?: string; /** 「全◯点」と言い切れないときの見出し（指定すると「全」を付けない） */ countLabel?: string }) {
   return (
     <div className={f.numbers}>
       <p className={f.numCard}>
-        <span className={f.numLabel}>グッズ</span>
+        <span className={f.numLabel}>{countLabel ?? "グッズ"}</span>
         <span className={f.num}>
-          <small>全</small>
+          {!countLabel && <small>全</small>}
           {count}
           <small>点</small>
         </span>
@@ -112,7 +112,7 @@ export function SumRows({ rows }: { rows: { label: ReactNode; value: number; not
 
 export type PriceGroup = { title: string; rows: { name: string; note?: string }[] };
 /** 全点の価格表（スマホで横スクロールしない2列）。全商品が1回ずつ入っていないとビルドで止まる */
-export function PriceTable({ caption, items, groups }: { caption: string; items: BudgetItem[]; groups: PriceGroup[] }) {
+export function PriceTable({ caption, items, groups, totalLabel }: { caption: string; items: BudgetItem[]; groups: PriceGroup[]; totalLabel?: string }) {
   const names = groups.flatMap((g) => g.rows.map((r) => r.name));
   if (names.length !== items.length || new Set(names).size !== names.length) throw new Error(`価格表の点数がリストと違います（表${names.length}点・リスト${items.length}点）`);
   return (
@@ -144,7 +144,7 @@ export function PriceTable({ caption, items, groups }: { caption: string; items:
       ))}
       <tfoot>
         <tr>
-          <th scope="row">全{items.length}点の合計</th>
+          <th scope="row">{totalLabel ?? `全${items.length}点の合計`}</th>
           <td>{yen(sumItems(items))}</td>
         </tr>
       </tfoot>
