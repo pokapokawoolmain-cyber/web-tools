@@ -24,6 +24,10 @@ const CLUSTERS: Record<string, Record<string, string>> = {
     "zh-TW": "/blog/tw/blue-archive-pop-up-shop-taipei-2027",
     ko: "/blog/kr/blue-archive-pop-up-shop-seoul-busan-2027",
   },
+  "snow-miku-2027": {
+    ja: "/blog/snow-miku-2027-goods",
+    en: "/blog/en/snow-miku-2027-merch-tickets",
+  },
   "fujii-kaze-prema": {
     ja: "/blog/fujii-kaze-prema-world-tour-2027-goods",
     ko: "/blog/kr/fujii-kaze-prema-seoul-goods",

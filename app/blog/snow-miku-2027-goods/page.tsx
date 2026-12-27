@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Disc3, Gift, MapPin, ShoppingBag, Ticket } from "lucide-react";
 import { getBlogPost } from "@/data/blog-posts";
+import { clusterLanguages } from "@/lib/overseas/alternates";
 import { mochicoArticleMeta } from "../_components/mochico/meta";
 import { ArticleAd, Bubble, Card, Checklist, H2, MochicoNudge, OfficialLinks, OshiArticleLayout, Sources, Tldr, Toc, type TocItem } from "../_components/oshi/OshiArticle";
 import { GoodsBudget } from "../_components/oshi/LiveWidgets";
@@ -23,7 +24,7 @@ export const metadata = mochicoArticleMeta(post, [
   "SNOW MIKU 2027 物販",
   "ウイングベイ小樽 雪ミク 2027",
   "雪ミク ハッピ 2027",
-]);
+], clusterLanguages("snow-miku-2027"));
 
 const PEN = "SNOW MIKU 2027 ペンライト";
 const RING = "SNOW MIKU 2027 リングライト";
@@ -287,7 +288,7 @@ export default function Page() {
       </ListCta>
       <MochicoNudge title="歴代の雪ミクも、まとめて記録" campaign={SLUG}>
         <p>
-          Mochico（モチコ）は、イベントごとにグッズを記録できる無料のツールです。年ごとにイベントを作れば、どの冬に何をお迎えしたか、すぐに見返せます。ほかのライブに行く人は <Link href="/blog/sutopuri-dear-you-fanmeeting-2027-goods">すとぷりのファンミーティング</Link> の記事もどうぞ。
+          Mochico（モチコ）は、イベントごとにグッズを記録できる無料のツールです。年ごとにイベントを作れば、どの冬に何をお迎えしたか、すぐに見返せます。ほかのライブに行く人は <Link href="/blog/sutopuri-dear-you-fanmeeting-2027-goods">すとぷりのファンミーティング</Link> の記事もどうぞ。海外から来る友だちには、<Link href="/blog/en/snow-miku-2027-merch-tickets">英語版の記事</Link>もあります。
         </p>
       </MochicoNudge>
 

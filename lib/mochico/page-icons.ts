@@ -127,6 +127,7 @@ export const PAGE_ICON_BG: Record<string, IconBg> = {
   "kr/gocheok-sky-dome-guide": VENUE,
   "en/kenshi-yonezu-ghost-world-tour-merch": GHOST,
   "en/bts-arirang-japan-merch-tickets": ["#c81e3a", "#1a0a12"],
+  "en/snow-miku-2027-merch-tickets": ["#ffc4e6", "#6a4bb0"],
   "en/yoasobi-super-planet-singapore-merch": YOASOBI,
   "en/the-kallang-concert-guide": VENUE,
 };
