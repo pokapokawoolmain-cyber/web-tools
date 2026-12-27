@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Megaphone, ShoppingBag, Store } from "lucide-react";
 import { getBlogPost } from "@/data/blog-posts";
+import { clusterLanguages } from "@/lib/overseas/alternates";
 import { mochicoArticleMeta } from "../_components/mochico/meta";
 import { ArticleAd, Bubble, Card, Checklist, H2, MochicoNudge, OfficialLinks, OshiArticleLayout, Sources, Timeline, Tldr, Toc, type TocItem } from "../_components/oshi/OshiArticle";
 import { GoodsBudget } from "../_components/oshi/LiveWidgets";
@@ -23,7 +24,7 @@ export const metadata = mochicoArticleMeta(post, [
   "ブルアカ クリアカード 特典",
   "ゲーム開発部 特異現象捜査部 グッズ",
   "ブルアカ ポップアップ 事後通販",
-]);
+], clusterLanguages("bluearchive-popup-2027"));
 
 const TOTAL = sumItems(items);
 const BIG = "特大タペストリー";
@@ -270,7 +271,7 @@ export default function Page() {
       </ListCta>
       <MochicoNudge title="ランダムのダブりを減らしたい先生へ" campaign={SLUG}>
         <p>
-          Mochico（モチコ）は、イベントごとにグッズを記録できる無料のツールです。<Link href="/blog/random-goods-management">ランダムグッズの管理のコツ</Link>や、同じ時期の <Link href="/blog/genshin-yukiguni-fantasia-popup-goods">原神のPOP UP</Link> の記事もどうぞ。
+          Mochico（モチコ）は、イベントごとにグッズを記録できる無料のツールです。<Link href="/blog/random-goods-management">ランダムグッズの管理のコツ</Link>や、同じ時期の <Link href="/blog/genshin-yukiguni-fantasia-popup-goods">原神のPOP UP</Link> の記事もどうぞ。台湾や韓国の会場は、<Link href="/blog/tw/blue-archive-pop-up-shop-taipei-2027">繁体字版</Link>と<Link href="/blog/kr/blue-archive-pop-up-shop-seoul-busan-2027">韓国語版</Link>の記事にまとめています。
         </p>
       </MochicoNudge>
 

@@ -193,7 +193,7 @@ export function OverseasArticle({ post, fx }: { post: OverseasPost; fx: FxInfo |
                 {post.updatedAt && <span>{ui.updated}: <time dateTime={post.updatedAt}>{post.updatedAt}</time></span>}
                 <span>{ui.by}</span>
               </p>
-              <p className={s.unofficial}>{ui.unofficial}</p>
+              <p className={s.unofficial}>{post.unofficial ?? ui.unofficial}</p>
             </header>
             <div className={s.paper}>
               <div className={s.body}>
