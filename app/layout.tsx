@@ -3,7 +3,7 @@
 // フォント・テーマ・グローバルCSSをここで設定
 // ========================================
 import type { Metadata } from "next";
-import { Inter, Noto_Sans_JP } from "next/font/google";
+import { preload } from "react-dom";
 import { MochicoNoVignette } from "@/components/analytics/MochicoNoVignette";
 import { VercelAnalytics } from "@/components/analytics/VercelAnalytics";
 import { PrivateAppGuard } from "@/components/analytics/PrivateAppGuard";
@@ -14,22 +14,14 @@ import { Footer } from "@/components/layout/Footer";
 import { HideOnStandalone } from "@/components/layout/HideOnStandalone";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { AdScript } from "@/components/ads/AdScript";
+import "@/styles/fonts.css";
 import "@/styles/globals.css";
 
-// 英語フォント: Inter（Appleサイト的な洗練感）
-const inter = Inter({
-  subsets: ["latin"],
-  variable: "--font-inter",
-  display: "swap", // フォント読み込み中もテキスト表示（Core Web Vitals改善）
-});
-
-// 日本語フォント: Noto Sans JP
-const notoSansJP = Noto_Sans_JP({
-  subsets: ["latin"],
-  variable: "--font-noto-sans-jp",
-  weight: ["400", "500", "700"],
-  display: "swap",
-});
+// 書体は styles/fonts.css（サイト内のファイル）。最初に使う英数字の2ファイルだけ先に読み込む
+const PRELOAD_FONTS = [
+  "/fonts/inter/586e57b3d60ee73a.woff2",
+  "/fonts/noto-sans-jp/fea9bcfa8bc9e724.woff2",
+];
 
 export const metadata: Metadata = {
   // デフォルトメタデータ（各ページで上書き可能）
@@ -83,11 +75,11 @@ export default function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
+  for (const href of PRELOAD_FONTS) preload(href, { as: "font", type: "font/woff2", crossOrigin: "" });
   return (
     <html
       lang="ja"
       suppressHydrationWarning // next-themesのダークモード切替時の警告を抑制
-      className={`${inter.variable} ${notoSansJP.variable}`}
     >
       <head>
         {/* Mochico アプリ内部では GA4・AdSense を止める（ローダー・計測タグより前に置くこと） */}
