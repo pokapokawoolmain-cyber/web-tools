@@ -11,7 +11,6 @@ import { useState, useCallback } from "react";
 import { Sparkles, RotateCcw, Copy, Check, Eraser } from "lucide-react";
 import {
   generateEmail,
-  generateKeigo,
   generateApology,
   generateDecline,
   generateInquiry,
@@ -22,7 +21,6 @@ import {
 // Server Component からは関数を渡せないため、キー文字列で指定する。
 const GENERATORS: Record<string, (v: AiTextValues) => string | Promise<string>> = {
   email: generateEmail,
-  keigo: generateKeigo,
   apology: generateApology,
   decline: generateDecline,
   inquiry: generateInquiry,

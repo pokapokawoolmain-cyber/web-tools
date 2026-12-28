@@ -1,0 +1,426 @@
+/* 海外向けブログの見た目。イベントの世界観（.ghost などの look）× 国の道具（.tw / .kr / .en）の掛け算で作る
+   look を足すとき：①色の変数 ②主役の絵の置き方 ③見出し h2 の飾り、の3つを書く。書体は scripts/overseas-fonts.mts */
+@font-face { font-family: "ob-ghost-word"; src: url("./fonts/ghost-word.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "ob-ghost-tw"; src: url("./fonts/ghost-tw.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "ob-ghost-kr"; src: url("./fonts/ghost-kr.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "ob-ghost-en"; src: url("./fonts/ghost-en.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "ob-planet-tw"; src: url("./fonts/planet-tw.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "ob-planet-kr"; src: url("./fonts/planet-kr.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "ob-planet-en"; src: url("./fonts/planet-en.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "ob-sensei-tw"; src: url("./fonts/sensei-tw.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "ob-sensei-kr"; src: url("./fonts/sensei-kr.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "ob-arirang-kr"; src: url("./fonts/arirang-kr.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "ob-arirang-en"; src: url("./fonts/arirang-en.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "ob-snow-en"; src: url("./fonts/snow-en.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "ob-wind-kr"; src: url("./fonts/wind-kr.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "ob-taipei-tw"; src: url("./fonts/taipei-tw.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "ob-gocheok-kr"; src: url("./fonts/gocheok-kr.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "ob-led"; src: url("./fonts/led.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "ob-inspire-kr"; src: url("./fonts/inspire-kr.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "ob-kallang-en"; src: url("./fonts/kallang-en.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "ob-hub-tw"; src: url("./fonts/hub-tw.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "ob-hub-kr"; src: url("./fonts/hub-kr.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "ob-hub-en"; src: url("./fonts/hub-en.woff2") format("woff2"); font-display: swap; }
+
+/* ---------- 国 ---------- */
+.root { min-height: 100vh; background: #fff; color: #1b1430; overflow-x: clip; }
+.tw { --body: "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif; --hub: "ob-hub-tw"; --hubbg: #4a1fd0; --hubink: #fff; --hubac: #fff021; font-family: var(--body); }
+.kr { --body: "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif; --hub: "ob-hub-kr"; --hubbg: #c8ff2e; --hubink: #17103a; --hubac: #ff4fa3; font-family: var(--body); word-break: keep-all; overflow-wrap: anywhere; }
+.kr table { overflow-wrap: break-word; }
+.en { --body: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; --hub: "ob-hub-en"; --hubbg: #fff36b; --hubink: #14213d; --hubac: #e5243f; font-family: var(--body); }
+
+/* ---------- 世界観：色と書体 ---------- */
+/* --hi は冒頭と関連記事の文字色。暗い背景の世界だけ下で上書きする（関連記事で隣の世界の色を引き継がないよう、全部に置く） */
+.ghost, .planet, .sensei, .arirang, .snow, .wind, .taipei, .kallang { --hi: var(--ink); }
+.ghost { --bg: #cfc4ee; --ink: #1c1a22; --paper: #f5f2fb; --panel: #fff; --sub: #5a5468; --ac: #5b3fb0; --pop: #ff9d5c; --line: #1c1a22; --r: 0px; }
+.planet { --bg: #ff3a50; --ink: #1d0626; --paper: #fff7ea; --panel: #fff; --sub: #66506e; --ac: #cc1633; --pop: #ffd83a; --line: #1d0626; --r: 26px; }
+.sensei { --bg: #d5effe; --ink: #17294b; --paper: #f3faff; --panel: #fff; --sub: #4c5f82; --ac: #0b66c3; --pop: #ffe04a; --line: #b9dcf5; --r: 14px; }
+.arirang { --bg: #f3ecdd; --ink: #1f1411; --paper: #fbf7ee; --panel: #fffdf8; --sub: #6b5850; --ac: #b01028; --pop: #e2b9a6; --line: #1f1411; --r: 3px; }
+.snow { --bg: #a9dbe6; --ink: #0c2f40; --paper: #f4fbfd; --panel: #fff; --sub: #456473; --ac: #00717d; --pop: #ffb3d4; --line: #0c2f40; --r: 8px; }
+.wind { --bg: #ffe9b8; --ink: #31220f; --paper: #fffaf0; --panel: #fff; --sub: #6e5a3f; --ac: #ad3a1f; --pop: #ffb628; --line: #31220f; --r: 18px; }
+.taipei { --bg: #ffd400; --ink: #10202f; --paper: #f5f7f9; --panel: #fff; --sub: #4d5d6b; --ac: #005fa3; --pop: #ffd400; --line: #10202f; --r: 6px; }
+.gocheok { --bg: #0d2018; --ink: #14251d; --paper: #f1f4ec; --panel: #fff; --sub: #51625a; --ac: #00458c; --pop: #ffb31a; --line: #14251d; --r: 4px; }
+.inspire { --bg: #17191e; --ink: #17191e; --paper: #f1f2f4; --panel: #fff; --sub: #555b66; --ac: #0a5f8f; --pop: #ffce1f; --line: #17191e; --r: 5px; }
+.kallang { --bg: #ff6a2b; --ink: #141c33; --paper: #fff9f3; --panel: #fff; --sub: #555c70; --ac: #b93a06; --pop: #ffc9ad; --line: #141c33; --r: 10px; }
+.tw .ghost { --display: "ob-ghost-tw"; } .kr .ghost { --display: "ob-ghost-kr"; } .en .ghost { --display: "ob-ghost-en"; }
+.tw .planet { --display: "ob-planet-tw"; } .kr .planet { --display: "ob-planet-kr"; } .en .planet { --display: "ob-planet-en"; }
+.tw .sensei { --display: "ob-sensei-tw"; } .kr .sensei { --display: "ob-sensei-kr"; }
+.kr .arirang { --display: "ob-arirang-kr"; } .en .arirang { --display: "ob-arirang-en"; }
+.snow { --display: "ob-snow-en"; } .wind { --display: "ob-wind-kr"; } .taipei { --display: "ob-taipei-tw"; } .gocheok { --display: "ob-gocheok-kr"; } .inspire { --display: "ob-inspire-kr"; } .kallang { --display: "ob-kallang-en"; }
+
+/* ---------- 枠 ---------- */
+.bar { position: relative; z-index: 2; background: #fff; border-bottom: 1px solid #ebe6f6; }
+.bar > div { max-width: 1080px; margin: 0 auto; padding: 8px 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.brand { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-weight: 800; font-size: 18px; color: #1b1430; text-decoration: none; }
+.barLink { display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; font-weight: 700; color: #5a2fd2; text-decoration: none; }
+.barLink:hover, .foot a:hover { text-decoration: underline; }
+.foot { background: #1b1430; color: #e9e4f7; font-size: 14px; line-height: 1.8; }
+.foot > div { max-width: 1080px; margin: 0 auto; padding: 32px 20px 40px; }
+.foot nav { display: flex; flex-wrap: wrap; gap: 0 20px; }
+.foot a { display: inline-flex; align-items: center; min-height: 44px; color: #fff; text-decoration: none; }
+.foot p { margin: 12px 0 0; }
+
+/* ---------- 冒頭 ---------- */
+.page { background: var(--paper); color: var(--ink); }
+.page a:focus-visible, .page summary:focus-visible, .page button:focus-visible, .goodsRow:has(input:focus-visible), .hub a:focus-visible { outline: 3px solid var(--ac, #5a2fd2); outline-offset: 3px; }
+.hero { position: relative; overflow: hidden; background: var(--bg); color: var(--hi, var(--ink)); padding: 0 20px 36px; isolation: isolate; }
+.crumbs ol { max-width: 1080px; margin: 0 auto; padding: 0; list-style: none; display: flex; align-items: center; font-size: 13px; font-weight: 700; position: relative; z-index: 3; }
+.crumbs li + li::before { content: "/"; margin: 0 8px; }
+.crumbs a { display: inline-flex; align-items: center; min-height: 44px; color: inherit; }
+.copy { position: relative; z-index: 2; max-width: 1080px; margin: 0 auto; }
+.art { pointer-events: none; }
+.art svg { display: block; width: 100%; height: auto; overflow: visible; }
+.h1 { margin: 0; font-family: var(--display), var(--body); font-weight: 400; font-size: clamp(30px, 8.6vw, 62px); line-height: 1.22; letter-spacing: 0; text-wrap: balance; }
+.facts { list-style: none; margin: 18px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; font-size: 14px; font-weight: 800; }
+.facts li { padding: 6px 12px; border: 2px solid currentColor; border-radius: var(--r); }
+.lead { margin: 18px 0 0; font-size: 16px; line-height: 1.85; font-weight: 600; max-width: 40em; }
+.lead p { margin: 0; }
+.meta { margin: 16px 0 0; display: flex; flex-wrap: wrap; gap: 2px 16px; font-size: 13px; }
+.unofficial { margin: 6px 0 0; font-size: 13px; line-height: 1.7; max-width: 46em; }
+
+/* ---------- 本文 ---------- */
+.paper { padding: 0 20px 56px; }
+.body { max-width: 720px; margin: 0 auto; font-size: 16.5px; line-height: 1.9; counter-reset: sec; }
+.body > p, .body > ul, .body > ol, .body > div, .body > aside, .body > details { margin: 18px 0 0; }
+.body a { color: var(--ac); text-underline-offset: 3px; }
+.body h2 { counter-increment: sec; margin: 72px 0 22px; font-family: var(--display), var(--body); font-weight: 400; font-size: clamp(25px, 6.6vw, 36px); line-height: 1.3; scroll-margin-top: 20px; text-wrap: balance; }
+.body h3 { margin: 34px 0 0; font-size: 19px; line-height: 1.5; font-weight: 800; padding-left: 14px; border-left: 6px solid var(--pop); }
+.body ul { list-style: disc; padding-left: 1.3em; }
+.body ol { list-style: decimal; padding-left: 1.5em; }
+.body li + li { margin-top: 6px; }
+.body li::marker { color: var(--ac); font-weight: 800; }
+.tableWrap { overflow-x: auto; background: var(--panel); border: 2px solid var(--line); border-radius: var(--r); }
+.table { width: 100%; border-collapse: collapse; font-size: 15px; line-height: 1.6; }
+.table th, .table td { padding: 12px 14px; text-align: left; vertical-align: top; }
+.table thead th { background: var(--th, var(--ink)); color: var(--thi, #fff); font-size: 13px; }
+.table tbody tr + tr { border-top: 1px solid color-mix(in srgb, var(--ink) 18%, transparent); }
+.table tbody th { font-weight: 800; }
+@media (max-width: 480px) { .table th, .table td { padding: 11px 8px; } .table th:first-child, .table td:first-child { padding-left: 12px; } }
+.tableNote, .fx { font-size: 13px; color: var(--sub); line-height: 1.7; }
+.card { position: relative; padding: 18px 18px 20px; background: var(--panel); border: 2px solid var(--line); border-radius: var(--r); }
+.card p { margin: 0; }
+.card .cardLabel { display: table; margin: 0 0 8px; padding: 2px 10px; background: var(--ink); color: #fff; font-size: 14px; font-weight: 800; border-radius: var(--r); }
+.caution { background: color-mix(in srgb, var(--pop) 34%, var(--panel)); }
+.point, .memo, .info { background: var(--panel); }
+.body .timeline { list-style: none; padding: 0; position: relative; }
+.timeline li { position: relative; padding: 0 0 20px 34px; margin: 0; }
+.timeline li::before { content: ""; position: absolute; left: 4px; top: 7px; width: 14px; height: 14px; border-radius: 50%; background: var(--paper); border: 4px solid var(--ink); z-index: 1; box-sizing: border-box; }
+.timeline li::after { content: ""; position: absolute; left: 9px; top: 12px; bottom: -8px; border-left: 4px dotted var(--ink); }
+.timeline li:last-child::after { display: none; }
+.timeline .hot::before { background: var(--pop); width: 24px; height: 24px; left: -1px; top: 2px; }
+.tlDate { display: block; font-weight: 900; color: var(--ac); }
+.tlText { display: block; }
+.links { display: grid; gap: 10px; }
+.body .link { display: flex; align-items: center; gap: 12px; min-height: 60px; padding: 10px 14px; background: var(--panel); border: 2px solid var(--line); border-radius: var(--r); color: var(--ink); text-decoration: none; }
+.link:hover { background: color-mix(in srgb, var(--pop) 40%, var(--panel)); }
+.linkIcon { flex: none; margin-left: auto; color: var(--ac); }
+.linkText { min-width: 0; }
+.linkTitle { display: block; font-weight: 800; line-height: 1.5; }
+.linkDomain { display: block; font-size: 13px; color: var(--sub); }
+.nudge { padding: 22px 20px; background: var(--bg); color: var(--hi, var(--ink)); border: 2px solid var(--line); border-radius: var(--r); }
+.nudgeHead { display: flex; align-items: center; gap: 12px; }
+.nudgeKicker { display: block; font-size: 13px; font-weight: 700; }
+.nudgeTitle { display: block; font-size: 20px; line-height: 1.4; font-weight: 900; }
+.nudge > p { margin: 12px 0 0; }
+.body .nudgeButton { display: flex; justify-content: center; align-items: center; gap: 8px; min-height: 54px; margin-top: 16px; padding: 8px 18px; background: var(--btn, var(--ink)); color: var(--btni, #fff); font-weight: 900; text-align: center; text-decoration: none; border-radius: var(--r); box-shadow: 0 5px 0 color-mix(in srgb, var(--btn, var(--ink)) 55%, #000); transition: transform .12s, box-shadow .12s; }
+.nudgeButton:active { transform: translateY(5px); box-shadow: none; }
+.nudgeNote { display: block; margin-top: 14px; font-size: 13px; text-align: center; }
+.avatar { flex: none; display: grid; place-items: center; width: 56px; height: 56px; background: #fff; border: 2px solid var(--ink); border-radius: 50%; }
+.body .toc { padding: 4px 18px 10px; border: 2px solid var(--line); border-radius: var(--r); background: var(--panel); }
+.toc summary, .faq summary { min-height: 48px; display: flex; align-items: center; justify-content: space-between; gap: 12px; font-weight: 800; cursor: pointer; list-style: none; }
+.toc summary::-webkit-details-marker, .faq summary::-webkit-details-marker { display: none; }
+.toc summary::after, .faq summary::after { content: "+"; flex: none; font-size: 26px; line-height: 1; font-weight: 500; }
+.toc[open] summary::after, .faq[open] summary::after { content: "–"; }
+.body .toc ol { margin: 0; }
+.toc a { display: block; padding: 6px 0; color: var(--ink); font-weight: 600; }
+.body .faq { margin: 0; border-bottom: 2px solid var(--line); }
+.faq summary { padding: 14px 0; line-height: 1.55; }
+.faq p { margin: 0 0 20px; }
+.sources { padding-top: 22px; font-size: 14px; }
+.body .sources { margin-top: 44px; }
+.sourcesTitle { margin: 0; font-weight: 800; }
+.sources ul { margin: 8px 0 0; }
+.sources a { overflow-wrap: anywhere; }
+
+/* ---------- 国の道具：3行まとめ ---------- */
+.body .tldr { margin-top: 32px; }
+.tldrTitle { margin: 0; font-weight: 900; }
+.body .tldr ol { list-style: none; padding: 0; margin: 0; counter-reset: t; }
+.tldr li { counter-increment: t; margin: 0; font-weight: 600; line-height: 1.75; }
+.tldr strong { background: linear-gradient(transparent 62%, var(--pop) 62%); font-weight: 900; }
+/* 台湾：ひもに下がった値札 */
+.tw .tldrTitle { display: table; margin: 0 auto -4px; padding: 6px 18px; background: #d8232a; color: #fff; font-size: 17px; transform: rotate(-2deg); position: relative; z-index: 1; }
+.tw .tldr ol { display: grid; gap: 16px; padding-top: 22px; filter: drop-shadow(2px 0 0 var(--line)) drop-shadow(-2px 0 0 var(--line)) drop-shadow(0 2px 0 var(--line)) drop-shadow(0 -2px 0 var(--line)); }
+.tw .tldr li { position: relative; margin: 0; padding: 18px 20px 18px 62px; background: var(--panel); clip-path: polygon(26px 0, 100% 0, 100% 100%, 26px 100%, 0 calc(100% - 26px), 0 26px); }
+.tw .tldr li::before { content: ""; position: absolute; left: 14px; top: 50%; width: 18px; height: 18px; margin-top: -9px; border-radius: 50%; background: var(--paper); border: 2px solid var(--line); box-sizing: border-box; }
+.tw .tldr li::after { content: counter(t); position: absolute; left: 40px; top: 14px; font-size: 24px; line-height: 1.3; font-weight: 900; color: var(--ac); font-family: var(--display), var(--body); }
+.tw .tldr li:nth-child(odd) { transform: rotate(-.7deg); } .tw .tldr li:nth-child(even) { transform: rotate(.6deg); }
+/* 韓国：切り取れるチケット */
+.kr .tldr { filter: drop-shadow(0 5px 0 var(--line)); }
+.kr .tldrTitle { padding: 12px 18px; background: var(--ink); color: #fff; font-size: 18px; border-radius: 12px 12px 0 0; }
+.kr .tldr li { position: relative; padding: 18px 18px 18px 64px; background: radial-gradient(circle at 0 0, transparent 9px, var(--panel) 10px) left top / 51% 51% no-repeat, radial-gradient(circle at 100% 0, transparent 9px, var(--panel) 10px) right top / 51% 51% no-repeat, radial-gradient(circle at 0 100%, transparent 9px, var(--panel) 10px) left bottom / 51% 51% no-repeat, radial-gradient(circle at 100% 100%, transparent 9px, var(--panel) 10px) right bottom / 51% 51% no-repeat; }
+.kr .tldr li + li { border-top: 2px dashed var(--ink); }
+.kr .tldr li::before { content: counter(t); position: absolute; left: 18px; top: 12px; font-family: var(--display), var(--body); font-size: 38px; line-height: 1.1; color: var(--ac); }
+/* 英語：メモ帳に書いた要点 */
+.en .tldr { position: relative; padding: 20px 18px 22px 52px; background: linear-gradient(90deg, transparent 38px, #ff9aa8 38px, #ff9aa8 40px, transparent 40px), repeating-linear-gradient(#fffef6 0 31px, #cfe0ee 31px 32px); box-shadow: 0 2px 0 var(--line), 6px 8px 0 color-mix(in srgb, var(--ink) 16%, transparent); transform: rotate(-.5deg); color: #17213a; }
+.en .tldrTitle { font-size: 20px; line-height: 32px; }
+.en .tldr li { position: relative; margin: 0 0 32px; line-height: 32px; }
+.en .tldr li:last-child { margin: 0; }
+.en .tldr li::before { content: ""; position: absolute; left: -44px; top: 6px; width: 22px; height: 12px; border: solid var(--ac); border-width: 0 0 4px 4px; transform: rotate(-48deg); }
+
+/* ---------- 国の道具：グッズを選ぶ ---------- */
+.goodsTotal { margin: 0 0 14px; font-size: 15px; }
+.goodsTotal strong { font-size: 26px; font-weight: 900; }
+.body .goodsList { list-style: none; margin: 0; padding: 0; }
+.goodsRow { position: relative; display: flex; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.goodsRow input { position: absolute; inset: 0; opacity: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+.goodsName b { display: block; font-weight: 800; line-height: 1.4; }
+.goodsPrice { font-weight: 900; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.note { display: block; font-size: 13px; font-weight: 500; color: var(--sub); line-height: 1.5; }
+.local { display: block; font-size: 13px; font-weight: 500; color: var(--sub); }
+.sumLocal { margin-left: 8px; font-size: 14px; }
+.mark { pointer-events: none; }
+.goodsSum { position: sticky; bottom: 10px; z-index: 5; margin-top: 18px; padding: 14px 16px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px; background: var(--ink); color: #fff; border-radius: var(--r); }
+.goodsSumNum { font-size: 24px; font-weight: 900; font-variant-numeric: tabular-nums; }
+.goodsSumNote { flex-basis: 100%; font-size: 12.5px; line-height: 1.5; }
+.clear { min-height: 44px; padding: 0 16px; border: 1px solid currentColor; border-radius: 999px; background: transparent; color: inherit; font: inherit; font-size: 14px; cursor: pointer; }
+/* 台湾：夜市の値札に朱印「買」 */
+.body .pick_tw { display: grid; gap: 12px; filter: drop-shadow(2px 0 0 var(--line)) drop-shadow(-2px 0 0 var(--line)) drop-shadow(0 2px 0 var(--line)) drop-shadow(0 -2px 0 var(--line)); }
+.pick_tw li + li { margin: 0; }
+.pick_tw .goodsRow { align-items: center; justify-content: space-between; gap: 10px; min-height: 64px; padding: 10px 16px 10px 40px; background: var(--panel); clip-path: polygon(20px 0, 100% 0, 100% 100%, 20px 100%, 0 calc(100% - 20px), 0 20px); }
+.pick_tw .goodsRow::before { content: ""; position: absolute; left: 13px; top: 50%; width: 14px; height: 14px; margin-top: -7px; border-radius: 50%; background: var(--paper); border: 2px solid var(--line); box-sizing: border-box; }
+.pick_tw .goodsPrice { font-size: 20px; text-align: right; }
+.pick_tw .mark { position: absolute; right: 112px; top: 50%; width: 48px; margin-top: -24px; mix-blend-mode: multiply; color: #d8232a; opacity: 0; transform: scale(2.4) rotate(8deg); }
+.pick_tw input:checked ~ .mark { opacity: .92; transform: scale(1) rotate(-14deg); transition: transform .2s cubic-bezier(.3, 0, .3, 1.5), opacity .08s; }
+.pick_tw .goodsRow:has(input:checked) { background: #fff3c4; }
+.sum_tw { background: #fffef8; color: #1b1430; border-radius: 0; padding-top: 20px; filter: drop-shadow(0 4px 10px rgb(0 0 0 / .28)); clip-path: polygon(0 8px, 2.5% 0, 5% 8px, 7.5% 0, 10% 8px, 12.5% 0, 15% 8px, 17.5% 0, 20% 8px, 22.5% 0, 25% 8px, 27.5% 0, 30% 8px, 32.5% 0, 35% 8px, 37.5% 0, 40% 8px, 42.5% 0, 45% 8px, 47.5% 0, 50% 8px, 52.5% 0, 55% 8px, 57.5% 0, 60% 8px, 62.5% 0, 65% 8px, 67.5% 0, 70% 8px, 72.5% 0, 75% 8px, 77.5% 0, 80% 8px, 82.5% 0, 85% 8px, 87.5% 0, 90% 8px, 92.5% 0, 95% 8px, 97.5% 0, 100% 8px, 100% 100%, 0 100%); background: #1b1430; color: #fff; }
+.sum_tw .goodsSumNum { color: #fff021; font-size: 28px; }
+/* 韓国：2列のケースにステッカー */
+.body .pick_kr { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.body .pick_kr li { margin: 0; display: grid; }
+.pick_kr .goodsRow { flex-direction: column; justify-content: space-between; gap: 14px; min-height: 148px; padding: 34px 14px 14px; background: linear-gradient(118deg, transparent 58%, rgb(255 255 255 / .75) 58% 66%, transparent 66%) , color-mix(in srgb, var(--pop) 26%, var(--panel)); border: 3px solid var(--line); border-radius: 16px; transition: transform .12s; }
+.pick_kr .goodsRow::before { content: ""; position: absolute; left: 50%; top: 11px; width: 44px; height: 10px; margin-left: -22px; border-radius: 9px; background: var(--paper); border: 2px solid var(--line); box-sizing: border-box; }
+.pick_kr .goodsRow:active { transform: scale(.96); }
+.pick_kr .goodsPrice { font-size: 20px; line-height: 1.3; }
+.pick_kr .mark { position: absolute; right: -6px; top: -12px; width: 62px; color: #ff3f8e; opacity: 0; transform: scale(0) rotate(-40deg); filter: drop-shadow(0 3px 2px rgb(0 0 0 / .3)); }
+.pick_kr input:checked ~ .mark { opacity: 1; transform: rotate(12deg); transition: transform .3s cubic-bezier(.2, 1.9, .4, 1); }
+.pick_kr .goodsRow:has(input:checked) { background: var(--pop); }
+.sum_kr { border-radius: 18px; }
+@media (min-width: 640px) { .body .pick_kr { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+/* 英語：買い物メモをペンで囲む */
+.body .pick_en { padding: 4px 14px 4px 12px; background: #fffef6; border: 2px solid var(--line); }
+.body .pick_en li { margin: 0; }
+.pick_en li + li { border-top: 1px solid #b9d0e2; }
+.pick_en .goodsRow { align-items: center; justify-content: space-between; gap: 12px; min-height: 64px; color: #17213a; }
+.pick_en .goodsName { padding: 8px 0 8px 16px; }
+.pick_en .goodsPrice { font-size: 18px; text-align: right; }
+.pick_en .mark { position: absolute; left: -4px; top: 2px; width: calc(100% - 84px); height: calc(100% - 4px); overflow: visible; color: #e5243f; stroke-dasharray: 100; stroke-dashoffset: 100; opacity: 0; }
+.pick_en input:checked ~ .mark { opacity: 1; stroke-dashoffset: 0; transition: stroke-dashoffset .38s ease-out; }
+.sum_en .goodsSumNum { color: var(--pop); }
+
+/* ---------- 続けて読む・一覧（どちらも記事ごとの世界の色のポスター） ---------- */
+.related { padding: 48px 20px 64px; background: #fff; color: #1b1430; }
+.relatedTitle { max-width: 1080px; margin: 0 auto 18px; font-size: 24px; font-weight: 900; }
+.relatedList { list-style: none; max-width: 1080px; margin: 0 auto; padding: 0; display: grid; gap: 12px; }
+.relatedLink { display: flex; flex-direction: column; justify-content: space-between; gap: 14px; height: 100%; min-height: 104px; box-sizing: border-box; padding: 16px 18px; background: var(--bg); color: var(--hi, var(--ink)); text-decoration: none; border-radius: var(--r); transition: transform .16s; }
+.relatedLink:hover { transform: translateY(-4px) rotate(-.6deg); }
+.relatedTag { font-size: 13px; font-weight: 800; }
+.relatedName { font-size: 18px; line-height: 1.45; font-weight: 900; }
+.hub { --arth: 230px; background: #fff; padding-bottom: 64px; }
+.hubHead { background: var(--hubbg); color: var(--hubink); padding: 44px 20px 56px; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 28px), 0 100%); }
+.hubHead > * { max-width: 1080px; margin: 0 auto; }
+.hub h1 { font-family: var(--hub), var(--body); font-weight: 400; font-size: clamp(42px, 12.6vw, 104px); line-height: 1.08; text-wrap: balance; }
+.hubHead p { margin-top: 20px; font-size: 16px; line-height: 1.85; font-weight: 600; }
+.hub section { max-width: 1080px; margin: 0 auto; padding: 36px 20px 0; }
+.hub h2 { margin: 0 0 16px; font-family: var(--hub), var(--body); font-weight: 400; font-size: 32px; }
+.hub ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 18px; }
+.hub li a { display: flex; flex-direction: column; height: 100%; color: #1b1430; text-decoration: none; background: var(--panel); border: 3px solid var(--line); border-radius: var(--r); overflow: hidden; transition: transform .18s; }
+.hub li a:hover { transform: translateY(-5px); }
+.hub .art { position: relative; display: block; height: var(--arth); overflow: hidden; background: var(--bg); color: var(--hi, var(--ink)); isolation: isolate; }
+.poster { display: block; padding: 18px; }
+.poster b { display: block; font-size: 19px; line-height: 1.5; font-weight: 900; }
+.poster > span { display: block; margin-top: 8px; font-size: 14px; line-height: 1.75; color: var(--sub); }
+@media (min-width: 720px) {
+  .relatedList { grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
+  .hub ul { grid-template-columns: repeat(2, 1fr); }
+  .hub li:first-child:nth-last-child(odd) { grid-column: 1 / -1; }
+  .hub { --arth: 300px; }
+}
+
+/* ============================================================ GHOST：誰も着ていない服 */
+.ghost .art { position: relative; height: 384px; margin: -10px -20px 0; }
+.ghostWord { position: absolute; inset: 0; display: grid; place-items: center; font-family: "ob-ghost-word", Impact, sans-serif; font-size: min(118vw, 470px); line-height: .8; color: #f5f2fb; letter-spacing: -.01em; white-space: nowrap; }
+.ghost .art .ghostBody { position: absolute; left: 50%; top: 0; width: 330px; margin-left: -165px; }
+.ghost .copy { margin-top: 26px; }
+.en .ghost .h1 { font-size: clamp(58px, 17.6vw, 124px); line-height: .96; }
+.tw .ghost .h1 { font-size: clamp(38px, 10.6vw, 78px); line-height: 1.1; }
+.ghost .body h2 { padding-top: 14px; border-top: 10px solid var(--ink); }
+.ghost .body h2 span { box-shadow: inset 0 -.34em 0 #cfc4ee; }
+.en .ghost .body h2 { font-size: clamp(48px, 13vw, 68px); line-height: 1; }
+.tw .ghost .body h2 { font-size: clamp(31px, 8.4vw, 44px); }
+.float { animation: hover 6s ease-in-out infinite; } .float2 { animation: hover 7.5s ease-in-out -2s infinite; } .float3 { animation: hover 5.4s ease-in-out -4s infinite; }
+@keyframes hover { 50% { transform: translateY(-11px); } }
+
+/* ============================================================ 超惑星：画面からはみ出す惑星 */
+.planet .hero { padding-bottom: 340px; }
+.planet .art { position: absolute; left: 50%; bottom: -212px; width: 540px; margin-left: -235px; z-index: 0; }
+.planet .copy { padding-top: 18px; }
+.planet .h1 { font-size: clamp(32px, 9.2vw, 66px); }
+/* 台湾の書体は線が細いので、縁取りで太らせて赤に負けないようにする */
+.tw .planet .h1, .tw .planet .body h2 { -webkit-text-stroke: .045em currentColor; paint-order: stroke fill; }
+.en .planet .h1 { font-size: clamp(26px, 7.4vw, 56px); line-height: 1.2; letter-spacing: -.03em; }
+.en .planet .body h2 { font-size: clamp(21px, 5.6vw, 31px); letter-spacing: -.02em; }
+.planet .facts li { background: var(--ink); color: #fff; border-color: var(--ink); border-radius: 99px; }
+.planet .body h2 { display: flex; align-items: center; gap: 18px; }
+.planet .body h2::before { content: ""; flex: none; width: 66px; height: 48px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 70 50'%3E%3Cg transform='rotate(-18 35 25)' fill='none' stroke='%231d0626' stroke-width='5'%3E%3Cpath d='M4 25a31 9 0 0 1 62 0'/%3E%3Ccircle cx='35' cy='25' r='18' fill='%23ffd83a' stroke='none'/%3E%3Cpath d='M18 19c12-6 22 4 34-2v9c-12 5-22-4-35 1Z' fill='%23ff5fa2' stroke='none'/%3E%3Cpath d='M4 25a31 9 0 0 0 62 0'/%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat; }
+.orbit, .orbitSlow { transform-origin: 300px 300px; animation: turn 26s linear infinite; } .orbitSlow { animation-duration: 44s; animation-direction: reverse; }
+@keyframes turn { to { transform: rotate(360deg); } }
+.planet .planetArt { width: 100%; }
+
+/* ============================================================ ブルアカ：先生の端末に届いた連絡 */
+.sensei .hero { background: linear-gradient(#a8ddff, #e9f7ff); }
+.sensei .art { position: absolute; right: -150px; top: 0; width: 620px; z-index: 0; }
+.sensei .copy { padding-top: 206px; }
+.sensei .h1 { font-weight: 900; }
+.sensei .facts li { background: #fff; border-color: #17294b; transform: skewX(-8deg); border-radius: 3px; }
+.sensei .facts li:first-child { background: var(--pop); }
+.sensei .lead { display: flex; align-items: flex-start; gap: 12px; }
+.sensei .lead p { position: relative; padding: 14px 16px; background: #fff; border: 2px solid #17294b; border-radius: 4px 16px 16px 16px; }
+.sensei .body h2 { font-weight: 900; padding: 12px 22px 12px 18px; background: linear-gradient(105deg, var(--ac) calc(100% - 30px), transparent calc(100% - 29px)); color: #fff; font-size: clamp(21px, 5.7vw, 29px); }
+.sensei .body h2::before { content: "NO." counter(sec, decimal-leading-zero); display: block; font: 800 13px/1.4 system-ui, sans-serif; color: var(--pop); letter-spacing: .06em; }
+.sensei .card, .sensei .tableWrap { border-width: 2px; border-color: #17294b; }
+.halo { transform-origin: 420px 118px; animation: halo 6s ease-in-out infinite; }
+@keyframes halo { 0%, 100% { transform: rotate(-7deg); } 50% { transform: rotate(-3deg) translateY(9px); } }
+.sway { transform-origin: 482px 190px; animation: sway 4.6s ease-in-out infinite alternate; }
+@keyframes sway { from { transform: rotate(-5deg); } to { transform: rotate(6deg); } }
+
+/* ============================================================ アリラン：越えていく峠 */
+.arirang .hero { padding-bottom: 272px; }
+.arirang .art { position: absolute; left: 50%; bottom: -8px; width: 480px; margin-left: -240px; z-index: 0; }
+.arirang .copy { padding-top: 14px; }
+.arirang .h1 { font-size: clamp(33px, 9.6vw, 74px); line-height: 1.16; color: var(--ac); }
+.en .arirang .h1 { font-size: clamp(31px, 8.6vw, 66px); }
+.arirang .facts { gap: 4px 16px; } .arirang .facts li { padding: 2px 0; border-width: 0 0 3px; }
+.arirang .body h2 { padding-bottom: 34px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 720 30' preserveAspectRatio='none'%3E%3Cpath d='M0 28c60-4 90-26 140-24s70 20 120 18 90-20 140-16 90 20 150 16 100-14 170-8v16H0Z' fill='%23b01028'/%3E%3C/svg%3E") left bottom / 100% 24px no-repeat; }
+.road { stroke-dasharray: 100; animation: draw 2.6s ease-out both; }
+@keyframes draw { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
+
+/* ============================================================ 雪ミク：札幌と小樽 */
+.snow .hero { padding-bottom: min(44vw, 330px); }
+.snow .snowArt { position: absolute; left: 0; bottom: 0; width: 100%; }
+.snow .art { position: absolute; inset: 0; z-index: 0; }
+.snow .art .flake { position: absolute; width: 330px; right: -120px; top: -60px; opacity: .8; animation: turn 90s linear infinite; }
+.snowfall i { position: absolute; top: -20px; width: 10px; height: 10px; border-radius: 50%; background: #fff; animation: fall linear infinite; }
+@keyframes fall { to { transform: translate(-40px, 900px); } }
+.snow .copy { padding-top: 14px; }
+.snow .h1 { font-size: clamp(32px, 9vw, 66px); line-height: 1.12; }
+.snow .facts li { background: #fff; border-radius: 99px; }
+.snow .body h2 { padding: 14px 18px 26px; background: linear-gradient(#fff, #fff) padding-box; border: 4px solid var(--ink); border-radius: 8px; position: relative; font-size: clamp(22px, 6vw, 32px); }
+.snow .body h2::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 12px; background: linear-gradient(90deg, #00a5b3 calc(50% - 8px), #fff 0 calc(50% + 8px), #e83e8c 0); }
+.train { transform: translateX(310px); animation: train 13s cubic-bezier(.5, 0, .5, 1) infinite alternate; }
+@keyframes train { from { transform: translateX(-60px); } to { transform: translateX(690px); } }
+
+/* ============================================================ 藤井風：風と洗濯物 */
+.wind .art { margin: -6px -20px 0; }
+.wind .art .windArt { width: 148%; margin-left: -8%; }
+.wind .copy { padding-top: 22px; }
+.wind .h1 { font-size: clamp(34px, 9.6vw, 70px); line-height: 1.2; }
+.wind .facts li { background: #fff; } .wind .facts li:nth-child(even) { background: var(--pop); }
+.wind .body h2 { position: relative; display: table; padding: 30px 26px 18px; background: #fff; border: 3px solid var(--ink); border-top: 0; border-radius: 0 0 10px 10px; transform: rotate(-1deg); transform-origin: 0 0; }
+.wind .body h2::before { content: ""; position: absolute; left: -20px; top: -4px; width: 110vw; max-width: 760px; border-top: 5px solid var(--ink); }
+.wind .body h2::after { content: ""; position: absolute; left: 18px; right: 18px; top: -14px; height: 30px; background: linear-gradient(90deg, #ffb628 13px, transparent 0 calc(100% - 13px), #ffb628 0); }
+.wave { animation: wave 3.4s ease-in-out infinite alternate; } .wave2 { animation: wave 4.3s ease-in-out -1.4s infinite alternate; }
+@keyframes wave { from { transform: skewX(-3deg) rotate(-1deg); } to { transform: skewX(9deg) rotate(3deg); } }
+.sun { transform-origin: 660px 150px; animation: turn 60s linear infinite; }
+.gust path { stroke-dasharray: 46 100; animation: gust 5s linear infinite; }
+@keyframes gust { from { stroke-dashoffset: 60; } to { stroke-dashoffset: -100; } }
+
+/* ============================================================ 台北大巨蛋：駅の出口サイン */
+.taipei .hero { padding-bottom: 0; }
+.taipei .art { margin: 0 -20px; } .taipei .art .taipeiArt { width: 116%; margin: 0 -8% -60px; }
+.taipei .hero { display: flex; flex-direction: column; } .taipei .copy { order: 1; padding-top: 10px; width: 100%; } .taipei .crumbs { width: 100%; max-width: 1080px; margin: 0 auto; } .taipei .art { order: 2; margin-top: 26px; }
+.taipei .h1 { font-weight: 900; font-size: clamp(33px, 9.4vw, 68px); }
+.taipei .facts li { background: var(--ink); color: #fff; border-color: var(--ink); }
+.taipei .body h2 { font-weight: 900; display: flex; align-items: center; gap: 16px; padding: 14px 16px; background: var(--ink); color: #fff; font-size: clamp(21px, 5.7vw, 29px); }
+.taipei .body h2::before { content: counter(sec); flex: none; display: grid; place-items: center; width: 54px; height: 54px; background: var(--pop); color: var(--ink); font-size: 34px; }
+.rings path { stroke-dasharray: 1200; animation: ring 1.6s ease-out both; } .rings g:nth-child(2n) path { animation-delay: .14s; } .rings g:nth-child(3n) path { animation-delay: .26s; }
+@keyframes ring { from { stroke-dashoffset: 1200; } to { stroke-dashoffset: 0; } }
+
+/* ============================================================ 高尺：スコアボード */
+.gocheok { --hi: #fff6df; --btn: #ffb31a; --btni: #14251d; }
+.gocheok .hero { background: repeating-linear-gradient(90deg, #0d2018 0 40px, #11291f 40px 80px); }
+.gocheok .art { max-width: 1080px; margin: 0 auto; }
+.score { max-width: 620px; }
+.score > div { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 4px 18px; padding: 14px 18px 16px; background: #050b08; border: 5px solid #c9d3cf; border-radius: 6px; font-family: var(--display), var(--body); color: #ffb31a; }
+.score b { font-weight: 400; font-size: 15px; color: #c9d3cf; } .score b:nth-of-type(2) { text-align: right; }
+.score i { font-style: normal; font-size: 30px; line-height: 1.35; }
+.score em { font: 400 40px/1.15 "ob-led", monospace; letter-spacing: .06em; text-shadow: 0 0 12px rgb(255 179 26 / .7); }
+.gocheok .copy { padding-top: 28px; }
+.gocheok .h1 { font-size: clamp(34px, 9.8vw, 70px); line-height: 1.15; }
+.gocheok .facts li { border-color: #ffb31a; color: #ffb31a; }
+.gocheok .body h2 { display: grid; grid-template-columns: auto 1fr; align-items: stretch; background: #fff; border: 4px solid var(--ink); font-size: clamp(24px, 6.5vw, 34px); }
+.gocheok .body h2::before { content: counter(sec, decimal-leading-zero); display: grid; place-items: center; padding: 6px 12px; background: #050b08; color: #ffb31a; font: 400 36px/1.2 "ob-led", monospace; }
+.gocheok .body h2 span { padding: 12px 16px; }
+.gocheok .avatar { border-color: #ffb31a; }
+
+/* ============================================================ インスパイア：空港の発着板 */
+.inspire { --hi: #fff; --btn: #ffce1f; --btni: #17191e; }
+.inspire .art { margin: 6px auto 0; max-width: 1080px; }
+.flap { display: grid; gap: 14px; padding: 18px 14px; background: #0a0b0e; border-radius: 8px; border-bottom: 8px solid #ffce1f; }
+.flap > div { display: grid; grid-template-columns: 1fr auto; gap: 4px 10px; align-items: end; }
+.flap small { font-size: 14px; font-weight: 800; color: #ffce1f; } .flap small:last-child { color: #c9ced8; grid-row: 1; grid-column: 2; }
+.flap span { grid-column: 1 / -1; display: flex; gap: 3px; }
+.flap i { flex: 0 1 40px; min-width: 0; height: 46px; display: grid; place-items: center; font-style: normal; font-family: var(--display), var(--body); font-size: 26px; color: #fff; background: linear-gradient(#31353e 49%, #000 49% 52%, #262931 52%); border-radius: 4px; animation: flap .5s ease-in both; transform-origin: 50% 50%; white-space: pre; }
+@keyframes flap { 0% { transform: rotateX(90deg); } 60% { transform: rotateX(-24deg); } 100% { transform: none; } }
+.inspire .copy { padding-top: 28px; }
+.inspire .h1 { font-size: clamp(33px, 9.4vw, 68px); }
+.inspire .facts li { background: #ffce1f; color: #17191e; border-color: #ffce1f; }
+.inspire .body h2 { display: flex; align-items: center; gap: 14px; padding-bottom: 12px; border-bottom: 6px solid var(--ink); }
+.inspire .body h2::before { content: counter(sec, upper-alpha); flex: none; display: grid; place-items: center; width: 52px; height: 52px; background: #ffce1f; color: #17191e; font-size: 36px; border-radius: 6px; }
+
+/* ============================================================ カラン：荷物の寸法図 */
+.kallang .hero { background: linear-gradient(rgb(20 28 51 / .13) 1px, transparent 1px) 0 0 / 100% 24px, linear-gradient(90deg, rgb(20 28 51 / .13) 1px, transparent 1px) 0 0 / 24px 100%, #ff6a2b; }
+.kallang .art { max-width: 330px; margin: 0 auto; }
+.kallang .copy { padding-top: 26px; }
+.en .kallang .h1 { font-size: clamp(42px, 12.4vw, 88px); line-height: 1; letter-spacing: -.01em; }
+.kallang .facts li { background: #fff; border-radius: 4px; }
+.kallang .body h2 { font-size: clamp(32px, 8.6vw, 46px); line-height: 1.08; padding-bottom: 26px; background: repeating-linear-gradient(90deg, var(--ink) 0 3px, transparent 3px 12px) left calc(100% - 2px) / 100% 9px no-repeat, repeating-linear-gradient(90deg, var(--ink) 0 3px, transparent 3px 60px) left bottom / 100% 18px no-repeat; }
+
+/* ---------- 広い画面：主役の絵を大きく横に ---------- */
+@media (min-width: 900px) {
+  .hero { padding-bottom: 64px; }
+  .h1 { max-width: 11.5em; }
+  .paper { padding-bottom: 80px; }
+  .ghost .art, .gocheok .art, .inspire .art, .kallang .art, .sensei .art { position: absolute; }
+  .ghost .hero { min-height: 640px; }
+  .ghost .art { inset: 0 0 0 auto; width: 52%; height: auto; margin: 0; } .ghostWord { font-size: 560px; } .ghost .art .ghostBody { width: 510px; margin-left: -255px; top: 60px; }
+  .ghost .copy > *, .sensei .copy > *, .gocheok .copy > *, .inspire .copy > *, .kallang .copy > * { max-width: 540px; }
+  .planet .hero { min-height: 620px; padding-bottom: 64px; } .planet .art { width: 860px; left: auto; right: -170px; bottom: -300px; } .planet .copy > * { max-width: 600px; } .en .planet .h1 { max-width: 660px; font-size: 52px; }
+  .sensei .copy { padding-top: 46px; } .sensei .art { width: 860px; right: calc(50% - 760px); top: 20px; }
+  .arirang .hero { padding-bottom: 34vw; } .arirang .art { width: 100%; min-width: 1100px; left: 0; margin: 0; bottom: -21vw; } .arirang .copy { display: grid; grid-template-columns: 1.25fr 1fr; gap: 0 48px; } .arirang .h1 { grid-row: 1 / 6; }
+  .snow .hero { padding-bottom: 25vw; } .snow .snowArt { bottom: -5vw; } .snow .copy > * { max-width: 760px; } .snow .art .flake { width: 620px; }
+  .wind .art { margin: -10px -20px 0; height: 400px; } .wind .art .windArt { width: 1040px; margin: 0 auto; } .wind .copy { display: grid; grid-template-columns: 1.2fr 1fr; gap: 0 48px; } .wind .h1 { grid-row: 1 / 6; }
+  .taipei .hero { display: block; min-height: 560px; } .taipei .copy > * { max-width: 540px; } .taipei .art { position: absolute; right: calc(50% - 700px); bottom: 0; width: 760px; margin: 0; } .taipei .art .taipeiArt { width: 100%; margin: 0 0 -70px; }
+  .gocheok .art, .inspire .art { right: max(20px, calc(50% - 540px)); top: 70px; width: 460px; }
+  .kallang .art { right: max(20px, calc(50% - 540px)); top: 50px; max-width: none; width: 480px; }
+  .gocheok .hero, .inspire .hero, .kallang .hero { min-height: 520px; }
+  .gocheok .h1, .inspire .h1 { font-size: 56px; }
+}
+
+/* 一覧のポスターの中では、絵を枠に合わせて置き直す */
+.hub .art > * { position: absolute; }
+.hub .art svg { position: absolute; left: 50%; top: 50%; width: 460px; margin: 0 !important; translate: -50% -50%; right: auto; bottom: auto; }
+.hub .art .ghostWord { inset: 0; font-size: 260px; } .hub .art .ghostBody { width: 250px; top: 56%; }
+.hub .ghost .art, .hub .planet .art, .hub .sensei .art, .hub .arirang .art, .hub .snow .art, .hub .wind .art, .hub .taipei .art, .hub .gocheok .art, .hub .inspire .art, .hub .kallang .art { position: relative; inset: auto; width: auto; max-width: none; min-width: 0; margin: 0; order: 0; height: var(--arth); }
+.hub .sensei .art svg > path { display: none; }
+.hub .arirang .art svg, .hub .wind .art svg { width: 100%; min-width: 500px; } .hub .snow .art .snowArt { width: 100%; }
+.hub .arirang .art svg { top: 58%; } .hub .snow .art .snowArt { top: auto; bottom: 0; translate: -50% 0; } .hub .snow .art .flake { width: 210px; left: 80%; top: 20%; }
+.hub .taipei .art svg { top: 62%; } .hub .kallang .art svg { width: 260px; }
+.hub .score, .hub .flap { left: 50%; top: 50%; width: min(330px, 92%); translate: -50% -50%; } .hub .score svg { position: static; width: 100%; translate: none; height: 40px; } .hub .score i { font-size: 22px; } .hub .score em { font-size: 28px; }
+.hub .flap { gap: 6px; padding: 12px; } .hub .flap i { height: 32px; font-size: 18px; }
+.hub .art *, .hub .art *::before { animation: none !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  .page *, .page *::before, .hub * { animation: none !important; transition: none !important; }
+  .snowfall { display: none; }
+}

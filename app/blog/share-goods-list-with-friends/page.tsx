@@ -26,6 +26,7 @@ const TOC: TocItem[] = [
   { id: "two", label: "「一覧」と「誰が何を持っているか」は分けて考える" },
   { id: "methods", label: "共有の方法と、それぞれの向き不向き" },
   { id: "rules", label: "共有する前に決めておきたいこと" },
+  { id: "proxy", label: "代わりに買ってもらうときの精算のコツ" },
   { id: "privacy", label: "共有リンクを使うときの注意点" },
   { id: "mochico", label: "一覧だけを共有できるMochicoの方法" },
   { id: "summary", label: "まとめ" },
@@ -175,6 +176,26 @@ export default function Page() {
         </li>
       </ol>
 
+      <h2 id="proxy">代わりに買ってもらうときの精算のコツ</h2>
+      <p>友達に代わりに並んで買ってもらう（代理購入）ときは、お金と「売り切れたとき」の話を先に決めておくと、あとでもめません。</p>
+      <ul>
+        <li>
+          <strong>上限金額を先に決める。</strong>「全部で○円まで」と決め、リストに優先順位をつけて渡します。
+        </li>
+        <li>
+          <strong>売り切れたときの代わりを決める。</strong>「この色がなければ別の色」「なければ買わない」を、グッズごとに書いておきます。
+        </li>
+        <li>
+          <strong>立て替えの精算は、受け渡しの日に。</strong>レシートの写真を送ってもらい、送料や手数料がかかるなら誰が持つかも決めておきます。
+        </li>
+        <li>
+          <strong>買えたものは、すぐリストに記録する。</strong>どれを頼んで、どれが買えたかが残るので、精算の行き違いを防げます。
+        </li>
+        <li>
+          <strong>購入制限は「1人あたり」。</strong>頼まれた分を合わせて上限を超えないように、公式の購入制限を確認しておきましょう。
+        </li>
+      </ul>
+
       <h2 id="privacy">共有リンクを使うときの注意点</h2>
       <ul>
         <li>
@@ -202,14 +223,14 @@ export default function Page() {
       <figure className={s.shot}>
         {/* eslint-disable-next-line @next/next/no-img-element -- LP と同じ静的な小さい WebP（遅延読込） */}
         <img
-          src="/mochico/shots/share.webp"
-          alt="Mochicoの共有画面。共有URLのコピーと送信、共有の停止ができ、自分の取得状況は共有されないと表示されている"
+          src="/mochico/shots/demo-share.webp"
+          alt="Mochicoの共有画面。共有URLのコピーと送信、共有の停止ができ、あなたの取得状況は共有されないと表示されている"
           width={390}
           height={780}
           loading="lazy"
           decoding="async"
         />
-        <figcaption>共有の画面。一覧だけが共有され、自分の取得状況は共有されません（テスト用のデータで撮影）。</figcaption>
+        <figcaption>共有の画面。一覧だけが共有され、自分の取得状況は共有されません（デモ用のグッズで表示）。</figcaption>
       </figure>
       <p>
         使い方の詳しい手順は「<Link href="/blog/mochico-how-to-use">Mochico（モチコ）の使い方</Link>」で紹介しています。

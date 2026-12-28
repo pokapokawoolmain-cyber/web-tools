@@ -14,13 +14,13 @@ export function TaxCalculator() {
   const result = useMemo(() => {
     const round = (v: number) =>
       rounding === "floor" ? Math.floor(v) : rounding === "ceil" ? Math.ceil(v) : Math.round(v);
-    const r = rate / 100;
+    // 小数の誤差（例: 2900×0.01＝29.000000000000004 を切り上げると30）を避けるため、税率は百分率のまま計算する
     if (mode === "toIncluded") {
-      const tax = round(amount * r);
+      const tax = round((amount * rate) / 100);
       return { excluded: amount, tax, included: amount + tax };
     } else {
       // 税込 → 税抜
-      const excluded = round(amount / (1 + r));
+      const excluded = round((amount * 100) / (100 + rate));
       return { excluded, tax: amount - excluded, included: amount };
     }
   }, [amount, rate, mode, rounding]);
@@ -55,7 +55,7 @@ export function TaxCalculator() {
       <div>
         <span className="text-[13px] font-medium text-slate-600 dark:text-zinc-300">消費税率</span>
         <div className="mt-1.5 flex flex-wrap gap-2">
-          {[10, 8].map((r) => (
+          {[10, 8, 1].map((r) => (
             <button key={r} onClick={() => setRate(r)}
               className={`px-4 py-2 rounded-lg text-sm font-semibold border transition-colors ${rate === r ? "bg-violet-600 border-violet-600 text-white" : "bg-slate-50 dark:bg-zinc-800 border-slate-200 dark:border-zinc-700 text-slate-600 dark:text-zinc-300 hover:border-violet-400"}`}>
               {r}%
@@ -67,7 +67,7 @@ export function TaxCalculator() {
             <span className="text-slate-500 dark:text-zinc-400 text-sm">%</span>
           </div>
         </div>
-        <p className="text-[12px] text-slate-400 dark:text-zinc-500 mt-2">8%は酒類を除く飲食料品・定期購読の新聞などの軽減税率です。</p>
+        <p className="text-[12px] text-slate-400 dark:text-zinc-500 mt-2">8%は酒類・外食を除く飲食料品と定期購読の新聞などの軽減税率です。2027年4月1日〜2029年3月31日は、飲食料品が1%に引き下げられます（新聞の定期購読は8%のまま）。</p>
       </div>
 
       {/* 端数処理 */}

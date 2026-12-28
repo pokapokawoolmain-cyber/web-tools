@@ -11,7 +11,7 @@ const ITEMS = [
     tag: "3つのPDFを1つに結合",
     img: "/previews/home/pdf-merge.jpg",
     mobileImg: "/previews/home/mobile-pdf-merge.jpg",
-    gradient: "from-blue-500 to-blue-600",
+    gradient: "from-blue-600 to-blue-700",
     Icon: FileText,
   },
   {
@@ -20,7 +20,7 @@ const ITEMS = [
     tag: "4枚まとめて変換・78%軽量化",
     img: "/previews/home/image-converter.jpg",
     mobileImg: "/previews/home/mobile-image-converter.jpg",
-    gradient: "from-emerald-500 to-teal-600",
+    gradient: "from-emerald-700 to-teal-700",
     Icon: ImageIcon,
   },
   {
@@ -29,7 +29,7 @@ const ITEMS = [
     tag: "1,000円 → 税込1,100円をすぐ計算",
     img: "/previews/home/tax-calculator.jpg",
     mobileImg: "/previews/home/mobile-tax-calculator.jpg",
-    gradient: "from-amber-500 to-orange-500",
+    gradient: "from-amber-700 to-orange-700",
     Icon: TrendingUp,
   },
   {
@@ -38,7 +38,7 @@ const ITEMS = [
     tag: "入力するだけで請求書が完成",
     img: "/previews/home/invoice.jpg",
     mobileImg: "/previews/home/mobile-invoice.jpg",
-    gradient: "from-violet-500 to-purple-600",
+    gradient: "from-violet-600 to-purple-700",
     Icon: FileCheck,
   },
   {
@@ -47,7 +47,7 @@ const ITEMS = [
     tag: "Wi-Fi情報からQRコードを作成",
     img: "/previews/home/wifi-qr.jpg",
     mobileImg: "/previews/home/mobile-wifi-qr.jpg",
-    gradient: "from-pink-500 to-rose-500",
+    gradient: "from-pink-700 to-rose-700",
     Icon: Sparkles,
   },
 ] as const;

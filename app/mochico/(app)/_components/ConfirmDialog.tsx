@@ -3,6 +3,7 @@
 import { useEffect, useId, useRef, type ReactNode } from "react";
 import { Loader2 } from "lucide-react";
 import { btn } from "@/lib/goods/ui";
+import { useTr } from "@/lib/mochico/i18n/app-client";
 
 interface Props {
   open: boolean;
@@ -15,6 +16,7 @@ interface Props {
 }
 
 export function ConfirmDialog({ open, title, children, confirmLabel, busy, onConfirm, onCancel }: Props) {
+  const tr = useTr();
   const ref = useRef<HTMLDialogElement>(null);
   // 1画面に複数の確認ダイアログがあっても読み上げ名が混ざらないよう、見出しの id はダイアログごとに分ける
   const titleId = useId();
@@ -43,7 +45,7 @@ export function ConfirmDialog({ open, title, children, confirmLabel, busy, onCon
         {children && <div className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-400">{children}</div>}
         <div className="mt-6 flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
           <button type="button" onClick={onCancel} disabled={busy} className={btn.secondary} autoFocus>
-            キャンセル
+            {tr("キャンセル")}
           </button>
           <button
             type="button"

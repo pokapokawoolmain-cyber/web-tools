@@ -207,7 +207,7 @@ test("共有URLからログインした直後は案内を出さず、マイイ�
   const ctx = await phone(browser, UA.iosSafari);
   const p = await ctx.newPage();
   await p.goto(url);
-  await p.getByRole("link", { name: "ログインして自分の管理に追加" }).click();
+  await p.getByRole("link", { name: "ログインして追加" }).click();
   await p.waitForURL(/login/);
   const { fetchOtp } = await import("./helpers");
   const email = uniqueEmail("pwa-join");
@@ -266,6 +266,6 @@ test("Service Worker: オフライン時は案内ページだけを返し、個�
   expect(await p.content()).not.toContain("@example.test");
   await ctx.setOffline(false);
   await p.getByRole("button", { name: "再読み込み" }).click();
-  await expect(p.getByRole("heading", { name: "マイイベント" }).or(p.getByText("最初のイベントを作りましょう"))).toBeVisible();
+  await expect(p.locator("#main-content").getByRole("heading", { name: "人気のリストから始める" })).toBeVisible(); // 登録直後なので空の一覧が出る
   await ctx.close();
 });

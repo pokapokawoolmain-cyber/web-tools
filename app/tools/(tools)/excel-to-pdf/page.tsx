@@ -6,8 +6,8 @@ import { ExcelToPdf } from "./ExcelToPdf";
 import Link from "next/link";
 
 export const metadata: Metadata = generateMeta({
-  title: "ExcelをPDFに変換｜.xlsx/.csvを無料でPDF化【登録不要・ブラウザ完結】",
-  description: "ExcelファイルをPDFに変換。.xlsx・.xls・.csvをアップロードするだけで即変換。シート選択・用紙向き・フォントサイズを選んでブラウザから直接PDFとして保存。登録不要・無料・ファイルはサーバーに送信されません。",
+  title: "CSV・Excel（xlsx）をPDFに変換【無料・登録不要】日本語のCSVも文字化けしない",
+  description: "CSV・xlsx・xlsをPDFに変換。日本語のCSVは文字コード（UTF-8・Shift_JIS）を自動で判定するので文字化けしません。シートの選択、用紙の向き、文字の大きさを選んでPDFとして保存。無料・登録不要で、ファイルはサーバーに送信されません。",
   path: "/tools/excel-to-pdf",
   keywords: ["excel pdf 変換", "xlsx pdf 変換", "エクセル pdf 変換", "csv pdf 変換", "excel pdf 無料", "スプレッドシート pdf", "xlsx pdf変換ツール", "csv pdf変換ツール", "エクセル pdf 変換 無料 登録不要"],
   ogImage: `/api/og?${new URLSearchParams({ title: "Excel→PDF変換", icon: "📊", desc: ".xlsx/.csvをPDFに変換。無料・登録不要・ブラウザ完結。" }).toString()}`,
@@ -17,6 +17,14 @@ const faqSchema = {
   "@context": "https://schema.org",
   "@type": "FAQPage",
   mainEntity: [
+    {
+      "@type": "Question",
+      name: "CSVをPDFに変換すると文字化けしませんか？",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "このツールはCSVの文字コードを自動で判定します。UTF-8（BOMの有無どちらも）として読めればUTF-8、読めなければShift_JIS（Excelで保存した日本語のCSVに多い形式）として読み込むため、日本語の列名や商品名も文字化けせずにPDFにできます。",
+      },
+    },
     {
       "@type": "Question",
       name: "ExcelファイルをPDFに変換するには？",
@@ -81,6 +89,15 @@ const seoContent = (
         <li>印刷ダイアログの「プリンター」欄で「PDFとして保存」を選んで保存</li>
         <li>iPhone・Androidでは印刷用のページが新しいタブで開きます。「印刷・PDF保存」を押し、iPhoneは共有ボタンから「“ファイル”に保存」、Androidは「PDF形式で保存」を選びます</li>
       </ol>
+    </section>
+    <section>
+      <h2 className="text-lg font-bold text-slate-900 dark:text-white mb-3">CSVをPDFに変換するときのポイント</h2>
+      <ul className="space-y-1 list-disc list-inside">
+        <li>ECサイトや会計ソフトから書き出したCSVを、そのまま表の形でPDFにできます（Excelを持っていなくても大丈夫です）</li>
+        <li>文字コードは自動で判定します。UTF-8とShift_JIS（Excelで保存した日本語のCSVに多い形式）のどちらでも文字化けしません</li>
+        <li>列が多いCSVは、用紙の向きを「横」にして文字を小さくすると1ページに収まりやすくなります</li>
+        <li>ファイルはサーバーに送信されないため、顧客名簿や売上データのCSVでも外部に出ません</li>
+      </ul>
     </section>
     <section>
       <h2 className="text-lg font-bold text-slate-900 dark:text-white mb-3">対応形式と変換内容</h2>

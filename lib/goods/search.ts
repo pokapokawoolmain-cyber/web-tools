@@ -8,18 +8,19 @@ import { compareDeadline, effectiveSchedule, EMPTY_SCHEDULE, type Schedule } fro
 import { itemOwned } from "./quantity";
 import type { GoodsItem, Quantities } from "./types";
 
-export type OwnFilter = "all" | "owned" | "unowned";
+/** planned = 自分の「購入予定」に入れたグッズ */
+export type OwnFilter = "all" | "owned" | "unowned" | "planned";
 export type SortKey = "registered" | "name" | "price-asc" | "price-desc" | "deadline";
 /** "all" = すべて、"none" = 未分類、それ以外はカテゴリ ID */
 export type CategoryFilter = string;
 
-export const SORT_LABELS: Record<SortKey, string> = {
+export const SORT_LABELS = {
   registered: "登録順",
   name: "名前順",
   "price-asc": "価格の安い順",
   "price-desc": "価格の高い順",
   deadline: "予約期限が近い順",
-};
+} as const satisfies Record<SortKey, string>;
 
 /** 比較用に正規化: NFKC（全角英数→半角など）→ 小文字 → カタカナをひらがなへ */
 export function normalizeForSearch(s: string): string {
@@ -43,6 +44,8 @@ export interface QueryOptions {
   now?: number;
   /** 絞り込み中に状態を変えたカードを、条件を変えるまで残す（急に消えると迷子になる） */
   sticky?: Set<string>;
+  /** 自分の「購入予定」（own = "planned" のときに使う） */
+  plans?: ReadonlySet<string>;
 }
 
 export function queryGoods(goods: GoodsItem[], q: Quantities, opt: QueryOptions): GoodsItem[] {
@@ -53,7 +56,9 @@ export function queryGoods(goods: GoodsItem[], q: Quantities, opt: QueryOptions)
       const name = normalizeForSearch(g.name);
       if (!words.every((w) => name.includes(w))) return false;
     }
-    if (opt.own !== "all" && !opt.sticky?.has(g.id)) {
+    if (opt.own === "planned") {
+      if (!opt.plans?.has(g.id) && !opt.sticky?.has(g.id)) return false;
+    } else if (opt.own !== "all" && !opt.sticky?.has(g.id)) {
       const owned = itemOwned(g, q);
       if (opt.own === "owned" ? !owned : owned) return false;
     }

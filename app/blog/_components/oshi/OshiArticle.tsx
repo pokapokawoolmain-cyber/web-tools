@@ -14,8 +14,61 @@ import { getSiteUrl } from "@/lib/utils";
 import { BLOG_POSTS, type BlogPost } from "@/data/blog-posts";
 import { MOCHICO_GUIDE_CATEGORY } from "../mochico/MochicoArticle";
 import s from "./oshi.module.css";
+import { listSummary, withUtm, yenLabel, type CtaPlacement } from "./utm";
+import { ArticleLinkTracker } from "../ArticleLinkTracker";
+import { getUpcomingOshiPosts } from "@/lib/blog/oshi-related";
+import { ServicePromoBottom, ServicePromoTop } from "@/components/blog/ServicePromo";
 
 export type TocItem = { id: string; label: string };
+
+export type OshiTheme = "default" | "jump" | "comiket" | "xmas" | "enhypen" | "snowman" | "mga" | "numberi" | "yoasobi" | "bigbang" | "lesserafim" | "kawaiilab" | "milk" | "heysayjump" | "txt" | "kismy" | "hinata" | "naniwa" | "sakura" | "bump" | "igarena" | "niziu" | "kitakyushu" | "andteam" | "illit" | "starto" | "lala" | "uver" | "fukuyama" | "travis" | "befirst" | "equal" | "ado" | "bts" | "rofmao" | "bluearchive" | "haikyu" | "rayearth" | "heroaca" | "fujiikaze" | "stpr" | "irumakun" | "snowmiku";
+const THEME_CLASS: Record<OshiTheme, string | undefined> = {
+  default: undefined,
+  jump: s.themeJump,
+  comiket: s.themeComiket,
+  xmas: s.themeXmas,
+  enhypen: s.themeEnhypen,
+  snowman: s.themeSnowman,
+  mga: s.themeMga,
+  numberi: s.themeNumberi,
+  yoasobi: s.themeYoasobi,
+  bigbang: s.themeBigbang,
+  lesserafim: s.themeLesserafim,
+  kawaiilab: s.themeKawaiilab,
+  milk: s.themeMilk,
+  heysayjump: s.themeJumpJuliet,
+  txt: s.themeTxt,
+  kismy: s.themeKismy,
+  hinata: s.themeHinata,
+  naniwa: s.themeNaniwa,
+  sakura: s.themeSakura,
+  bump: s.themeBump,
+  igarena: s.themeIgArena,
+  niziu: s.themeNiziu,
+  kitakyushu: s.themeKitakyushu,
+  andteam: s.themeAndteam,
+  illit: s.themeIllit,
+  starto: s.themeStarto,
+  lala: s.themeLala,
+  uver: s.themeUver,
+  fukuyama: s.themeFukuyama,
+  travis: s.themeTravis,
+  befirst: s.themeBefirst,
+  equal: s.themeEqual,
+  ado: s.themeAdo,
+  bts: s.themeBts,
+  rofmao: s.themeRofmao,
+  bluearchive: s.themeBluearchive,
+  haikyu: s.themeHaikyu,
+  rayearth: s.themeRayearth,
+  heroaca: s.themeHeroaca,
+  fujiikaze: s.themeFujiikaze,
+  stpr: s.themeStpr,
+  irumakun: s.themeIrumakun,
+  snowmiku: s.themeSnowmiku,
+};
+/** ヒーローをガラス風・動く光にするライブ記事のテーマ */
+const LIVE_THEMES = new Set<OshiTheme>(["enhypen", "snowman", "mga", "numberi", "yoasobi", "bigbang", "lesserafim", "kawaiilab", "milk", "heysayjump", "txt", "kismy", "hinata", "naniwa", "sakura", "bump", "igarena", "niziu", "kitakyushu", "andteam", "illit", "starto", "lala", "uver", "fukuyama", "travis", "befirst", "equal", "ado", "bts", "rofmao", "bluearchive", "haikyu", "rayearth", "heroaca", "fujiikaze", "stpr", "irumakun", "snowmiku"]);
 
 /** 推し活ガイドのカテゴリ（関連記事はこのカテゴリと Mochico ガイドから集める） */
 export const OSHI_GUIDE_CATEGORY = "推し活ガイド";
@@ -34,6 +87,8 @@ export function OshiArticleLayout({
   heroLead,
   stickers,
   unofficialNote,
+  theme = "default",
+  heroExtra,
   children,
 }: {
   post: BlogPost;
@@ -44,6 +99,13 @@ export function OshiArticleLayout({
   stickers: string[];
   /** 非公式であることの注記（アーティスト・会場名を扱う記事で出す） */
   unofficialNote?: string;
+  /**
+   * 界隈ごとの見た目（jump: 少年漫画の誌面 / comiket: 同人誌即売会のカタログ / xmas: テーマパークのクリスマス）。既定はポップな紫。
+   * ライブ記事はツアーの世界観に合わせる（enhypen / snowman / mga / numberi / yoasobi / bigbang / lesserafim / kawaiilab / milk / heysayjump / txt / kismy / hinata / naniwa）。ヒーローはガラス風・光がゆっくり動く
+   */
+  theme?: OshiTheme;
+  /** ヒーローの下の方に置く要素（カウントダウンなど） */
+  heroExtra?: ReactNode;
   children: ReactNode;
 }) {
   const siteUrl = getSiteUrl();
@@ -80,10 +142,21 @@ export function OshiArticleLayout({
         { "@type": "ListItem", position: 3, name: post.title, item: url },
       ],
     },
+    // よくある質問（記事データに faqs がある記事だけ。画面にも同じ内容を出す）
+    ...(post.faqs?.length
+      ? [
+          {
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            mainEntity: post.faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+          },
+        ]
+      : []),
   ];
 
   return (
-    <div className={s.page}>
+    <ArticleLinkTracker slug={post.slug}>
+    <div className={`${s.page} ${THEME_CLASS[theme] ?? ""} ${LIVE_THEMES.has(theme) ? s.liveTheme : ""}`}>
       <JsonLd data={schemas} />
 
       <nav aria-label="パンくずリスト" className={s.crumbs}>
@@ -100,6 +173,13 @@ export function OshiArticleLayout({
 
       <article>
         <header className={s.hero}>
+          {LIVE_THEMES.has(theme) && (
+            <span className={s.heroGlow} aria-hidden="true">
+              <i />
+              <i />
+              <i />
+            </span>
+          )}
           <div className={s.stickers}>
             {stickers.slice(0, 4).map((t) => (
               <span key={t} className={s.sticker}>
@@ -121,11 +201,41 @@ export function OshiArticleLayout({
             <span>読了目安 約{post.readingMinutes}分</span>
             <span>文：ToolBoxJP編集部</span>
           </p>
+          {heroExtra}
           {unofficialNote && <p className={s.unofficial}>{unofficialNote}</p>}
         </header>
 
         <div className={s.paper}>
-          <div className={s.body}>{children}</div>
+          <div className={s.body}>
+            <ServicePromoTop post={post} />
+            {children}
+            {post.stockLog && post.stockLog.length > 0 && (
+              <section aria-labelledby="stock-log-title" className={s.stockLog}>
+                <h2 id="stock-log-title">売り切れ・再販の情報</h2>
+                <p className={s.stockLogLead}>公式の発表をもとに、売り切れ・再販・販売方法の変更を新しい順に追記していきます。</p>
+                <ul>
+                  {post.stockLog.map((l) => (
+                    <li key={`${l.date}-${l.text}`}>
+                      <time dateTime={l.date}>{formatDate(l.date)}</time>
+                      <span>{l.text}</span>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )}
+            {post.faqs && post.faqs.length > 0 && (
+              <section aria-labelledby="faq-title">
+                <h2 id="faq-title">よくある質問</h2>
+                {post.faqs.map((f) => (
+                  <details key={f.q} className={s.faq}>
+                    <summary>{f.q}</summary>
+                    <p>{f.a}</p>
+                  </details>
+                ))}
+              </section>
+            )}
+            <ServicePromoBottom post={post} />
+          </div>
         </div>
       </article>
 
@@ -140,13 +250,14 @@ export function OshiArticleLayout({
         </p>
       </div>
     </div>
+    </ArticleLinkTracker>
   );
 }
 
-/** 推し活ガイド → Mochico ガイドの順に関連記事を出す（最大6件） */
+/** これから公演・販売がある同じ界隈の記事 → 推し活ガイド → Mochico ガイドの順に関連記事を出す（最大6件） */
 function RelatedReads({ currentSlug }: { currentSlug: string }) {
   const pick = (cat: string) => BLOG_POSTS.filter((p) => p.category === cat && p.slug !== currentSlug);
-  const items = [...pick(OSHI_GUIDE_CATEGORY), ...pick(MOCHICO_GUIDE_CATEGORY)].slice(0, 6);
+  const items = [...new Set([...getUpcomingOshiPosts(currentSlug, 6), ...pick(OSHI_GUIDE_CATEGORY), ...pick(MOCHICO_GUIDE_CATEGORY)])].slice(0, 6);
   if (items.length === 0) return null;
   return (
     <aside className={s.related} aria-labelledby="related-reads-title">
@@ -270,7 +381,7 @@ export function Timeline({ items }: { items: { date: string; text: ReactNode; ho
 }
 
 export type CheckItem = { text: ReactNode; why?: ReactNode; must?: boolean };
-export function Checklist({ title, icon, items }: { title: string; icon: string; items: CheckItem[] }) {
+export function Checklist({ title, icon, items }: { title: string; icon: ReactNode; items: CheckItem[] }) {
   return (
     <div className={s.check}>
       <div className={s.checkHead}>
@@ -295,7 +406,7 @@ export function Checklist({ title, icon, items }: { title: string; icon: string;
   );
 }
 
-export function OfficialLinks({ items }: { items: { href: string; title: string; icon: string }[] }) {
+export function OfficialLinks({ items }: { items: { href: string; title: string; icon: ReactNode }[] }) {
   return (
     <div className={s.links}>
       {items.map((it) => (
@@ -323,7 +434,21 @@ export function Figure({ caption, children }: { caption: string; children: React
 }
 
 /** Mochico の紹介（記事の流れに沿った一か所だけ。広告と分かる表記を添える） */
-export function MochicoNudge({ title, children }: { title: string; children: ReactNode }) {
+export function MochicoNudge({
+  title,
+  children,
+  href = "/mochico",
+  label = "Mochico（モチコ）を見てみる",
+  campaign,
+}: {
+  title: string;
+  children: ReactNode;
+  /** 行き先（既定は紹介ページ。テンプレートがある記事はテンプレートページ） */
+  href?: string;
+  label?: string;
+  /** 記事の slug（UTM の utm_campaign。末尾の導線として utm_content=footer） */
+  campaign?: string;
+}) {
   return (
     <aside className={s.nudge} aria-label="ToolBoxJPのアプリの紹介">
       <div className={s.nudgeHead}>
@@ -336,8 +461,8 @@ export function MochicoNudge({ title, children }: { title: string; children: Rea
         </span>
       </div>
       {children}
-      <Link href="/mochico" className={s.nudgeButton}>
-        Mochico（モチコ）を見てみる<span aria-hidden="true">→</span>
+      <Link href={withUtm(href, campaign, "footer")} className={s.nudgeButton}>
+        {label}<span aria-hidden="true">→</span>
       </Link>
       <span className={s.nudgeNote}>無料・アプリのダウンロード不要（ブラウザで使えます）</span>
     </aside>
@@ -364,6 +489,134 @@ export function FanVoices({ title, items }: { title: string; items: { text: Reac
         ファンの体験談を編集部が要約したものです。公演や時期によって状況は変わります。
       </p>
     </div>
+  );
+}
+
+/**
+ * Mochico で公開しているツアーのグッズリスト（記事の主な導線）。
+ * href は共有リンク（/mochico/s/<token>）。ログインしなくても一覧を見られる。まだリンクがないときは紹介ページへ
+ */
+export function MochicoListCard({
+  href,
+  tour,
+  goodsCount,
+  note,
+  items,
+  campaign,
+  placement = "footer",
+}: {
+  href: string | null;
+  tour: string;
+  goodsCount: number;
+  note?: string;
+  /** 渡すとボタンを「全◯点・合計◯円のリストをMochicoで管理する」にする */
+  items?: { price: number | null }[];
+  /** 記事の slug（UTM の utm_campaign） */
+  campaign?: string;
+  /** 記事のどこに置いたか（intro = 冒頭、footer = 末尾） */
+  placement?: CtaPlacement;
+}) {
+  const sum = items ? listSummary(items) : null;
+  return (
+    <aside className={s.listCard} aria-label="Mochicoのグッズリスト">
+      <div className={s.listCardHead}>
+        <span className={s.listCardFace} aria-hidden="true">
+          <MascotSvg size={34} />
+        </span>
+        <span>
+          <span className={s.listCardKicker}>MOCHICO × グッズリスト</span>
+          <span className={s.listCardTitle}>{tour} のグッズを、Mochicoのリストで</span>
+        </span>
+      </div>
+      <p>
+        全{goodsCount}アイテムを価格つきで一覧にしたリストを公開中。開くだけで見られて、Mochicoに参加すれば「買った・持ってる」を自分用に記録できます。友達とリストを共有しても、自分の記録は相手に見えません。
+      </p>
+      <div className={s.listCardStats}>
+        <span>全{goodsCount}アイテム</span>
+        <span>無料</span>
+        <span>アプリのダウンロード不要</span>
+      </div>
+      {href ? (
+        <a href={withUtm(href, campaign, placement)} className={s.listCardButton} rel="nofollow">
+          {sum && sum.total > 0 ? `全${sum.count}点・合計${yenLabel(sum.total)}のリストをMochicoで管理する` : "グッズリストを開く"}
+          <span aria-hidden="true">→</span>
+        </a>
+      ) : (
+        <Link href={withUtm("/mochico", campaign, placement)} className={s.listCardButton}>
+          Mochicoを見てみる<span aria-hidden="true">→</span>
+        </Link>
+      )}
+      <span className={s.listCardNote}>{note ?? "ToolBoxJPのアプリです。リストはファンの非公式なまとめで、最新の情報は公式の発表を確認してください。"}</span>
+    </aside>
+  );
+}
+
+/** 会場ガイドの「基本情報のチェック表」（全会場で同じ形）。確認できなかった項目は「公式に記載なし」と書く */
+export type VenueRow = { label: string; value: ReactNode };
+export type BinocularRow = { area: string; view: string; mag: string };
+export function VenueBasics({
+  venue,
+  rows,
+  checked,
+  binoculars,
+}: {
+  venue: string;
+  rows: VenueRow[];
+  /** 公式サイトを確認した日（例：2026年12月4日） */
+  checked: string;
+  /** 座席エリア別の見え方と双眼鏡の目安（編集部の目安） */
+  binoculars?: BinocularRow[];
+}) {
+  return (
+    <section aria-labelledby="venue-basics-title" className={s.venueBasics}>
+      <h2 id="venue-basics-title">{venue}の基本情報（チェック表）</h2>
+      <div className={s.tableWrap} role="region" aria-label={`${venue}の基本情報（横にスクロールできます）`} tabIndex={0}>
+        <table className={s.table}>
+          <tbody>
+            {rows.map((r) => (
+              <tr key={r.label}>
+                <th scope="row">{r.label}</th>
+                <td>{r.value}</td>
+              </tr>
+            ))}
+            <tr>
+              <th scope="row">本人確認</th>
+              <td>
+                公演によっては入場時に本人確認があり、公的な身分証の原本が必要なことがあります。会場ではなく公演ごとのルールなので、チケットの案内を必ず確認しましょう（
+                <Link href="/blog/live-ensei-checklist">遠征の持ち物チェックリスト</Link>）。
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p className={s.tableNote}>公式サイトの案内をもとに作成（確認日：{checked}）。「公式に記載なし」は、確認できる公式のページに書かれていなかった項目です。</p>
+      {binoculars && binoculars.length > 0 && (
+        <>
+          <h3>座席の見え方と双眼鏡の目安</h3>
+          <div className={s.tableWrap} role="region" aria-label="座席エリア別の双眼鏡の目安（横にスクロールできます）" tabIndex={0}>
+            <table className={s.table}>
+              <thead>
+                <tr>
+                  <th scope="col">エリア</th>
+                  <th scope="col">見え方</th>
+                  <th scope="col">双眼鏡の目安</th>
+                </tr>
+              </thead>
+              <tbody>
+                {binoculars.map((b) => (
+                  <tr key={b.area}>
+                    <th scope="row">{b.area}</th>
+                    <td>{b.view}</td>
+                    <td>{b.mag}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className={s.tableNote}>編集部の目安です（会場の公式情報ではありません）。ステージの組み方や座席の位置で変わります。倍率が高いほど手ぶれしやすいので、10倍以上なら防振タイプがあると見やすくなります。</p>
+        </>
+      )}
+    </section>
   );
 }
 

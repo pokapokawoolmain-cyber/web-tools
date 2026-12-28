@@ -6,9 +6,9 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { PercentageCalculator } from "./PercentageCalculator";
 
 export const metadata: Metadata = generateMeta({
-  title: "パーセント計算機｜30%オフ後さらに10%オフはいくつ？連続割引・税込み対応【無料】",
+  title: "◯円の30%オフはいくら？割引・パーセント計算機【早見表つき・無料】",
   description:
-    "「30%オフのあとさらに10%オフ」「割引後の税込み価格」など、単純な電卓では計算しにくい複合パーセント計算に対応。「2000円の15%」「30点は40点満点の何%」といった基本計算から、連続割引・増減率まで5モードで即計算。登録不要・スマホ対応・無料。",
+    "2,000円の15%オフは1,700円、13,200円の30%オフは9,240円。値段と割引率を入れるだけで割引後の価格がすぐ出ます。よく検索される値段の早見表つき。「30%オフのあとさらに10%オフ」の連続割引、税込み、何%か、増減率まで5モード。登録不要・無料。",
   path: "/tools/percentage-calculator",
   keywords: [
     "パーセント 計算",
@@ -22,6 +22,8 @@ export const metadata: Metadata = generateMeta({
     "何パーセントか計算",
     "円のパーセント計算",
     "パーセントオフ 計算",
+    "30パーセントオフ いくら",
+    "割引後 価格 計算",
     "30%オフ 10%オフ 計算",
     "割引 重ねがけ 計算",
     "連続割引 計算",
@@ -35,6 +37,7 @@ const faqSchema = {
   "@type": "FAQPage",
   mainEntity: [
     { "@type": "Question", name: "パーセント（割合）の出し方は？", acceptedAnswer: { "@type": "Answer", text: "「対象 ÷ 全体 × 100」で求めます。例えば40点満点で30点なら、30 ÷ 40 × 100 ＝ 75% です。本ツールの「◯は△の何%」モードに数字を入れると自動で計算します。" } },
+    { "@type": "Question", name: "◯円の30%オフはいくらですか？", acceptedAnswer: { "@type": "Answer", text: "もとの値段 × 0.7 で求めます。例えば2,400円の30%オフは1,680円、13,200円の30%オフは9,240円です。15%オフなら × 0.85、10%オフなら × 0.9 です。" } },
     { "@type": "Question", name: "20%オフの値段を計算したい。", acceptedAnswer: { "@type": "Answer", text: "「◯を△%増減」モードで、もとの値段と20を入れると20%減の金額（割引後の価格）が表示されます。例えば2,000円の20%オフは1,600円です。" } },
     { "@type": "Question", name: "前年比・増減率はどう計算しますか？", acceptedAnswer: { "@type": "Answer", text: "「◯→△の増減率」モードを使い、変化前と変化後の数を入れます。増減率 ＝（変化後 − 変化前）÷ 変化前 × 100 で、プラスなら増加、マイナスなら減少です。" } },
     { "@type": "Question", name: "入力した数字は送信されますか？", acceptedAnswer: { "@type": "Answer", text: "いいえ。計算はすべてブラウザ内で完結し、入力した数字が外部に送信されることはありません。" } },
@@ -42,6 +45,13 @@ const faqSchema = {
     { "@type": "Question", name: "割引後の税込み価格も計算できますか？", acceptedAnswer: { "@type": "Answer", text: "はい。「連続割引＋税込み」モードで税率（10%・8%・なし）を選ぶと、割引後の価格にさらに消費税を掛けた最終価格を計算します。割引→税込みの順に掛け算するのが正しい計算順序です。" } },
   ],
 };
+
+// 早見表：Search Console でよく検索されている値段（2026-12 時点）と割引率
+const PRICES = [300, 650, 1760, 2000, 2400, 3800, 6490, 13000, 13200];
+const DISCOUNTS = [10, 15, 20, 30, 50];
+/** 割引後の価格。整数演算で浮動小数の誤差（例：650 × 0.85）を避ける */
+const discounted = (price: number, off: number) => (price * (100 - off)) / 100;
+const yen = (n: number) => `${n.toLocaleString("ja-JP", { maximumFractionDigits: 1 })}円`;
 
 const seoContent = (
   <div className="space-y-8 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
@@ -83,6 +93,35 @@ const seoContent = (
         <li>・<strong>3,000円の20%オフ：</strong>3000 ×（1 − 0.2）＝ 2,400円</li>
         <li>・<strong>売上が500→650万に：</strong>（650 − 500）÷ 500 × 100 ＝ 30%増</li>
       </ul>
+    </section>
+
+    <section>
+      <h2 className="text-xl font-bold text-slate-900 dark:text-white mb-3">◯円の◯%オフはいくら？割引後の価格の早見表</h2>
+      <p className="mb-3">
+        割引後の価格は「もとの値段 ×（1 − 割引率）」です。30%オフなら × 0.7、15%オフなら × 0.85。よく検索される値段で計算した結果をまとめました（1円未満の端数も丸めずにそのまま表示）。ほかの値段は上の計算機に入れるとすぐ出ます。
+      </p>
+      <div className="overflow-x-auto">
+        <table className="w-full border-collapse text-[13px] tabular-nums">
+          <thead>
+            <tr className="bg-slate-100 dark:bg-zinc-800">
+              <th className="border border-slate-200 dark:border-zinc-700 px-3 py-2 text-left">もとの値段</th>
+              {DISCOUNTS.map((d) => (
+                <th key={d} className="border border-slate-200 dark:border-zinc-700 px-3 py-2 text-right">{d}%オフ</th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {PRICES.map((p, i) => (
+              <tr key={p} className={i % 2 === 1 ? "bg-slate-50 dark:bg-zinc-900" : ""}>
+                <th scope="row" className="border border-slate-200 dark:border-zinc-700 px-3 py-2 text-left font-semibold text-slate-800 dark:text-zinc-200">{yen(p)}</th>
+                {DISCOUNTS.map((d) => (
+                  <td key={d} className="border border-slate-200 dark:border-zinc-700 px-3 py-2 text-right">{yen(discounted(p, d))}</td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
     </section>
 
     <section>

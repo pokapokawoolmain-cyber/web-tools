@@ -49,7 +49,7 @@ export const TOOLS: ToolItem[] = [
   { id: "point-simulator", title: "ポイント還元シミュレーター", description: "PayPay・楽天・クレカなど主要サービスの還元率を比較。年間獲得ポイントを計算。", href: "/tools/point-simulator", emoji: "💳", category: "計算ツール" },
   { id: "age-calculator", title: "年齢計算", seoTitle: "年齢計算｜生年月日から満年齢・数え年・干支をすぐ計算【無料】", description: "生年月日から満年齢・数え年・干支・星座・生まれてからの日数を自動計算。基準日を変えれば過去・未来の年齢も。", href: "/tools/age-calculator", emoji: "🎂", category: "計算ツール", isNew: true, updatedAt: "2026-08-12" },
   { id: "date-calculator", title: "日数・日付計算", seoTitle: "日数計算・日付計算｜2つの日付の差／○日後の日付【無料】", description: "2つの日付の差を日数・週・月・年で計算。逆に○日後・○日前の日付も曜日つきで自動計算。", href: "/tools/date-calculator", emoji: "📅", category: "計算ツール", isNew: true, updatedAt: "2026-08-12" },
-  { id: "tax-calculator", title: "消費税計算", seoTitle: "消費税計算｜税込・税抜をワンタップ変換【10%・8%対応】", description: "税抜⇔税込をワンタップで変換。消費税10%・軽減税率8%・任意税率に対応し、消費税額の内訳と端数処理も選べます。", href: "/tools/tax-calculator", emoji: "🧮", category: "計算ツール", isNew: true, updatedAt: "2026-08-12" },
+  { id: "tax-calculator", title: "消費税計算", seoTitle: "消費税計算｜税込・税抜をワンタップ変換【10%・8%・1%対応】", description: "税抜⇔税込をワンタップで変換。消費税10%・軽減税率8%・2027年4月からの飲食料品1%・任意税率に対応し、消費税額の内訳と端数処理も選べます。", href: "/tools/tax-calculator", emoji: "🧮", category: "計算ツール", isNew: true, updatedAt: "2026-12-28" },
   { id: "wareki-converter", title: "西暦・和暦変換", seoTitle: "西暦・和暦変換｜令和・平成・昭和⇔西暦をすぐ変換【無料】", description: "西暦から令和・平成・昭和・大正・明治へ、和暦から西暦へワンタップで相互変換。元号対応の早見表つき。", href: "/tools/wareki-converter", emoji: "📆", category: "計算ツール", isNew: true, updatedAt: "2026-08-12" },
   // 画像・PDF
   { id: "heic-to-jpg", title: "HEIC→JPG変換", description: "iPhoneの写真（HEIC）をJPGに変換。ブラウザ完結でアップロード不要、プライバシー安全。", href: "/tools/heic-to-jpg", emoji: "🖼️", category: "画像・PDF" },
@@ -98,7 +98,7 @@ export const TOOLS: ToolItem[] = [
   // 学生向け
   { id: "gpa", title: "GPA計算", description: "科目・単位数・成績を入力してGPAを即計算。大学の累積GPAをリアルタイムで確認。", href: "/tools/gpa", emoji: "🎓", category: "学生向け", isNew: true },
   // 仕事・副業
-  { id: "resume-builder", title: "履歴書・職務経歴書作成", description: "フォームを埋めるだけで職務経歴書のテキストが完成。そのままコピー・印刷OK。", href: "/tools/resume-builder", emoji: "📄", category: "仕事・副業" },
+  { id: "resume-builder", title: "職務経歴書作成", description: "フォームを埋めるだけで職務経歴書のテキストが完成。そのままコピー・印刷OK。", href: "/tools/resume-builder", emoji: "📄", category: "仕事・副業" },
   // ビジネス・契約書
   { id: "business-contract-generator", title: "業務委託契約書作成", seoTitle: "業務委託契約書作成ツール｜無料テンプレート【登録不要】", description: "業務委託契約書を無料で作成。Web制作・動画編集・システム開発など業種別テンプレート対応。PDF保存・印刷・コピー機能付き。", href: "/tools/business-contract-generator", emoji: "📋", category: "ビジネス・契約書", isNew: true },
   { id: "nda-generator", title: "NDA（秘密保持契約書）作成", seoTitle: "NDA・秘密保持契約書作成ツール｜無料テンプレート", description: "NDA（秘密保持契約書）を無料で作成。正式な契約書フォーマットで自動生成。PDF保存・印刷対応。登録不要。", href: "/tools/nda-generator", emoji: "🤝", category: "ビジネス・契約書", isNew: true },
@@ -112,11 +112,12 @@ export const TOOLS: ToolItem[] = [
   { id: "receipt-generator", title: "領収書作成ツール", seoTitle: "領収書作成ツール｜PDF保存・印刷対応【登録不要】", description: "領収書を無料で作成。インボイス登録番号・消費税表示・収入印紙目安対応。PDF保存・印刷。ブラウザ完結。", href: "/tools/receipt-generator", emoji: "🧾", category: "ビジネス・契約書", isNew: true },
   // AI文章ツール
   { id: "ai-email", title: "AIメール作成", seoTitle: "AIメール作成｜ビジネスメールを用途・相手別に自動作成【無料】", description: "依頼・お礼・日程調整など、ビジネスメールの文面を用途と相手を選ぶだけで自動作成。件名から署名までまとめて下書き。", href: "/tools/ai-email", emoji: "✉️", category: "AI文章ツール", isNew: true, isPopular: true },
-  { id: "ai-keigo", title: "AI敬語変換", seoTitle: "AI敬語変換｜くだけた文章をビジネス敬語に自動変換【無料】", description: "「了解です」などのカジュアルな表現を、ビジネスで使える丁寧な敬語に自動変換。社外・社内のトーンも選べます。", href: "/tools/ai-keigo", emoji: "🙇", category: "AI文章ツール", isNew: true, isPopular: true },
+  { id: "ai-keigo", title: "敬語変換", seoTitle: "敬語変換・敬語メーカー｜上司・取引先・社内の3通りに言い換え【無料】", description: "くだけた文章を貼るだけで、取引先・上司・社内の3通りの敬語に言い換え。直した箇所も分かります。", href: "/tools/ai-keigo", emoji: "🙇", category: "AI文章ツール", isNew: true, isPopular: true },
   { id: "ai-apology", title: "AI謝罪文作成", seoTitle: "AI謝罪文作成｜お詫びメール・謝罪文を自動作成【無料】", description: "納期遅延・ミス・クレーム対応など、状況を入力するだけで謝罪文を自動作成。原因と再発防止まで含んだ文面を下書き。", href: "/tools/ai-apology", emoji: "🙏", category: "AI文章ツール", isNew: true },
   { id: "ai-decline", title: "AI断り文作成", seoTitle: "AI断り文作成｜角が立たない丁寧な断り方を自動作成【無料】", description: "誘い・依頼・提案を、相手の気分を害さずに丁寧に断る文面を自動作成。感謝＋理由＋代替案の型で下書き。", href: "/tools/ai-decline", emoji: "🙅", category: "AI文章ツール", isNew: true },
   { id: "ai-inquiry", title: "AI問い合わせ文作成", seoTitle: "AI問い合わせ文作成｜企業・店舗・役所への問い合わせメールを自動作成【無料】", description: "商品・在庫・予約・不具合・請求など、企業や店舗への問い合わせメールを自動作成。用件を入力するだけで丁寧な文面を下書き。", href: "/tools/ai-inquiry", emoji: "📮", category: "AI文章ツール", isNew: true },
   { id: "prompt-builder", title: "ChatGPTプロンプト作成補助", seoTitle: "ChatGPTプロンプト作成補助｜役割・出力形式を整えたプロンプトを自動生成【無料】", description: "やりたいことを入力するだけで、役割・出力形式・条件を整えた精度の高いプロンプトを自動生成。ChatGPT・Claude・Geminiに使えます。", href: "/tools/prompt-builder", emoji: "⌨️", category: "AI文章ツール", isNew: true, isPopular: true },
+  { id: "ai-office", title: "AI社員の小さなオフィス", seoTitle: "AI社員の小さなオフィス｜AIチームが働く様子をドット絵で見える化【無料】", description: "AIを社員として登録し、今日の作業ログを貼るだけ。ドット絵のオフィスで働く様子が見られる。ログイン不要・端末の中だけに保存。", href: "/ai-office", emoji: "🏢", category: "AI文章ツール", isNew: true },
   { id: "chatgpt-format", title: "ChatGPT改行整形", seoTitle: "ChatGPT改行整形ツール｜AI文章をnote・ブログ・X向けに自動整形", description: "ChatGPTやAIの出力文章を一瞬で見やすく整形。note・ブログ・X・LINE・Discord向けに自動調整。コピペで崩れる問題を解決。", href: "/tools/chatgpt-format", emoji: "✨", category: "AI文章ツール", isNew: true, isPopular: true },
   { id: "ai-humanize", title: "AI文章自然化", seoTitle: "AI文章自然化ツール｜AIっぽい文章を人間らしく自動変換", description: "「AIっぽい」と感じさせる文章を自然な日本語に変換。語尾の繰り返し・固い言い回し・不自然な構造を自動修正。AI感スコア表示付き。", href: "/tools/ai-humanize", emoji: "🤖", category: "AI文章ツール", isNew: true, isPopular: true },
   { id: "x-post-preview", title: "X投稿プレビュー", seoTitle: "X投稿プレビュー・改行シミュレーター｜実際の表示を確認", description: "X（旧Twitter）投稿の実際の表示をプレビュー。改行・文字数・ハッシュタグの見え方をポスト前に確認。スマホ表示も再現。", href: "/tools/x-post-preview", emoji: "𝕏", category: "AI文章ツール", isNew: true },
@@ -128,7 +129,7 @@ export const TOOLS: ToolItem[] = [
   { id: "houyou-calculator", title: "四十九日・法要日程 計算", seoTitle: "四十九日・法要日程 自動計算｜命日から忌日・年忌を算出【無料】", description: "命日を入力するだけで四十九日・一周忌・三回忌などの法要日程を自動計算。日付と曜日を一覧表示。", href: "/tools/houyou-calculator", emoji: "🪷", category: "冠婚葬祭・文書", isNew: true },
   { id: "nenga-jimai-maker", title: "年賀状じまい・喪中はがき文例メーカー", seoTitle: "年賀状じまい・喪中はがき・寒中見舞い文例メーカー【無料】取引先向けにも対応", description: "年賀状じまい・喪中はがき・寒中見舞いの文例を無料で自動作成。友人向け・取引先向けを選べ、理由・続柄を選ぶだけでそのまま使える例文が完成。印刷・Word・コピー対応。", href: "/tools/nenga-jimai-maker", emoji: "✉️", category: "冠婚葬祭・文書", isNew: true, updatedAt: "2026-10-26" },
   { id: "meimeisho-maker", title: "命名書メーカー", seoTitle: "命名書メーカー｜無料でお七夜の命名書を毛筆風に作成【印刷対応】", description: "赤ちゃんの命名書を毛筆風フォントで無料作成。正式・略式両対応、お七夜の飾り方も解説。A4・色紙サイズ印刷対応。", href: "/tools/meimeisho-maker", emoji: "👶", category: "冠婚葬祭・文書", isNew: true, updatedAt: "2026-09-06" },
-  { id: "imikotoba-checker", title: "忌み言葉チェッカー", seoTitle: "忌み言葉チェッカー｜結婚式スピーチ・弔辞のNGワード自動診断【無料】", description: "結婚式のスピーチや弔辞の原稿を貼り付けるだけで忌み言葉・重ね言葉・忌み数字を自動検出。言い換え例も表示。", href: "/tools/imikotoba-checker", emoji: "⚠️", category: "冠婚葬祭・文書", isNew: true, updatedAt: "2026-09-21" },
+  { id: "imikotoba-checker", title: "忌み言葉チェッカー", seoTitle: "忌み言葉チェッカー｜活用形も検出・言い換え付き【無料】", description: "結婚式・葬儀・お見舞い・お祝いの文章から、忌み言葉や重ね言葉を自動検出。言い換え例も表示。", href: "/tools/imikotoba-checker", emoji: "⚠️", category: "冠婚葬祭・文書", isNew: true, updatedAt: "2026-12-23" },
   { id: "resignation-letter", title: "退職届ジェネレーター", seoTitle: "退職届ジェネレーター｜パワハラ対応・PDF保存【無料】", description: "退職届を無料で作成。一身上の都合・パワハラ・体調不良・契約満了など理由別テンプレ。A4印刷・PDF対応。", href: "/tools/resignation-letter", emoji: "📄", category: "冠婚葬祭・文書", isNew: true },
   { id: "fax-cover", title: "送付状作成ツール", seoTitle: "送付状作成ツール｜FAX送付状を無料で作成【登録不要】", description: "FAX送付状・書類送付状を無料で自動作成。日付・宛先・件名・枚数を入力するだけでPDF保存・印刷できます。", href: "/tools/fax-cover", emoji: "📠", category: "冠婚葬祭・文書", isNew: true },
   // カラーツール
@@ -193,8 +194,9 @@ export function getNewTools(): ToolItem[] {
 // 直近で新設・更新したツールIDと更新日（YYYY-MM-DD）。
 // リリースノートと連動。「最近の更新」の表示に使う。
 export const TOOL_UPDATED_AT: Record<string, string> = {
+  "ai-office": "2026-11-30",
   "ai-email": "2026-07-06",
-  "ai-keigo": "2026-07-06",
+  "ai-keigo": "2026-12-23",
   "prompt-builder": "2026-07-06",
   "speed-test": "2026-07-05",
   "bonus-takehome": "2026-07-05",

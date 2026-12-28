@@ -4,18 +4,19 @@ const FONT_UA =
   "Mozilla/5.0 (Macintosh; U; Intel Mac OS X 10_6_8; de-at) AppleWebKit/533.21.1 (KHTML, like Gecko) Version/5.0.5 Safari/533.21.1";
 export type OgFontWeight = 100 | 200 | 300 | 400 | 500 | 600 | 700 | 800 | 900;
 
-const FONT_ATTEMPTS = 3;
+const FONT_ATTEMPTS = 4;
 const FONT_TIMEOUT_MS = 10_000;
 
 /**
- * Google Fonts から Noto Sans JP（text を渡すと使う文字だけのサブセット）を取得する。
+ * Google Fonts から書体（text を渡すと使う文字だけのサブセット）を取得する。
+ * family は Google Fonts の名前（既定は Noto Sans JP。繁体字は Noto Sans TC、韓国語は Noto Sans KR）。
  * ビルド時は多数のページが同時に取りに行くため、429 や一時的な失敗が起きうる。
  * HTTP ステータスと中身を確認し、失敗したら間隔をあけて再試行する。最後まで失敗したら null。
  */
-export async function loadNotoSansJp(text: string | undefined, weight: OgFontWeight): Promise<ArrayBuffer | null> {
+export async function loadGoogleFont(text: string | undefined, weight: OgFontWeight, family = "Noto Sans JP"): Promise<ArrayBuffer | null> {
   // text を省くとフォント全体を取得する（任意の文字列を描く /api/og 用）
   const cssUrl =
-    `https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@${weight}` + (text === undefined ? "" : `&text=${encodeURIComponent(text)}`);
+    `https://fonts.googleapis.com/css2?family=${family.replace(/ /g, "+")}:wght@${weight}` + (text === undefined ? "" : `&text=${encodeURIComponent(text)}`);
   let lastError: unknown = null;
   for (let attempt = 1; attempt <= FONT_ATTEMPTS; attempt++) {
     try {
@@ -33,9 +34,12 @@ export async function loadNotoSansJp(text: string | undefined, weight: OgFontWei
       if (attempt < FONT_ATTEMPTS) await new Promise((r) => setTimeout(r, 400 * 2 ** (attempt - 1)));
     }
   }
-  console.warn(`[og] Noto Sans JP ${weight} を取得できませんでした（${FONT_ATTEMPTS} 回試行）:`, lastError);
+  console.warn(`[og] ${family} ${weight} を取得できませんでした（${FONT_ATTEMPTS} 回試行）:`, lastError);
   return null;
 }
+
+/** 日本語（Noto Sans JP）の取得 */
+export const loadNotoSansJp = (text: string | undefined, weight: OgFontWeight) => loadGoogleFont(text, weight);
 
 type OgFont = { name: string; data: ArrayBuffer; weight: OgFontWeight; style: "normal" };
 

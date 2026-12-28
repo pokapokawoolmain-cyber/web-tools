@@ -11,6 +11,11 @@
     "test:subsidy": "tsx scripts/test-subsidy-status.ts",
     "test:tax": "tsx scripts/test-tax-2026.ts",
     "test:workspace": "tsx scripts/test-workspace.ts",
+    "test:mochico-i18n": "tsx scripts/test-mochico-i18n.ts",
+    "test:mochico-icons": "tsx scripts/test-mochico-icons.ts",
+    "test:ai-tools": "tsx scripts/test-ai-tools.ts",
+    "test:words": "tsx scripts/test-imikotoba.ts && tsx scripts/test-keigo.ts",
+    "test:e2e:workspace": "playwright test -c playwright.workspace.config.ts",
     "gsc:fetch": "tsx scripts/gsc-weekly-fetch.ts",
     "gsc:inspect": "tsx scripts/gsc-index-inspect.ts",
     "validate:subsidies": "tsx scripts/validate-subsidies.ts",
@@ -22,11 +27,16 @@
     "goods:share-test": "tsx scripts/goods-share-rls-test.mts",
     "goods:account-test": "NODE_OPTIONS=--conditions=react-server tsx scripts/goods-account-deletion-test.mts",
     "goods:phase3-test": "tsx scripts/goods-phase3-test.mts",
-    "goods:schedule-test": "tsx scripts/goods-schedule-test.mts"
+    "goods:schedule-test": "tsx scripts/goods-schedule-test.mts",
+    "pro:qa": "tsx scripts/pro-qa.mts",
+    "pro:perf": "tsx --expose-gc scripts/pro-perf.mts",
+    "pro:e2e": "tsx scripts/pro-e2e.mts",
+    "pro:stripe-test": "tsx scripts/pro-stripe-test.mts"
   },
   "dependencies": {
     "@ffmpeg/ffmpeg": "^0.12.15",
     "@ffmpeg/util": "^0.12.2",
+    "@modelcontextprotocol/server": "^2.5.0",
     "@next/third-parties": "^16.2.6",
     "@supabase/ssr": "^0.12.7",
     "@supabase/supabase-js": "^2.117.2",
@@ -38,6 +48,7 @@
     "lucide-react": "^0.511.0",
     "lucide-static": "^1.23.0",
     "mammoth": "^1.12.0",
+    "mcp-handler": "^2.5.0",
     "next": "^15.5.29",
     "next-themes": "^0.4.4",
     "pdf-lib": "^1.17.1",
@@ -50,7 +61,8 @@
     "server-only": "^0.0.1",
     "tailwind-merge": "^2.6.0",
     "tesseract.js": "^7.0.0",
-    "xlsx": "^0.18.5"
+    "xlsx": "^0.18.5",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@playwright/test": "^1.63.0",

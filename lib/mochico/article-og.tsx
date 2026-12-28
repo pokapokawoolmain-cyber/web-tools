@@ -3,24 +3,32 @@
 //   各記事の opengraph-image.tsx から呼ぶ。見た目は app/blog/oshi-goods-management/opengraph-image.tsx と同じ。
 // ============================================================
 import { ImageResponse } from "next/og";
-import { loadNotoSansJp, ogFonts } from "@/lib/og/google-font";
+import { loadGoogleFont as loadFont, ogFonts } from "@/lib/og/google-font";
 import { MascotSvg } from "@/lib/mochico/icon-render";
 
 export const MOCHICO_OG_SIZE = { width: 1200, height: 630 };
+// 書体の取得は共通処理（再試行つき）。各言語の LP・海外記事の画像もここから使う
+export { loadFont };
+
 const FOOT = "ToolBoxJP ブログ ｜ Mochico ガイド";
 
 export async function renderMochicoArticleOg({
   kicker = "推し活・グッズ管理",
   title,
   subLines,
+  family = "Noto Sans JP",
+  foot = FOOT,
 }: {
   kicker?: string;
   /** 大きく出す見出し（1〜2行に収まる長さ） */
   title: string;
   /** 見出しの下の説明（行ごとに改行） */
   subLines: string[];
+  /** 書体（海外向けブログはその国の文字の Noto Sans） */
+  family?: string;
+  foot?: string;
 }) {
-  const [bold, regular] = await Promise.all([loadNotoSansJp(title, 800), loadNotoSansJp(kicker + subLines.join("") + FOOT, 500)]);
+  const [bold, regular] = await Promise.all([loadFont(title, 800, family), loadFont(kicker + subLines.join("") + foot, 500, family)]);
   const fonts = ogFonts("NotoJP", [
     { data: bold, weight: 800 },
     { data: regular, weight: 500 },
@@ -61,7 +69,7 @@ export async function renderMochicoArticleOg({
               <span key={l}>{l}</span>
             ))}
           </div>
-          <div style={{ marginTop: 52, fontSize: 22, fontWeight: 500, color: "#625b7c" }}>{FOOT}</div>
+          <div style={{ marginTop: 52, fontSize: 22, fontWeight: 500, color: "#625b7c" }}>{foot}</div>
         </div>
         <div
           style={{

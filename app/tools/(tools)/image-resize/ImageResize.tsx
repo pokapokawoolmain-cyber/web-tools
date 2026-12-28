@@ -2,6 +2,10 @@
 import { useState, useRef, useCallback, useEffect } from "react";
 import { Upload, Download, RotateCcw, Lock, Unlock } from "lucide-react";
 import { SliderInput } from "@/components/ui/SliderInput";
+import { trackToolCompleted, trackToolStarted } from "@/lib/analytics/track";
+import { WorkspaceNextStep } from "@/components/tools/WorkspaceNextStep";
+
+const TOOL = { toolId: "image-resize", toolCategory: "image", toolName: "画像リサイズ" } as const;
 
 // ─── プリセット ────────────────────────────────
 type Preset = { label: string; w: number; h: number; desc: string };
@@ -37,6 +41,8 @@ export function ImageResize() {
   const [targetW, setTargetW]     = useState(1280);
   const [targetH, setTargetH]     = useState(720);
   const [lockRatio, setLockRatio] = useState(true);
+  const [saved, setSaved]         = useState(false);
+  const startedAtRef              = useRef<number | null>(null);
   const [quality, setQuality]     = useState(90);
   const [format, setFormat]       = useState<"jpeg" | "png" | "webp">("jpeg");
   const [fitMode, setFitMode]     = useState<"crop" | "stretch">("crop");
@@ -85,6 +91,9 @@ export function ImageResize() {
       setImage({ src: url, origW: img.width, origH: img.height, name: file.name, type: file.type });
       setTargetW(img.width);
       setTargetH(img.height);
+      setSaved(false);
+      // 画像を読み込んだ時点を「作業の開始」とする（保存＝完了までの時間を測る）
+      startedAtRef.current = trackToolStarted(TOOL);
     };
     img.src = url;
   }, []);
@@ -135,6 +144,8 @@ export function ImageResize() {
     a.href = preview;
     a.download = `${base}_${targetW}x${targetH}.${ext}`;
     a.click();
+    trackToolCompleted({ ...TOOL, completionType: "processed", durationMs: startedAtRef.current ? Date.now() - startedAtRef.current : null });
+    setSaved(true);
   };
 
   // リセット
@@ -343,6 +354,8 @@ export function ImageResize() {
           )}
         </div>
       )}
+
+      {saved && image && <WorkspaceNextStep toolId="image-resize" />}
 
       {/* Canvas（非表示） */}
       <canvas ref={canvasRef} className="hidden" />

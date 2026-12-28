@@ -17,6 +17,7 @@ import {
   Toc,
   oshiStyles as s,
   type TocItem,
+  VenueBasics,
 } from "../_components/oshi/OshiArticle";
 
 const post = getBlogPost("k-arena-yokohama-guide")!;
@@ -265,7 +266,7 @@ export default function Page() {
       unofficialNote="この記事は、Kアリーナ横浜の公式サイトと、ファンのブログ・Q&A・口コミなどの体験談をもとにToolBoxJP編集部がまとめた非公式のガイドです。会場の運営会社とは関係ありません。図はすべて編集部が作った簡略図です。ルールや動線は公演ごとに変わるので、主催者・会場の最新情報もあわせて確認してください（2026年11月8日更新）。"
     >
       <p>
-        横浜・みなとみらいにある<strong>Kアリーナ横浜</strong>は、2023年にできた座席数2万席超の音楽専用アリーナ。米津玄師さんの「2026 TOUR / GHOST」でも、11月11日・12日と、ツアーファイナルの12月16日・17日の計4公演が予定されています。
+        横浜・みなとみらいにある<strong>Kアリーナ横浜</strong>は、2023年にできた座席数2万席超の音楽専用アリーナ。米津玄師さんの「2026 TOUR / GHOST」は、11月11日・12日に続いて、12月16日・17日にここでツアーファイナルを迎えます。
       </p>
       <p>
         音の良さや席の見やすさは評判の一方で、ファンの体験談では<span className={s.hl}>「帰りの混雑」「トイレ」「階段」</span>の3つがくり返し話題になります。この記事では、公式の情報と体験談をつき合わせて、つまずきやすいポイントの避け方をまとめました。
@@ -558,7 +559,7 @@ export default function Page() {
       </ul>
       <p>
         グッズの価格や長野公演の様子は「
-        <Link href="/blog/yonezu-ghost-tour-goods">米津玄師「GHOST」ツアーグッズ全20アイテムと物販攻略</Link>
+        <Link href="/blog/yonezu-ghost-tour-goods">米津玄師「GHOST」ツアーグッズ全21アイテムと物販攻略</Link>
         」で詳しくまとめています。
       </p>
 
@@ -603,6 +604,21 @@ export default function Page() {
           { href: "https://k-arena.com/seat", title: "シートマップ（座席からの見え方）", icon: "🪑" },
           { href: "https://k-arena.com/floor", title: "フロアガイド（各LEVELの設備）", icon: "🏟️" },
           { href: "https://k-arena.com/faq", title: "よくあるご質問（ロッカー・飲食など）", icon: "❓" },
+        ]}
+      />
+
+      <VenueBasics
+        venue="Kアリーナ横浜"
+        checked="2026年12月4日"
+        rows={[
+            { label: "収容", value: "座席数 20,033席（公式フロアガイド）" },
+            { label: "クローク", value: "あり。Kアリーナショップで1つ1,000円（税込）、終演後1時間以内に引き取り" },
+            { label: "コインロッカー", value: "アリーナ内外で最大6,240個。館内は小型のみ400円、館外は小400円・中500円・大800円。現金のみ" },
+            { label: "トイレ", value: "LEVEL1・3・4・5・7。公演ごとに男女の配置が変わることがある。開場前はミュージックテラスのノースゲート階段下と、サウスエントランス側の外周のトイレが使える" },
+            { label: "コンビニ", value: "館内のコンビニは公式に記載なし（館内は売店・バー。自動販売機はない）" },
+            { label: "開場前の待機", value: "ミュージックテラスなど屋内で開場を待てるかは公式に記載なし" },
+            { label: "駐車料金", value: "公式ページの料金は「2025年3月時点」の内容。公演日などの特定日はWEB事前予約制で、60分2,000円・最大10,000円" },
+            { label: "物販（これまでの例）", value: "米津玄師 GHOST は外テントで10:00から。会場受け取りは別会場（横浜ランドマークホール）でした" },
         ]}
       />
 

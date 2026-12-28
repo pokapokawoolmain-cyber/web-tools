@@ -5,8 +5,12 @@ import { getSessionUser } from "@/lib/goods/data";
 import { safeNextPath } from "@/lib/goods/validation";
 import { GOODS_GOOGLE_ENABLED } from "@/lib/goods/env";
 import { LoginForm } from "./LoginForm";
+import { getRequestLocale } from "@/lib/mochico/i18n/server";
+import { appDict } from "@/lib/mochico/i18n/dict";
 
-export const metadata: Metadata = { title: "ログイン" };
+export async function generateMetadata(): Promise<Metadata> {
+  return { title: appDict(await getRequestLocale()).login.title };
+}
 
 export default async function LoginPage({
   searchParams,
@@ -18,43 +22,45 @@ export default async function LoginPage({
   const { user } = await getSessionUser();
   if (user) redirect(next);
 
+  const locale = await getRequestLocale();
+  const t = appDict(locale).login;
+
   return (
     <div className="mx-auto max-w-md px-4 py-10">
-      <h1 className="text-2xl font-bold text-slate-900 dark:text-white">ログイン</h1>
-      <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
-        取得状況はアカウントに保存されるので、機種変更やブラウザのデータ削除でも消えません。はじめての方も同じ手順で登録できます。
-      </p>
+      <h1 className="text-2xl font-bold text-slate-900 dark:text-white">{t.title}</h1>
+      <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-400">{t.lead}</p>
       {next.startsWith("/mochico/s/") && (
         <p role="status" className="mt-5 rounded-xl bg-pink-50 px-4 py-3 text-sm text-pink-800 dark:bg-pink-950/40 dark:text-pink-200">
-          ログインすると、共有されたグッズリストを自分の管理に追加できます。ログイン後、元のリストに戻ります。
+          {t.fromShare}
         </p>
       )}
       {sp.deleted && (
         <p role="status" className="mt-5 rounded-xl bg-slate-100 px-4 py-3 text-sm text-slate-700 dark:bg-zinc-900 dark:text-slate-300">
-          アカウントを削除しました。ご利用ありがとうございました。
+          {t.deleted}
         </p>
       )}
       {sp.signedout && (
         <p role="status" className="mt-5 rounded-xl bg-slate-100 px-4 py-3 text-sm text-slate-700 dark:bg-zinc-900 dark:text-slate-300">
-          ログアウトしました。
+          {t.signedOut}
         </p>
       )}
       {sp.error === "link" && (
         <p role="alert" className="mt-5 rounded-xl bg-red-50 px-4 py-3 text-sm text-red-700 dark:bg-red-950/40 dark:text-red-300">
-          ログインリンクが無効か期限切れです。もう一度コードを送信してください。
+          {t.linkError}
         </p>
       )}
       <LoginForm next={next} googleEnabled={GOODS_GOOGLE_ENABLED} />
       <p className="mt-6 text-xs leading-relaxed text-slate-500 dark:text-slate-400">
-        ログインすると、
+        {t.agreeBefore}
         <Link href="/mochico/terms" className="underline underline-offset-2">
-          利用規約
+          {t.terms}
         </Link>
-        と
+        {t.and}
         <Link href="/mochico/privacy" className="underline underline-offset-2">
-          プライバシーポリシー
+          {t.privacy}
         </Link>
-        に同意したものとみなします。
+        {t.agreeAfter}
+        {t.legalJaOnly && <> {t.legalJaOnly}</>}
       </p>
     </div>
   );

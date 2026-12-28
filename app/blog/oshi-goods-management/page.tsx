@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { getBlogPost } from "@/data/blog-posts";
 import { generateMeta } from "@/lib/seo";
+import { mochicoIcons } from "@/lib/mochico/page-icons";
 import {
   ArticleAd,
   MochicoArticleLayout,
@@ -31,6 +32,7 @@ const base = generateMeta({
 
 export const metadata: Metadata = {
   ...base,
+  icons: mochicoIcons("oshi-goods-management"),
   openGraph: {
     ...base.openGraph,
     type: "article",
@@ -346,8 +348,8 @@ export default function Page() {
         <figure className={s.shot}>
           {/* eslint-disable-next-line @next/next/no-img-element -- LP と同じ静的な小さい WebP（遅延読込） */}
           <img
-            src="/mochico/shots/event.webp"
-            alt="Mochicoのイベント画面。グッズが写真つきで2列に並び、取得済みのグッズに印がついている。上部に取得数と割合"
+            src="/mochico/shots/demo-event.webp"
+            alt="Mochicoのイベント画面。グッズが画像つきで2列に並び、取得済みのグッズにはチェックと「取得済み」の文字がついている。上部に取得数と割合"
             width={390}
             height={780}
             loading="lazy"
@@ -358,8 +360,8 @@ export default function Page() {
         <figure className={s.shot}>
           {/* eslint-disable-next-line @next/next/no-img-element -- LP と同じ静的な小さい WebP（遅延読込） */}
           <img
-            src="/mochico/shots/share.webp"
-            alt="Mochicoの共有画面。共有URLのコピーと送信、共有の停止ができ、自分の取得状況は共有されないと表示されている"
+            src="/mochico/shots/demo-share.webp"
+            alt="Mochicoの共有画面。共有URLのコピーと送信、共有の停止ができ、あなたの取得状況は共有されないと表示されている"
             width={390}
             height={780}
             loading="lazy"
@@ -368,10 +370,10 @@ export default function Page() {
           <figcaption>共有の画面。一覧だけが共有され、自分の取得状況は共有されません。</figcaption>
         </figure>
       </div>
-      <p className={s.tableNote}>画面はテスト用のデータで撮影しています。</p>
+      <p className={s.tableNote}>画面はデモ用のグッズで表示しています。</p>
 
       <p>
-        Mochicoは「持っているか（何個持っているか）」を記録することに絞った作りです。「欲しい」「交換用」といった細かい状態の区別や、支出の集計まで管理したい場合は、スプレッドシートなどと組み合わせるのが向いています。
+        Mochicoでは「持っているか（何個持っているか）」と「欲しい（購入予定）」を記録でき、イベントごとにこれから買う金額と購入済みの金額の合計も出ます。「交換用」といった細かい状態の区別や、交通費なども含めた支出の管理までしたい場合は、スプレッドシートなどと組み合わせるのが向いています。
       </p>
 
       <MochicoCta

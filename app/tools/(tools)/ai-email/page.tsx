@@ -76,7 +76,7 @@ const seoContent = (
       <ul className="space-y-1.5">
         <li>・断りたいときは <Link href="/tools/ai-decline" className="text-violet-600 dark:text-violet-400 hover:underline">AI断り文作成</Link></li>
         <li>・謝罪・お詫びは <Link href="/tools/ai-apology" className="text-violet-600 dark:text-violet-400 hover:underline">AI謝罪文作成</Link></li>
-        <li>・敬語に自信がないときは <Link href="/tools/ai-keigo" className="text-violet-600 dark:text-violet-400 hover:underline">AI敬語変換</Link></li>
+        <li>・敬語に自信がないときは <Link href="/tools/ai-keigo" className="text-violet-600 dark:text-violet-400 hover:underline">敬語変換</Link></li>
       </ul>
     </section>
   </div>

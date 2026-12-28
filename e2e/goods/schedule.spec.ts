@@ -66,7 +66,7 @@ test("グッズ登録: 「イベントと同じ」と「このグッズだけ別
   await expect(pageA.getByText("このイベントに 1 件追加しました")).toBeVisible();
   // 2件目: このグッズだけ別に設定（明日 18:00 まで）
   await pageA.getByLabel("商品名").fill("個別グッズ");
-  await pageA.getByText("このグッズだけ別に設定").click();
+  await pageA.locator("#main-content").getByText("このグッズだけ別に設定").click();
   await fillSchedule(pageA, "予約締切", jstDay(1), "18:00");
   await pageA.getByRole("button", { name: "保存して一覧へ" }).click();
   await pageA.waitForURL(new RegExp(`${eventPath}$`));
@@ -85,12 +85,12 @@ test("表示: 見出しに予約と販売開始（別の行）、カードは個
   await expect(goodsCard(pageA, "個別グッズ")).toContainText(/予約受付中・(明日18:00まで|あと\d+時間|あと\d+分)/);
   await expect(goodsCard(pageA, "通常グッズ")).not.toContainText("予約");
   await pageA.getByRole("button", { name: "個別グッズの詳細" }).click();
-  await expect(pageA.getByRole("dialog")).toContainText("このグッズだけの設定");
-  await pageA.getByRole("dialog").getByRole("button", { name: "閉じる" }).first().click();
+  await expect(pageA.locator("dialog[open]")).toContainText("このグッズだけの設定");
+  await pageA.locator("dialog[open]").getByRole("button", { name: "閉じる" }).first().click();
   await pageA.getByRole("button", { name: "通常グッズの詳細" }).click();
-  await expect(pageA.getByRole("dialog")).toContainText("イベントの設定");
-  await expect(pageA.getByRole("dialog")).toContainText("予約受付中・あと3日");
-  await pageA.getByRole("dialog").getByRole("button", { name: "閉じる" }).first().click();
+  await expect(pageA.locator("dialog[open]")).toContainText("イベントの設定");
+  await expect(pageA.locator("dialog[open]")).toContainText("予約受付中・あと3日");
+  await pageA.locator("dialog[open]").getByRole("button", { name: "閉じる" }).first().click();
 });
 
 test("並び替え: 予約期限が近い順（個別の明日締切 → イベントの3日後締切）", async () => {
@@ -99,7 +99,7 @@ test("並び替え: 予約期限が近い順（個別の明日締切 → イベ�
   for (let i = 0; i < 7; i++) await admin.from("goods").insert({ event_id: eventId, name: `追加グッズ${i}`, sort_order: 10 + i, schedule_override: true, reserve_end_date: jstDay(-2) });
   await pageA.reload();
   await pageA.getByRole("combobox", { name: "並び替え" }).selectOption("deadline");
-  const names = await pageA.locator("ul.grid > li > button[aria-label]").evaluateAll((els) => els.map((e) => e.getAttribute("aria-label")!.split("、")[0]).filter((n) => !n.endsWith("の詳細")));
+  const names = await pageA.locator('ul.grid > li > button[aria-label*="、"]').evaluateAll((els) => els.map((e) => e.getAttribute("aria-label")!.split("、")[0]).filter((n) => !n.endsWith("の詳細")));
   expect(names.slice(0, 2)).toEqual(["個別グッズ", "通常グッズ"]);
   expect(names.at(-1)).toMatch(/^追加グッズ/); // 受付終了は最後
   // 検索との併用
@@ -151,14 +151,14 @@ test("共有メンバー: 予約・販売スケジュールは見えるが変更
   const anon = await pageB.context().browser()!.newContext({ baseURL: E2E_BASE, serviceWorkers: "block" });
   const ap = await anon.newPage();
   await ap.goto(`/mochico/s/${token}`);
-  await ap.waitForURL(/\/mochico\/s\/view$/);
+  await ap.waitForURL(/\/mochico\/s\/view\?l=[0-9a-f]{12}$/);
   await expect(ap.getByTestId("schedule-detail").first()).toContainText("予約受付中・あと3日");
   await expect(ap.getByRole("button", { name: /^個別グッズ、/ })).toContainText("予約受付中");
   await anon.close();
   // 参加
   await login(pageB, emailB);
   await pageB.goto(`/mochico/s/${token}`);
-  await pageB.waitForURL(/\/mochico\/s\/view$/);
+  await pageB.waitForURL(/\/mochico\/s\/view\?l=[0-9a-f]{12}$/);
   await pageB.getByRole("button", { name: "自分の管理に追加" }).click();
   await pageB.waitForURL(new RegExp(`${eventPath}\\?added=1$`), { timeout: 20_000 });
   await expect(pageB.getByTestId("schedule-detail").first()).toContainText("予約受付中・あと3日");
@@ -172,7 +172,7 @@ test("iPhone 幅: 入力欄（日付・時刻・クリア）が 320〜430px で�
     await pageA.setViewportSize({ width: w, height: 800 });
     for (const path of [`${eventPath}/edit`, `${eventPath}/items/new`]) {
       await pageA.goto(path);
-      if (path.endsWith("/items/new")) await pageA.getByText("このグッズだけ別に設定").click();
+      if (path.endsWith("/items/new")) await pageA.locator("#main-content").getByText("このグッズだけ別に設定").click();
       else await pageA.getByText("予約・販売スケジュール（任意）").isVisible();
       const m = await pageA.evaluate(() => {
         const clear = document.querySelector('[aria-label="予約締切をクリア"]')!.getBoundingClientRect();
@@ -194,9 +194,9 @@ test("継承: イベントの変更が継承中のグッズに反映され、個
   await pageA.getByRole("button", { name: "保存する" }).click();
   await pageA.waitForURL(new RegExp(`${eventPath}$`));
   await pageA.getByRole("button", { name: "通常グッズの詳細" }).click();
-  await expect(pageA.getByRole("dialog")).toContainText("予約受付中・あと5日");
-  await expect(pageA.getByRole("dialog")).toContainText("イベントの設定");
-  await pageA.getByRole("dialog").getByRole("button", { name: "閉じる" }).first().click();
+  await expect(pageA.locator("dialog[open]")).toContainText("予約受付中・あと5日");
+  await expect(pageA.locator("dialog[open]")).toContainText("イベントの設定");
+  await pageA.locator("dialog[open]").getByRole("button", { name: "閉じる" }).first().click();
   // 2. 「個別グッズ」（明日 18:00 まで）を「イベントと同じ」に戻す → イベントの期間だけが表示される
   const admin = await adminClient();
   const gid = (await admin.from("goods").select("id").eq("event_id", eventId).eq("name", "個別グッズ").single()).data!.id;
@@ -208,22 +208,22 @@ test("継承: イベントの変更が継承中のグッズに反映され、個
   await pageA.waitForURL(new RegExp(`${eventPath}$`));
   await expect(goodsCard(pageA, "個別グッズ")).not.toContainText("予約"); // カードの個別表示は消える
   await pageA.getByRole("button", { name: "個別グッズの詳細" }).click();
-  await expect(pageA.getByRole("dialog")).toContainText("予約受付中・あと5日");
-  await expect(pageA.getByRole("dialog")).toContainText("イベントの設定");
-  await expect(pageA.getByRole("dialog")).not.toContainText("18:00");
-  await pageA.getByRole("dialog").getByRole("button", { name: "閉じる" }).first().click();
+  await expect(pageA.locator("dialog[open]")).toContainText("予約受付中・あと5日");
+  await expect(pageA.locator("dialog[open]")).toContainText("イベントの設定");
+  await expect(pageA.locator("dialog[open]")).not.toContainText("18:00");
+  await pageA.locator("dialog[open]").getByRole("button", { name: "閉じる" }).first().click();
   const kept = (await admin.from("goods").select("schedule_override, reserve_end_date, reserve_end_time").eq("id", gid).single()).data;
   expect(kept).toEqual({ schedule_override: false, reserve_end_date: jstDay(1), reserve_end_time: "18:00:00" });
   // 3. 再び「このグッズだけ別に設定」→ 保存済みの値が入力欄に復元され、保存すると個別の期間に戻る
   await pageA.goto(`${eventPath}/items/${gid}/edit`);
-  await pageA.getByText("このグッズだけ別に設定").click();
+  await pageA.locator("#main-content").getByText("このグッズだけ別に設定").click();
   await expect(pageA.getByLabel("予約締切の日付")).toHaveValue(jstDay(1));
   await expect(pageA.getByLabel("予約締切の時刻（任意）")).toHaveValue("18:00");
   await pageA.getByRole("button", { name: "保存する" }).click();
   await pageA.waitForURL(new RegExp(`${eventPath}$`));
   await expect(goodsCard(pageA, "個別グッズ")).toContainText("予約受付中");
   await pageA.getByRole("button", { name: "個別グッズの詳細" }).click();
-  await expect(pageA.getByRole("dialog")).toContainText("このグッズだけの設定");
-  await expect(pageA.getByRole("dialog")).toContainText("18:00");
-  await pageA.getByRole("dialog").getByRole("button", { name: "閉じる" }).first().click();
+  await expect(pageA.locator("dialog[open]")).toContainText("このグッズだけの設定");
+  await expect(pageA.locator("dialog[open]")).toContainText("18:00");
+  await pageA.locator("dialog[open]").getByRole("button", { name: "閉じる" }).first().click();
 });

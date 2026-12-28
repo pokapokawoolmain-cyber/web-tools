@@ -140,24 +140,46 @@ export default function Page() {
       <Timeline
         items={[
           {
-            date: "11/12(木)",
+            date: "11/12(木)（終了）",
             text: (
               <>
-                <strong>HOSHIMACHI SUISEI ARENA TOUR 2026 “Once Upon a Stellar”</strong> 福岡公演（マリンメッセ福岡A館）。ツアーの最終公演で、全国51館と海外の映画館でライブビューイングあり。
+                <strong>HOSHIMACHI SUISEI ARENA TOUR 2026 “Once Upon a Stellar”</strong> 福岡公演（マリンメッセ福岡A館）。ツアーの最終公演で、全国51館と海外の映画館でライブビューイングもありました。
               </>
             ),
-            hot: true,
           },
           {
             date: "12/19(土)・20(日)",
+            hot: true,
             text: (
               <>
-                <strong>にじさんじ Girls Idol Festival 〜虹をつないで、未来を見つけて〜</strong>（インテックス大阪5号館）。詳細は公式サイトで順次発表。
+                <strong>にじさんじ Girls Idol Festival 〜虹をつないで、未来を見つけて〜</strong>（インテックス大阪5号館）。12/19 は OPEN17:00／START18:00、12/20 は OPEN16:00／START17:00。グッズは公式ストアで在庫販売中、当日の会場販売もあり（下に詳しく）。
               </>
             ),
           },
         ]}
       />
+      <h3>にじさんじ Girls Idol Festival のグッズ（12/4 確認）</h3>
+      <ul>
+        <li>
+          <strong>オンライン：</strong>にじさんじオフィシャルストアで 11/26(木) 18:00 から販売中。<strong>受注ではなく在庫販売</strong>なので、なくなり次第終了です。
+        </li>
+        <li>
+          <strong>当日の会場販売：</strong>12/19(土)・20(日)とも 10:00〜終演後（終演後は列が途切れ次第終了）。販売場所はインテックス大阪 <strong>4号館</strong>（ライブ会場の5号館の中にはグッズ売り場がない）。混雑する時間は「にじさんじイベント物販アプリ」の整理券制です（イベント特設サイトより・12/8 確認）。
+        </li>
+        <li>
+          <strong>主な商品：</strong>レインボーステッキ 4,000円、ダボっとスウェット 8,000円、ひみつのパンフレット 4,000円、アクリルスタンド 各2,000円（全16種）、マフラータオル 各2,800円（全16種）。多くの商品は1会計につき各5点まで。
+        </li>
+        <li>
+          <strong>ランダム商品：</strong>ミニうちわキーホルダー 800円（各ステージ全8種）、チェキ風カード 400円（各ステージ全16種）、1会計40点まで。1ステージ分をそろえるには、うちわは最低8回（6,400円）、カードは最低16回（6,400円）。ダブりが出ればそれ以上です。
+        </li>
+        <li>
+          <strong>会場限定：</strong>「ぎゅぎゅっと♡ときめき応援セット（巾着付き）」各15,000円（全16種）。中身はステッキ・ペンライトチューブ・マフラータオル・ストラップ・アクスタ・缶バッジセットで、個別にも売られている商品です。
+        </li>
+      </ul>
+      <p className={s.tableNote}>出典：にじさんじ公式ニュース（2026年11月25日）。支払い方法は記載がありません。</p>
+      <p>
+        星街すいせいさんのツアーは 11/12 の福岡公演で終わりました。公式FCサイトには、12/4 時点でツアー後の通販（事後通販）の告知はありません。
+      </p>
       <p>
         福岡公演に行く人は、会場のアクセスや帰りのバスについて「
         <Link href="/blog/marine-messe-fukuoka-guide">マリンメッセ福岡A館 完全ガイド</Link>
@@ -248,7 +270,7 @@ export default function Page() {
           </tbody>
         </table>
       </div>
-      <p className={s.tableNote}>各公演の公式サイトの案内より（2026年11月8日時点）。詳しくは「<Link href="/blog/yonezu-ghost-tour-goods">GHOSTツアーグッズまとめ</Link>」も参照。</p>
+      <p className={s.tableNote}>各公演の公式サイトの案内より（2026年11月8日時点。星街すいせいさんのツアーは11/12で終了）。詳しくは「<Link href="/blog/yonezu-ghost-tour-goods">GHOSTツアーグッズまとめ</Link>」も参照。</p>
       <Bubble>「前のライブと同じだろう」と思い込まないのがいちばんのコツ。チケットが取れたら、まず物販のページを開こう！</Bubble>
 
       <ArticleAd />
@@ -276,7 +298,7 @@ export default function Page() {
           <strong>届いたら写真を残す。</strong>持っているものの一覧になり、次の受注で迷わなくなります。
         </li>
       </ol>
-      <MochicoNudge title="締切までの日数を、一覧でひと目に">
+      <MochicoNudge title="締切までの日数を、一覧でひと目に" campaign="vtuber-live-goods-guide">
         <p>
           「Mochico（モチコ）」では、グッズごとに予約開始・締切・販売開始の日時を登録できます。一覧に「予約受付中・あと3日」のように締切までの残りが表示されるので、受注グッズの申し込み忘れを防げます。周年・誕生日・コラボをイベントごとに分けて管理でき、持っているものはタップで記録できます。
         </p>
@@ -345,6 +367,7 @@ export default function Page() {
 
       <Sources
         items={[
+          { href: "https://www.nijisanji.jp/news/qortp64y27ng", label: "にじさんじ公式「Girls Idol Festival グッズがオフィシャルストアにて販売開始」（2026年11月25日・ラインナップ・価格・購入制限）" },
           { href: "https://hoshimachi-suisei-fc.jp/s/hs/page/arena_tour_2026", label: "星街すいせい公式ファンクラブ「HOSHIMACHI SUISEI ARENA TOUR 2026 Once Upon a Stellar」（入場・グッズ・FCブース）" },
           { href: "https://liveviewing.jp/hoshimachi-suisei-2026/", label: "ライブ・ビューイング・ジャパン「HOSHIMACHI SUISEI ARENA TOUR 2026 LIVE VIEWING」" },
           { href: "https://x.com/ST_STELLAR_info/status/2112511929562661005", label: "Studio STELLAR 公式X（神戸公演の会場受け取り・当日購入・オンラインガチャの告知）" },

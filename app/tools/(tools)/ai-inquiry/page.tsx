@@ -57,7 +57,7 @@ const seoContent = (
       <h2 className="text-xl font-bold text-slate-900 dark:text-white mb-3">関連ツール</h2>
       <ul className="space-y-1.5">
         <li>・一般的な連絡は <Link href="/tools/ai-email" className="text-violet-600 dark:text-violet-400 hover:underline">AIメール作成</Link></li>
-        <li>・敬語の言い換えは <Link href="/tools/ai-keigo" className="text-violet-600 dark:text-violet-400 hover:underline">AI敬語変換</Link></li>
+        <li>・敬語の言い換えは <Link href="/tools/ai-keigo" className="text-violet-600 dark:text-violet-400 hover:underline">敬語変換</Link></li>
         <li>・お詫びが必要なときは <Link href="/tools/ai-apology" className="text-violet-600 dark:text-violet-400 hover:underline">AI謝罪文作成</Link></li>
       </ul>
     </section>

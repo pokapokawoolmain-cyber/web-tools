@@ -45,3 +45,6 @@ next-env.d.ts
 
 # Search Console の週次データ（公開リポジトリには入れない）
 /reports/
+
+# Product #01 のローカル注文データ（顧客ファイルを含む。絶対にコミットしない）
+.pro-data/

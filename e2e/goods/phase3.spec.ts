@@ -34,11 +34,11 @@ const qtyInDb = async (userId: string, goodsId: string, variantId: string | null
 };
 async function openDetail(p: Page, name: string) {
   await p.getByRole("button", { name: `${name}の詳細` }).click();
-  await expect(p.getByRole("dialog")).toBeVisible();
+  await expect(p.locator("dialog[open]")).toBeVisible();
 }
 async function closeDetail(p: Page) {
-  await p.getByRole("dialog").getByRole("button", { name: "閉じる" }).first().click();
-  await expect(p.getByRole("dialog")).toHaveCount(0);
+  await p.locator("dialog[open]").getByRole("button", { name: "閉じる" }).first().click();
+  await expect(p.locator("dialog[open]")).toHaveCount(0);
 }
 
 test.beforeAll(async ({ browser }) => {
@@ -92,7 +92,7 @@ test("準備: A がログインしてカタログを用意、B が共有から�
   }
   const { data: link } = await admin.from("share_links").insert({ event_id: eventId }).select("token").single();
   await pageB.goto(`/mochico/s/${link!.token}`);
-  await pageB.waitForURL(/\/mochico\/s\/view$/);
+  await pageB.waitForURL(/\/mochico\/s\/view\?l=[0-9a-f]{12}$/);
   await pageB.getByRole("button", { name: "自分の管理に追加" }).click();
   await pageB.waitForURL(new RegExp(`${eventPath}\\?added=1$`), { timeout: 20_000 });
   await pageA.goto(eventPath);
@@ -160,7 +160,7 @@ test("FEATURE 3: 数量 0→1（タップ）→2→1（シート）→0（タッ
   await expect(card2).toHaveAttribute("aria-label", /取得済み2個/);
   // 2個以上: タップしても数を変えず、数量シートが開く
   await card2.click();
-  await expect(pageA.getByRole("dialog")).toBeVisible();
+  await expect(pageA.locator("dialog[open]")).toBeVisible();
   await pageA.waitForTimeout(500);
   expect(await qtyInDb(userA, ids["ペンライト"])).toBe(2);
   await pageA.getByRole("button", { name: "ペンライトの所持数を1減らす" }).click();
@@ -431,4 +431,49 @@ test("iPhone 幅: イベント画面・登録フォームで横はみ出しな�
     const w = await pageA.evaluate(() => document.documentElement.scrollWidth);
     expect(w, path).toBeLessThanOrEqual(390);
   }
+});
+
+test("イベント画面: チェックの要約はたたまれ、カードと詳細の「欲しい」が購入予定に保存される", async () => {
+  await pageA.setViewportSize({ width: 375, height: 667 });
+  await pageA.goto(eventPath);
+  // ふだんは要約だけ。押すと操作が出て、もう一度押すとたたむ
+  const planner = pageA.getByRole("region", { name: "当日までのチェック" });
+  const pick = planner.getByRole("button", { name: /買うものを選ぶ|購入予定を見直す/ });
+  await expect(pick).toBeHidden();
+  await planner.getByRole("button", { name: /くわしく/ }).click();
+  await expect(pick).toBeVisible();
+  await planner.getByRole("button", { expanded: true }).click();
+  await expect(pick).toBeHidden();
+
+  // 未取得の通常グッズを1つ作って、カードの「欲しい」を押す（取得状況は変わらない）
+  const admin = await adminClient();
+  const { error } = await admin.from("goods").insert({ event_id: eventPath.split("/").pop()!, name: "欲しいテスト", price: 1234, sort_order: 999 });
+  expect(error).toBeNull();
+  await pageA.reload();
+  const want = pageA.getByRole("button", { name: "欲しいテストを購入予定に入れる" });
+  await expect(want).toHaveAttribute("aria-pressed", "false");
+  await want.click();
+  await expect(want).toHaveAttribute("aria-pressed", "true");
+  await expect(goodsCard(pageA, "欲しいテスト")).toHaveAttribute("aria-pressed", "false");
+  await expect(planner).toContainText("1,234");
+  // 続けて何度押しても、最後の状態が保存される
+  for (let i = 0; i < 4; i++) await want.click();
+  await expect(want).toHaveAttribute("aria-pressed", "true");
+  await pageA.waitForTimeout(1500);
+  await pageA.reload();
+  await expect(want).toHaveAttribute("aria-pressed", "true");
+
+  // 詳細からも切り替えられる
+  await openDetail(pageA, "欲しいテスト");
+  const inSheet = pageA.locator("dialog[open]").locator("button[aria-pressed]").filter({ hasText: "欲しい" });
+  await expect(inSheet).toHaveAttribute("aria-pressed", "true");
+  await inSheet.click();
+  await expect(inSheet).toHaveAttribute("aria-pressed", "false");
+  await closeDetail(pageA);
+  await expect(want).toHaveAttribute("aria-pressed", "false");
+
+  // 取得済みにしたら「欲しい」は出さない
+  await goodsCard(pageA, "欲しいテスト").click();
+  await expect(goodsCard(pageA, "欲しいテスト")).toHaveAttribute("aria-pressed", "true");
+  await expect(want).toHaveCount(0);
 });

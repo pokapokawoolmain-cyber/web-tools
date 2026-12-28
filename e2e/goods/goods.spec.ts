@@ -15,8 +15,8 @@ test("A: イベント作成 → 10商品登録 → 3つ取得済み → reload /
   await login(page, userA);
 
   // 空状態
-  await expect(page.getByText("最初のイベントを作りましょう")).toBeVisible();
-  await page.getByRole("link", { name: "イベントを作成" }).first().click();
+  await expect(page.getByText("人気のリストから始める")).toBeVisible();
+  await page.getByRole("link", { name: /ゼロからイベントを作る|イベントを作成/ }).first().click();
 
   // 必須チェック
   await page.getByRole("button", { name: "作成してグッズを登録" }).click();
@@ -88,10 +88,12 @@ test("A: フィルター（取得済み / 未取得）", async ({ page }, info) 
   test.skip(info.project.name !== "mobile");
   await login(page, userA, new URL(eventUrl).pathname);
   await page.getByRole("tab", { name: /取得済み/ }).click();
-  await expect(page.locator('button[aria-pressed="true"]')).toHaveCount(3);
-  await expect(page.locator('button[aria-pressed="false"]')).toHaveCount(0);
+  // カードだけを数える（「欲しい」ボタンも aria-pressed を持つ）
+  const cards = (pressed: boolean) => page.locator(`ul.grid > li > button[aria-label*="、"][aria-pressed="${pressed}"]`);
+  await expect(cards(true)).toHaveCount(3);
+  await expect(cards(false)).toHaveCount(0);
   await page.getByRole("tab", { name: /未取得/ }).click();
-  await expect(page.locator('button[aria-pressed="false"]')).toHaveCount(7);
+  await expect(cards(false)).toHaveCount(7);
 });
 
 test("A: 不正な画像は理由を表示して止める", async ({ page }, info) => {
@@ -109,12 +111,12 @@ test("B: A のイベント・編集画面にアクセスできない（存在も
   await login(page, userB);
   const path = new URL(eventUrl).pathname;
   await page.goto(path);
-  await expect(page.getByText("ページが見つかりません")).toBeVisible();
+  await expect(page.locator("#main-content").getByText("ページが見つかりません")).toBeVisible();
   await expect(page.getByRole("progressbar")).toHaveCount(0);
   await page.goto(`${path}/edit`);
-  await expect(page.getByText("ページが見つかりません")).toBeVisible();
+  await expect(page.locator("#main-content").getByText("ページが見つかりません")).toBeVisible();
   await page.goto(`${path}/items/new`);
-  await expect(page.getByText("ページが見つかりません")).toBeVisible();
+  await expect(page.locator("#main-content").getByText("ページが見つかりません")).toBeVisible();
 });
 
 test("PC幅: グリッドが5列で表示される", async ({ page }, info) => {

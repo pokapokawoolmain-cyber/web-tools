@@ -6,8 +6,8 @@ import { ImikotobaChecker } from "./ImikotobaChecker";
 import { ToolLayout } from "@/components/layout/ToolLayout";
 
 export const metadata: Metadata = generateMeta({
-  title: "忌み言葉チェッカー【無料】結婚式スピーチ・弔辞の原稿をNGワード自動診断",
-  description: "結婚式のスピーチや葬儀・法事の挨拶文を貼り付けるだけで、忌み言葉・重ね言葉・忌み数字を自動検出。該当箇所をハイライト表示し、言い換え例も提示します。登録不要・ブラウザ完結・無料。",
+  title: "忌み言葉チェッカー｜「別れて」「終わり」など活用形も検出・言い換え付き【無料】",
+  description: "文章を貼り付けるだけで、忌み言葉・重ね言葉を自動検出。「別れて」「終わり」など形が変わった言葉や、ひらがな・漢字の違いも見つけて言い換え例を表示します。結婚式・葬儀・お見舞い・開店祝い・出産祝い・新築祝いに対応。登録不要・無料。",
   path: "/tools/imikotoba-checker",
   keywords: [
     "忌み言葉 チェック",
@@ -16,6 +16,8 @@ export const metadata: Metadata = generateMeta({
     "重ね言葉 結婚式",
     "弔辞 忌み言葉",
     "スピーチ原稿 チェック",
+    "お見舞い 忌み言葉",
+    "開店祝い 忌み言葉",
   ],
   ogImage: `/api/og?${new URLSearchParams({ title: "忌み言葉チェッカー", icon: "⚠️", desc: "スピーチ原稿を貼るだけでNGワードを自動検出" }).toString()}`,
 });
@@ -35,7 +37,11 @@ const faqs = [
   },
   {
     q: "「4日」「9日」のような日付も検出されますか？",
-    a: "本ツールは機械的に文字列を検索するため、日付表現の「4日」「9日」なども忌み数字として検出される場合があります（誤検出）。文脈上問題がない場合はそのままで構いません。最終的には人の目で読み返してご確認ください。",
+    a: "いいえ。日付・年・時刻・年齢の4や9は対象にしていません。「4万円」「九つ」のように、金額や個数で使われているときだけ知らせます。",
+  },
+  {
+    q: "見つかった言葉は、すべて直さないといけませんか？",
+    a: "いいえ。忌み言葉は法律や決まりではなく、受け取る人への気づかいです。「いろいろ」「日々」のように気にしない人も多い言葉は「文脈しだい」と表示します。相手や場に合わせて判断してください。",
   },
   {
     q: "スピーチ原稿は保存・送信されますか？",
@@ -48,7 +54,7 @@ const seoContent = (
     <section>
       <h2 className="text-xl font-bold text-slate-900 dark:text-white mb-3">忌み言葉チェッカーとは</h2>
       <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-        結婚式のスピーチや葬儀・法事の挨拶文には、使ってはいけない「忌み言葉（いみことば）」があります。本ツールはスピーチ原稿を貼り付けるだけで、忌み言葉・重ね言葉・忌み数字を自動検出し、該当箇所をハイライト表示。それぞれの言葉が避けられる理由と、言い換え例もあわせて提示します。
+        結婚式や葬儀、お見舞い、お祝いの文章には、避けたほうがよいとされる「忌み言葉（いみことば）」があります。本ツールはスピーチ原稿を貼り付けるだけで、忌み言葉・重ね言葉・忌み数字を自動検出し、該当箇所に印を付けます。「別れて」「切れた」のように形が変わっても見つけます。それぞれの言葉が避けられる理由と、言い換え例もあわせて提示します。
       </p>
     </section>
 
@@ -101,7 +107,7 @@ const seoContent = (
           </thead>
           <tbody className="text-slate-600 dark:text-slate-400">
             {[
-              ["重ね言葉", "たびたび・重ね重ね・再三・ますます", "何度も／心より／一層"],
+              ["重ね言葉", "たびたび・重ね重ね・再三・ますます", "よく／心より／一層"],
               ["忌み言葉", "続く・次々・迷う", "（使わずに言い換える）"],
               ["生死の直接表現", "死ぬ・死亡・生きる", "ご逝去・永眠／ご生前"],
               ["忌み数字", "4（死）・9（苦）", "（数を避けて表現）"],
@@ -120,6 +126,16 @@ const seoContent = (
       <p className="text-xs text-slate-500 dark:text-zinc-500 mt-2">
         ※ 浄土真宗など宗派によっては「ご冥福をお祈りします」自体が不適切とされる場合があります。宗派が分かる場合は事前に確認しておくとより丁寧です。
       </p>
+    </section>
+
+    <section>
+      <h2 className="text-xl font-bold text-slate-900 dark:text-white mb-3">お見舞い・お祝いで避けたい言葉の例</h2>
+      <ul className="space-y-2 text-sm text-slate-600 dark:text-slate-400">
+        <li>・<strong className="text-slate-700 dark:text-zinc-200">お見舞い</strong>：長引く・繰り返す・再び・弱る・倒れる（病気が長引くことや悪化を連想させる）</li>
+        <li>・<strong className="text-slate-700 dark:text-zinc-200">開店・開業祝い</strong>：閉じる・潰れる・傾く・失う・燃える（閉店や倒産、火事を連想させる）</li>
+        <li>・<strong className="text-slate-700 dark:text-zinc-200">出産祝い</strong>：流れる・落ちる・消える・破れる（流産などを連想させる）</li>
+        <li>・<strong className="text-slate-700 dark:text-zinc-200">新築・引っ越し祝い</strong>：燃える・焼ける・倒れる・傾く・流れる（火事や倒壊、水害を連想させる）</li>
+      </ul>
     </section>
 
     <section>
@@ -168,7 +184,7 @@ export default function Page() {
       />
       <ToolLayout
         title="忌み言葉チェッカー"
-        description="結婚式のスピーチや弔辞の原稿を貼り付けるだけで、忌み言葉・重ね言葉・忌み数字を自動検出。言い換え例も表示します。"
+        description="文章を貼り付けるだけで、忌み言葉・重ね言葉を自動検出。「別れて」「終わり」のように形が変わった言葉も見つけ、言い換え例を表示します。"
         icon="⚠️"
         slug="imikotoba-checker"
         seoContent={seoContent}

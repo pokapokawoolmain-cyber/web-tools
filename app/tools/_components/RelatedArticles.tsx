@@ -1,6 +1,6 @@
 // ========================================
 // ツールページ用「関連ガイド記事」セクション
-// data/blogs.ts の relatedToolIds を逆引きして、
+// data/blogs.ts の relatedToolIds と data/blog-posts.ts の関連ツールを逆引きして、
 // そのツールに関連する解説記事を表示する。
 // サーバーコンポーネント（初期HTMLにリンクが入りSEOに有効）。
 // 関連記事が無いツールでは何も描画しない（return null）。
@@ -12,6 +12,7 @@
 import Link from "next/link";
 import { ArrowRight, BookOpen } from "lucide-react";
 import { getBlogsByToolId } from "@/data/blogs";
+import { getPostsForTool } from "@/lib/blog/catalog";
 
 type Props = {
   toolId: string;
@@ -29,7 +30,11 @@ export function RelatedArticles({
   limit = 4,
   className = "",
 }: Props) {
-  const articles = getBlogsByToolId(toolId).slice(0, limit);
+  // data/blogs.ts（ツール起点の台帳）と data/blog-posts.ts（全記事の台帳）の両方から集め、重複を除く
+  const seen = new Set<string>();
+  const articles = [...getBlogsByToolId(toolId), ...getPostsForTool(toolId)]
+    .filter((a) => (seen.has(a.slug) ? false : (seen.add(a.slug), true)))
+    .slice(0, limit);
   if (articles.length === 0) return null;
 
   return (

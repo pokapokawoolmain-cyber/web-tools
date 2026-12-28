@@ -1,19 +1,29 @@
 import Link from "next/link";
-import { ChevronRight, Clock, RefreshCw } from "lucide-react";
+import { ArrowRight, ChevronDown, ChevronRight, Clock, RefreshCw } from "lucide-react";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { getSiteUrl } from "@/lib/utils";
 import { BottomAd, InArticleAd } from "@/components/ads/presets";
 import type { BlogPost } from "@/data/blog-posts";
+import { TOOLS } from "@/data/tools";
+import { blogOgImagePath } from "@/lib/seo";
+import { formatJaDate, getRelatedPosts, lastTouched } from "@/lib/blog/catalog";
+import { ArticleLinkTracker } from "./ArticleLinkTracker";
+import calm from "./calm.module.css";
+import { ServicePromoBottom, ServicePromoTop } from "@/components/blog/ServicePromo";
 
 type Props = {
   post: BlogPost;
+  /** 記事の見た目。calm は法事・弔事など落ち着いた話題向け（明朝体の見出し・生成りの紙色） */
+  tone?: "default" | "calm";
   children: React.ReactNode;
 };
 
-export function BlogLayout({ post, children }: Props) {
+export function BlogLayout({ post, tone = "default", children }: Props) {
   const siteUrl = getSiteUrl();
   const articleUrl = `${siteUrl}/blog/${post.slug}`;
-  const ogImageUrl = `${siteUrl}/og-default.png`;
+  const ogImageUrl = `${siteUrl}${blogOgImagePath(`/blog/${post.slug}`)}`;
+  const relatedTool = post.relatedToolHref ? TOOLS.find((t) => t.href === post.relatedToolHref) : undefined;
+  const related = getRelatedPosts(post, 4);
 
   const articleSchema = {
     "@context": "https://schema.org",
@@ -21,8 +31,10 @@ export function BlogLayout({ post, children }: Props) {
     headline: post.title,
     description: post.description,
     url: articleUrl,
-    datePublished: post.publishedAt,
-    dateModified: post.updatedAt ?? post.publishedAt,
+    mainEntityOfPage: { "@type": "WebPage", "@id": articleUrl },
+    datePublished: `${post.publishedAt}T00:00:00+09:00`,
+    dateModified: `${lastTouched(post)}T00:00:00+09:00`,
+    articleSection: post.category,
     inLanguage: "ja",
     image: ogImageUrl,
     author: { "@type": "Organization", name: "ToolBox", url: siteUrl },
@@ -70,7 +82,7 @@ export function BlogLayout({ post, children }: Props) {
   return (
     <>
       <JsonLd data={schemas as Record<string, unknown>[]} />
-      <div className="min-h-screen bg-white dark:bg-zinc-950">
+      <div className={tone === "calm" ? `min-h-screen ${calm.calm}` : "min-h-screen bg-white dark:bg-zinc-950"}>
         {/* Breadcrumb */}
         <div className="border-b border-slate-100 dark:border-zinc-800 bg-slate-50 dark:bg-zinc-900">
           <div className="max-w-3xl mx-auto px-4 sm:px-6 py-3 flex items-center gap-1 text-[13px] text-slate-400">
@@ -82,12 +94,13 @@ export function BlogLayout({ post, children }: Props) {
           </div>
         </div>
 
-        {/* Article */}
+        {/* Article（本文内のリンクの押下を計測する） */}
+        <ArticleLinkTracker slug={post.slug}>
         <article className="max-w-3xl mx-auto px-4 sm:px-6 py-10 sm:py-16">
           {/* Header */}
           <header className="mb-10">
             <div className="flex items-center gap-3 mb-4">
-              <span className="text-[12px] font-medium text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-950/40 px-2.5 py-1 rounded-full">
+              <span className={`text-[12px] font-medium px-2.5 py-1 rounded-full ${tone === "calm" ? "text-stone-600 dark:text-stone-300 bg-stone-200/70 dark:bg-stone-800" : "text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-950/40"}`}>
                 {post.category}
               </span>
               <span className="flex items-center gap-1 text-[12px] text-slate-400">
@@ -111,6 +124,9 @@ export function BlogLayout({ post, children }: Props) {
             </div>
           </header>
 
+          {/* 自社サービスの案内（記事の冒頭） */}
+          <ServicePromoTop post={post} tone={tone} />
+
           {/* 記事中広告（本文の前・導入後の自然な区切り） */}
           <InArticleAd className="not-prose" />
 
@@ -130,6 +146,9 @@ export function BlogLayout({ post, children }: Props) {
             {children}
           </div>
 
+          {/* 自社サービスの紹介（記事の終わり） */}
+          <ServicePromoBottom post={post} tone={tone} />
+
           {/* FAQ section */}
           {post.faqs && post.faqs.length > 0 && (
             <section className="mt-14" aria-label="よくある質問">
@@ -146,9 +165,10 @@ export function BlogLayout({ post, children }: Props) {
                       <span className="text-[15px] font-medium text-slate-800 dark:text-zinc-100">
                         Q. {faq.q}
                       </span>
-                      <span className="flex-shrink-0 text-slate-400 group-open:rotate-180 transition-transform duration-200">
-                        ▼
-                      </span>
+                      <ChevronDown
+                        className="h-4 w-4 flex-shrink-0 text-slate-400 group-open:rotate-180 transition-transform duration-200"
+                        aria-hidden
+                      />
                     </summary>
                     <div className="px-5 py-4 text-[14px] leading-relaxed text-slate-600 dark:text-zinc-400 bg-white dark:bg-zinc-950 border-t border-slate-100 dark:border-zinc-800">
                       A. {faq.a}
@@ -167,9 +187,38 @@ export function BlogLayout({ post, children }: Props) {
                 href={post.relatedToolHref}
                 className="inline-flex items-center gap-2 text-[17px] font-bold text-blue-700 dark:text-blue-300 hover:opacity-80 transition-opacity"
               >
-                無料で試す →
+                {relatedTool ? `${relatedTool.title}を開く` : "ツールを開く"}
+                <ArrowRight className="h-4 w-4" aria-hidden />
               </Link>
+              {relatedTool && (
+                <p className="mt-1.5 text-[13px] leading-relaxed text-slate-600 dark:text-zinc-400">{relatedTool.description}</p>
+              )}
             </div>
+          )}
+
+          {/* あわせて読みたい（同じツール・同じ分類の記事） */}
+          {related.length > 0 && (
+            <nav aria-labelledby="related-posts-title" className="mt-14">
+              <h2 id="related-posts-title" className="text-lg font-bold text-slate-900 dark:text-white">
+                あわせて読みたい
+              </h2>
+              <ul className="mt-3 border-t border-slate-200 dark:border-zinc-800">
+                {related.map((p) => (
+                  <li key={p.slug} className="border-b border-slate-200 dark:border-zinc-800">
+                    <Link href={`/blog/${p.slug}`} className="group block py-3.5">
+                      <span className="block text-[15px] font-medium leading-snug text-slate-900 dark:text-white group-hover:underline underline-offset-4">
+                        {p.title}
+                      </span>
+                      <span className="mt-1 block text-[12px] text-slate-500 dark:text-zinc-500">
+                        {p.category}
+                        <span className="mx-1.5" aria-hidden>·</span>
+                        <time dateTime={lastTouched(p)} className="tabular-nums">{formatJaDate(lastTouched(p))}</time>
+                      </span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
           )}
 
           {/* Back */}
@@ -182,6 +231,7 @@ export function BlogLayout({ post, children }: Props) {
           {/* 記事末尾の広告（操作要素から離れた本文末。審査中は ENABLED=false で非表示） */}
           <BottomAd />
         </article>
+        </ArticleLinkTracker>
       </div>
     </>
   );

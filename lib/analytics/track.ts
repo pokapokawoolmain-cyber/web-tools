@@ -1,6 +1,8 @@
 import { sendGAEvent } from "@next/third-parties/google";
 import type {
   AnalyticsToolCategory,
+  ProDiagnosisStatus,
+  ProEventName,
   CompletionType,
   DeviceType,
   RevenueCtaPlacement,
@@ -30,7 +32,10 @@ function getDeviceType(): DeviceType {
   return /Mobi|Android|iPhone|iPad|iPod/i.test(navigator.userAgent) ? "mobile" : "desktop";
 }
 
-function sendAnalyticsEvent(eventName: ToolBoxEventName | RevenueEventName, params: Record<string, unknown>): void {
+function sendAnalyticsEvent(
+  eventName: ToolBoxEventName | RevenueEventName | ProEventName,
+  params: Record<string, unknown>
+): void {
   try {
     if (typeof window === "undefined") return;
     sendGAEvent("event", eventName, {
@@ -157,4 +162,95 @@ export function trackRevenueCtaClick(params: RevenueCtaParams & { priceShown: nu
 /** Waitlist（任意メール登録）送信時に呼ぶ。メールアドレス自体は絶対に渡さないこと。 */
 export function trackRevenueWaitlistSubmit(product: RevenueProduct): void {
   sendAnalyticsEvent("revenue_waitlist_submit", { product });
+}
+
+// ============================================================
+// Product #01（EC / CSV 月次締めオートパック）ファネル（§14）
+//
+// PIIを送らないことを型で担保する:
+//   これらの関数はメールアドレス・注文トークン・ファイル名・列名を
+//   受け取れない signature にしてある。呼び出し側が誤って渡せない。
+// ============================================================
+
+function sendProEvent(eventName: ProEventName, params: Record<string, unknown> = {}): void {
+  sendAnalyticsEvent(eventName, { product_id: "csv_monthly", ...params });
+}
+
+/** 商品ページ表示。purchaseEnabled はその時点の販売可否（受注上限・停止を含む）。 */
+export function trackProProductView(purchaseEnabled: boolean): void {
+  sendProEvent("pro_product_view", { purchase_enabled: purchaseEnabled });
+}
+
+export function trackProDiagnosisStart(): void {
+  sendProEvent("pro_diagnosis_start");
+}
+
+/**
+ * 診断完了。
+ * elapsedMs は実測の所要時間。「30秒診断」という表記を維持してよいかの
+ * 判断材料であり、推測値を入れてはいけない（Chief Override ④）。
+ */
+export function trackProDiagnosisComplete(params: {
+  status: ProDiagnosisStatus;
+  elapsedMs: number;
+  purchaseEnabled: boolean;
+}): void {
+  sendProEvent("pro_diagnosis_complete", {
+    diagnosis_status: params.status,
+    elapsed_ms: params.elapsedMs,
+    purchase_enabled: params.purchaseEnabled,
+  });
+}
+
+export function trackProDemoRun(demoId: string): void {
+  sendProEvent("pro_demo_run", { demo_id: demoId });
+}
+
+export function trackProCheckoutStart(priceShown: number): void {
+  sendProEvent("pro_checkout_start", { price_shown: priceShown });
+}
+
+/** サーバー側の決済確認が成立したあとにだけ呼ぶ（§4）。 */
+export function trackProPurchaseSuccess(params: { amountJpy: number; testMode: boolean }): void {
+  sendProEvent("pro_purchase_success", {
+    price_shown: params.amountJpy,
+    test_mode: params.testMode,
+  });
+}
+
+export function trackProRequirementsStart(): void {
+  sendProEvent("pro_requirements_start");
+}
+
+/** 件数のみ。フォームの回答内容そのものは絶対に送らない。 */
+export function trackProRequirementsComplete(params: { fileCount: number; criteriaCount: number }): void {
+  sendProEvent("pro_requirements_complete", {
+    file_count: params.fileCount,
+    criteria_count: params.criteriaCount,
+  });
+}
+
+export function trackProCustomerConfirmed(): void {
+  sendProEvent("pro_customer_confirmed");
+}
+
+export function trackProProductionStart(): void {
+  sendProEvent("pro_production_start");
+}
+
+export function trackProQaPass(failedCaseCount: number): void {
+  sendProEvent("pro_qa_pass", { failed_case_count: failedCaseCount });
+}
+
+/** leadTimeHours は決済確認から納品までの実測。納期表記の検証に使う。 */
+export function trackProDeliveryComplete(leadTimeHours: number): void {
+  sendProEvent("pro_delivery_complete", { lead_time_hours: Math.round(leadTimeHours) });
+}
+
+export function trackProRevisionRequested(kind: "bug" | "spec_change" | "question"): void {
+  sendProEvent("pro_revision_requested", { revision_kind: kind });
+}
+
+export function trackProReorder(): void {
+  sendProEvent("pro_reorder");
 }

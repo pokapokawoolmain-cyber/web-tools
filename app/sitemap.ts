@@ -5,6 +5,8 @@
 import type { MetadataRoute } from "next";
 import { tools } from "@/lib/tools-data";
 import { BLOG_POSTS } from "@/data/blog-posts";
+import { OVERSEAS_POSTS } from "@/lib/overseas/posts";
+import { REGIONS } from "@/lib/overseas/types";
 import { getSiteUrl } from "@/lib/utils";
 
 function blogDate(slug: string): Date {
@@ -26,6 +28,11 @@ const NEWEST_TOOL_UPDATED = new Date("2026-09-21");
 const NEWEST_UPDATED_TOOL_IDS = new Set<string>([
   "imikotoba-checker", "percentage-calculator", "gross-profit-calculator",
 ]);
+// 週次の改善で中身（機能）を更新したツール
+const WEEKLY_TOOL_UPDATED = new Date("2026-11-16");
+const WEEKLY_UPDATED_TOOL_IDS = new Set<string>(["houyou-calculator"]);
+const QUALITY_TOOL_UPDATED = new Date("2026-12-23");
+const QUALITY_UPDATED_TOOL_IDS = new Set<string>(["imikotoba-checker", "ai-keigo", "resume-builder"]);
 const RECENTLY_UPDATED_TOOL_IDS = new Set<string>([
   // 新設ツール
   "takehome-reverse", "bonus-takehome", "nenshu-kabe", "houyou-calculator", "shugi-maker",
@@ -47,11 +54,19 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${siteUrl}/about/reprint`, lastModified: new Date("2026-06-04"), changeFrequency: "yearly", priority: 0.4 },
     { url: `${siteUrl}/contact`, lastModified: new Date("2026-06-04"), changeFrequency: "yearly", priority: 0.6 },
     { url: `${siteUrl}/release-notes`, lastModified: new Date(), changeFrequency: "weekly", priority: 0.7 },
+    // ChatGPT・Claude から使う方法
+    { url: `${siteUrl}/ai-tools`, lastModified: new Date("2026-12-27"), changeFrequency: "monthly", priority: 0.7 },
     // 商品ページ（販売中）と活用ガイド
     { url: `${siteUrl}/sns-starter-kit`, lastModified: new Date("2026-11-05"), changeFrequency: "weekly", priority: 0.8 },
     { url: `${siteUrl}/sns-starter-kit/guide`, lastModified: new Date("2026-11-08"), changeFrequency: "monthly", priority: 0.8 },
     // Mochico 公開 LP（アプリ本体・共有URLは載せない）
     { url: `${siteUrl}/mochico`, lastModified: new Date("2026-10-26"), changeFrequency: "weekly", priority: 0.8 },
+    { url: `${siteUrl}/mochico/tw`, lastModified: new Date("2026-12-23"), changeFrequency: "weekly", priority: 0.8 },
+    { url: `${siteUrl}/mochico/kr`, lastModified: new Date("2026-12-23"), changeFrequency: "weekly", priority: 0.8 },
+    { url: `${siteUrl}/mochico/sg`, lastModified: new Date("2026-12-23"), changeFrequency: "weekly", priority: 0.8 },
+    // 海外向けブログ（繁体字・韓国語・英語）
+    ...REGIONS.map((r) => ({ url: `${siteUrl}/blog/${r}`, lastModified: new Date("2026-12-23"), changeFrequency: "weekly" as const, priority: 0.7 })),
+    ...OVERSEAS_POSTS.map((p) => ({ url: `${siteUrl}/blog/${p.region}/${p.slug}`, lastModified: new Date(p.updatedAt ?? p.publishedAt), changeFrequency: "weekly" as const, priority: 0.8 })),
     // 業界特化ページ
     { url: `${siteUrl}/industry/construction`, lastModified: new Date("2026-06-20"), changeFrequency: "monthly", priority: 0.88 },
     { url: `${siteUrl}/industry/restaurant`, lastModified: new Date("2026-06-25"), changeFrequency: "monthly", priority: 0.88 },
@@ -100,7 +115,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // 冠婚葬祭・文書カテゴリ
     { url: `${siteUrl}/ceremony`, lastModified: new Date("2026-05-22"), changeFrequency: "weekly", priority: 0.92 },
     { url: `${siteUrl}/business`, lastModified: new Date("2026-10-26"), changeFrequency: "weekly", priority: 0.9 },
-    { url: `${siteUrl}/tools/noshi-maker`, lastModified: new Date("2026-05-22"), changeFrequency: "monthly", priority: 0.85 },
+    { url: `${siteUrl}/tools/noshi-maker`, lastModified: new Date("2026-11-09"), changeFrequency: "monthly", priority: 0.85 },
     { url: `${siteUrl}/tools/koden-maker`, lastModified: new Date("2026-05-22"), changeFrequency: "monthly", priority: 0.85 },
     { url: `${siteUrl}/tools/resignation-letter`, lastModified: new Date("2026-05-22"), changeFrequency: "monthly", priority: 0.85 },
     { url: `${siteUrl}/tools/fax-cover`, lastModified: new Date("2026-05-22"), changeFrequency: "monthly", priority: 0.85 },
@@ -176,6 +191,86 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${siteUrl}/blog/sekisui-heim-super-arena-guide`, lastModified: blogDate("sekisui-heim-super-arena-guide"), changeFrequency: "weekly", priority: 0.8 },
     { url: `${siteUrl}/blog/port-messe-nagoya-guide`, lastModified: blogDate("port-messe-nagoya-guide"), changeFrequency: "weekly", priority: 0.8 },
     { url: `${siteUrl}/blog/vtuber-live-goods-guide`, lastModified: blogDate("vtuber-live-goods-guide"), changeFrequency: "weekly", priority: 0.8 },
+    { url: `${siteUrl}/blog/enhypen-blood-saga-tokyo-dome-goods`, lastModified: blogDate("enhypen-blood-saga-tokyo-dome-goods"), changeFrequency: "weekly", priority: 0.8 },
+    { url: `${siteUrl}/blog/snowman-all-suite-fukuoka-goods`, lastModified: blogDate("snowman-all-suite-fukuoka-goods"), changeFrequency: "weekly", priority: 0.8 },
+    { url: `${siteUrl}/blog/mrs-green-apple-shadows-kobe-goods`, lastModified: blogDate("mrs-green-apple-shadows-kobe-goods"), changeFrequency: "weekly", priority: 0.8 },
+    { url: `${siteUrl}/blog/number-i-no3-tour-goods`, lastModified: blogDate("number-i-no3-tour-goods"), changeFrequency: "weekly", priority: 0.8 },
+    { url: `${siteUrl}/blog/yoasobi-superplanet-tokyo-dome-goods`, lastModified: blogDate("yoasobi-superplanet-tokyo-dome-goods"), changeFrequency: "weekly", priority: 0.8 },
+    { url: `${siteUrl}/blog/tokyo-dome-guide`, lastModified: blogDate("tokyo-dome-guide"), changeFrequency: "weekly", priority: 0.8 },
+    { url: `${siteUrl}/blog/kyocera-dome-osaka-guide`, lastModified: blogDate("kyocera-dome-osaka-guide"), changeFrequency: "weekly", priority: 0.8 },
+    { url: `${siteUrl}/blog/paypay-dome-fukuoka-guide`, lastModified: blogDate("paypay-dome-fukuoka-guide"), changeFrequency: "weekly", priority: 0.8 },
+    { url: `${siteUrl}/blog/glion-arena-kobe-guide`, lastModified: blogDate("glion-arena-kobe-guide"), changeFrequency: "weekly", priority: 0.8 },
+    { url: `${siteUrl}/blog/bigbang-xx-cosmos-japan-goods`, lastModified: blogDate("bigbang-xx-cosmos-japan-goods"), changeFrequency: "weekly", priority: 0.8 },
+    { url: `${siteUrl}/blog/le-sserafim-pureflow-kyocera-goods`, lastModified: blogDate("le-sserafim-pureflow-kyocera-goods"), changeFrequency: "weekly", priority: 0.8 },
+    { url: `${siteUrl}/blog/kawaii-lab-live-goods`, lastModified: blogDate("kawaii-lab-live-goods"), changeFrequency: "weekly", priority: 0.8 },
+    { url: `${siteUrl}/blog/vantelin-dome-nagoya-guide`, lastModified: blogDate("vantelin-dome-nagoya-guide"), changeFrequency: "weekly", priority: 0.8 },
+    { url: `${siteUrl}/blog/tokyo-garden-theater-guide`, lastModified: blogDate("tokyo-garden-theater-guide"), changeFrequency: "weekly", priority: 0.8 },
+    { url: `${siteUrl}/blog/milk-shakariki-revolution-aichi-goods`, lastModified: blogDate("milk-shakariki-revolution-aichi-goods"), changeFrequency: "weekly", priority: 0.8 },
+    { url: `${siteUrl}/blog/hey-say-jump-juliet-fukuoka-goods`, lastModified: blogDate("hey-say-jump-juliet-fukuoka-goods"), changeFrequency: "weekly", priority: 0.8 },
+    { url: `${siteUrl}/blog/txt-steal-the-wind-fukuoka-goods`, lastModified: blogDate("txt-steal-the-wind-fukuoka-goods"), changeFrequency: "weekly", priority: 0.8 },
+    { url: `${siteUrl}/blog/aichi-sky-expo-guide`, lastModified: blogDate("aichi-sky-expo-guide"), changeFrequency: "weekly", priority: 0.8 },
+    { url: `${siteUrl}/blog/hinatazaka46-hinakuri-2026-goods`, lastModified: blogDate("hinatazaka46-hinakuri-2026-goods"), changeFrequency: "weekly", priority: 0.8 },
+    { url: `${siteUrl}/blog/andteam-mark-on-you-goods`, lastModified: blogDate("andteam-mark-on-you-goods"), changeFrequency: "weekly", priority: 0.8 },
+    { url: `${siteUrl}/blog/illit-press-start-encore-goods`, lastModified: blogDate("illit-press-start-encore-goods"), changeFrequency: "weekly", priority: 0.8 },
+    { url: `${siteUrl}/blog/starto-countdown-2026-goods`, lastModified: blogDate("starto-countdown-2026-goods"), changeFrequency: "weekly", priority: 0.8 },
+    { url: `${siteUrl}/blog/lala-arena-tokyo-bay-guide`, lastModified: blogDate("lala-arena-tokyo-bay-guide"), changeFrequency: "weekly", priority: 0.8 },
+    { url: `${siteUrl}/blog/uverworld-abunai-tour-2026-goods`, lastModified: blogDate("uverworld-abunai-tour-2026-goods"), changeFrequency: "weekly", priority: 0.8 },
+    { url: `${siteUrl}/blog/fukuyama-kanshasai-2026-goods`, lastModified: blogDate("fukuyama-kanshasai-2026-goods"), changeFrequency: "weekly", priority: 0.8 },
+    { url: `${siteUrl}/blog/travis-japan-jewelry-basket-goods`, lastModified: blogDate("travis-japan-jewelry-basket-goods"), changeFrequency: "weekly", priority: 0.8 },
+    { url: `${siteUrl}/blog/bts-arirang-japan-goods`, lastModified: blogDate("bts-arirang-japan-goods"), changeFrequency: "weekly", priority: 0.8 },
+    { url: `${siteUrl}/blog/rof-mao-3rd-live-tri-all-in-goods`, lastModified: blogDate("rof-mao-3rd-live-tri-all-in-goods"), changeFrequency: "weekly", priority: 0.8 },
+    { url: `${siteUrl}/blog/bluearchive-popup-shop-2027-goods`, lastModified: blogDate("bluearchive-popup-shop-2027-goods"), changeFrequency: "weekly", priority: 0.8 },
+    { url: `${siteUrl}/blog/haikyu-zenkoku-ensei-second-lap-goods`, lastModified: blogDate("haikyu-zenkoku-ensei-second-lap-goods"), changeFrequency: "weekly", priority: 0.8 },
+    { url: `${siteUrl}/blog/rayearth-popup-yurakucho-2027-goods`, lastModified: blogDate("rayearth-popup-yurakucho-2027-goods"), changeFrequency: "weekly", priority: 0.8 },
+    { url: `${siteUrl}/blog/heroaca-exhibition-sendai-goods`, lastModified: blogDate("heroaca-exhibition-sendai-goods"), changeFrequency: "weekly", priority: 0.8 },
+    { url: `${siteUrl}/blog/fujii-kaze-prema-world-tour-2027-goods`, lastModified: blogDate("fujii-kaze-prema-world-tour-2027-goods"), changeFrequency: "weekly", priority: 0.8 },
+    { url: `${siteUrl}/blog/sutopuri-dear-you-fanmeeting-2027-goods`, lastModified: blogDate("sutopuri-dear-you-fanmeeting-2027-goods"), changeFrequency: "weekly", priority: 0.8 },
+    { url: `${siteUrl}/blog/irumakun-10th-anniversary-popup-2027-goods`, lastModified: blogDate("irumakun-10th-anniversary-popup-2027-goods"), changeFrequency: "weekly", priority: 0.8 },
+    { url: `${siteUrl}/blog/snow-miku-2027-goods`, lastModified: blogDate("snow-miku-2027-goods"), changeFrequency: "weekly", priority: 0.8 },
+    { url: `${siteUrl}/blog/befirst-dome-tour-2027-goods`, lastModified: blogDate("befirst-dome-tour-2027-goods"), changeFrequency: "weekly", priority: 0.8 },
+    { url: `${siteUrl}/blog/equal-love-tokyo-dome-goods`, lastModified: blogDate("equal-love-tokyo-dome-goods"), changeFrequency: "weekly", priority: 0.8 },
+    { url: `${siteUrl}/blog/ado-utattemita-tour-2027-goods`, lastModified: blogDate("ado-utattemita-tour-2027-goods"), changeFrequency: "weekly", priority: 0.8 },
+    { url: `${siteUrl}/blog/pjsekai-colorful-live-6th-goods`, lastModified: blogDate("pjsekai-colorful-live-6th-goods"), changeFrequency: "weekly", priority: 0.8 },
+    { url: `${siteUrl}/blog/jeonghan-joshua-dreaming-japan-goods`, lastModified: blogDate("jeonghan-joshua-dreaming-japan-goods"), changeFrequency: "weekly", priority: 0.8 },
+    { url: `${siteUrl}/blog/nexz-saucin-the-world-japan-goods`, lastModified: blogDate("nexz-saucin-the-world-japan-goods"), changeFrequency: "weekly", priority: 0.8 },
+    { url: `${siteUrl}/blog/starglow-aurora-arena-tour-goods`, lastModified: blogDate("starglow-aurora-arena-tour-goods"), changeFrequency: "weekly", priority: 0.8 },
+    { url: `${siteUrl}/blog/nogizaka-star-tanjo-six-live-goods`, lastModified: blogDate("nogizaka-star-tanjo-six-live-goods"), changeFrequency: "weekly", priority: 0.8 },
+    { url: `${siteUrl}/blog/glay-exofire-arena-tour-goods`, lastModified: blogDate("glay-exofire-arena-tour-goods"), changeFrequency: "weekly", priority: 0.8 },
+    { url: `${siteUrl}/blog/king-gnu-kickoff-dome-goods`, lastModified: blogDate("king-gnu-kickoff-dome-goods"), changeFrequency: "weekly", priority: 0.8 },
+    { url: `${siteUrl}/blog/voltaction-evolve-goods`, lastModified: blogDate("voltaction-evolve-goods"), changeFrequency: "weekly", priority: 0.8 },
+    { url: `${siteUrl}/blog/hololive-records-music-stage-2027-goods`, lastModified: blogDate("hololive-records-music-stage-2027-goods"), changeFrequency: "weekly", priority: 0.8 },
+    { url: `${siteUrl}/blog/hololive-our-new-symphony-seoul-goods`, lastModified: blogDate("hololive-our-new-symphony-seoul-goods"), changeFrequency: "weekly", priority: 0.8 },
+    { url: `${siteUrl}/blog/chiikawa-9090-popup-2027-goods`, lastModified: blogDate("chiikawa-9090-popup-2027-goods"), changeFrequency: "weekly", priority: 0.8 },
+    { url: `${siteUrl}/blog/genshin-yukiguni-fantasia-popup-goods`, lastModified: blogDate("genshin-yukiguni-fantasia-popup-goods"), changeFrequency: "weekly", priority: 0.8 },
+    { url: `${siteUrl}/blog/laposta-2027-jo1-goods`, lastModified: blogDate("laposta-2027-jo1-goods"), changeFrequency: "weekly", priority: 0.8 },
+    { url: `${siteUrl}/blog/laposta-2027-ini-goods`, lastModified: blogDate("laposta-2027-ini-goods"), changeFrequency: "weekly", priority: 0.8 },
+    { url: `${siteUrl}/blog/laposta-2027-dxteen-goods`, lastModified: blogDate("laposta-2027-dxteen-goods"), changeFrequency: "weekly", priority: 0.8 },
+    { url: `${siteUrl}/blog/laposta-2027-ko1keyz-goods`, lastModified: blogDate("laposta-2027-ko1keyz-goods"), changeFrequency: "weekly", priority: 0.8 },
+    { url: `${siteUrl}/blog/laposta-2027-mei-goods`, lastModified: blogDate("laposta-2027-mei-goods"), changeFrequency: "weekly", priority: 0.8 },
+    { url: `${siteUrl}/blog/laposta-2027-issue-goods`, lastModified: blogDate("laposta-2027-issue-goods"), changeFrequency: "weekly", priority: 0.8 },
+    { url: `${siteUrl}/blog/kawaii-lab-5th-tour-fruits-zipper-goods`, lastModified: blogDate("kawaii-lab-5th-tour-fruits-zipper-goods"), changeFrequency: "weekly", priority: 0.8 },
+    { url: `${siteUrl}/blog/kawaii-lab-5th-tour-candy-tune-goods`, lastModified: blogDate("kawaii-lab-5th-tour-candy-tune-goods"), changeFrequency: "weekly", priority: 0.8 },
+    { url: `${siteUrl}/blog/kawaii-lab-5th-tour-sweet-steady-goods`, lastModified: blogDate("kawaii-lab-5th-tour-sweet-steady-goods"), changeFrequency: "weekly", priority: 0.8 },
+    { url: `${siteUrl}/blog/kawaii-lab-5th-tour-cutie-street-goods`, lastModified: blogDate("kawaii-lab-5th-tour-cutie-street-goods"), changeFrequency: "weekly", priority: 0.8 },
+    { url: `${siteUrl}/blog/kawaii-lab-5th-tour-more-star-goods`, lastModified: blogDate("kawaii-lab-5th-tour-more-star-goods"), changeFrequency: "weekly", priority: 0.8 },
+    { url: `${siteUrl}/blog/niziu-fes-2026-goods`, lastModified: blogDate("niziu-fes-2026-goods"), changeFrequency: "weekly", priority: 0.8 },
+    { url: `${siteUrl}/blog/kitakyushu-messe-guide`, lastModified: blogDate("kitakyushu-messe-guide"), changeFrequency: "weekly", priority: 0.8 },
+    { url: `${siteUrl}/blog/bump-of-chicken-ratio-clavis-goods`, lastModified: blogDate("bump-of-chicken-ratio-clavis-goods"), changeFrequency: "weekly", priority: 0.8 },
+    { url: `${siteUrl}/blog/ig-arena-guide`, lastModified: blogDate("ig-arena-guide"), changeFrequency: "weekly", priority: 0.8 },
+    { url: `${siteUrl}/blog/sakurazaka46-16th-backs-live-goods`, lastModified: blogDate("sakurazaka46-16th-backs-live-goods"), changeFrequency: "weekly", priority: 0.8 },
+    { url: `${siteUrl}/blog/electronic-stamp-guide`, lastModified: blogDate("electronic-stamp-guide"), changeFrequency: "monthly", priority: 0.8 },
+    { url: `${siteUrl}/blog/invoice-receipt-pdf-guide`, lastModified: blogDate("invoice-receipt-pdf-guide"), changeFrequency: "monthly", priority: 0.8 },
+    { url: `${siteUrl}/blog/business-contract-nda-guide`, lastModified: blogDate("business-contract-nda-guide"), changeFrequency: "monthly", priority: 0.8 },
+    { url: `${siteUrl}/blog/kis-my-ft2-fan-is-kyocera-goods`, lastModified: blogDate("kis-my-ft2-fan-is-kyocera-goods"), changeFrequency: "weekly", priority: 0.8 },
+    { url: `${siteUrl}/blog/naniwa-danshi-nd5-plus-countdown-goods`, lastModified: blogDate("naniwa-danshi-nd5-plus-countdown-goods"), changeFrequency: "weekly", priority: 0.8 },
+    { url: `${siteUrl}/blog/yoyogi-national-gymnasium-guide`, lastModified: blogDate("yoyogi-national-gymnasium-guide"), changeFrequency: "weekly", priority: 0.8 },
+    // 2026-11-15 トレンド型・ストック型（公開後に日付の更新が必要。各記事の確認日を参照）
+    { url: `${siteUrl}/blog/jump-festa-2027-goods`, lastModified: blogDate("jump-festa-2027-goods"), changeFrequency: "weekly", priority: 0.8 },
+    { url: `${siteUrl}/blog/comiket-109-ticket-guide`, lastModified: blogDate("comiket-109-ticket-guide"), changeFrequency: "weekly", priority: 0.8 },
+    { url: `${siteUrl}/blog/shijukunichi-keisan`, lastModified: blogDate("shijukunichi-keisan"), changeFrequency: "monthly", priority: 0.8 },
+    { url: `${siteUrl}/blog/mochu-hagaki-itsumade`, lastModified: blogDate("mochu-hagaki-itsumade"), changeFrequency: "monthly", priority: 0.8 },
+    { url: `${siteUrl}/blog/disney-christmas-2026-goods`, lastModified: blogDate("disney-christmas-2026-goods"), changeFrequency: "weekly", priority: 0.8 },
+    { url: `${siteUrl}/blog/disney-christmas-2026-guide`, lastModified: blogDate("disney-christmas-2026-guide"), changeFrequency: "weekly", priority: 0.8 },
     // 税金・社会保険 3記事
     { url: `${siteUrl}/blog/jumin-zei-guide`, lastModified: blogDate("jumin-zei-guide"), changeFrequency: "monthly", priority: 0.85 },
     { url: `${siteUrl}/blog/shakai-hoken-guide`, lastModified: blogDate("shakai-hoken-guide"), changeFrequency: "monthly", priority: 0.85 },
@@ -213,7 +308,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // 各ツールページ
   const toolRoutes: MetadataRoute.Sitemap = tools.map((tool) => ({
     url: `${siteUrl}${tool.href}`,
-    lastModified: NEWEST_UPDATED_TOOL_IDS.has(tool.id) ? NEWEST_TOOL_UPDATED : LATEST_UPDATED_TOOL_IDS.has(tool.id) ? LATEST_TOOL_UPDATED : RECENTLY_UPDATED_TOOL_IDS.has(tool.id) ? TOOL_UPDATED : TOOL_LAUNCH,
+    lastModified: QUALITY_UPDATED_TOOL_IDS.has(tool.id) ? QUALITY_TOOL_UPDATED : WEEKLY_UPDATED_TOOL_IDS.has(tool.id) ? WEEKLY_TOOL_UPDATED : NEWEST_UPDATED_TOOL_IDS.has(tool.id) ? NEWEST_TOOL_UPDATED : LATEST_UPDATED_TOOL_IDS.has(tool.id) ? LATEST_TOOL_UPDATED : RECENTLY_UPDATED_TOOL_IDS.has(tool.id) ? TOOL_UPDATED : TOOL_LAUNCH,
     changeFrequency: "monthly",
     priority: 0.8,
   }));

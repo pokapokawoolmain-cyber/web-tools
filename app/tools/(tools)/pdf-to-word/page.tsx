@@ -6,12 +6,14 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { PdfToWord } from "./PdfToWord";
 
 export const metadata: Metadata = generateMeta({
-  title: "PDFをWordに変換【無料】文章を編集できる文書に｜ブラウザ完結・登録不要",
+  title: "PDF to Word 変換【無料・登録不要】PDFの文章をWordで編集できる形に",
   description:
-    "PDFの文章を読み取って、Wordで編集できる文書に変換。契約書・報告書・原稿などの文字をそのまま編集・再利用できます。処理はすべてブラウザ内で完結し、ファイルはサーバーに送信されません。無料・登録不要・スマホ対応。",
+    "PDF to Word：PDFの文章を読み取り、Wordで開いて編集できる文書（.doc）に変換します。契約書・報告書・原稿の文字を打ち直さずに再利用できます。処理はブラウザ内で完結し、ファイルはサーバーに送信されません。無料・登録不要・メール不要。",
   path: "/tools/pdf-to-word",
   keywords: [
     "pdf word 変換",
+    "pdf to word",
+    "pdf word 変換 無料 登録不要",
     "pdf ワード 変換 無料",
     "pdf 編集 word",
     "pdf 文字 抽出",

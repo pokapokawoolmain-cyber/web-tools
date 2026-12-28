@@ -6,8 +6,8 @@ import { WordToPdf } from "./WordToPdf";
 import Link from "next/link";
 
 export const metadata: Metadata = generateMeta({
-  title: "WordをPDFに変換｜.docxを無料でPDF化【登録不要・ブラウザ完結】",
-  description: "WordファイルをPDFに変換。.docxをアップロードするだけで即変換。用紙サイズ・フォントサイズを選んでブラウザから直接PDFとして保存できます。登録不要・無料・ファイルはサーバーに送信されません。",
+  title: "Word（docx）をPDFに変換【無料・登録不要】ファイルを送らずブラウザで変換",
+  description: "docxのWordファイルをPDFに変換。ファイルを入れてプレビューを確認し、「PDFとして保存」を押すだけ。用紙サイズ（A4・A3・Letter）と文字の大きさを選べます。無料・登録不要・メール不要で、ファイルはサーバーに送信されません。スマホにも対応。",
   path: "/tools/word-to-pdf",
   keywords: ["word pdf 変換", "docx pdf 変換", "word pdf 無料", "ワード pdf 変換", "docx pdf オンライン", "word pdf変換 無料 登録不要", "doc pdf 変換 無料", "word pdf 変換 ツール"],
   ogImage: `/api/og?${new URLSearchParams({ title: "Word→PDF変換", icon: "📄", desc: ".docxをPDFに変換。無料・登録不要・ブラウザ完結。" }).toString()}`,
@@ -122,7 +122,7 @@ const seoContent = (
       <ul className="space-y-1.5 list-disc list-inside">
         <li>逆にPDFの文章をWordに戻したい場合は<Link href="/tools/pdf-to-word" className="text-blue-600 dark:text-blue-400 hover:underline mx-1">PDF→Word変換</Link></li>
         <li>Excelファイルも変換したい場合は<Link href="/tools/excel-to-pdf" className="text-blue-600 dark:text-blue-400 hover:underline mx-1">Excel→PDF変換</Link></li>
-        <li>履歴書・職務経歴書をそのまま作りたい場合は<Link href="/tools/resume-builder" className="text-blue-600 dark:text-blue-400 hover:underline mx-1">履歴書・職務経歴書作成</Link></li>
+        <li>職務経歴書をそのまま作りたい場合は<Link href="/tools/resume-builder" className="text-blue-600 dark:text-blue-400 hover:underline mx-1">職務経歴書作成</Link></li>
       </ul>
     </section>
   </div>

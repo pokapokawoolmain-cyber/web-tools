@@ -12,12 +12,16 @@ export const PORT = Number(process.env.GOODS_E2E_PORT ?? 3210);
 
 export default defineConfig({
   testDir: "./e2e",
+  // ワークスペースの E2E は playwright.workspace.config.ts で別に回す
+  testIgnore: ["**/workspace/**"],
   timeout: 90_000,
   fullyParallel: false,
   workers: 1,
   reporter: [["list"]],
   use: {
     baseURL: `http://localhost:${PORT}`,
+    // 画面の言語はブラウザの言語で決まる。テストは日本語の画面で行う
+    locale: "ja-JP",
     // 追加ダウンロード不要のため、インストール済みの Chrome を使う（プロファイルは使い捨て）
     channel: "chrome",
     trace: "retain-on-failure",

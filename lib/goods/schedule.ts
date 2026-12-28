@@ -7,6 +7,8 @@
 //   * グッズ: 「イベントと同じ」なら イベントの設定、「このグッズだけ別に設定」ならグッズの設定（項目ごとには混ぜない）
 //   DB 側の同じルール: supabase-goods/supabase/migrations/20261011000000_mochico_schedule.sql
 // ============================================================
+import { appDict } from "@/lib/mochico/i18n/dict";
+import type { Locale } from "@/lib/mochico/i18n/locales";
 
 export interface Schedule {
   reserveStartDate: string | null;
@@ -30,7 +32,6 @@ const DAY = 24 * 60 * 60 * 1000;
 const HOUR = 60 * 60 * 1000;
 const MIN = 60 * 1000;
 const JST_OFFSET = 9 * HOUR;
-const WEEK = ["日", "月", "火", "水", "木", "金", "土"];
 
 /** DB の time（"HH:MM:SS"）や入力（"HH:MM"）を "HH:MM" に揃える。空は null */
 export function normalizeTime(t: string | null | undefined): string | null {
@@ -109,12 +110,12 @@ export function saleStatus(s: Schedule, now: number): { state: SaleState; at: nu
 }
 
 /** 「10/15(水)」「10/15(水) 23:59」。年が今年と違うときは年も付ける（日付は日本時間の日付をそのまま表示） */
-export function formatScheduleDate(date: string, time: string | null, now: number): string {
+export function formatScheduleDate(date: string, time: string | null, now: number, l: Locale = "ja"): string {
   const [y, m, d] = date.split("-").map(Number);
-  const wd = WEEK[new Date(Date.UTC(y, m - 1, d)).getUTCDay()];
+  const wd = appDict(l).common.weekdays[new Date(Date.UTC(y, m - 1, d)).getUTCDay()];
   const yearPart = String(y) === jstToday(now).slice(0, 4) ? "" : `${y}/`;
   const t = normalizeTime(time);
-  return `${yearPart}${m}/${d}(${wd})${t ? ` ${t}` : ""}`;
+  return `${yearPart}${m}/${d}${l === "en" ? ` (${wd})` : `(${wd})`}${t ? ` ${t}` : ""}`;
 }
 
 /**
@@ -123,21 +124,22 @@ export function formatScheduleDate(date: string, time: string | null, now: numbe
  *   時刻あり: 1時間未満 =「あと n 分」（切り捨て・最低1分）、24時間未満 =「あと n 時間」（切り捨て）、
  *             24時間以上は日付を基準に: 翌日 =「明日18:00まで」、それ以降 =「あと n 日」（日本時間の暦日）
  */
-export function remainingLabel(s: Schedule, now: number): string | null {
+export function remainingLabel(s: Schedule, now: number, l: Locale = "ja"): string | null {
+  const t = appDict(l).schedule;
   const st = reservationStatus(s, now);
   if (st.state !== "open" || st.endAt === null || !s.reserveEndDate) return null;
   const ms = st.endAt - now;
   const days = daysBetween(jstToday(now), s.reserveEndDate);
   const time = normalizeTime(s.reserveEndTime);
   if (time) {
-    if (ms < HOUR) return `あと${Math.max(1, Math.floor(ms / MIN))}分`;
-    if (ms < DAY) return `あと${Math.floor(ms / HOUR)}時間`;
-    if (days === 1) return `明日${time}まで`;
-    return `あと${Math.max(1, days)}日`;
+    if (ms < HOUR) return t.minutesLeft(Math.max(1, Math.floor(ms / MIN)));
+    if (ms < DAY) return t.hoursLeft(Math.floor(ms / HOUR));
+    if (days === 1) return t.tomorrowAt(time);
+    return t.daysLeft(Math.max(1, days));
   }
-  if (days <= 0) return "今日まで";
-  if (days === 1) return "明日まで";
-  return `あと${days}日`;
+  if (days <= 0) return t.today;
+  if (days === 1) return t.tomorrow;
+  return t.daysLeft(days);
 }
 
 /** 受付中で残り 3 日以内（強調表示）。表示の「あと n 日」と揃える: 日付のみは日本時間の暦日、時刻ありは 72 時間 */
@@ -157,24 +159,25 @@ export interface ScheduleSummary {
 }
 
 /** 予約の状態の一行表示。予約が未設定なら null（不要なラベルを出さない） */
-export function reservationSummary(s: Schedule, now: number): ScheduleSummary | null {
+export function reservationSummary(s: Schedule, now: number, l: Locale = "ja"): ScheduleSummary | null {
+  const t = appDict(l).schedule;
   const st = reservationStatus(s, now);
   if (st.state === "none") return null;
   if (st.state === "before") {
-    return { state: "before", label: `予約 ${formatScheduleDate(s.reserveStartDate!, s.reserveStartTime, now)}〜`, detail: null, urgent: false };
+    return { state: "before", label: t.reserveFrom(formatScheduleDate(s.reserveStartDate!, s.reserveStartTime, now, l)), detail: null, urgent: false };
   }
-  if (st.state === "closed") return { state: "closed", label: "予約終了", detail: null, urgent: false };
-  const rest = remainingLabel(s, now);
-  const end = s.reserveEndDate ? `${formatScheduleDate(s.reserveEndDate, s.reserveEndTime ?? "23:59", now)}まで` : null;
-  return { state: "open", label: rest ? `予約受付中・${rest}` : "予約受付中", detail: end, urgent: isUrgent(s, now) };
+  if (st.state === "closed") return { state: "closed", label: t.reserveClosed, detail: null, urgent: false };
+  const rest = remainingLabel(s, now, l);
+  const end = s.reserveEndDate ? t.until(formatScheduleDate(s.reserveEndDate, s.reserveEndTime ?? "23:59", now, l)) : null;
+  return { state: "open", label: rest ? t.reserveOpenRest(rest) : t.reserveOpen, detail: end, urgent: isUrgent(s, now) };
 }
 
 /** 販売開始の一行表示（予約とは別）。未設定なら null */
-export function saleSummary(s: Schedule, now: number): string | null {
+export function saleSummary(s: Schedule, now: number, l: Locale = "ja"): string | null {
   const st = saleStatus(s, now);
   if (st.state === "none") return null;
-  const when = formatScheduleDate(s.saleStartDate!, s.saleStartTime, now);
-  return st.state === "before" ? `販売開始 ${when}` : `販売中（${when}〜）`;
+  const when = formatScheduleDate(s.saleStartDate!, s.saleStartTime, now, l);
+  return st.state === "before" ? appDict(l).schedule.saleFrom(when) : appDict(l).schedule.onSale(when);
 }
 
 /**

@@ -19,6 +19,7 @@ import { Parallax, ScrollScale } from "./_components/ScrollFX";
 import { getSiteUrl } from "@/lib/utils";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { MascotSvg } from "@/lib/mochico/icon-render";
+import { formatJaMonthDay, getRecentPosts, lastTouched } from "@/lib/blog/catalog";
 
 const siteUrl = getSiteUrl();
 
@@ -97,6 +98,7 @@ const STATS = [
 
 export default function HomePage() {
   const popularTools = getPopularTools();
+  const recentPosts = getRecentPosts(6);
   const newTools = TOOLS.filter((t) => t.isNew).slice(0, 6);
   const recentlyUpdated = getRecentlyUpdatedTools(6);
   const recentNotes = getRecentReleaseNotes(4);
@@ -131,12 +133,6 @@ export default function HomePage() {
 
             {/* 左：コピー */}
             <div>
-              <ScrollReveal delay={0}>
-                <p className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-widest text-blue-300 mb-7 px-3.5 py-1.5 rounded-full bg-white/5 border border-white/10 backdrop-blur-sm shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]">
-                  全{TOOLS.length}ツール · 無料 · 登録不要 · ブラウザ完結
-                </p>
-              </ScrollReveal>
-
               <h1 className="text-[2.75rem] sm:text-5xl lg:text-[3.25rem] xl:text-6xl font-bold text-white leading-[1.08] tracking-tight mb-7">
                 <ScrollReveal mode="clip" delay={80}>
                   <span className="block">面倒な作業を、</span>
@@ -164,7 +160,7 @@ export default function HomePage() {
                   ))}
                 </div>
                 <p className="text-[16px] sm:text-[17px] text-zinc-300 leading-relaxed mb-6 max-w-md">
-                  {TOOLS.length}種類のツールが、ブラウザだけで使える。
+                  {TOOLS.length}種類のツールが、無料・登録不要で、ブラウザだけで使える。
                 </p>
               </ScrollReveal>
 
@@ -183,7 +179,7 @@ export default function HomePage() {
               </ScrollReveal>
 
               <ScrollReveal delay={700}>
-                <p className="text-[12px] text-zinc-500 flex items-center gap-1.5">
+                <p className="text-[12px] text-zinc-400 flex items-center gap-1.5">
                   <Lock className="w-3 h-3 flex-shrink-0" />
                   ファイルはブラウザ内で処理。サーバーに送信されません。
                 </p>
@@ -213,7 +209,7 @@ export default function HomePage() {
                   <span className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white tracking-tight">
                     {s.value}
                   </span>
-                  <span className="text-[11px] text-slate-400 dark:text-zinc-500 text-center">
+                  <span className="text-[11px] text-slate-500 dark:text-zinc-400 text-center">
                     {s.label}
                   </span>
                 </div>
@@ -331,9 +327,6 @@ export default function HomePage() {
         <div className="container-base">
           <ScrollReveal className="flex items-end justify-between mb-8">
             <div>
-              <p className="text-[11px] font-bold uppercase tracking-widest text-slate-400 dark:text-zinc-500 mb-1.5">
-                POPULAR
-              </p>
               <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">
                 人気ツールランキング
               </h2>
@@ -371,12 +364,50 @@ export default function HomePage() {
       </section>
 
       {/* ══════════════════════════════════════════════
+          6.5 最近更新した記事（ブログへの入口）
+      ══════════════════════════════════════════════ */}
+      <section className="py-14 sm:py-20 bg-white dark:bg-zinc-950 border-t border-slate-100 dark:border-zinc-800">
+        <div className="container-base">
+          <ScrollReveal className="flex items-end justify-between mb-6">
+            <div>
+              <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">最近更新した記事</h2>
+              <p className="mt-2 text-[14px] text-slate-500 dark:text-zinc-400">
+                ライブのグッズや会場、PDF・画像の使い方、手取りや税金の計算を、公式の発表と実際の操作で確かめて書いています。
+              </p>
+            </div>
+            <Link
+              href="/blog"
+              className="shrink-0 text-[13px] text-slate-500 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-white inline-flex items-center gap-1 min-h-[44px] transition-colors"
+            >
+              記事一覧 <ArrowRight className="w-3.5 h-3.5" />
+            </Link>
+          </ScrollReveal>
+          <ul className="grid grid-cols-1 lg:grid-cols-2 lg:gap-x-10 border-t border-slate-200 dark:border-zinc-800">
+            {recentPosts.map((post) => (
+              <li key={post.slug} className="border-b border-slate-200 dark:border-zinc-800">
+                <Link href={`/blog/${post.slug}`} className="group grid grid-cols-[4.5rem_1fr] gap-3 py-4">
+                  <time dateTime={lastTouched(post)} className="pt-0.5 text-[13px] tabular-nums text-slate-500 dark:text-zinc-500">
+                    {formatJaMonthDay(lastTouched(post))}
+                  </time>
+                  <span className="min-w-0">
+                    <span className="block text-[15px] font-medium leading-snug text-slate-900 dark:text-white group-hover:underline underline-offset-4 line-clamp-2">
+                      {post.title}
+                    </span>
+                    <span className="mt-1 block text-[12px] text-slate-500 dark:text-zinc-500">{post.category}</span>
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* ══════════════════════════════════════════════
           6.9 ToolBoxJP のアプリ（Mochico）
       ══════════════════════════════════════════════ */}
       <section className="py-14 sm:py-20 bg-white dark:bg-zinc-950 border-t border-slate-100 dark:border-zinc-800">
         <div className="container-base">
           <ScrollReveal className="mb-8">
-            <p className="text-[11px] font-bold uppercase tracking-widest text-slate-400 dark:text-zinc-500 mb-1.5">APP</p>
             <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">ToolBoxJPのアプリ</h2>
           </ScrollReveal>
           <ScrollReveal>
@@ -416,9 +447,6 @@ export default function HomePage() {
           <div className="container-base">
             <ScrollReveal className="flex items-end justify-between mb-8">
               <div>
-                <p className="text-[11px] font-bold uppercase tracking-widest text-slate-400 dark:text-zinc-500 mb-1.5">
-                  NEW
-                </p>
                 <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">
                   新着ツール
                 </h2>
@@ -448,9 +476,6 @@ export default function HomePage() {
         <div className="container-base">
           <ScrollReveal className="flex items-end justify-between mb-8">
             <div>
-              <p className="text-[11px] font-bold uppercase tracking-widest text-slate-400 dark:text-zinc-500 mb-1.5">
-                CHANGELOG
-              </p>
               <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">
                 最近の更新
               </h2>
@@ -471,7 +496,7 @@ export default function HomePage() {
                     <span className={`text-[11px] font-bold px-2 py-0.5 rounded-full border ${style.className}`}>
                       {style.label}
                     </span>
-                    <time className="text-[12px] text-slate-400 dark:text-zinc-500 font-mono" dateTime={note.date}>
+                    <time className="text-[12px] text-slate-500 dark:text-zinc-400 tabular-nums" dateTime={note.date}>
                       {formatReleaseDate(note.date)}
                     </time>
                   </div>
@@ -489,7 +514,7 @@ export default function HomePage() {
 
           {/* 直近で更新されたツール */}
           <ScrollReveal delay={120} className="mt-6">
-            <p className="text-[12px] text-slate-400 dark:text-zinc-500 mb-3">直近で追加・更新したツール</p>
+            <p className="text-[12px] text-slate-500 dark:text-zinc-400 mb-3">直近で追加・更新したツール</p>
             <div className="flex flex-wrap gap-2">
               {recentlyUpdated.map((tool) => (
                 <Link
@@ -584,9 +609,6 @@ export default function HomePage() {
       <section className="py-14 sm:py-20 bg-slate-50 dark:bg-zinc-900 border-t border-slate-100 dark:border-zinc-800">
         <div className="container-base max-w-3xl">
           <ScrollReveal>
-            <p className="text-[11px] font-bold uppercase tracking-widest text-slate-400 dark:text-zinc-500 mb-2">
-              FAQ
-            </p>
             <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mb-8">
               よくある質問
             </h2>
@@ -597,7 +619,7 @@ export default function HomePage() {
                 <details className="group bg-white/70 dark:bg-zinc-800/70 backdrop-blur-md rounded-2xl border border-slate-200/80 dark:border-zinc-700/80 shadow-[inset_0_1px_0_rgba(255,255,255,0.6),0_2px_8px_rgba(15,23,42,0.04)] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.05),0_2px_8px_rgba(0,0,0,0.2)] overflow-hidden">
                   <summary className="flex items-center justify-between gap-3 px-5 py-4 cursor-pointer list-none text-[14px] font-semibold text-slate-800 dark:text-zinc-200 hover:bg-slate-50 dark:hover:bg-zinc-750 transition-colors min-h-[56px]">
                     <span className="flex items-center gap-2.5">
-                      <span className="text-blue-500 font-bold flex-shrink-0 text-[13px]">Q.</span>
+                      <span className="text-blue-600 dark:text-blue-400 font-bold flex-shrink-0 text-[13px]">Q.</span>
                       {item.q}
                     </span>
                     <span className="text-slate-300 dark:text-zinc-600 group-open:rotate-45 transition-transform duration-200 flex-shrink-0 text-xl font-light leading-none">
@@ -605,14 +627,14 @@ export default function HomePage() {
                     </span>
                   </summary>
                   <div className="px-5 pb-5 text-[14px] text-slate-600 dark:text-slate-400 leading-relaxed border-t border-slate-100 dark:border-zinc-700 pt-4">
-                    <span className="text-blue-500 font-bold mr-2 text-[13px]">A.</span>
+                    <span className="text-blue-600 dark:text-blue-400 font-bold mr-2 text-[13px]">A.</span>
                     {item.a}
                   </div>
                 </details>
               </ScrollReveal>
             ))}
           </div>
-          <p className="mt-6 text-[13px] text-slate-400 dark:text-zinc-500">
+          <p className="mt-6 text-[13px] text-slate-500 dark:text-zinc-400">
             その他のご質問は
             <Link href="/contact" className="text-slate-600 dark:text-zinc-300 hover:underline ml-1 underline-offset-2">
               お問い合わせフォーム

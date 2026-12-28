@@ -2,8 +2,10 @@
 import { useEffect } from "react";
 import { AppMascot } from "@/components/mochico/MascotColorContext";
 import { btn } from "@/lib/goods/ui";
+import { useT } from "@/lib/mochico/i18n/client";
 
 export default function GoodsError({ error, reset }: { error: Error & { digest?: string }; reset: () => void }) {
+  const t = useT().status;
   useEffect(() => {
     console.error("[goods] page error", error.digest ?? "");
   }, [error]);
@@ -13,12 +15,12 @@ export default function GoodsError({ error, reset }: { error: Error & { digest?:
       <div className="mb-4 flex items-center justify-center" aria-hidden="true">
         <AppMascot size={64} state={offline ? "sleep" : "peek"} />
       </div>
-      <h1 className="text-lg font-bold text-slate-900 dark:text-white">{offline ? "オフラインです" : "読み込みに失敗しました"}</h1>
+      <h1 className="text-lg font-bold text-slate-900 dark:text-white">{offline ? t.offline : t.loadFailed}</h1>
       <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">
-        {offline ? "通信が戻ったら、もう一度お試しください。" : "時間をおいて、もう一度お試しください。"}
+        {offline ? t.offlineRetry : t.laterRetry}
       </p>
       <button type="button" onClick={reset} className={`${btn.primary} mt-7`}>
-        再読み込み
+        {t.reload}
       </button>
     </div>
   );

@@ -192,3 +192,20 @@ export function pdfOutputName(base: string, suffix = "", ext = "pdf") {
   const stem = base.replace(/\.pdf$/i, "").replace(/[\\/:*?"<>|]/g, "_") || "document";
   return `${stem}${suffix}.${ext}`;
 }
+
+/**
+ * キャンバスの上限。iPhone・iPad の Safari は 1 枚のキャンバスが約 1,677 万画素
+ * （4096×4096）を超えると描画できず、書き出し全体が失敗する。少し余裕を持たせた値で抑える。
+ */
+export const MAX_CANVAS_PIXELS = 16_000_000;
+const MAX_CANVAS_SIDE = 16_384;
+
+/** 指定の dpi で描くときの倍率。キャンバスの上限を超える場合は、超えない大きさまで下げる */
+export function clampRenderScale(baseWidth: number, baseHeight: number, scale: number): number {
+  const w = baseWidth * scale;
+  const h = baseHeight * scale;
+  let k = 1;
+  if (w * h > MAX_CANVAS_PIXELS) k = Math.min(k, Math.sqrt(MAX_CANVAS_PIXELS / (w * h)));
+  if (Math.max(w, h) * k > MAX_CANVAS_SIDE) k = Math.min(k, MAX_CANVAS_SIDE / Math.max(w, h));
+  return scale * k;
+}

@@ -54,6 +54,7 @@ interface EventRow {
   cover_image_path: string | null;
   deleted_at: string | null;
   preserved_at: string | null;
+  official_url?: string | null;
   reserve_start_date?: string | null;
   reserve_start_time?: string | null;
   reserve_end_date?: string | null;
@@ -62,7 +63,7 @@ interface EventRow {
   sale_start_time?: string | null;
 }
 
-const EVENT_COLUMNS = `id, owner_id, title, description, start_date, end_date, cover_image_path, deleted_at, preserved_at, ${SCHEDULE_COLUMNS}`;
+const EVENT_COLUMNS = `id, owner_id, title, description, start_date, end_date, cover_image_path, deleted_at, preserved_at, official_url, ${SCHEDULE_COLUMNS}`;
 
 function toEvent(row: EventRow, coverUrl: string | null): GoodsEvent {
   return {
@@ -77,6 +78,7 @@ function toEvent(row: EventRow, coverUrl: string | null): GoodsEvent {
     deletedAt: row.deleted_at,
     preserved: !!row.preserved_at,
     schedule: scheduleFromRow(row),
+    officialUrl: row.official_url ?? null,
   };
 }
 
@@ -131,6 +133,8 @@ export interface EventDetail {
   goods: GoodsItem[];
   categories: GoodsCategory[];
   quantities: Quantities;
+  /** 自分の「購入予定」に入れたグッズの id */
+  plans: string[];
   isOwner: boolean;
 }
 
@@ -224,6 +228,17 @@ async function loadMyQuantities(supabase: SupabaseClient, userId: string, goodsI
   };
 }
 
+/** 自分の「購入予定」（purchase_plans）。読めなくても画面は出す（予定なしとして扱う） */
+async function loadMyPlans(supabase: SupabaseClient, userId: string, goodsIds: string[]): Promise<string[]> {
+  if (goodsIds.length === 0) return [];
+  const { data, error } = await supabase.from("purchase_plans").select("goods_id").eq("user_id", userId).in("goods_id", goodsIds);
+  if (error) {
+    console.error("[goods] failed to load purchase plans", error.code);
+    return [];
+  }
+  return (data ?? []).map((r) => r.goods_id as string);
+}
+
 export async function getEventCategoryList(supabase: SupabaseClient, eventId: string): Promise<GoodsCategory[]> {
   const { data, error } = await supabase.from("goods_categories").select("id, name, sort_order").eq("event_id", eventId).order("sort_order").order("name");
   if (error) throw new Error("failed to load categories");
@@ -255,11 +270,12 @@ export async function getEventDetail(supabase: SupabaseClient, userId: string, e
 
   const rows = (goodsRows ?? []) as GoodsRow[];
   const goodsIds = rows.map((g) => g.id);
-  const [parts, categories, { data: owns, error: oErr }] = await Promise.all([
+  const [parts, categories, { data: owns, error: oErr }, plans] = await Promise.all([
     loadCatalogParts(supabase, eventId, goodsIds),
     getEventCategoryList(supabase, eventId),
     // 自分の所持数量だけ（RLS でも他人の行は返らないが、明示的に絞る）
     loadMyQuantities(supabase, userId, goodsIds),
+    loadMyPlans(supabase, userId, goodsIds),
   ]);
   if (oErr) throw new Error("failed to load ownerships");
 
@@ -277,6 +293,7 @@ export async function getEventDetail(supabase: SupabaseClient, userId: string, e
     goods: toItems(rows, parts.images, parts.variants, urls),
     categories,
     quantities,
+    plans,
     isOwner: ev.owner_id === userId,
   };
 }

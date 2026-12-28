@@ -1,6 +1,33 @@
+import { createHash } from "node:crypto";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import type { NextConfig } from "next";
 
+// SNS Starter Kit の同意の版（YYYY-MM-DD.<12桁のハッシュ>）。販売条件・規約・特商法・確認ページのソースから作る。
+// 文言が1文字でも変われば版が変わる（同じ日の修正も区別できる）。全文はこのコミットのソースで再現できる。
+const SNS_KIT_LEGAL_FILES = [
+  "lib/sns-starter-kit/commerce.ts",
+  "app/sns-starter-kit/terms/page.tsx",
+  "app/sns-starter-kit/tokushoho/page.tsx",
+  "app/sns-starter-kit/purchase/page.tsx",
+  "app/sns-starter-kit/purchase/PurchaseConsent.tsx",
+  "lib/sns-starter-kit/foreign-transfer.ts",
+  "app/privacy/page.tsx",
+  "components/sns-starter-kit/legal/ForeignTransferNotice.tsx",
+  "app/contact/ContactForm.tsx",
+];
+function snsKitLegalVersion(): string {
+  const h = createHash("sha256");
+  for (const f of SNS_KIT_LEGAL_FILES) h.update(readFileSync(join(process.cwd(), f)));
+  const jst = new Date(Date.now() + 9 * 3600_000).toISOString().slice(0, 10);
+  return `${jst}.${h.digest("hex").slice(0, 12)}`;
+}
+
 const nextConfig: NextConfig = {
+  env: {
+    SNS_KIT_LEGAL_VERSION: snsKitLegalVersion(),
+    SNS_KIT_BUILD_COMMIT: (process.env.VERCEL_GIT_COMMIT_SHA ?? "local").slice(0, 40),
+  },
   // 画像最適化の許可ドメイン
   images: {
     formats: ["image/avif", "image/webp"],
@@ -90,10 +117,39 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
     ];
-    return [...wwwRedirects, ...vercelHostRedirects, ...toolRedirects, ...blogRedirects, ...hubRedirects];
+    // Product #01 の旧URL（開発時の暫定パス）から canonical route へ。
+    const productRedirects = [
+      { source: "/pro/csv-monthly", destination: "/services/ec-csv-monthly-close", permanent: true },
+      {
+        source: "/pro/csv-monthly/:path*",
+        destination: "/services/ec-csv-monthly-close/:path*",
+        permanent: true,
+      },
+    ];
+    return [...wwwRedirects, ...vercelHostRedirects, ...toolRedirects, ...blogRedirects, ...hubRedirects, ...productRedirects];
   },
 
   // ヘッダー設定（SEO・セキュリティ）
+  // SNS Starter Kit のダウンロードページ（購入者のメールのリンク）。中身は ACOS（ceo.toolboxjp.com）が返す。
+  // 注文・回数・署名 URL の処理は ACOS の1か所にまとめ、購入者には toolboxjp.com のアドレスで見せる
+  async rewrites() {
+    return [
+      {
+        source: "/sns-starter-kit/download/:token",
+        destination: "https://ceo.toolboxjp.com/api/sns-kit/download/:token",
+      },
+      // 購入内容の確認ページの「支払い画面へ進む」（同意を確かめて Stripe の支払い画面を作る）
+      {
+        source: "/sns-starter-kit/checkout",
+        destination: "https://ceo.toolboxjp.com/api/sns-kit/checkout",
+      },
+      // お問い合わせフォームの送信（同意を確かめて販売者のメールへ送る）。中身は ACOS が受け付ける
+      {
+        source: "/contact/send",
+        destination: "https://ceo.toolboxjp.com/api/inquiry",
+      },
+    ];
+  },
   async headers() {
     return [
       {
@@ -107,6 +163,11 @@ const nextConfig: NextConfig = {
             value: "strict-origin-when-cross-origin",
           },
         ],
+      },
+      {
+        // 書体のファイル名は中身のハッシュなので、変わらないものとして長くキャッシュする
+        source: "/fonts/:family/:file(.+\\.woff2)",
+        headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
       },
     ];
   },

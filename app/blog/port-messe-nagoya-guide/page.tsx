@@ -17,6 +17,7 @@ import {
   Toc,
   oshiStyles as s,
   type TocItem,
+  VenueBasics,
 } from "../_components/oshi/OshiArticle";
 
 const post = getBlogPost("port-messe-nagoya-guide")!;
@@ -82,13 +83,13 @@ function TrainMath() {
   );
 }
 
-/** 自作の図：GHOST の日の動線（物販とライブで建物が違う） */
+/** 自作の図：GHOST の日の動線（物販もライブも第1展示館） */
 function HallFlow() {
   return (
     <svg viewBox="0 0 360 214" role="img" aria-labelledby="pf-title pf-desc">
-      <title id="pf-title">米津玄師 GHOSTの日の動き方（物販とライブで建物が違う）</title>
+      <title id="pf-title">米津玄師 GHOSTの日の動き方（物販もライブも第1展示館）</title>
       <desc id="pf-desc">
-        あおなみ線の金城ふ頭駅に着いたら、物販は第3展示館、ライブは第1展示館。建物が違うので移動時間を見込む。
+        あおなみ線の金城ふ頭駅に着いたら、物販は第1展示館のホールD、ライブも第1展示館。
       </desc>
       <rect x="8" y="80" width="96" height="56" rx="14" fill="#e0f0ff" />
       <text x="56" y="104" fontSize="12" fontWeight="900" fill="#1b1430" textAnchor="middle">
@@ -101,7 +102,7 @@ function HallFlow() {
       <path d="M104 118 L 140 164" stroke="#5a2fd2" strokeWidth="4" strokeDasharray="2 7" strokeLinecap="round" />
       <rect x="140" y="20" width="212" height="64" rx="14" fill="#ffe4f0" />
       <text x="154" y="44" fontSize="12.5" fontWeight="900" fill="#1b1430">
-        ① 物販：第3展示館
+        ① 物販：第1展示館 ホールD
       </text>
       <text x="154" y="66" fontSize="10.5" fill="#3e3756">
         12/8 12:00〜 ／ 12/9 13:00〜
@@ -260,7 +261,7 @@ export default function Page() {
       </Figure>
       <ul>
         <li>
-          <strong>物販は第3展示館、ライブは第1展示館。</strong>建物が違うので、物販のあとに移動する時間を見込んでおきましょう。
+          <strong>物販は第1展示館のホールD、ライブも第1展示館。</strong>公式の案内で、販売場所が第3展示館から第1展示館 ホールDになりました（12/8 確認）。案内表示に従って進みましょう。
         </li>
         <li>12/8(火)は12:00から（整理券の時間帯 〜15:00）、12/9(水)は13:00から（〜15:00）。</li>
         <li>
@@ -269,7 +270,7 @@ export default function Page() {
       </ul>
       <p>
         グッズの価格とこれまでの公演の様子は「
-        <Link href="/blog/yonezu-ghost-tour-goods">米津玄師「GHOST」ツアーグッズ全20アイテムと物販攻略</Link>
+        <Link href="/blog/yonezu-ghost-tour-goods">米津玄師「GHOST」ツアーグッズ全21アイテムと物販攻略</Link>
         」にまとめています。
       </p>
 
@@ -291,6 +292,25 @@ export default function Page() {
           { href: "https://portmesse.com/facility/tenjikan01", title: "第1展示館", icon: "🏢" },
           { href: "https://portmesse.com/faq", title: "よくあるご質問", icon: "❓" },
           { href: "https://kinjo-p.jp/", title: "金城ふ頭駐車場", icon: "🅿️" },
+        ]}
+      />
+
+      <VenueBasics
+        venue="ポートメッセなごや"
+        checked="2026年12月4日"
+        rows={[
+            { label: "収容", value: "第1展示館は全面20,160m²・可動階段席5,848席。コンサート時の最大収容は公式に記載なし" },
+            { label: "クローク", value: "公式に記載なし" },
+            { label: "コインロッカー", value: "第1展示館：ICロッカー（小32・中12・大8、200/300/500円、交通系IC・電子マネー）と現金ロッカー（小40・中12・大8）。交流センター1F：現金ロッカー（小104・中30・大16）。催事によっては使えないことがある" },
+            { label: "トイレ", value: "多目的トイレは第1展示館の1F・2Fに各2か所など。全体の数は公式に記載なし" },
+            { label: "飲食・コンビニ", value: "コンベンションセンター2Fにフードコート、第1展示館2Fに KAZE CAFÉ（その日のコンサートのチケット提示者のみ・テイクアウト）。館内のコンビニは公式に記載なし" },
+            { label: "帰りの交通", value: "あおなみ線の臨時列車は、あおなみ線のお知らせで案内。シャトルバスの有無は各イベントに問い合わせ（公式の案内より）" },
+            { label: "物販（これまでの例）", value: "米津玄師 GHOST は第1展示館 ホールDで販売（当初の案内は第3展示館）" },
+        ]}
+        binoculars={[
+          { area: "前方ブロック", view: "肉眼で十分", mag: "肉眼〜4倍" },
+          { area: "中ほど", view: "表情は見えにくい", mag: "6〜8倍" },
+          { area: "後方ブロック", view: "床が平らなので前の人で見えにくいことも", mag: "8〜10倍" },
         ]}
       />
 

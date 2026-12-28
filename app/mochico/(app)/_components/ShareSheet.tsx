@@ -10,10 +10,12 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { Copy, Link2, Link2Off, Loader2, Share2, X } from "lucide-react";
 import { goodsBrowserClient } from "@/lib/goods/supabase/browser";
 import { btn } from "@/lib/goods/ui";
+import { copyText } from "@/lib/goods/copy-text";
 import { cn } from "@/lib/utils";
 import { ConfirmDialog } from "./ConfirmDialog";
 import { useToast } from "./Toast";
 import { useOnline } from "./useOnline";
+import { useTr } from "@/lib/mochico/i18n/app-client";
 
 interface LinkRow {
   token: string;
@@ -28,39 +30,14 @@ function formatUntil(iso: string) {
   return `${d.getFullYear()}/${d.getMonth() + 1}/${d.getDate()} ${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`;
 }
 
-/** Clipboard API は HTTPS でしか使えないため、使えない環境では選択範囲コピーにフォールバック */
-async function copyText(text: string): Promise<boolean> {
-  try {
-    if (navigator.clipboard && window.isSecureContext) {
-      await navigator.clipboard.writeText(text);
-      return true;
-    }
-  } catch {
-    /* フォールバックへ */
-  }
-  try {
-    const ta = document.createElement("textarea");
-    ta.value = text;
-    ta.setAttribute("readonly", "");
-    ta.style.position = "fixed";
-    ta.style.opacity = "0";
-    document.body.appendChild(ta);
-    ta.select();
-    const ok = document.execCommand("copy");
-    document.body.removeChild(ta);
-    return ok;
-  } catch {
-    return false;
-  }
-}
-
 export function ShareButton({ eventId, eventTitle }: { eventId: string; eventTitle: string }) {
+  const tr = useTr();
   const [open, setOpen] = useState(false);
   return (
     <>
       <button type="button" onClick={() => setOpen(true)} className={`${btn.ghost} shrink-0 border border-slate-200 dark:border-zinc-800`} aria-haspopup="dialog">
         <Share2 className="h-4 w-4" aria-hidden="true" />
-        <span>共有</span>
+        <span>{tr("共有")}</span>
       </button>
       <ShareSheet open={open} onClose={() => setOpen(false)} eventId={eventId} eventTitle={eventTitle} />
     </>
@@ -68,6 +45,7 @@ export function ShareButton({ eventId, eventTitle }: { eventId: string; eventTit
 }
 
 function ShareSheet({ open, onClose, eventId, eventTitle }: { open: boolean; onClose: () => void; eventId: string; eventTitle: string }) {
+  const tr = useTr();
   const ref = useRef<HTMLDialogElement>(null);
   const toast = useToast();
   const online = useOnline();
@@ -122,11 +100,11 @@ function ShareSheet({ open, onClose, eventId, eventTitle }: { open: boolean; onC
     setBusy(false);
     const row = Array.isArray(data) ? data[0] : data;
     if (error || !row) {
-      toast.show("共有リンクを作成できませんでした。もう一度お試しください。", { tone: "error" });
+      toast.show(tr("共有リンクを作成できませんでした。もう一度お試しください。"), { tone: "error" });
       return;
     }
     setLink({ token: row.token, status: row.status, expires_at: row.expires_at });
-    toast.show("共有リンクを作成しました");
+    toast.show(tr("共有リンクを作成しました"));
   }
 
   async function revoke() {
@@ -137,21 +115,21 @@ function ShareSheet({ open, onClose, eventId, eventTitle }: { open: boolean; onC
     setBusy(false);
     setConfirmRevoke(false);
     if (error) {
-      toast.show("共有を停止できませんでした。もう一度お試しください。", { tone: "error" });
+      toast.show(tr("共有を停止できませんでした。もう一度お試しください。"), { tone: "error" });
       return;
     }
     setLink({ ...link, status: "revoked" });
-    toast.show("共有リンクを停止しました。追加済みの人のリストはそのまま使えます。");
+    toast.show(tr("共有リンクを停止しました。追加済みの人のリストはそのまま使えます。"));
   }
 
   async function copy() {
     const ok = await copyText(url);
-    toast.show(ok ? "共有リンクをコピーしました" : "コピーできませんでした。URLを長押ししてコピーしてください。", { tone: ok ? "default" : "error" });
+    toast.show(ok ? tr("共有リンクをコピーしました") : tr("コピーできませんでした。URLを長押ししてコピーしてください。"), { tone: ok ? "default" : "error" });
   }
 
   async function nativeShare() {
     try {
-      await navigator.share({ title: eventTitle, text: `「${eventTitle}」のグッズリスト`, url });
+      await navigator.share({ title: eventTitle, text: tr("「{name}」のグッズリスト", { name: eventTitle }), url });
     } catch {
       /* キャンセル */
     }
@@ -175,13 +153,13 @@ function ShareSheet({ open, onClose, eventId, eventTitle }: { open: boolean; onC
           <div className="flex items-start justify-between gap-3">
             <div>
               <h2 id="share-sheet-title" className="text-lg font-bold">
-                グッズリストを共有
+                {tr("グッズリストを共有")}
               </h2>
               <p className="mt-1 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
-                リンクを知っている人はこのイベントとグッズを見られ、自分の管理に追加できます。<strong className="font-bold text-slate-800 dark:text-slate-200">あなたの取得状況は共有されません。</strong>
+                {tr("リンクを知っている人はこのイベントとグッズを見られ、自分の管理に追加できます。")}<strong className="font-bold text-slate-800 dark:text-slate-200">{tr("あなたの取得状況は共有されません。")}</strong>
               </p>
             </div>
-            <button type="button" onClick={onClose} aria-label="閉じる" className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:hover:bg-zinc-800">
+            <button type="button" onClick={onClose} aria-label={tr("閉じる")} className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:hover:bg-zinc-800">
               <X className="h-5 w-5" aria-hidden="true" />
             </button>
           </div>
@@ -190,23 +168,23 @@ function ShareSheet({ open, onClose, eventId, eventTitle }: { open: boolean; onC
             {loading ? (
               <div className="flex items-center gap-2 py-6 text-sm text-slate-500" role="status">
                 <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
-                読み込み中…
+                {tr("読み込み中…")}
               </div>
             ) : loadError ? (
               <div className="space-y-3">
-                <p role="alert" className="text-sm font-medium text-red-600 dark:text-red-400">共有設定を読み込めませんでした。</p>
-                <button type="button" onClick={load} className={btn.secondary}>再読み込み</button>
+                <p role="alert" className="text-sm font-medium text-red-600 dark:text-red-400">{tr("共有設定を読み込めませんでした。")}</p>
+                <button type="button" onClick={load} className={btn.secondary}>{tr("再読み込み")}</button>
               </div>
             ) : usable ? (
               <div className="space-y-3">
                 <div className="flex items-center gap-2 text-sm">
                   <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-bold text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-300">
                     <Link2 className="h-3.5 w-3.5" aria-hidden="true" />
-                    共有中
+                    {tr("共有中")}
                   </span>
-                  <span className="text-slate-600 dark:text-slate-400">{link!.expires_at ? `${formatUntil(link!.expires_at)} まで` : "期限なし"}</span>
+                  <span className="text-slate-600 dark:text-slate-400">{link!.expires_at ? tr("{when} まで", { when: formatUntil(link!.expires_at) }) : tr("期限なし")}</span>
                 </div>
-                <label htmlFor="share-url" className="sr-only">共有URL</label>
+                <label htmlFor="share-url" className="sr-only">{tr("共有URL")}</label>
                 <input
                   id="share-url"
                   readOnly
@@ -217,35 +195,35 @@ function ShareSheet({ open, onClose, eventId, eventTitle }: { open: boolean; onC
                 <div className={cn("grid gap-2", canShare ? "grid-cols-2" : "grid-cols-1")}>
                   <button type="button" onClick={copy} className={btn.primary}>
                     <Copy className="h-4 w-4" aria-hidden="true" />
-                    コピー
+                    {tr("コピー")}
                   </button>
                   {canShare && (
                     <button type="button" onClick={nativeShare} className={btn.secondary}>
                       <Share2 className="h-4 w-4" aria-hidden="true" />
-                      送る
+                      {tr("送る")}
                     </button>
                   )}
                 </div>
                 <button type="button" onClick={() => setConfirmRevoke(true)} disabled={busy || !online} className={`${btn.danger} w-full`}>
                   <Link2Off className="h-4 w-4" aria-hidden="true" />
-                  共有を停止（リンクを失効）
+                  {tr("共有を停止（リンクを失効）")}
                 </button>
               </div>
             ) : (
               <div className="space-y-4">
                 {link && (
                   <p className="rounded-xl bg-slate-100 px-3 py-2.5 text-sm text-slate-700 dark:bg-zinc-800 dark:text-slate-300">
-                    {link.status === "revoked" ? "以前のリンクは停止済みです。" : "以前のリンクは期限切れです。"}追加済みの人のリストはそのまま使えます。
+                    {link.status === "revoked" ? tr("以前のリンクは停止済みです。") : tr("以前のリンクは期限切れです。")}{tr("追加済みの人のリストはそのまま使えます。")}
                   </p>
                 )}
                 <fieldset>
-                  <legend className="text-sm font-bold text-slate-800 dark:text-slate-100">リンクの有効期限</legend>
+                  <legend className="text-sm font-bold text-slate-800 dark:text-slate-100">{tr("リンクの有効期限")}</legend>
                   <div className="mt-2 grid grid-cols-3 gap-2">
                     {(
                       [
-                        ["none", "期限なし"],
-                        ["7", "7日間"],
-                        ["30", "30日間"],
+                        ["none", tr("期限なし")],
+                        ["7", tr("7日間")],
+                        ["30", tr("30日間")],
                       ] as [Expiry, string][]
                     ).map(([v, label]) => (
                       <label
@@ -265,23 +243,23 @@ function ShareSheet({ open, onClose, eventId, eventTitle }: { open: boolean; onC
                 </fieldset>
                 <button type="button" onClick={create} disabled={busy || !online} className={`${btn.primary} w-full`}>
                   {busy ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" /> : <Link2 className="h-4 w-4" aria-hidden="true" />}
-                  {link ? "新しい共有リンクを作成" : "共有リンクを作成"}
+                  {link ? tr("新しい共有リンクを作成") : tr("共有リンクを作成")}
                 </button>
               </div>
             )}
-            {!online && <p className="mt-3 text-sm text-amber-700 dark:text-amber-400">オフラインのため共有設定を変更できません。</p>}
+            {!online && <p className="mt-3 text-sm text-amber-700 dark:text-amber-400">{tr("オフラインのため共有設定を変更できません。")}</p>}
           </div>
         </div>
       )}
       <ConfirmDialog
         open={confirmRevoke}
-        title="共有を停止しますか？"
-        confirmLabel="停止する"
+        title={tr("共有を停止しますか？")}
+        confirmLabel={tr("停止する")}
         busy={busy}
         onConfirm={revoke}
         onCancel={() => setConfirmRevoke(false)}
       >
-        このリンクからは新しく閲覧・追加できなくなります。すでに自分の管理に追加した人のリストはそのまま残ります。
+        {tr("このリンクからは新しく閲覧・追加できなくなります。すでに自分の管理に追加した人のリストはそのまま残ります。")}
       </ConfirmDialog>
     </dialog>
   );

@@ -91,7 +91,7 @@ export function FurusatoSimulator() {
           <ResultCard
             label="実質負担額"
             value="2,000円"
-            subValue="いくら寄附しても自己負担はこれだけ"
+            subValue="上限額以内の寄附なら（住宅ローン控除は未反映）"
           />
           <ResultCard
             label="お得になる金額"
@@ -104,7 +104,7 @@ export function FurusatoSimulator() {
         <div className="bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800 rounded-xl p-4 text-sm">
           <p className="font-semibold text-amber-800 dark:text-amber-300 mb-1">💡 活用のコツ</p>
           <ul className="text-amber-700 dark:text-amber-400 space-y-1 list-disc list-inside">
-            <li>上限の80〜90%を目安に寄附するのが安全</li>
+            <li>上限の80〜90%を目安に寄附するのが安全（住宅ローン控除・iDeCo・医療費控除などがある人は、その控除を含めて試算してから）</li>
             <li>5自治体以内ならワンストップ特例で確定申告不要</li>
             <li>12月末まで寄附すれば今年分の控除に算入可能</li>
           </ul>

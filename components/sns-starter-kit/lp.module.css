@@ -1005,8 +1005,8 @@
 
 .sig {
   position: relative;
-  /* 6シーン分のスクロール距離。1シーンあたり約80vh */
-  height: calc(100svh + 6 * 80svh);
+  /* 6シーン分のスクロール距離。1シーンあたり約55vh（2026-12-20 に80vhから短縮：予約フォームまでが遠かったため） */
+  height: calc(100svh + 6 * 55svh);
 }
 
 .sigStage {
@@ -2729,9 +2729,14 @@
   color: var(--ink);
 }
 
+/* パソコン幅でも出す（2026-12-20）：画面下中央の小さな帯。本文の幅を邪魔しない */
 @media (min-width: 768px) {
   .sticky {
-    display: none;
+    left: 50%;
+    right: auto;
+    width: max-content;
+    gap: 20px;
+    translate: -50% 0;
   }
 }
 

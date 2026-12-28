@@ -17,6 +17,7 @@ import {
   Toc,
   oshiStyles as s,
   type TocItem,
+  VenueBasics,
 } from "../_components/oshi/OshiArticle";
 
 const post = getBlogPost("marine-messe-fukuoka-guide")!;
@@ -151,7 +152,7 @@ export default function Page() {
       unofficialNote="この記事は、マリンメッセ福岡の公式サイトと、ファンのブログ・Q&Aなどの体験談をもとにToolBoxJP編集部がまとめた非公式のガイドです。会場の運営者とは関係ありません。図はすべて編集部が作った簡略図です。バスの運行や動線は公演ごとに変わるので、主催者・西鉄バスの最新情報もあわせて確認してください（2026年11月8日時点の情報）。"
     >
       <p>
-        博多湾に面した<strong>マリンメッセ福岡A館</strong>は、九州でいちばん大きなアリーナ級の会場のひとつ。2026年秋も、Mr.Children（11/7・8）、星街すいせいさんのアリーナツアーの最終公演（11/12）、米津玄師さんの「GHOST」ツアー（11/27・28）と、大きなライブが続きます。
+        博多湾に面した<strong>マリンメッセ福岡A館</strong>は、九州でいちばん大きなアリーナ級の会場のひとつ。2026年秋も、Mr.Children（11/7・8）、星街すいせいさんのアリーナツアーの最終公演（11/12）、米津玄師さんの「GHOST」ツアー（11/27・28）と、大きなライブが続きました。12月は Mrs. GREEN APPLE のファンクラブツアー「SHADOWS」（12/9・10）が予定されています（<Link href="/blog/mrs-green-apple-shadows-kobe-goods">グッズガイド</Link>）。
       </p>
       <p>
         ただ、<span className={s.hl}>駅から遠く、帰りはバス停が大行列</span>になりやすいのがこの会場。「歩くか、バスか、タクシーか」を先に決めておくだけで、終演後の疲れ方がまったく違います。
@@ -370,13 +371,13 @@ export default function Page() {
           <strong>販売場所は外テント。</strong>11/27(金)は12:00から（整理券の時間帯 〜15:00）、11/28(土)は11:00から（〜13:00）。
         </li>
         <li>
-          アプリ「米津玄師 STORE」の整理券は<strong>11/20(金) 20:00から</strong>配布されます。
+          アプリ「米津玄師 STORE」の整理券は、公演の1週間前（11/20 20:00）に配布されました。
         </li>
-        <li>11/28は土曜で開場15:30・開演17:00と早めなので、物販と入場の時間が近くなります。</li>
+        <li>土曜の11/28は開場15:30・開演17:00と早く、物販と入場の時間が近くなりました。週末の公演では同じことが起きやすいので注意しましょう。</li>
       </ul>
       <p>
         グッズの価格と、これまでの公演の様子は「
-        <Link href="/blog/yonezu-ghost-tour-goods">米津玄師「GHOST」ツアーグッズ全20アイテムと物販攻略</Link>
+        <Link href="/blog/yonezu-ghost-tour-goods">米津玄師「GHOST」ツアーグッズ全21アイテムと物販攻略</Link>
         」に、星街すいせいさんの福岡公演に行く人は「
         <Link href="/blog/vtuber-live-goods-guide">Vtuberのライブ・受注グッズで後悔しないためのガイド</Link>
         」にまとめています。
@@ -400,6 +401,23 @@ export default function Page() {
           { href: "https://www.marinemesse.or.jp/messe/faq", title: "よくあるご質問", icon: "❓" },
           { href: "https://www.marinemesse.or.jp/messe/facilities", title: "施設案内（トイレ・ロッカー・授乳室）", icon: "🗺️" },
           { href: "https://www.nishitetsu.jp/bus/", title: "西鉄バス（時刻表・臨時バス）", icon: "🚌" },
+        ]}
+      />
+
+      <VenueBasics
+        venue="マリンメッセ福岡A館"
+        checked="2026年12月4日"
+        rows={[
+            { label: "収容", value: "公式に記載なし（確認できた公式ページの範囲）" },
+            { label: "クローク・ロッカー", value: "公式のよくある質問に公式に記載なし。トイレ・ロッカーの位置は公式の「施設案内」のマップで確認できる" },
+            { label: "トイレ", value: "身障者用トイレあり（場所は施設案内のマップ）" },
+            { label: "飲食・コンビニ", value: "2階にレストラン、各階に自動販売機。館内のコンビニは公式に記載なし（周辺のコンビニ・ATMは公式の周辺マップで案内）" },
+            { label: "物販（これまでの例）", value: "米津玄師 GHOST は外テントで販売されました" },
+        ]}
+        binoculars={[
+          { area: "アリーナ（フロア）", view: "前方は肉眼で十分。後方はモニター頼りに", mag: "肉眼〜6倍" },
+          { area: "スタンド下段", view: "全体を見渡せる", mag: "6〜8倍" },
+          { area: "スタンド上段・後方", view: "表情は見えにくい", mag: "8〜10倍" },
         ]}
       />
 
