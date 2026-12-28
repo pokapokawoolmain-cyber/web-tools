@@ -17,6 +17,7 @@ import s from "./oshi.module.css";
 import { listSummary, withUtm, yenLabel, type CtaPlacement } from "./utm";
 import { ArticleLinkTracker } from "../ArticleLinkTracker";
 import { getUpcomingOshiPosts } from "@/lib/blog/oshi-related";
+import { EssentialsFrame } from "@/components/affiliate/frames";
 import { ServicePromoBottom, ServicePromoTop } from "@/components/blog/ServicePromo";
 
 export type TocItem = { id: string; label: string };
@@ -235,6 +236,7 @@ export function OshiArticleLayout({
               </section>
             )}
             <ServicePromoBottom post={post} />
+            <EssentialsFrame slug={post.slug} />
           </div>
         </div>
       </article>

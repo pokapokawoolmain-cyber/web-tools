@@ -9,6 +9,7 @@ import { blogOgImagePath } from "@/lib/seo";
 import { formatJaDate, getRelatedPosts, lastTouched } from "@/lib/blog/catalog";
 import { ArticleLinkTracker } from "./ArticleLinkTracker";
 import calm from "./calm.module.css";
+import { AccountingFrame } from "@/components/affiliate/frames";
 import { ServicePromoBottom, ServicePromoTop } from "@/components/blog/ServicePromo";
 
 type Props = {
@@ -148,6 +149,9 @@ export function BlogLayout({ post, tone = "default", children }: Props) {
 
           {/* 自社サービスの紹介（記事の終わり） */}
           <ServicePromoBottom post={post} tone={tone} />
+
+          {/* 会計ソフトの広告（税金・副業の記事だけ。lib/affiliate/placements.ts） */}
+          <AccountingFrame slug={post.slug} />
 
           {/* FAQ section */}
           {post.faqs && post.faqs.length > 0 && (

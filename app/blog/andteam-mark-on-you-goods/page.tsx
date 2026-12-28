@@ -19,6 +19,7 @@ import {
   oshiStyles as s,
   type TocItem,
 } from "../_components/oshi/OshiArticle";
+import { TravelFrame } from "@/components/affiliate/frames";
 import { GoodsBudget, LiveCountdown } from "../_components/oshi/LiveWidgets";
 import type { BudgetItem } from "../_components/oshi/LiveWidgets";
 import { LIVE_LISTS } from "../_components/oshi/live-lists";
@@ -173,6 +174,8 @@ export default function Page() {
       <p>
         <strong>アリーナ公演のチケットは先着で受付中</strong>です。プレイガイド先着先行が 12/26(土) 13:00〜1/13(水) 23:00（ローチケ・イープラス・チケットぴあ・NOL・LINE）。予定枚数になると終わり、買える公演と席種はサイトごとに違います。
       </p>
+
+      <TravelFrame slug={post.slug} />
 
       <H2 id="goods" num={2}>
         グッズ20種の価格と予算計算

@@ -20,6 +20,7 @@ import {
   oshiStyles as s,
   type TocItem,
 } from "../_components/oshi/OshiArticle";
+import { TravelFrame } from "@/components/affiliate/frames";
 import { GoodsBudget, LiveCountdown } from "../_components/oshi/LiveWidgets";
 import type { BudgetItem } from "../_components/oshi/LiveWidgets";
 import { LIVE_LISTS } from "../_components/oshi/live-lists";
@@ -238,6 +239,8 @@ export default function Page() {
         <li>12/19 時点で、代々木の 1/23・24 は公式の日程表に SOLD OUT と表示されています。</li>
         <li>チケットの転売・譲渡は禁止。公演の中止・延期を除いて払い戻しはありません。</li>
       </ul>
+
+      <TravelFrame slug={post.slug} />
 
       <H2 id="goods" num={2}>
         会場グッズ28種の価格と予算計算
