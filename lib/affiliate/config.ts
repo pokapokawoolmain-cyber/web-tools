@@ -13,11 +13,16 @@ export type AdLink = { href: string; pixel?: string };
 /**
  * 遠征枠：じゃらんnet（A8.net）
  * - deepLink: A8 の「商品リンク」で発行した URL。a8ejpredirect=… を含むもの。行き先だけを各エリアに差し替えて使う
- * - fallback: 商品リンクが使えない場合の通常の広告リンク（全エリア共通の行き先になる）
+ * - bannerHtml: 商品リンクが無いあいだに使うバナーの広告コード。A8 は広告素材の改変（文言・画像サイズの変更など）を
+ *   禁じているため、発行されたコードを一字も変えずに貼る。リンクだけを取り出して自作のボタンに付けない
+ *   https://a8pr.jp/2019/09/02/（A8スタッフブログ「広告リンクコードの変更についてのお知らせと改変について」）
+ * deepLink があればそちらを優先する
  */
-export const JALAN: { deepLink: AdLink | null; fallback: AdLink | null } = {
+export const JALAN: { deepLink: AdLink | null; bannerHtml: string | null } = {
   deepLink: null,
-  fallback: null,
+  bannerHtml: `<a href="https://px.a8.net/svt/ejp?a8mat=4BJ1I1+GGEBOY+14CS+6C9LD" rel="nofollow">
+<img border="0" width="120" height="60" alt="" src="https://www25.a8.net/svt/bgt?aid=261228889995&wid=001&eno=01&mid=s00000005230001065000&mc=1"></a>
+<img border="0" width="1" height="1" src="https://www17.a8.net/0.gif?a8mat=4BJ1I1+GGEBOY+14CS+6C9LD" alt="">`,
 };
 
 /** 会計枠：クラウド会計ソフト freee会計（A8.net・Wiz） */
@@ -46,10 +51,9 @@ export function withRedirect(deepLink: string, target: string): string | null {
 
 export type ResolvedLink = { href: string; /** 広告リンクが未設定の確認用リンク */ draft: boolean };
 
-export function resolveJalan(target: string, jalan = JALAN, preview = isPreview()): ResolvedLink | null {
+export function resolveJalan(target: string, jalan: Pick<typeof JALAN, "deepLink"> = JALAN, preview = isPreview()): ResolvedLink | null {
   const deep = jalan.deepLink && withRedirect(jalan.deepLink.href, target);
   if (deep) return { href: deep, draft: false };
-  if (jalan.fallback) return { href: jalan.fallback.href, draft: false };
   return preview ? { href: target, draft: true } : null;
 }
 

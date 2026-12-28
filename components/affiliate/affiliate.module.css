@@ -102,7 +102,7 @@
     grid-template-columns: 1fr 1fr;
   }
 }
-.frame a.ticket {
+.frame .ticket {
   display: grid;
   grid-template-columns: 124px 1fr;
   min-height: 92px;
@@ -185,6 +185,34 @@
   color: var(--fr-accent);
   text-decoration: underline;
   text-underline-offset: 4px;
+}
+
+/* 発行されたままの広告バナー（120×60）と、その案内 */
+.banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: var(--fr-card);
+  box-shadow: 0 0 0 2px var(--fr-accent);
+}
+.banner > span {
+  font-size: 16px;
+  font-weight: 900;
+}
+.banner > div {
+  min-width: 120px;
+  min-height: 60px;
+  line-height: 0;
+}
+.frame p.listTitle {
+  margin: 16px 0 8px;
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--fr-ink);
 }
 
 /* 必需品枠 */

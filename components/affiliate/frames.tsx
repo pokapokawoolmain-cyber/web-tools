@@ -12,9 +12,15 @@ import s from "./affiliate.module.css";
 /** 遠征枠：会場・日程セクションの直後に置く（数字カードの直後には置かない） */
 export function TravelFrame({ slug }: { slug: string }) {
   const stops = hasFrame(slug, "travel") ? PLACEMENTS[slug].stops ?? [] : [];
+  // 商品リンクが無く、バナーの広告コードだけがあるとき：公演の一覧は案内だけにして、バナーをそのまま載せる
+  const banner = JALAN.deepLink ? null : JALAN.bannerHtml;
   let draft = false;
   const linked: LinkedStop[] = [];
   for (const st of stops) {
+    if (banner) {
+      linked.push({ ...st, areaName: AREAS[st.area].name });
+      continue;
+    }
     const link = resolveJalan(jalanAreaUrl(st.area, st.from));
     const undated = resolveJalan(jalanAreaUrl(st.area));
     if (!link || !undated) return null;
@@ -23,7 +29,7 @@ export function TravelFrame({ slug }: { slug: string }) {
   }
   if (linked.length === 0) return null;
   const buildDate = new Date(Date.now() + 9 * 3600_000).toISOString().slice(0, 10);
-  return <TravelStops slug={slug} stops={linked} buildDate={buildDate} draft={draft} deep={draft || !!JALAN.deepLink} pixel={(JALAN.deepLink ?? JALAN.fallback)?.pixel} />;
+  return <TravelStops slug={slug} stops={linked} buildDate={buildDate} draft={draft} bannerHtml={banner} pixel={JALAN.deepLink?.pixel} />;
 }
 
 const ESSENTIALS: { key: EssentialKey; name: string; how: string }[] = [
