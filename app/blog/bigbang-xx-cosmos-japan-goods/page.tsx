@@ -18,7 +18,7 @@ import {
   oshiStyles as s,
   type TocItem,
 } from "../_components/oshi/OshiArticle";
-import { GoodsBudget, LiveCountdown } from "../_components/oshi/LiveWidgets";
+import { GoodsBudget } from "../_components/oshi/LiveWidgets";
 import { LIVE_LISTS } from "../_components/oshi/live-lists";
 
 const post = getBlogPost("bigbang-xx-cosmos-japan-goods")!;
@@ -40,15 +40,15 @@ const TOC: TocItem[] = [
   { id: "goods", label: "グッズ全34アイテムと予算計算" },
   { id: "limited", label: "会場限定グッズと、25,000円ごとのフォトカード" },
   { id: "lightstick", label: "20周年ペンライトと応援グッズのルール" },
-  { id: "buy", label: "会場販売・オンライン（YGEX）の買い方" },
-  { id: "entry", label: "入場（AnyPASS）と持ち物" },
+  { id: "buy", label: "オンライン（YGEX）の買い方と、会場販売の記録" },
+  { id: "entry", label: "入場（AnyPASS）と持ち物の記録" },
 ];
 
 const SHOWS = [
   { city: "大阪", venue: "京セラドーム大阪", days: "11/27(金)・28(土)・29(日)", time: "開演18:00／17:00／17:00", href: "/blog/kyocera-dome-osaka-guide", done: true },
-  { city: "名古屋", venue: "バンテリンドーム ナゴヤ", days: "12/5(土)・6(日)", time: "開場15:00・開演17:00", href: "/blog/vantelin-dome-nagoya-guide" },
-  { city: "東京", venue: "東京ドーム", days: "12/13(日)・14(月)・15(火)", time: "13日 17:00開演／14・15日 18:00開演", href: "/blog/tokyo-dome-guide" },
-  { city: "福岡", venue: "みずほPayPayドーム福岡", days: "12/26(土)・27(日)", time: "開場15:00・開演17:00", href: "/blog/paypay-dome-fukuoka-guide" },
+  { city: "名古屋", venue: "バンテリンドーム ナゴヤ", days: "12/5(土)・6(日)", time: "開場15:00・開演17:00", href: "/blog/vantelin-dome-nagoya-guide", done: true },
+  { city: "東京", venue: "東京ドーム", days: "12/13(日)・14(月)・15(火)", time: "13日 17:00開演／14・15日 18:00開演", href: "/blog/tokyo-dome-guide", done: true },
+  { city: "福岡", venue: "みずほPayPayドーム福岡", days: "12/26(土)・27(日)", time: "開場15:00・開演17:00", href: "/blog/paypay-dome-fukuoka-guide", done: true },
 ];
 
 /** 自作の図：4都市のツアーの流れ */
@@ -77,7 +77,7 @@ function TourMap() {
             </text>
             {sh.done && (
               <text x="340" y={y + 25} fontSize="10.5" fontWeight="900" fill="#625b7c" textAnchor="end">
-                開催中〜終了
+                終了
               </text>
             )}
           </g>
@@ -97,35 +97,22 @@ export default function Page() {
           BIGBANG「XX : COSMOS」<mark>日本ドームツアー</mark>のグッズ完全ガイド
         </>
       }
-      heroLead="ツアーの締めくくりは、みずほPayPayドーム福岡の 12/26(土)・27(日)。グッズ売場は両日とも朝9:00から、デジタル整理券はなく、列に並んだ順に買えます。売場の場所、支払い方法、会場ごとに違う限定グッズ、25,000円ごとのフォトカード、20周年ペンライトの電池までまとめました。"
-      stickers={["👑 XX : COSMOS", "🎉 20周年", "🛍️ 全34アイテム", "📅 11/27〜12/27"]}
-      heroExtra={
-        <LiveCountdown
-          shows={[
-            { label: "12/5(土) 名古屋の開演", start: "2026-12-05T17:00:00+09:00" },
-            { label: "12/6(日) 名古屋の開演", start: "2026-12-06T17:00:00+09:00" },
-            { label: "12/13(日) 東京ドームの開演", start: "2026-12-13T17:00:00+09:00" },
-            { label: "12/14(月) 東京ドームの開演", start: "2026-12-14T18:00:00+09:00" },
-            { label: "12/15(火) 東京ドームの開演", start: "2026-12-15T18:00:00+09:00" },
-            { label: "12/26(土) 福岡の開演", start: "2026-12-26T17:00:00+09:00" },
-            { label: "12/27(日) 福岡の開演", start: "2026-12-27T17:00:00+09:00" },
-          ]}
-        />
-      }
-      unofficialNote="この記事は、BIGBANG 20TH ANNIVERSARY 公式サイト（YGEX）・主催者の公演ページなどの公式発表をもとに ToolBoxJP 編集部がまとめた非公式のガイドです。出演者・主催者とは関係ありません。福岡の会場販売は 12/23 の公式発表をもとにしています。出かける前に必ず最新情報を確認してください（2026年12月26日時点）。"
+      heroLead="日本4大ドームの10公演は、12/27(日) の福岡で日程を終えました。グッズ34アイテムの価格と、オンライン（YGEX）で買えるもの・買えないもの、会場ごとに違う限定グッズ、20周年ペンライトの電池までまとめました。東京ドーム公演は、2027年4月に WOWOW と Lemino で見られる予定です。"
+      stickers={["👑 XX : COSMOS", "🎉 20周年", "🛍️ 全34アイテム", "📺 2027年4月 放送・配信"]}
+      unofficialNote="この記事は、BIGBANG 20TH ANNIVERSARY 公式サイト（YGEX）・主催者の公演ページなどの公式発表をもとに ToolBoxJP 編集部がまとめた非公式のガイドです。出演者・主催者とは関係ありません。会場販売の時間は、公演前の公式発表をもとにした記録です。買う前に必ず最新情報を確認してください（2026年12月28日時点）。"
     >
       <p>
-        2006年のデビューから20周年。BIGBANG のワールドツアー「BIGBANG 2026-2027 WORLD TOUR &lt; XX : COSMOS &gt;」の日本公演は、<strong>大阪・名古屋・東京・福岡の4大ドームで全10公演</strong>。大阪・名古屋・東京の8公演が終わり、<strong>残りは 12/26(土)・27(日) のみずほPayPayドーム福岡</strong>だけになりました。11/20 には新曲「GiiiRIP」も配信されました。
+        2006年のデビューから20周年。BIGBANG のワールドツアー「BIGBANG 2026-2027 WORLD TOUR &lt; XX : COSMOS &gt;」の日本公演は、<strong>大阪・名古屋・東京・福岡の4大ドームで全10公演</strong>。11/27 の大阪から始まり、<strong>12/27(日) のみずほPayPayドーム福岡で全日程が終わりました</strong>。11/20 には新曲「GiiiRIP」も配信されました。
       </p>
       <p>
-        グッズは、ツアー共通の34アイテムに加えて、<span className={s.hl}>会場ごとの限定アイテム</span>（スウェットセットアップ・キャップ・お守りなど）が用意されているのが特徴。どの会場で何を買うか、先に決めておきましょう。
+        グッズは、ツアー共通の34アイテムに加えて、<span className={s.hl}>会場ごとの限定アイテム</span>（スウェットセットアップ・キャップ・お守りなど）が用意されていたのが特徴。会場名入りの限定品は、オンラインでは売られません。
       </p>
 
       <Tldr
         items={[
-          <><strong>福岡のグッズ売場は 12/26(土)・27(日) とも 9:00〜終演後（予定）</strong>。公演チケットがなくても買える</>,
-          <>福岡はデジタル整理券なし。待機列に並んだ順に案内。徹夜・早朝からの待機は禁止</>,
-          <>会場のグッズ売場で 25,000円（税込）ごとにフォトカード1枚（ランダム全3種・ペンライトとカプセルトイは対象外）</>,
+          <><strong>日本4都市10公演は 12/27(日) で終了</strong>。会場でのグッズ販売も終わりました</>,
+          <>オンラインは YGEX OFFICIAL SHOP。会場名入りの限定品とカプセルトイは、オンラインでは買えません</>,
+          <>YGEX のオンラインも1会計 25,000円ごとにフォトカード1枚（送料は含まず・ペンライトは対象外）</>,
           <>20周年ペンライト（8,900円）は電池別売り・単4アルカリ3本。公式以外の応援グッズは使えない</>,
         ]}
       />
@@ -165,13 +152,8 @@ export default function Page() {
         </table>
       </div>
       <p className={s.tableNote}>東京の開場は 13日 15:00、14・15日 16:00。大阪 11/27 は開場16:00・開演18:00。出演メンバー・開場/開演時間は予告なく変わることがあります。</p>
-      <Card kind="point" label="福岡公演の当日券（現金のみ）">
-        <p>
-          福岡公演は当日券があります。<strong>各公演日の開場時間（15:00）から開演まで</strong>、みずほPayPayドーム福岡 5ゲートの「当日券売場」で販売（予定枚数に達し次第終了）。支払いは<strong>現金だけ</strong>で、買ったらそのまま入場するため、全員そろって行きます。S指定席・注釈付S指定席は 24,000円、注釈付A指定席は 17,500円（税込）。各公演1人4枚までです。
-        </p>
-      </Card>
       <p>
-        東京ドーム公演の模様は、WOWOW での放送・配信と、Lemino での配信も発表されています（12/26）。
+        <strong>12/15(火) の東京ドーム公演</strong>は、<strong>2027年4月</strong>に WOWOW で放送・配信、Lemino でも配信される予定です。くわしい日時は「後日お知らせ」とされています（12/26 発表）。
       </p>
 
       <H2 id="goods" num={2}>
@@ -262,9 +244,10 @@ export default function Page() {
       </ul>
 
       <H2 id="buy" num={5}>
-        会場販売・オンライン（YGEX）の買い方
+        オンライン（YGEX）の買い方と、会場販売の記録
       </H2>
-      <h3>福岡（12/26・27）の売場と時間</h3>
+      <h3>【終了】福岡（12/26・27）の売場と時間</h3>
+      <p>福岡公演で案内されていた内容の記録です。</p>
       <div className={s.tableWrap} role="region" aria-label="福岡公演の売場と販売時間" tabIndex={0}>
         <table className={s.table}>
           <thead>
@@ -298,17 +281,16 @@ export default function Page() {
       </p>
       <ul>
         <li>
-          <strong>デジタル整理券はありません</strong>。当日の待機列に並んで順に案内されます。係員の案内より前の列は無効で、あとからの合流や場所取りもできません。
+          <strong>デジタル整理券はなし</strong>。当日の待機列に並んだ順の案内とされました。
         </li>
         <li>
-          <strong>公演チケットがなくても買えます</strong>。当日の状況で購入制限がつくことがあります。
+          <strong>公演チケットがなくても買える</strong>と案内されました。
         </li>
         <li>
           <strong>支払い方法：</strong>現金、クレジットカード（一括のみ）、コード決済（PayPay・d払い・au PAY・楽天ペイ・WeChat Pay・Alipay・メルペイ・UnionPay）、電子マネー（iD・QUICPay・交通系IC）。現金とキャッシュレスの併用はできません。
         </li>
-        <li>ペンライトは場内の売場でも販売予定ですが、外の売場で売り切れると場内では買えません。</li>
       </ul>
-      <h3>オンラインと、これまでの会場</h3>
+      <h3>オンラインと、福岡より前の会場</h3>
       <ul>
         <li>
           <strong>オンライン：</strong>YGEX OFFICIAL SHOP で 11/2 から販売（会員登録が必要・発送は11月中旬以降）。会場名入りの限定品やカプセルトイはオンラインでは買えません。
@@ -328,12 +310,9 @@ export default function Page() {
         </li>
         <li>注文後のキャンセル・返品・支払方法や数量の変更はできません（オンライン）。</li>
       </ul>
-      <Card kind="memo" label="会場のファンクラブブース">
-        <p>各会場に V.I.P (JP) 会員向けのファンクラブブースがあり、1公演1回の抽選が引けます。12/27 まで、新規入会・お友達紹介でオリジナルカイロがもらえるキャンペーンも行われています（なくなり次第終了）。福岡でもオリジナルのドリンクとチュロスが、両日とも開場〜終演まで場内の8店舗で数量限定で売られます（オリジナルコースター付き）。</p>
-      </Card>
 
       <H2 id="entry" num={6}>
-        入場（AnyPASS）と持ち物
+        入場（AnyPASS）と持ち物の記録
       </H2>
       <ul>
         <li>チケットはスマホのデジタルチケット「AnyPASS」。発券は東京 12/13 公演が 11/29 8:00〜、12/14 が 11/30 8:00〜、12/15 が 12/1 8:00〜、福岡は 12/26 が 12/12 8:00〜、12/27 が 12/13 8:00〜。同行者には事前に分配しておきましょう（同行者も無料登録と受け取りが必要）。</li>
@@ -352,7 +331,7 @@ export default function Page() {
           { text: "モバイルバッテリー" },
         ]}
       />
-      <MochicoListCard items={list.items} campaign="bigbang-xx-cosmos-japan-goods" placement="footer" href={list.listUrl} tour="BIGBANG「XX : COSMOS」" goodsCount={list.items.length} note="会場ごとの限定品を集める人は、Mochicoのリストで買ったものをチェックしておくと、次の会場で何を買えばいいかすぐ分かります。" />
+      <MochicoListCard items={list.items} campaign="bigbang-xx-cosmos-japan-goods" placement="footer" href={list.listUrl} tour="BIGBANG「XX : COSMOS」" goodsCount={list.items.length} note="会場で買ったものにチェックを入れておくと、オンラインで足りないものだけを確認できます。" />
 
       <OfficialLinks
         items={[
@@ -364,7 +343,6 @@ export default function Page() {
       />
       <Sources
         items={[
-          { href: "https://ygex.jp/bigbang/20th-anniv/news/detail.php?id=1137997", label: "YGEX「福岡公演、当日券販売のご案内」（2026年12月26日）" },
           { href: "https://ygex.jp/bigbang/20th-anniv/news/detail.php?id=1137980", label: "YGEX「東京ドーム公演の模様をWOWOWでTV放送&配信、Leminoでも配信決定！」（2026年12月26日）" },
           { href: "https://ygex.jp/bigbang/20th-anniv/", label: "BIGBANG 20TH ANNIVERSARY Official Website（日程・開場/開演・ニュース）" },
           { href: "https://ygex.jp/bigbang/20th-anniv/goods/items.php?id=1002866", label: "YGEX「JAPAN TOUR グッズ」（ラインナップ・価格・会場限定・フォトカード特典）" },

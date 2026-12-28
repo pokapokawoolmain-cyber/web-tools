@@ -9,7 +9,7 @@ export const contentType = "image/png";
 export default function OpengraphImage() {
   return renderMochicoArticleOg({
     kicker: "推し活ガイド｜M!LK",
-    title: "シャカレボ 愛知公演のグッズ",
-    subLines: ["価格一覧・事前購入と会場受取・", "ペンライトのルール"],
+    title: "シャカレボ グッズ全18種",
+    subLines: ["次は横浜アリーナ 1/15〜17", "価格一覧・カプセルトイ整理券"],
   });
 }

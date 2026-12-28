@@ -10,6 +10,6 @@ export default function OpengraphImage() {
   return renderMochicoArticleOg({
     kicker: "推し活ガイド｜ILLIT",
     title: "PRESS START♥ ENCORE グッズ",
-    subLines: ["全20種の値段・物販の時間", "12/26・27 11:00〜 ララアリーナ"],
+    subLines: ["全20種の値段・合計64,300円", "ララアリーナ公演の記録"],
   });
 }

@@ -43,7 +43,7 @@ export const metadata = mochicoArticleMeta(post, [
 const VENUE_GOODS: BudgetItem[] = (list.items as BudgetItem[]).filter((i) => i.name !== "ONLINE KUJI");
 
 const TOC: TocItem[] = [
-  { id: "schedule", label: "12/19 からの30公演の日程と開場・開演" },
+  { id: "schedule", label: "これからの日程と開場・開演（1/5 熊本〜）" },
   { id: "goods", label: "グッズ20種の価格と予算計算" },
   { id: "buy", label: "会場での買い方（SMART ORDER の整理券）" },
   { id: "kuji", label: "ONLINE KUJI（1回600円・全36種）" },
@@ -54,10 +54,6 @@ const TOC: TocItem[] = [
 
 type Row = { date: string; place: string; venue: string; time: string; href?: string };
 const SCHEDULE: Row[] = [
-  { date: "12/19(土)", place: "愛媛", venue: "松山市民会館 大ホール", time: "17:00／18:00" },
-  { date: "12/20(日)", place: "愛媛", venue: "松山市民会館 大ホール", time: "16:00／17:00" },
-  { date: "12/26(土)", place: "北海道", venue: "札幌文化芸術劇場 hitaru（追加公演）", time: "17:00／18:00" },
-  { date: "12/27(日)", place: "北海道", venue: "札幌文化芸術劇場 hitaru", time: "16:00／17:00" },
   { date: "1/5(火)・6(水)", place: "熊本", venue: "熊本城ホール メインホール", time: "17:00／18:00" },
   { date: "1/10(日)", place: "宮城", venue: "仙台サンプラザホール", time: "17:00／18:00" },
   { date: "1/11(月・祝)", place: "宮城", venue: "仙台サンプラザホール", time: "16:00／17:00" },
@@ -91,31 +87,38 @@ export default function Page() {
           &amp;TEAM「Mark on You」<mark>グッズ</mark>ガイド
         </>
       }
-      heroLead="2026年10月から2027年3月まで全国を回る「2026-2027 &TEAM CONCERT TOUR 'Mark on You'」。1月は熊本・宮城・新潟・大阪・岡山・沖縄へ。グッズ20種の価格と合計、SMART ORDER の整理券での買い方、1回600円の ONLINE KUJI、電源を入れるだけのペンライト、本人確認のルールを公式の案内だけでまとめました。"
+      heroLead="2026年10月から2027年3月まで全国を回る「2026-2027 &TEAM CONCERT TOUR 'Mark on You'」。次は 1/5(火) の熊本。1月は熊本・宮城・新潟・大阪・岡山・沖縄へ。グッズ20種の価格と合計、SMART ORDER の整理券での買い方、1回600円の ONLINE KUJI、電源を入れるだけのペンライト、本人確認のルールを公式の案内だけでまとめました。"
       stickers={["Mark on You", "グッズ20種", "ONLINE KUJI", "全国ツアー"]}
       heroExtra={
         <LiveCountdown
           shows={[
-            { label: "札幌 hitaru 12/26 開演", start: "2026-12-26T18:00:00+09:00" },
-            { label: "札幌 hitaru 12/27 開演", start: "2026-12-27T17:00:00+09:00" },
             { label: "熊本城ホール 1/5 開演", start: "2027-01-05T18:00:00+09:00" },
             { label: "IGアリーナ 2/6 開演", start: "2027-02-06T18:00:00+09:00" },
             { label: "ツアー最終 セキスイハイム スーパーアリーナ", start: "2027-03-27T16:00:00+09:00" },
           ]}
         />
       }
-      unofficialNote="この記事は、&TEAM 公式サイトとツアー特設ページ（日程・チケット・OFFICIAL MERCHANDISE・ONLINE KUJI・注意事項）、商品一覧の画像をもとに ToolBoxJP 編集部がまとめた非公式のガイドです。アーティスト・主催者とは関係ありません。出かける前に必ず公式の最新情報を確認してください（グッズは2026年12月19日、札幌公演のお知らせは12月26日に確認）。"
+      unofficialNote="この記事は、&TEAM 公式サイトとツアー特設ページ（日程・チケット・OFFICIAL MERCHANDISE・ONLINE KUJI・注意事項）、商品一覧の画像をもとに ToolBoxJP 編集部がまとめた非公式のガイドです。アーティスト・主催者とは関係ありません。出かける前に必ず公式の最新情報を確認してください（グッズは2026年12月19日、札幌公演の払い戻しとチケットのお知らせは12月28日に確認）。"
     >
       <p>
-        &amp;TEAM のツアー「<strong>Mark on You</strong>」は、2026年10月の東京ガーデンシアターから始まったホールツアーに、2027年2月からのアリーナ公演が続く全国ツアーです。12/19・20 の<strong>松山</strong>、12/26・27 の<strong>札幌</strong>を経て、2027年3/27 の<strong>宮城・セキスイハイム スーパーアリーナ</strong>まで続きます。
+        &amp;TEAM のツアー「<strong>Mark on You</strong>」は、2026年10月の東京ガーデンシアターから始まったホールツアーに、2027年2月からのアリーナ公演が続く全国ツアーです。12/19・20 の<strong>松山</strong>、12/26・27 の<strong>札幌</strong>が終わり、次は<strong>1/5(火)・6(水) の熊本</strong>。2027年3/27 の<strong>宮城・セキスイハイム スーパーアリーナ</strong>まで続きます。
       </p>
 
-      <Card kind="caution" label="12/26 札幌公演に行けなかった人へ">
+      <Card kind="caution" label="12/26 札幌公演に行けなかった人へ（払い戻しは郵送・1/10〜1/31）">
         <p>
-          12/26(土) の札幌（北海道追加公演）は<strong>予定どおりの開催</strong>と発表されました。大雪による交通機関の運休などで来場が難しかった人には、<strong>チケット代の払い戻し</strong>があります。方法は「後日改めてご案内」とされているので、<strong>チケットは捨てずに保管</strong>してください（入場済みのチケットは対象外）。
+          大雪による交通機関の運休・遅延などで 12/26(土) の札幌（北海道追加公演）に行けなかった人は、チケット代の払い戻しを受けられます。<strong>受付は 2027/1/10(日)〜1/31(日)・当日消印有効</strong>。次の4つを、記録が残る方法（特定記録郵便・簡易書留など）で「株式会社ウエス」へ送ります。
+        </p>
+        <ul>
+          <li>12/26 公演のチケット（半券を切り離したものは無効。送ったチケットは戻りません）</li>
+          <li>予定していた交通のチケットの購入控えの写し（航空券・JRなど）</li>
+          <li>交通機関が出す「遅延証明書」か「運休・欠航証明書」など</li>
+          <li>振込先の口座情報のメモ</li>
+        </ul>
+        <p>
+          郵送代と払い戻し手数料は自分の負担です。<strong>証明書は早めにもらっておきましょう</strong>。送り先の住所とメモの書き方は、<a href="https://www.andteam-official.jp/news/61e83664cff4" target="_blank" rel="noopener noreferrer">公式のお知らせ</a>で確認してください。LUNÉ Membership (GL) の先行で買った人には、ローソンチケットから別にメールが届きます。
         </p>
         <p>
-          この日のメンバー全員ハイタッチ会に当選し、受付をしていない人などは、別の日・別の会場のハイタッチ会に参加できると案内されています。対象と受付時間は公式のお知らせで確認してください。
+          この日のハイタッチ会に当選していて参加できなかった人は、熊本（1/5・6）など別の会場に振り替えて参加できます。会場ごとの受付時間は<a href="https://www.andteam-official.jp/news/f08faf0eb7e9" target="_blank" rel="noopener noreferrer">公式のお知らせ</a>にあります。
         </p>
       </Card>
 
@@ -134,9 +137,9 @@ export default function Page() {
       <Toc items={TOC} />
 
       <H2 id="schedule" num={1}>
-        12/19 からの30公演の日程と開場・開演
+        これからの日程と開場・開演（1/5 熊本〜）
       </H2>
-      <p>12/19 以降の公演です（開場／開演）。10〜12月前半の東京・静岡・岩手・愛知・大阪・広島・福岡・石川は終了しています。</p>
+      <p>2027年の公演です（開場／開演）。2026年の東京・静岡・岩手・愛知・大阪・広島・福岡・石川・愛媛・北海道は終了しています。</p>
       <div className={s.tableWrap} role="region" aria-label="Mark on You の日程" tabIndex={0}>
         <table className={s.table}>
           <thead>
@@ -167,6 +170,9 @@ export default function Page() {
         ]}
       />
       <p className={s.tableNote}>3歳以上はチケットが必要で、3歳未満は入場できません。別途プレイガイド手数料がかかります。アリーナ公演の会場販売の詳細は「後日お知らせ」とされています。</p>
+      <p>
+        <strong>アリーナ公演のチケットは先着で受付中</strong>です。プレイガイド先着先行が 12/26(土) 13:00〜1/13(水) 23:00（ローチケ・イープラス・チケットぴあ・NOL・LINE）。予定枚数になると終わり、買える公演と席種はサイトごとに違います。
+      </p>
 
       <H2 id="goods" num={2}>
         グッズ20種の価格と予算計算

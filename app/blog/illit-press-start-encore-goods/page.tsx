@@ -19,7 +19,7 @@ import {
   oshiStyles as s,
   type TocItem,
 } from "../_components/oshi/OshiArticle";
-import { GoodsBudget, LiveCountdown } from "../_components/oshi/LiveWidgets";
+import { GoodsBudget } from "../_components/oshi/LiveWidgets";
 import type { BudgetItem } from "../_components/oshi/LiveWidgets";
 import { LIVE_LISTS } from "../_components/oshi/live-lists";
 
@@ -68,7 +68,7 @@ const VENUE_GOODS: BudgetItem[] = [
 const TOC: TocItem[] = [
   { id: "schedule", label: "4日間の開場・開演とチケット" },
   { id: "goods", label: "会場グッズ20種の価格と予算計算" },
-  { id: "buy", label: "物販の時間・整理券・支払い・特典" },
+  { id: "buy", label: "【終了】物販の時間・整理券・支払い・特典" },
   { id: "capsule", label: "カプセルトイ（1回600円）" },
   { id: "member", label: "GLLIT 会員の特典とお見送り会" },
   { id: "rules", label: "本人確認・禁止事項・ペンライト" },
@@ -86,31 +86,21 @@ export default function Page() {
           ILLIT「PRESS START♥ ENCORE」<mark>グッズ</mark>ガイド
         </>
       }
-      heroLead="12/23・24・26・27 に LaLa arena TOKYO-BAY で開かれる「ILLIT LIVE 'PRESS START♥' ENCORE in JAPAN」。会場で売られるグッズ20種の価格、物販の時間と整理券、5,000円ごとのフォトカード特典、カプセルトイ、本人確認の3点セットを、公式の案内だけでまとめました。"
-      stickers={["12/26・27 物販 11:00〜", "整理券 10:00〜", "グッズ20種", "ララアリーナ"]}
-      heroExtra={
-        <LiveCountdown
-          shows={[
-            { label: "12/23(水) 開演", start: "2026-12-23T18:30:00+09:00" },
-            { label: "12/26(土) 開演", start: "2026-12-26T17:00:00+09:00" },
-            { label: "12/27(日) 千秋楽 開演", start: "2026-12-27T17:00:00+09:00" },
-          ]}
-        />
-      }
-      unofficialNote="この記事は、ILLIT 日本公式サイトのお知らせ（会場販売・本人確認・注意事項・会員特典）と商品画像、HYBE JAPAN の公演特設ページをもとに ToolBoxJP 編集部がまとめた非公式のガイドです。アーティスト・主催者とは関係ありません。出かける前に必ず公式の最新情報を確認してください（2026年12月24日時点）。"
+      heroLead="LaLa arena TOKYO-BAY で開かれた「ILLIT LIVE 'PRESS START♥' ENCORE in JAPAN」は、12/27(日) に終わりました。会場で売られたグッズ20種の価格と、物販の時間、フォトカード特典、カプセルトイの記録です。買ったものの確認や、次の公演の予算づくりに使えます。"
+      stickers={["12/27 で公演終了", "全部で64,300円", "グッズ20種", "ララアリーナ"]}
+      unofficialNote="この記事は、ILLIT 日本公式サイトのお知らせ（会場販売・本人確認・注意事項・会員特典）と商品画像、HYBE JAPAN の公演特設ページをもとに ToolBoxJP 編集部がまとめた非公式のガイドです。アーティスト・主催者とは関係ありません。販売時間や買い方は公演のときの記録です（2026年12月28日時点）。"
     >
       <p>
-        ILLIT の日本ツアー「PRESS START♥」のアンコール公演が、千葉・船橋の <strong>LaLa arena TOKYO-BAY</strong> で4日間開かれます。グッズは<span className={s.hl}>アンコールの新作14種に、前ツアーの再販4種と「ENCORE Official Merch.」2種</span>を合わせた20種です。
+        ILLIT の日本ツアー「PRESS START♥」のアンコール公演が、千葉・船橋の <strong>LaLa arena TOKYO-BAY</strong> で4日間開かれ、<strong>12/27(日) に終わりました</strong>。グッズは<span className={s.hl}>アンコールの新作14種に、前ツアーの再販4種と「ENCORE Official Merch.」2種</span>を合わせた20種です。
       </p>
 
       <Tldr
         items={[
-          <>12/23(水)・24(木)は開場17:00・開演18:30、12/26(土)・27(日)は開場15:30・開演17:00</>,
-          <>物販は12/26(土)・27(日)とも <strong>11:00〜16:30</strong>、整理券の発券は <strong>10:00〜16:20</strong>。チケットがなくても買えます</>,
+          <>公演は 12/27(日) で終わり、<strong>会場でのグッズ販売も終わりました</strong></>,
+          <>公演後の通販は、12/28 時点で公式サイトのお知らせに見当たりません（未確認）</>,
           <>会場グッズ20種を1つずつ買うと合計 64,300円（メンバー違いは1つ、ランダムは1回分）</>,
-          <>会場販売は SMART ORDER のデジタル整理券。支払いは現金・カード・交通系IC・電子マネー・QR</>,
-          <>1回の会計で税込5,000円ごとに特典フォトカードを1枚プレゼント（カプセルトイは対象外）</>,
-          <>MOKA さんはお見送り会に参加せず、4人で実施と案内されています</>,
+          <>会場販売は SMART ORDER のデジタル整理券制（11:00〜や13:00〜）。支払いは現金・カード・交通系IC・電子マネー・QR</>,
+          <>特典フォトカードは、1回の会計で税込5,000円ごとに1枚（カプセルトイは対象外）でした</>,
         ]}
       />
 
@@ -196,8 +186,9 @@ export default function Page() {
       </ul>
 
       <H2 id="buy" num={3}>
-        物販の時間・整理券・支払い・特典
+        【終了】物販の時間・整理券・支払い・特典
       </H2>
+      <p>12/23〜27 の公演で案内されていた内容の記録です。</p>
       <div className={s.tableWrap} role="region" aria-label="物販の時間" tabIndex={0}>
         <table className={s.table}>
           <thead>
@@ -221,9 +212,9 @@ export default function Page() {
           </tbody>
         </table>
       </div>
-      <p className={s.tableNote}>場所は LaLa arena TOKYO-BAY のサブアリーナ。混雑で開始時間が変わることがあります。出典：ILLIT 日本公式サイト（2026年12月24日確認）。</p>
+      <p className={s.tableNote}>場所は LaLa arena TOKYO-BAY のサブアリーナ。混雑で開始時間が変わることがあります。出典：ILLIT 日本公式サイト（公演中の 2026年12月24日に確認）。</p>
       <p>
-        <strong>その日のチケットを持っていない人も買えます</strong>。整理券は先着順で、順番が来るとメールで知らせが届きます。売り切れの情報は、12/24時点で公式サイトのお知らせには出ていません。
+        <strong>その日のチケットを持っていない人も買えます</strong>。整理券は先着順で、順番が来るとメールで知らせが届きます。
       </p>
       <ul>
         <li>
@@ -238,10 +229,10 @@ export default function Page() {
         </li>
         <li>交換は不良品のみ、購入当日にレシートを持って。開演直前に買うと開演に間に合わないことがあると注意されています。</li>
       </ul>
-      <Bubble>土日は整理券が10時、販売が11時から。開場は15時30分だから、グッズを先に買ってからゆっくり入場できるよ。整理券は呼ばれてから一定時間で無効になるから、会場の近くで待とう。</Bubble>
+      <Bubble>ランダムの缶バッジやキーホルダーは、何が出たか忘れないうちに記録しておくと、交換のときに迷わないよ。</Bubble>
       <h3>会場CDの特典</h3>
       <p>
-        会場では 5th Mini Album ‘BREAK EVEN’ の CD も、グッズと同じ時間に売られる予定です。1枚買うごとに、会場限定絵柄のセルフィーフォトカード（全4種からランダム1枚）がもらえ、「メンバー全員撮影可能お見送り会」（各日50名、4人で実施予定）の抽選に1回参加できます。
+        会場では 5th Mini Album ‘BREAK EVEN’ の CD も、グッズと同じ時間に売られると案内されていました。1枚買うごとに、会場限定絵柄のセルフィーフォトカード（全4種からランダム1枚）がもらえ、「メンバー全員撮影可能お見送り会」（各日50名、4人で実施予定）の抽選に1回参加できます。
       </p>
       <ul>
         <li>価格は、BURNING・QUIET・MAD の3形態が3,300円、Photo Dump ver. が2,860円、GLLIT ver. が2,530円（税込）。</li>
