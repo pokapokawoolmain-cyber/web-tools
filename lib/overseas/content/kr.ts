@@ -10,6 +10,8 @@ const GOODS = "https://reissuerecords.net/goods/";
 const TEE = "https://shop.kenshiyonezu.jp/blogs/news/20261222-2";
 const TENSO = "https://shop.kenshiyonezu.jp/blogs/news/%E3%81%8A%E7%9F%A5%E3%82%89%E3%81%9B";
 const LN_FAQ = "https://www.livenation.kr/en/faq";
+const YK_SHOP = "https://shop.kenshiyonezu.jp/";
+const CTS = "https://news.cts.com.tw/cts/entertain/202612/202612273116328.html";
 const NATE = "https://news.nate.com/view/20261017n00469";
 const SHUTTLE = "https://www.inspireresorts.com/pdfs/Arena_Shuttle_Info_K.pdf";
 const LIVET = "https://x.com/LIVET_KR/status/2127341882074378310";
@@ -26,7 +28,7 @@ export const KR_POSTS: OverseasPost[] = [
   {
     region: "kr",
     slug: "yonezu-ghost-korea-goods",
-    updatedAt: "2026-12-25",
+    updatedAt: "2026-12-28",
     kind: "live",
     cluster: "yonezu-ghost",
     title: "요네즈 켄시 내한 굿즈 2027｜GHOST 공식 21종 가격・원화 환산",
@@ -39,8 +41,8 @@ export const KR_POSTS: OverseasPost[] = [
     og: { kicker: "2027/1/14・16・17 인스파이어 아레나", title: "요네즈 켄시 내한 굿즈", lines: ["GHOST 공식 21종 가격", "원화 환산・구매 방법"] },
     tldr: [
       "일본 공식 굿즈는 **21종, 700엔~15,000엔**. 하나씩 다 사면 {¥107800}입니다.",
-      "내한 공연장의 판매 시간, 품목, 원화 가격은 **아직 발표되지 않았습니다**(12/25 확인). 먼저 열리는 타이베이 공연은 20종의 현지 가격(NT$200~3,900)이 공개됐습니다.",
-      "공식이 ‘월드투어 공연장에서 판매한다’고 밝힌 상품은 **GHOST WORLD TOUR TEE**입니다. 일본 공식 온라인 스토어에서도 12/24부터 **수량 한정으로 판매 중**입니다.",
+      "내한 공연장의 판매 시간, 품목, 원화 가격은 **아직 발표되지 않았습니다**(12/28 확인). 12/26・27에 끝난 타이베이 공연에서는 20종을 NT$200~3,900에 판매했습니다.",
+      "공식이 ‘월드투어 공연장에서 판매한다’고 밝힌 상품은 **GHOST WORLD TOUR TEE**입니다. 일본 공식 온라인 스토어에서도 12/24부터 **수량 한정으로 판매 중**이며, 12/28에는 모든 사이즈가 남아 있었습니다.",
     ],
     sections: [
       {
@@ -65,7 +67,7 @@ export const KR_POSTS: OverseasPost[] = [
         blocks: [
           { t: "p", text: "일본 투어에서 판매한 공식 굿즈의 세금 포함 정가입니다. 내한 공연에서 전부 판매한다는 뜻은 아니며, 현장 가격은 달라질 수 있습니다. 사고 싶은 것을 누르면 합계가 나옵니다." },
           { t: "picker", currency: "JPY", items: yonezuItems("ko") },
-          { t: "card", kind: "point", label: "월드투어 한정", text: "**GHOST WORLD TOUR TEE**는 {¥5500}이며, 일본 국내 투어에서는 팔지 않았던 상품입니다. 타이베이 공연에서는 이 티셔츠를 포함한 20종을 팔며, 티셔츠는 NT$1,450입니다. 한국에서 같은 품목이 나온다는 발표는 아직 없습니다." },
+          { t: "card", kind: "point", label: "월드투어 한정", text: "**GHOST WORLD TOUR TEE**는 {¥5500}이며, 일본 국내 투어에서는 팔지 않았던 상품입니다. 12/26・27 타이베이 공연에서는 이 티셔츠를 포함한 20종을 팔았고, 티셔츠는 NT$1,450이었습니다. 한국에서 같은 품목이 나온다는 발표는 아직 없습니다." },
           { t: "cta", title: "살 것, 산 것을 한눈에", text: "Mochico에 사고 싶은 굿즈를 적어 두면 합계와 수집률이 자동으로 계산됩니다. 친구와 목록을 공유해도 내가 산 것은 나만 볼 수 있습니다. 화면은 한국어로 나옵니다.", href: "/mochico/kr", label: "Mochico 살펴보기" },
         ],
       },
@@ -105,11 +107,12 @@ export const KR_POSTS: OverseasPost[] = [
             ],
           },
           { t: "p", text: "공연장까지 가는 길과 무료 셔틀 막차는 [인스파이어 아레나 가이드](/blog/kr/inspire-arena-guide)에 정리했습니다. 굿즈를 사려고 일찍 간다면 셔틀 시작 시간부터 확인하세요. **공연 시작 5시간 전**부터 운행합니다." },
+          { t: "card", kind: "memo", label: "타이베이에서 있었던 일", text: `타이베이에서는 판매 장소가 공연장 밖에 따로 있었고, 첫날 줄 안내가 혼란스럽다는 불만이 나와 주최사가 사과했습니다. 예약 상품을 받지 못한 사람에게는 무료 택배 발송이나 환불을 안내했습니다([CTS 뉴스, 중국어](${CTS})). 한국도 같은 방식이라는 뜻은 아니지만, 공지가 나오면 판매 장소부터 확인하고 시간을 넉넉히 잡으세요.` },
         ],
       },
     ],
     faqs: [
-      { q: "요네즈 켄시 내한 공연에서 굿즈를 파나요?", a: "공식 사이트는 GHOST WORLD TOUR TEE를 월드투어 공연장에서 판매한다고 안내합니다. 한국 공연장의 판매 시간과 품목은 12/25 기준 아직 발표되지 않았습니다." },
+      { q: "요네즈 켄시 내한 공연에서 굿즈를 파나요?", a: "공식 사이트는 GHOST WORLD TOUR TEE를 월드투어 공연장에서 판매한다고 안내합니다. 한국 공연장의 판매 시간과 품목은 12/28 기준 아직 발표되지 않았습니다." },
       { q: "한국에서는 얼마에 파나요?", a: "원화 가격은 미발표입니다. 이 글의 원화는 일본 정가를 환율로 바꾼 참고 금액입니다." },
       { q: "일본 공식 스토어에서 한국으로 바로 배송되나요?", a: "바로 배송되지 않습니다. 공식 스토어는 해외에 사는 사람에게 배송 대행 서비스 tenso.com을 이용하는 방법을 안내하고 있습니다." },
       { q: "가장 비싼 굿즈와 싼 굿즈는?", a: "GHOST 재킷이 {¥15000}으로 가장 비싸고, 스티커와 가챠(1회)가 {¥700}으로 가장 저렴합니다." },
@@ -122,6 +125,8 @@ export const KR_POSTS: OverseasPost[] = [
       { href: LN_FAQ, label: "라이브네이션코리아 FAQ" },
       { href: NATE, label: "네이트 연예 (공연 시작 시간 보도)" },
       { href: "https://www.facebook.com/bigart.tw", label: "타이베이 주최사 BIG ART (현지 가격, 중국어)" },
+      { href: CTS, label: "CTS 뉴스 (타이베이 굿즈 수령과 주최사 사과, 중국어, 2026/12/27)" },
+      { href: YK_SHOP, label: "KENSHI YONEZU ONLINE STORE (2026/12/28 재고 확인, 일본어)" },
     ],
     events: ([["2027-01-14", "19:30"], ["2027-01-16", "19:00"], ["2027-01-17", "19:00"]] as const).map(([d, h]) => ({
       name: "요네즈 켄시 GHOST 내한 공연", performer: "Kenshi Yonezu", start: `${d}T${h}:00+09:00`, venue: "인스파이어 아레나", city: "인천", country: "KR", url: NOL,
