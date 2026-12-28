@@ -19,6 +19,7 @@ import {
   oshiStyles as s,
   type TocItem,
 } from "../_components/oshi/OshiArticle";
+import { TravelFrame } from "@/components/affiliate/frames";
 import { GoodsBudget, LiveCountdown } from "../_components/oshi/LiveWidgets";
 import { LIVE_LISTS } from "../_components/oshi/live-lists";
 
@@ -155,6 +156,8 @@ export default function Page() {
       <p>
         日本ではこのあと、バンテリンドーム ナゴヤ（12/26・27）、みずほPayPayドーム福岡（2027/2/6・7）、京セラドーム大阪（2027/2/19・20）と続きます。これらの会場のグッズ販売（会場受取・会場販売）と、ツアー後の通販は、12/4 時点で公式の告知がありません。発表され次第この記事に追記します。
       </p>
+
+      <TravelFrame slug={post.slug} />
 
       <H2 id="goods" num={2}>
         グッズ全25アイテムと予算計算

@@ -13,6 +13,8 @@ export function ArticleLinkTracker({ slug, children }: { slug: string; children:
     const onClick = (e: MouseEvent) => {
       const a = (e.target as Element | null)?.closest?.("a[href]");
       if (!a || !el.contains(a)) return;
+      // アフィリエイト枠は affiliate_click で別に数える（公式サイトへの送客に混ぜない）
+      if (a.closest("[data-affiliate]")) return;
       // 目次などのページ内リンク（#...）は classify で除外される
       const hit = classifyArticleLink(a.getAttribute("href") ?? "", window.location.origin, window.location.pathname);
       if (!hit) return;

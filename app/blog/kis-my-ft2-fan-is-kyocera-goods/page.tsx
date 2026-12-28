@@ -18,6 +18,7 @@ import {
   oshiStyles as s,
   type TocItem,
 } from "../_components/oshi/OshiArticle";
+import { TravelFrame } from "@/components/affiliate/frames";
 import { GoodsBudget, LiveCountdown } from "../_components/oshi/LiveWidgets";
 import { LIVE_LISTS } from "../_components/oshi/live-lists";
 import { DateCards } from "../_components/oshi/DateCards";
@@ -148,6 +149,8 @@ export default function Page() {
       <p>
         会場の行き方やロッカーは「<Link href="/blog/kyocera-dome-osaka-guide">京セラドーム大阪 完全ガイド</Link>」、2月の東京公演は「<Link href="/blog/tokyo-dome-guide">東京ドーム完全ガイド</Link>」で解説しています。
       </p>
+
+      <TravelFrame slug={post.slug} />
 
       <H2 id="goods" num={2}>
         グッズ全11アイテムと予算計算

@@ -14,6 +14,8 @@
     "test:mochico-i18n": "tsx scripts/test-mochico-i18n.ts",
     "test:mochico-icons": "tsx scripts/test-mochico-icons.ts",
     "test:ai-tools": "tsx scripts/test-ai-tools.ts",
+    "test:affiliate": "tsx scripts/test-affiliate.ts",
+    "check:affiliate-areas": "tsx scripts/check-affiliate-areas.ts",
     "test:words": "tsx scripts/test-imikotoba.ts && tsx scripts/test-keigo.ts",
     "test:e2e:workspace": "playwright test -c playwright.workspace.config.ts",
     "gsc:fetch": "tsx scripts/gsc-weekly-fetch.ts",

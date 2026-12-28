@@ -20,6 +20,7 @@ import {
   oshiStyles as s,
   type TocItem,
 } from "../_components/oshi/OshiArticle";
+import { TravelFrame } from "@/components/affiliate/frames";
 import { GoodsBudget, LiveCountdown } from "../_components/oshi/LiveWidgets";
 import type { BudgetItem } from "../_components/oshi/LiveWidgets";
 import { LIVE_LISTS } from "../_components/oshi/live-lists";
@@ -228,6 +229,8 @@ export default function Page() {
         ]}
       />
       <p className={s.tableNote}>行けなくなったときは、公式チケットトレードに出品できます（詳しくはツアーページ）。</p>
+
+      <TravelFrame slug={post.slug} />
 
       <H2 id="goods" num={2}>
         会場グッズ全26種の価格と予算計算

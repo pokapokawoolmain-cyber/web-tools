@@ -19,6 +19,7 @@ import {
   oshiStyles as s,
   type TocItem,
 } from "../_components/oshi/OshiArticle";
+import { TravelFrame } from "@/components/affiliate/frames";
 import { GoodsBudget, LiveCountdown } from "../_components/oshi/LiveWidgets";
 import { LIVE_LISTS } from "../_components/oshi/live-lists";
 
@@ -127,6 +128,8 @@ export default function Page() {
         </table>
       </div>
       <p className={s.tableNote}>出典：BE:FIRST 公式サイト ツアーページ「SCHEDULE」（2026年12月20日確認）。開場・開演時間は変わることがあります。</p>
+      <TravelFrame slug={post.slug} />
+
       <Stats
         items={[
           { num: <>10<small>公演</small></>, label: "5つのドーム（1/11〜4/4）" },

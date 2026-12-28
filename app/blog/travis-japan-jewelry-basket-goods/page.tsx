@@ -19,6 +19,7 @@ import {
   oshiStyles as s,
   type TocItem,
 } from "../_components/oshi/OshiArticle";
+import { TravelFrame } from "@/components/affiliate/frames";
 import { GoodsBudget, LiveCountdown } from "../_components/oshi/LiveWidgets";
 import { LIVE_LISTS } from "../_components/oshi/live-lists";
 
@@ -131,6 +132,8 @@ export default function Page() {
         </table>
       </div>
       <p className={s.tableNote}>出典：STARTO ENTERTAINMENT 公式サイトの公演ページ「SCHEDULE」（2026年12月20日確認）。開場時間は公式ページに書かれていません。</p>
+      <TravelFrame slug={post.slug} />
+
       <Stats
         items={[
           { num: <>30<small>公演</small></>, label: "8会場（2027/1/4〜5/23）" },

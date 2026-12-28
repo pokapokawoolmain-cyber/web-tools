@@ -19,6 +19,7 @@ import {
   oshiStyles as s,
   type TocItem,
 } from "../_components/oshi/OshiArticle";
+import { TravelFrame } from "@/components/affiliate/frames";
 import { GoodsBudget, LiveCountdown } from "../_components/oshi/LiveWidgets";
 import { LIVE_LISTS } from "../_components/oshi/live-lists";
 import { DateCards } from "../_components/oshi/DateCards";
@@ -147,6 +148,8 @@ export default function Page() {
         </table>
       </div>
       <p className={s.tableNote}>出典：TOMORROW X TOGETHER JAPAN OFFICIAL SITE の開催決定のお知らせ。会場名から各会場のガイドへ移動できます。</p>
+      <TravelFrame slug={post.slug} />
+
       <Stats
         items={[
           { num: <>16,500<small>円</small></>, label: "指定席（税込）" },
