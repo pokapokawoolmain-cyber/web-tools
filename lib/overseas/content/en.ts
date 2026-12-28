@@ -11,6 +11,8 @@ const GOODS = "https://reissuerecords.net/goods/";
 const TEE = "https://shop.kenshiyonezu.jp/blogs/news/20261222-2";
 const TENSO = "https://shop.kenshiyonezu.jp/blogs/news/%E3%81%8A%E7%9F%A5%E3%82%89%E3%81%9B";
 const BIGART = "https://www.facebook.com/bigart.tw";
+const CTS = "https://news.cts.com.tw/cts/entertain/202612/202612273116328.html";
+const YK_SHOP = "https://shop.kenshiyonezu.jp/";
 const TM_YONEZU = "https://ticketmaster.sg/activity/detail/27sg_kenshiyonezu";
 const SOZO = "https://yoasobi.sozolive.asia/";
 const SHOP = "https://shop.sozo.sg/yoasobi-singapore2027";
@@ -34,21 +36,21 @@ export const EN_POSTS: OverseasPost[] = [
   {
     region: "en",
     slug: "kenshi-yonezu-ghost-world-tour-merch",
-    updatedAt: "2026-12-25",
+    updatedAt: "2026-12-28",
     kind: "live",
     cluster: "yonezu-ghost",
     title: "Kenshi Yonezu GHOST World Tour Merch 2026-27: Prices and Dates",
-    description: "All 21 official Kenshi Yonezu GHOST merch items with yen prices and US dollar estimates, the 15 world tour dates, how to buy the GHOST World Tour Tee online from overseas, and the official Taipei venue prices.",
+    description: "All 21 official Kenshi Yonezu GHOST merch items with yen prices and US dollar estimates, the 15 world tour dates, how to buy the GHOST World Tour Tee online from overseas, and what Taipei charged at the venue.",
     keywords: ["kenshi yonezu merch", "kenshi yonezu ghost merch", "kenshi yonezu tour merch", "kenshi yonezu merch 2026", "kenshi yonezu tour dates", "kenshi yonezu singapore merch"],
     h1: "Kenshi Yonezu GHOST world tour merch: prices, dates and how to buy",
-    lead: "Fifteen shows in eleven cities, and an official merch page that is only in Japanese. Here is the full list in English, with dollar estimates you can add up yourself.",
+    lead: "The world tour opened in Taipei on December 26 and 27, with ten more cities to come, and the official merch page is only in Japanese. Here is the full list in English, with dollar estimates you can add up yourself.",
     stickers: ["11 cities", "15 shows", "21 items", "USD estimates"],
     publishedAt: "2026-12-23",
     og: { kicker: "World Tour 2026-2027", title: "Kenshi Yonezu GHOST merch guide", lines: ["All 21 official items with prices", "Tour dates and how to buy"] },
     tldr: [
       "There are **21 official items from ¥700 to ¥15,000**. One of each comes to {¥107800}.",
-      "**Taipei is the first world tour stop with published venue prices**: 20 items from NT$200 to NT$3,900. The GHOST WORLD TOUR TEE is NT$1,450 there and {¥5500} in Japan.",
-      "The tee went on sale at the official Japanese online store on December 24 and is sold **while stock lasts**. The store ships within Japan only, so you'll need a forwarding service.",
+      "**The Taipei shows are over, and merch sales there have ended.** The venue sold 20 items from NT$200 to NT$3,900. The GHOST WORLD TOUR TEE was NT$1,450 there and is {¥5500} in Japan.",
+      "The tee went on sale at the official Japanese online store on December 24 and is sold **while stock lasts**. All sizes were still available on December 28. The store ships within Japan only, so you'll need a forwarding service.",
     ],
     sections: [
       {
@@ -58,7 +60,7 @@ export const EN_POSTS: OverseasPost[] = [
           {
             t: "table", caption: "Kenshi Yonezu GHOST world tour dates", head: ["Date", "Show", "Tickets"],
             rows: [
-              ["Dec\u00a026-27", "**Taipei** Taipei Dome", "[Promoter site](https://yk2026.abigart.com/)"],
+              ["Dec\u00a026-27", "**Taipei** Taipei Dome", "Finished"],
               ["Jan 14, 16, 17", "**Seoul (Incheon)** INSPIRE Arena", "[NOL](https://world.nol.com/en/ticket/products/26015024)"],
               ["Jan\u00a029-30", "**Singapore** Singapore Indoor Stadium", `[Ticketmaster](${TM_YONEZU})`],
               ["Feb\u00a04", "**Oakland** Oakland Arena", "[Ticketmaster](https://www.ticketmaster.com/kenshi-yonezu-20262027-world-tour-ghost-oakland-california-02-04-2027/event/1C006546DA0E4865)"],
@@ -70,7 +72,7 @@ export const EN_POSTS: OverseasPost[] = [
               ["Feb\u00a026", "**Paris** Accor Arena", "[Live Nation](https://www.livenation.fr/event/kenshi-yonezu-2026-2027-world-tour-ghost-paris-tickets-edp1702460)"],
               ["Feb\u00a028", "**Amsterdam** Ziggo Dome", "[Live Nation](https://www.livenation.nl/event/kenshi-yonezu-2026-2027-world-tour-ghost-amsterdam-tickets-edp1704606)"],
             ],
-            note: `Taipei is in December 2026. All other dates are in 2027. Source: [REISSUE RECORDS](${TOUR}), Kenshi Yonezu's official site.`,
+            note: `Taipei was in December 2026. All other dates are in 2027. Source: [REISSUE RECORDS](${TOUR}), Kenshi Yonezu's official site.`,
           },
         ],
       },
@@ -89,16 +91,16 @@ export const EN_POSTS: OverseasPost[] = [
         title: "What each city has announced",
         blocks: [
           {
-            t: "table", caption: "Merch announcements by city", head: ["City", "Status on December 25"],
+            t: "table", caption: "Merch announcements by city", head: ["City", "Status on December 28"],
             rows: [
-              ["Taipei", `Sales run 11:00-17:30 and 20:00-21:00 on both days, at Songshan Cultural and Creative Park Warehouse 3 ([promoter's post](${BIGART})). 20 items, NT$200 to NT$3,900, 2 per item (colors and sizes counted separately). You need a queue ticket during the day but not from 20:00.`],
+              ["Taipei", `**Finished.** Sales were scheduled for 11:00-17:30 and 20:00-21:00 on both days at Songshan Cultural and Creative Park Warehouse 3 ([promoter's post](${BIGART})). There were 20 items, with a limit of 2 per item (colors and sizes counted separately). Daytime sales needed a queue ticket. We found no notice of further sales in Taiwan.`],
               ["Seoul", "Not announced. Live Nation Korea says show notices usually go up at least a week before."],
               ["Singapore", "Not announced. Shows start at 8:00 pm on both nights."],
               ["North America, Mexico and Europe", "We found no official merch details. Check your ticket page and the venue's site in the week of the show."],
             ],
           },
           {
-            t: "table", caption: "Taipei venue prices compared with Japan", head: ["Item", "Taipei", "Japan"],
+            t: "table", caption: "What Taipei charged, compared with Japan", head: ["Item", "Taipei", "Japan"],
             rows: [
               ["Jacket", "NT$3,900", "{¥15000}"],
               ["Zip hoodie", "NT$3,150", "{¥12000}"],
@@ -111,7 +113,7 @@ export const EN_POSTS: OverseasPost[] = [
             ],
             note: `Taipei prices are from the [promoter's December 24 post](${BIGART}). Prices in other cities may differ. The full list is in our [Taipei guide (in Chinese)](/blog/tw/yonezu-ghost-taipei-goods).`,
           },
-          { t: "p", text: "In Taipei, the stand is outside the venue and opens four hours before doors. Your city may do it differently, but it's a good reason to check for a separate merch location before you travel." },
+          { t: "card", kind: "memo", label: "What Taipei can teach you", text: `The stand was outside the dome and was due to open four hours before doors. Even so, fans complained about confusing lines on the first day, and the promoter apologized. People who hadn't collected their pre-orders were offered free home delivery or a refund ([CTS News, in Chinese](${CTS})). Your city may do it differently, but check for a separate merch location and leave extra time.` },
           { t: "p", text: "Going to the Singapore shows? Our [guide to The Kallang](/blog/en/the-kallang-concert-guide) covers the bag size limit, lockers and the closest MRT stations." },
         ],
       },
@@ -121,20 +123,20 @@ export const EN_POSTS: OverseasPost[] = [
         blocks: [
           {
             t: "ol", items: [
-              `**Check the sale time.** The [GHOST WORLD TOUR TEE](${TEE}) went on sale on December 24 and ends when it sells out. The limit is 3 per person across all sizes.`,
+              `**Check the sale time.** The [GHOST WORLD TOUR TEE](${TEE}) went on sale on December 24 and ends when it sells out. The limit is 3 per person across all sizes. Most of the other tour items were also in stock at the [store](${YK_SHOP}) on December 28, though some sizes had sold out.`,
               `**Get a Japanese address.** The store's [note for overseas customers](${TENSO}) explains how to use tenso.com, a forwarding service. You register, verify your identity and receive an address in Japan.`,
               "**Order with that address.** Shipping within Japan is a flat {¥900}.",
               "**Pay for the second leg.** The forwarding service charges international shipping once your parcel arrives there. Import tax may apply in your country.",
             ],
           },
-          { t: "card", kind: "caution", label: "Allow time", text: "The store says the tee ships about 2 to 4 weeks after payment, and forwarding comes on top of that. An order placed now won't reach you for Taipei, and Seoul or Singapore would be tight." },
+          { t: "card", kind: "caution", label: "Allow time", text: "The store says the tee ships about 2 to 4 weeks after payment, and forwarding comes on top of that. An order placed now is unlikely to arrive before the Seoul shows, and Singapore would be tight." },
           { t: "p", text: "Orders can't be cancelled or changed once they're placed, so check your size first. The store also warns that it can't vouch for anything sold outside the official store and the venues." },
         ],
       },
     ],
     faqs: [
-      { q: "Will Kenshi Yonezu merch be sold at the world tour venues?", a: "Yes, at least one item. The official site says the GHOST WORLD TOUR TEE is sold at world tour venues. In Taipei, the promoter is selling 20 items. Other cities haven't published a list yet." },
-      { q: "How much is Kenshi Yonezu tour merch?", a: "In Japan, prices run from ¥700 for stickers or one gacha try to ¥15,000 for the jacket. T-shirts are ¥5,000 to ¥5,500. In Taipei, venue prices run from NT$200 to NT$3,900. Other cities haven't announced theirs." },
+      { q: "Will Kenshi Yonezu merch be sold at the world tour venues?", a: "Yes, at least one item. The official site says the GHOST WORLD TOUR TEE is sold at world tour venues. In Taipei, the promoter sold 20 items. Other cities haven't published a list yet." },
+      { q: "How much is Kenshi Yonezu tour merch?", a: "In Japan, prices run from ¥700 for stickers or one gacha try to ¥15,000 for the jacket. T-shirts are ¥5,000 to ¥5,500. In Taipei, venue prices ran from NT$200 to NT$3,900. Other cities haven't announced theirs." },
       { q: "Does the official store ship outside Japan?", a: "Not directly. The store points overseas customers to the forwarding service tenso.com." },
       { q: "What time do the Singapore shows start?", a: "Ticketmaster Singapore lists both shows, January 29 and 30, at 8:00 pm." },
     ],
@@ -144,6 +146,8 @@ export const EN_POSTS: OverseasPost[] = [
       { href: TEE, label: "KENSHI YONEZU ONLINE STORE: GHOST WORLD TOUR TEE (Japanese)" },
       { href: TENSO, label: "KENSHI YONEZU ONLINE STORE: for customers outside Japan (Japanese)" },
       { href: BIGART, label: "BIG ART, Taipei promoter: merch hours and prices (Chinese)" },
+      { href: CTS, label: "CTS News: Taipei merch pickup and the promoter's apology (Chinese, December 27, 2026)" },
+      { href: YK_SHOP, label: "KENSHI YONEZU ONLINE STORE: stock checked December 28, 2026 (Japanese)" },
       { href: TM_YONEZU, label: "Ticketmaster Singapore: show times" },
       { href: "https://www.livenation.kr/en/faq", label: "Live Nation Korea FAQ" },
     ],
