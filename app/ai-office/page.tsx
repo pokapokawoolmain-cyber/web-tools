@@ -1,17 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { DotGothic16, M_PLUS_Rounded_1c, Zen_Maru_Gothic } from "next/font/google";
 import { generateMeta } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { getSiteUrl } from "@/lib/utils";
 import { AfterToolAd } from "@/components/ads/presets";
 import { AiOffice } from "./AiOffice";
+import "./fonts.css";
 import s from "./ai-office.module.css";
-
-// 見本（Muse版オフィス）と同じ3書体
-const round = M_PLUS_Rounded_1c({ weight: ["500", "700", "800"], subsets: ["latin"], variable: "--aio-round", display: "swap", preload: false });
-const maru = Zen_Maru_Gothic({ weight: ["500", "700", "900"], subsets: ["latin"], variable: "--aio-maru", display: "swap", preload: false });
-const dot = DotGothic16({ weight: "400", subsets: ["latin"], variable: "--aio-dot", display: "swap", preload: false });
 
 const OG_TITLE = "AI社員の小さなオフィス | ToolBoxJP";
 const OG_DESC = "AI社員が働く様子を眺められる、無料のドット絵オフィス。自分のAIチームを登録して、今日の作業ログを貼るだけ。";
@@ -79,7 +74,7 @@ export default function AiOfficePage() {
   };
 
   return (
-    <div className={`${s.root} ${round.variable} ${maru.variable} ${dot.variable}`}>
+    <div className={`${s.root} aio-fonts`}>
       <JsonLd data={[appSchema, faqSchema, breadcrumb] as Record<string, unknown>[]} />
       <AiOffice />
 
