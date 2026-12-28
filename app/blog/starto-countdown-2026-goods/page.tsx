@@ -37,9 +37,12 @@ export const metadata = mochicoArticleMeta(post, [
   "Greetingうちわ",
   "Zessei カウコン",
   "ファミクラストア カウコン",
+  "カウコン うちわ 買い方",
+  "カウコン グッズ 画像",
+  "カウコン 持ち物",
 ]);
 
-/** 公式の発表（STARTO ENTERTAINMENT の公演ページ、2026年12月22日確認・税込）。種類違いは1つとして数える */
+/** 公式の発表（STARTO ENTERTAINMENT の公演ページ、2026年12月28日確認・税込）。種類違いは1つとして数える */
 const GOODS: BudgetItem[] = [
   { name: "Greetingうちわ（14種）", price: 800 },
   { name: "Greetingミニうちわ（4種）※東京国際フォーラム・ファミクラストア限定", price: 600 },
@@ -53,7 +56,8 @@ const TOC: TocItem[] = [
   { id: "about", label: "出演者と司会" },
   { id: "goods", label: "グッズ6品目・全36種の価格" },
   { id: "where", label: "どこで買える？（東京ドーム・東京国際フォーラム）" },
-  { id: "online", label: "ファミクラストア オンライン（12/29〜1/31）" },
+  { id: "online", label: "ファミクラストア オンライン（12/29〜1/31）と届く時期" },
+  { id: "photo", label: "グッズの画像はどこで見られる？" },
   { id: "items", label: "持ち物チェックリスト" },
 ];
 
@@ -80,7 +84,7 @@ export default function Page() {
           ]}
         />
       }
-      unofficialNote="この記事は、STARTO ENTERTAINMENT 公式サイトの公演ページをもとに ToolBoxJP 編集部がまとめた非公式のガイドです。アーティスト・主催者とは関係ありません。放送・配信は公演ページに書かれていないため載せていません。必ず公式の最新情報を確認してください（2026年12月22日時点）。"
+      unofficialNote="この記事は、STARTO ENTERTAINMENT 公式サイトの公演ページをもとに ToolBoxJP 編集部がまとめた非公式のガイドです。アーティスト・主催者とは関係ありません。放送・配信は公演ページに書かれていないため載せていません。必ず公式の最新情報を確認してください（2026年12月28日時点）。"
     >
       <p>
         毎年恒例のカウントダウンコンサート。今年は「<strong>COUNTDOWN CONCERT 2026-2027 STARTO to WORLD</strong>」として、12月31日に東京ドームで開かれます。
@@ -91,10 +95,10 @@ export default function Page() {
           <>司会は櫻井翔さん。出演は NEWS・Hey! Say! JUMP・Kis-My-Ft2・Snow Man・SixTONES など13組</>,
           <>グッズは6品目・全36種。1種類ずつ買うと合計 8,300円</>,
           <>東京ドームの開演は 21:45。深夜0時を超えるため、<strong>入場は18歳以上だけ</strong>（保護者同伴でも18歳未満は入れない）</>,
-          <>会場販売は入場整理券（MERCH MARKET Goods App・先着）が必要。チケットを持つ人は 12/21(月) 19:00〜、チケットがない人は東京国際フォーラムだけ 12/24(木) 19:00〜</>,
+          <>会場販売は入場整理券（MERCH MARKET Goods App・先着）が必要。12/28 時点で申込期間に入っていて、定員に達し次第終わる。チケットがない人が申し込めるのは東京国際フォーラムだけ</>,
           <>販売時間：東京ドーム 12/31 10:00-20:00、東京国際フォーラム ホールE1 12/29・30 10:00-20:00、12/31 10:00-18:00</>,
           <>買えるのは1商品2点まで（Zessei だけ5点まで）。ミニうちわと Zessei は東京国際フォーラムとファミクラストア限定</>,
-          <>ファミクラストア オンラインは 12/29(火) 10:00〜2027/1/31(日) 23:59</>,
+          <>ファミクラストア オンラインは 12/29(火) 10:00〜2027/1/31(日) 23:59。<strong>発送は 1/4(月) 以降</strong>の予定なので、当日使うものは会場で</>,
         ]}
       />
 
@@ -136,7 +140,7 @@ export default function Page() {
         グッズ6品目・全36種の価格
       </H2>
       <GoodsBudget items={GOODS} listHref={list.listUrl ?? "/mochico"} listLabel="このリストを Mochico で使う（無料）" campaign={CAMPAIGN} />
-      <p className={s.tableNote}>価格は STARTO ENTERTAINMENT 公式サイトの公演ページで 2026年12月19日に確認（税込）。種類違いは1つとして数えています。「全36種」は各品目の種類数（14＋4＋13＋1＋1＋3）を編集部が足したものです。</p>
+      <p className={s.tableNote}>価格は STARTO ENTERTAINMENT 公式サイトの公演ページで 2026年12月28日に確認（税込）。種類違いは1つとして数えています。「全36種」は各品目の種類数（14＋4＋13＋1＋1＋3）を編集部が足したものです。</p>
       <ul>
         <li>
           <strong>Greetingうちわ（14種・各800円）</strong>：東京ドーム・東京国際フォーラムのどちらでも、出演アーティストのものだけが売られます。
@@ -145,7 +149,7 @@ export default function Page() {
           <strong>チケット風カード（13種・各400円）</strong>、<strong>スポーツタオル（2,200円）</strong>、<strong>キーホルダー（1,800円）</strong>。
         </li>
         <li>
-          <strong>東京国際フォーラム・ファミクラストア限定</strong>：Greetingミニうちわ（4種・各600円）と Zessei（3種・各2,500円）。東京ドームでは売られません。
+          <strong>東京国際フォーラム・ファミクラストア限定</strong>：Greetingミニうちわ（4種・各600円）と、エンタメ・マガジンの Zessei（3種・各2,500円）。東京ドームでは売られません。Zessei はファミクラストアの店舗とオンラインですでに販売中です。
         </li>
         <li>
           <strong>購入数</strong>：会場・オンラインとも1人1商品2点まで。Zessei だけ1人5点まで。会場販売の数は変わることがあります。
@@ -223,13 +227,40 @@ export default function Page() {
       </H2>
       <ul>
         <li>
-          注文受付は <strong>2026年12月29日(火) 10:00〜2027年1月31日(日) 23:59</strong>。発送時期は販売ページで確認します。
+          注文受付は <strong>2026年12月29日(火) 10:00〜2027年1月31日(日) 23:59</strong>。東京ドームに行けない人も注文できます。
         </li>
+        <li>
+          <strong>年内には届きません</strong>：ファミクラストアは 12/30(水)〜1/3(日) が発送のお休み。12月中旬〜1月上旬の注文は <strong>1/4(月) 以降、準備ができ次第の発送</strong>と案内されています。商品ごとに発送日が書かれている場合は、販売ページの日付が優先です。
+        </li>
+        <li>お問い合わせの窓口は 12/29(火)〜1/4(月) がお休みで、1/5(火) に再開します。</li>
+        <li>ほかの商品と一緒に注文すると、全部そろってからの一括発送です。急ぐものは分けて注文します。</li>
         <li>MERCH MERKET や Theatre Merch Store の商品とは一緒に注文できません。</li>
         <li>会場に行けない人も、ミニうちわ・Zessei を含めて全6品目をオンラインで買えます。</li>
       </ul>
 
-      <H2 id="items" num={5}>
+      <H2 id="photo" num={5}>
+        グッズの画像はどこで見られる？
+      </H2>
+      <p>写真は公式のものなので、この記事には載せていません。見られる場所は次のとおりです。</p>
+      <ul>
+        <li>
+          <strong>Greetingうちわ・ミニうちわ</strong>：ファミクラストアの「<a href="https://famikura-store.jp/s/j/group/list/204390/item#/goods/0" target="_blank" rel="noopener noreferrer">Holiday Greeting Collection 2026-2027</a>」。カウコンで売られるものと同じ商品で、販売が始まる前から商品ページが公開されています。
+        </li>
+        <li>
+          <strong>Zessei</strong>：ファミクラストアの「<a href="https://famikura-store.jp/s/j/page/Zessei" target="_blank" rel="noopener noreferrer">Zessei</a>」のページ。
+        </li>
+        <li>
+          <strong>チケット風カード・スポーツタオル・キーホルダー</strong>：12/29(火) 10:00 からの「<a href="https://famikura-store.jp/s/j/page/top" target="_blank" rel="noopener noreferrer">ファミクラストア オンライン</a>」の販売ページで確認できます。
+        </li>
+      </ul>
+      <Card kind="point" label="担当のうちわが会場にないとき">
+        <p>
+          会場で売られる Greetingうちわは14種で、公演に出演するアーティストのものだけです。オンラインの商品ページには<strong>19種</strong>が並び、20th Century・SUPER EIGHT・timelesz・堂本光一さん・相葉雅紀さんのうちわもあります。同じうちわはファミクラストアの店舗でも売られています。
+        </p>
+        <p>ミニうちわの4種は、ACEes・B&amp;ZAI・Howzit・AmBitious です。</p>
+      </Card>
+
+      <H2 id="items" num={6}>
         持ち物チェックリスト
       </H2>
       <Checklist
@@ -258,7 +289,10 @@ export default function Page() {
       />
       <Sources
         items={[
-          { href: "https://starto.jp/s/p/live/10631", label: "STARTO ENTERTAINMENT 公式サイト「COUNTDOWN CONCERT 2026-2027 STARTO to WORLD」（出演者・司会・チケット・グッズ・販売方法）2026年12月22日確認" },
+          { href: "https://starto.jp/s/p/live/10631", label: "STARTO ENTERTAINMENT 公式サイト「COUNTDOWN CONCERT 2026-2027 STARTO to WORLD」（出演者・司会・チケット・グッズ・販売方法）2026年12月28日確認" },
+          { href: "https://famikura-store.jp/s/j/diary/detail/6089?cd=shop_info", label: "ファミクラストア「年末年始の配送およびお問い合せ対応につきまして」（2026年12月15日掲載）2026年12月28日確認" },
+          { href: "https://famikura-store.jp/s/j/page/Zessei", label: "ファミクラストア「Zessei」2026年12月28日確認" },
+          { href: "https://famikura-store.jp/s/j/group/list/204390/item#/goods/0", label: "ファミクラストア オンライン「Holiday Greeting Collection 2026-2027」（うちわ・ミニうちわの種類）2026年12月28日確認" },
         ]}
       />
     </OshiArticleLayout>
