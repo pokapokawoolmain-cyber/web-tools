@@ -1232,6 +1232,7 @@ export function RestaurantMenuMaker() {
                     [
                       ["10", 0.1],
                       ["8", 0.08],
+                      ["1", 0.01],
                     ] as [string, number][]
                   ).map(([label, val]) => (
                     <button
@@ -1266,6 +1267,7 @@ export function RestaurantMenuMaker() {
                     <span className="text-xs text-slate-500">%</span>
                   </div>
                 </div>
+                <p className="text-[11px] text-slate-400 dark:text-zinc-500 mt-1.5">1%は2027年4月1日〜2029年3月31日の飲食料品（持ち帰り・出前を含む。酒類・店内飲食は10%）の税率です。</p>
               </div>
 
               {/* 表示形式 */}
