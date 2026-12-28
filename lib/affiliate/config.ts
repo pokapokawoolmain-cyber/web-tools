@@ -2,7 +2,7 @@
 // アフィリエイト枠の設定（リンクの差し替えはこのファイルだけで済む）
 //
 // - リンクが空の枠は、本番では何も描画しない（空の枠・リンク切れを出さない）
-// - プレビュー環境（VERCEL_ENV=preview）でだけ、遠征枠・会計枠を「確認用」の通常リンクで表示する
+// - プレビュー環境（VERCEL_ENV=preview）でだけ、遠征枠を「確認用」の通常リンクで表示する
 //   必需品枠は、リンクを設定するまでプレビューでも表示しない
 // - 価格・在庫・体験談は書かない
 // ============================================================
@@ -25,8 +25,9 @@ export const JALAN: { deepLink: AdLink | null; bannerHtml: string | null } = {
 <img border="0" width="1" height="1" src="https://www17.a8.net/0.gif?a8mat=4BJ1I1+GGEBOY+14CS+6C9LD" alt="">`,
 };
 
-/** 会計枠：クラウド会計ソフト freee会計（A8.net・Wiz） */
-export const FREEE: AdLink | null = null;
+/** 会計枠：freee会計（A8.net・株式会社Wiz）のテキスト広告。発行されたコードのまま載せる。行き先は Wiz の問い合わせフォーム */
+export const FREEE_HTML: string | null = `<a href="https://px.a8.net/svt/ejp?a8mat=4BJ1I2+4620I+3SPO+9FDXOI" rel="nofollow">クラウド記帳代行で会計を自動化【freee会計】</a>
+<img border="0" width="1" height="1" src="https://www14.a8.net/0.gif?a8mat=4BJ1I2+4620I+3SPO+9FDXOI" alt="">`;
 
 export type EssentialKey = "binoculars" | "earplugs" | "acrylic-case" | "card-file";
 /** 必需品枠：楽天アフィリエイトの承認後に入れる。入っているものだけを表示し、1つも無ければ枠ごと出さない */
@@ -55,9 +56,4 @@ export function resolveJalan(target: string, jalan: Pick<typeof JALAN, "deepLink
   const deep = jalan.deepLink && withRedirect(jalan.deepLink.href, target);
   if (deep) return { href: deep, draft: false };
   return preview ? { href: target, draft: true } : null;
-}
-
-export function resolveFreee(link = FREEE, preview = isPreview()): ResolvedLink | null {
-  if (link) return { href: link.href, draft: false };
-  return preview ? { href: "https://www.freee.co.jp/personal-business/accounting/", draft: true } : null;
 }

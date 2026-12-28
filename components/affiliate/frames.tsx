@@ -3,7 +3,7 @@
 //   置く記事は lib/affiliate/placements.ts、リンクは lib/affiliate/config.ts
 // ============================================================
 import { AREAS, jalanAreaUrl } from "@/lib/affiliate/areas";
-import { ESSENTIAL_LINKS, FREEE, JALAN, resolveFreee, resolveJalan, type AdLink, type EssentialKey } from "@/lib/affiliate/config";
+import { ESSENTIAL_LINKS, FREEE_HTML, JALAN, resolveJalan, type AdLink, type EssentialKey } from "@/lib/affiliate/config";
 import { PLACEMENTS, hasFrame } from "@/lib/affiliate/placements";
 import { AffiliateFrame } from "./AffiliateFrame";
 import { TravelStops, type LinkedStop } from "./TravelStops";
@@ -68,11 +68,9 @@ export function EssentialsFrame({ slug }: { slug: string }) {
 
 /** 会計枠：税金・副業記事の末尾 */
 export function AccountingFrame({ slug }: { slug: string }) {
-  if (!hasFrame(slug, "accounting")) return null;
-  const link = resolveFreee();
-  if (!link) return null;
+  if (!FREEE_HTML || !hasFrame(slug, "accounting")) return null;
   return (
-    <AffiliateFrame frame="accounting" slug={slug} title="副業の帳簿づけと確定申告に、freee会計" advertiser="freee会計（Wiz）" draft={link.draft} pixel={FREEE?.pixel}>
+    <AffiliateFrame frame="accounting" slug={slug} title="副業の帳簿づけと確定申告に、freee会計" advertiser="freee会計（Wiz）">
       <p className={s.lead}>申告の時期に、領収書の山と向き合わないために。会計ソフトは次の3つで比べると選びやすく、freee会計はどれにも対応しています。</p>
       <ol className={s.steps}>
         <li>
@@ -85,9 +83,9 @@ export function AccountingFrame({ slug }: { slug: string }) {
           <strong>続けやすさ</strong>スマホのアプリで記録できるか
         </li>
       </ol>
-      <a href={link.href} target="_blank" rel="sponsored nofollow noopener" className={s.cta} data-affiliate-item="freee">
-        freee会計の詳しい内容を見る<span aria-hidden="true">→</span>
-      </a>
+      {/* 広告コードは改変しない（発行されたまま出し、見た目は外側の CSS だけで整える） */}
+      <div className={s.cta} data-affiliate-item="freee" dangerouslySetInnerHTML={{ __html: FREEE_HTML }} />
+      <p className={s.ctaNote}>リンク先は、株式会社Wizの問い合わせフォームです。氏名・電話番号・メールアドレスの入力が必要です。</p>
     </AffiliateFrame>
   );
 }

@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { AREAS, jalanAreaUrl } from "../lib/affiliate/areas";
-import { JALAN, resolveFreee, resolveJalan, withRedirect } from "../lib/affiliate/config";
+import { FREEE_HTML, JALAN, resolveJalan, withRedirect } from "../lib/affiliate/config";
 import { MAX_FRAMES, PLACEMENTS } from "../lib/affiliate/placements";
 import { daysUntil, formatStopDates, upcomingStops } from "../lib/affiliate/stops";
 import { BLOG_POSTS } from "../data/blog-posts";
@@ -41,7 +41,8 @@ const A8_CODE = `<a href="https://px.a8.net/svt/ejp?a8mat=4BJ1I1+GGEBOY+14CS+6C9
 <img border="0" width="120" height="60" alt="" src="https://www25.a8.net/svt/bgt?aid=261228889995&wid=001&eno=01&mid=s00000005230001065000&mc=1"></a>
 <img border="0" width="1" height="1" src="https://www17.a8.net/0.gif?a8mat=4BJ1I1+GGEBOY+14CS+6C9LD" alt="">`;
 assert.equal(JALAN.bannerHtml, A8_CODE);
-assert.equal(resolveFreee(null, false), null);
+assert.equal(FREEE_HTML, `<a href="https://px.a8.net/svt/ejp?a8mat=4BJ1I2+4620I+3SPO+9FDXOI" rel="nofollow">クラウド記帳代行で会計を自動化【freee会計】</a>
+<img border="0" width="1" height="1" src="https://www14.a8.net/0.gif?a8mat=4BJ1I2+4620I+3SPO+9FDXOI" alt="">`);
 
 assert.equal(formatStopDates("2027-01-05", "2027-01-06"), "1/5(火)〜6(水)");
 assert.equal(formatStopDates("2027-01-28", "2027-01-28"), "1/28(木)");

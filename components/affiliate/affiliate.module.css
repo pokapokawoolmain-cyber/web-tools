@@ -167,10 +167,6 @@
 }
 .ticketGo span,
 .goodGo span,
-.cta span {
-  display: inline-block;
-  margin-left: 6px;
-}
 .more {
   margin-top: 10px;
 }
@@ -264,7 +260,7 @@
   background: var(--fr-card);
   box-shadow: 0 0 0 1px var(--fr-line);
 }
-.frame a.cta {
+.frame .cta a {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -279,7 +275,16 @@
   line-height: 1.5;
   text-decoration: none;
 }
-.frame a.cta:hover {
+.cta img {
+  display: block;
+}
+.frame p.ctaNote {
+  margin-top: 10px;
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--fr-sub);
+}
+.frame .cta a:hover {
   background: #1e40af;
 }
 .frame a:focus-visible,
