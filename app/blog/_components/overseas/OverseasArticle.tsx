@@ -1,16 +1,18 @@
-// 海外向けブログの記事本体。データ（lib/overseas/content）を、推し活ガイドと同じ見た目で表示する
+// 海外向けブログの記事本体。データ（lib/overseas/content）を、イベントの世界観 × 国の道具で表示する
+//   * イベントの世界観（主役の絵・色・見出し）= lib/overseas/looks.ts ／ 国の道具（まとめと選び方の形）= region
+import { ExternalLink } from "lucide-react";
 import Link from "next/link";
 import { Fragment, type ReactNode } from "react";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { MascotSvg } from "@/lib/mochico/icon-render";
 import { FX_SOURCE_URL, formatFx, fxRateLabel, type FxInfo } from "@/lib/mochico/i18n/fx";
 import { clusterPaths } from "@/lib/overseas/alternates";
 import { getOverseasPost, overseasPosts } from "@/lib/overseas/posts";
 import { REGION, type Block, type OverseasPost } from "@/lib/overseas/types";
 import { UI } from "@/lib/overseas/ui";
+import { lookOf } from "@/lib/overseas/looks";
 import { ArticleLinkTracker } from "../ArticleLinkTracker";
-import s from "../oshi/oshi.module.css";
 import { withUtm } from "../oshi/utm";
+import { Art, Avatar } from "./Art";
 import { GoodsPicker } from "./GoodsPicker";
 import { Shell } from "./Shell";
 import o from "./overseas.module.css";
@@ -32,6 +34,7 @@ export function fillFx(text: string, post: OverseasPost, fx: FxInfo | null): str
 
 export function OverseasArticle({ post, fx }: { post: OverseasPost; fx: FxInfo | null }) {
   const ui = UI[post.region];
+  const look = lookOf(post);
   const r = REGION[post.region];
   const url = `${ORIGIN}/blog/${post.region}/${post.slug}`;
   const campaign = `${post.region}-${post.slug}`;
@@ -73,8 +76,8 @@ export function OverseasArticle({ post, fx }: { post: OverseasPost; fx: FxInfo |
       case "table":
         return (
           <Fragment key={i}>
-            <div className={s.tableWrap} role="region" aria-label={b.caption} tabIndex={0}>
-              <table className={s.table}>
+            <div className={o.tableWrap} role="region" aria-label={b.caption} tabIndex={0}>
+              <table className={o.table}>
                 <thead><tr>{b.head.map((h) => <th key={h} scope="col">{h}</th>)}</tr></thead>
                 <tbody>
                   {b.rows.map((row) => (
@@ -83,32 +86,32 @@ export function OverseasArticle({ post, fx }: { post: OverseasPost; fx: FxInfo |
                 </tbody>
               </table>
             </div>
-            {b.note && <p className={s.tableNote}>{rich(b.note)}</p>}
+            {b.note && <p className={o.tableNote}>{rich(b.note)}</p>}
           </Fragment>
         );
       case "card":
-        return <div key={i} className={`${s.card} ${s[b.kind]}`}><p className={s.cardLabel}>{b.label}</p><p>{rich(b.text)}</p></div>;
+        return <div key={i} className={`${o.card} ${o[b.kind]}`}><p className={o.cardLabel}>{b.label}</p><p>{rich(b.text)}</p></div>;
       case "timeline":
         return (
-          <ol key={i} className={s.timeline}>
+          <ol key={i} className={o.timeline}>
             {b.items.map((it) => (
-              <li key={it.date + it.text} className={it.hot ? s.hot : undefined}>
-                <span className={s.tlDate}>{it.date}</span>
-                <span className={s.tlText}>{rich(it.text)}</span>
+              <li key={it.date + it.text} className={it.hot ? o.hot : undefined}>
+                <span className={o.tlDate}>{it.date}</span>
+                <span className={o.tlText}>{rich(it.text)}</span>
               </li>
             ))}
           </ol>
         );
       case "links":
         return (
-          <div key={i} className={s.links}>
+          <div key={i} className={o.links}>
             {b.items.map((it) => (
-              <a key={it.href} href={it.href} className={s.link} target="_blank" rel="noopener noreferrer">
-                <span className={s.linkIcon} aria-hidden="true">{it.icon}</span>
-                <span className={s.linkText}>
-                  <span className={s.linkTitle}>{it.title}</span>
-                  <span className={s.linkDomain}>{new URL(it.href).hostname}</span>
+              <a key={it.href} href={it.href} className={o.link} target="_blank" rel="noopener noreferrer">
+                <span className={o.linkText}>
+                  <span className={o.linkTitle}>{it.title}</span>
+                  <span className={o.linkDomain}>{new URL(it.href).hostname}</span>
                 </span>
+                <ExternalLink size={20} className={o.linkIcon} aria-hidden="true" />
               </a>
             ))}
           </div>
@@ -122,19 +125,19 @@ export function OverseasArticle({ post, fx }: { post: OverseasPost; fx: FxInfo |
         );
       case "cta":
         return (
-          <aside key={i} className={s.nudge} aria-label={ui.aside}>
-            <div className={s.nudgeHead}>
-              <span aria-hidden="true"><MascotSvg size={44} /></span>
+          <aside key={i} className={o.nudge} aria-label={ui.aside}>
+            <div className={o.nudgeHead}>
+              <Avatar />
               <span>
-                <span className={s.nudgeKicker}>{ui.aside}</span>
-                <span className={s.nudgeTitle}>{b.title}</span>
+                <span className={o.nudgeKicker}>{ui.aside}</span>
+                <span className={o.nudgeTitle}>{b.title}</span>
               </span>
             </div>
             <p>{rich(b.text)}</p>
-            <a href={withUtm(b.href, campaign, "inline")} className={s.nudgeButton} rel={b.href.includes("/mochico/s/") ? "nofollow" : undefined}>
+            <a href={withUtm(b.href, campaign, "inline")} className={o.nudgeButton} rel={b.href.includes("/mochico/s/") ? "nofollow" : undefined}>
               {b.label}<span aria-hidden="true">→</span>
             </a>
-            <span className={s.nudgeNote}>{ui.free}</span>
+            <span className={o.nudgeNote}>{ui.free}</span>
           </aside>
         );
     }
@@ -175,67 +178,68 @@ export function OverseasArticle({ post, fx }: { post: OverseasPost; fx: FxInfo |
     <Shell region={post.region} langPaths={clusterPaths(post.cluster)}>
       <JsonLd data={schemas} />
       <ArticleLinkTracker slug={campaign}>
-        <div className={`${s.page} ${post.theme === "yoasobi" ? s.themeYoasobi : s.themeOverseas} ${s.liveTheme}`}>
-          <nav aria-label="Breadcrumb" className={s.crumbs}>
-            <ol>
-              <li><Link href={`/blog/${post.region}`}>{ui.blog}</Link></li>
-              <li aria-current="page">{ui[post.kind]}</li>
-            </ol>
-          </nav>
+        <div className={`${o.page} ${o[look]}`}>
           <article>
-            <header className={s.hero}>
-              <span className={s.heroGlow} aria-hidden="true"><i /><i /><i /></span>
-              <div className={s.stickers}>{post.stickers.map((t) => <span key={t} className={s.sticker}>{t}</span>)}</div>
-              <h1 className={s.h1}>{post.h1}</h1>
-              <p className={s.lead}>{fill(post.lead)}</p>
-              <p className={s.meta}>
-                <span>{ui.published}: <time dateTime={post.publishedAt}>{post.publishedAt}</time></span>
-                {post.updatedAt && <span>{ui.updated}: <time dateTime={post.updatedAt}>{post.updatedAt}</time></span>}
-                <span>{ui.by}</span>
-              </p>
-              <p className={s.unofficial}>{post.unofficial ?? ui.unofficial}</p>
+            <header className={o.hero}>
+              <nav aria-label="Breadcrumb" className={o.crumbs}>
+                <ol>
+                  <li><Link href={`/blog/${post.region}`}>{ui.blog}</Link></li>
+                  <li aria-current="page">{ui[post.kind]}</li>
+                </ol>
+              </nav>
+              <div className={o.art}><Art look={look} region={post.region} /></div>
+              <div className={o.copy}>
+                <h1 className={o.h1}>{post.h1}</h1>
+                <ul className={o.facts}>{post.stickers.map((t) => <li key={t}>{t}</li>)}</ul>
+                <div className={o.lead}>{look === "sensei" && <Avatar />}<p>{fill(post.lead)}</p></div>
+                <p className={o.meta}>
+                  <span>{ui.published}: <time dateTime={post.publishedAt}>{post.publishedAt}</time></span>
+                  {post.updatedAt && <span>{ui.updated}: <time dateTime={post.updatedAt}>{post.updatedAt}</time></span>}
+                  <span>{ui.by}</span>
+                </p>
+                <p className={o.unofficial}>{post.unofficial ?? ui.unofficial}</p>
+              </div>
             </header>
-            <div className={s.paper}>
-              <div className={s.body}>
-                <div className={s.tldr}>
-                  <p className={s.tldrTitle}>{ui.tldr}</p>
+            <div className={o.paper}>
+              <div className={o.body}>
+                <div className={o.tldr}>
+                  <p className={o.tldrTitle}>{ui.tldr}</p>
                   <ol>{post.tldr.map((t) => <li key={t}>{rich(t)}</li>)}</ol>
                 </div>
-                <details className={s.toc} open>
+                <details className={o.toc} open>
                   <summary>{ui.toc}</summary>
                   <nav aria-label={ui.toc}><ol>{post.sections.map((x) => <li key={x.id}><a href={`#${x.id}`}>{x.title}</a></li>)}</ol></nav>
                 </details>
                 {post.sections.map((x) => (
                   <Fragment key={x.id}>
-                    <h2 id={x.id}>{x.title}</h2>
+                    <h2 id={x.id}><span>{x.title}</span></h2>
                     {x.blocks.map(block)}
                   </Fragment>
                 ))}
-                <h2 id="faq">{ui.faq}</h2>
+                <h2 id="faq"><span>{ui.faq}</span></h2>
                 {post.faqs.map((f) => (
-                  <details key={f.q} className={s.faq}><summary>{f.q}</summary><p>{fill(f.a)}</p></details>
+                  <details key={f.q} className={o.faq}><summary>{f.q}</summary><p>{fill(f.a)}</p></details>
                 ))}
-                <div className={s.sources}>
-                  <p className={s.sourcesTitle}>{ui.sources}</p>
+                <div className={o.sources}>
+                  <p className={o.sourcesTitle}>{ui.sources}</p>
                   <ul>{post.sources.map((x) => <li key={x.href}><a href={x.href} target="_blank" rel="noopener noreferrer">{x.label}</a></li>)}</ul>
                 </div>
               </div>
             </div>
           </article>
-          <aside className={s.related} aria-labelledby="related-title">
-            <h2 id="related-title" className={s.relatedTitle}>{ui.related}</h2>
-            <ul className={s.relatedList}>
+          <aside className={o.related} aria-labelledby="related-title">
+            <h2 id="related-title" className={o.relatedTitle}>{ui.related}</h2>
+            <ul className={o.relatedList}>
               {related.map((p) => (
-                <li key={p.slug}>
-                  <Link href={`/blog/${p.region}/${p.slug}`} className={s.relatedLink}>
-                    <span className={s.relatedTag}>{ui[p.kind]}</span>
-                    <span className={s.relatedName}>{p.title}</span>
+                <li key={p.slug} className={o[lookOf(p)]}>
+                  <Link href={`/blog/${p.region}/${p.slug}`} className={o.relatedLink}>
+                    <span className={o.relatedTag}>{ui[p.kind]}</span>
+                    <span className={o.relatedName}>{p.title}</span>
                   </Link>
                 </li>
               ))}
             </ul>
           </aside>
-          <div className={s.bottomArea} />
         </div>
       </ArticleLinkTracker>
     </Shell>
