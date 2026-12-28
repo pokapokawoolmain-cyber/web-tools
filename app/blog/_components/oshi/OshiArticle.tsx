@@ -16,6 +16,7 @@ import { MOCHICO_GUIDE_CATEGORY } from "../mochico/MochicoArticle";
 import s from "./oshi.module.css";
 import { listSummary, withUtm, yenLabel, type CtaPlacement } from "./utm";
 import { ArticleLinkTracker } from "../ArticleLinkTracker";
+import { getUpcomingOshiPosts } from "@/lib/blog/oshi-related";
 import { ServicePromoBottom, ServicePromoTop } from "@/components/blog/ServicePromo";
 
 export type TocItem = { id: string; label: string };
@@ -253,10 +254,10 @@ export function OshiArticleLayout({
   );
 }
 
-/** 推し活ガイド → Mochico ガイドの順に関連記事を出す（最大6件） */
+/** これから公演・販売がある同じ界隈の記事 → 推し活ガイド → Mochico ガイドの順に関連記事を出す（最大6件） */
 function RelatedReads({ currentSlug }: { currentSlug: string }) {
   const pick = (cat: string) => BLOG_POSTS.filter((p) => p.category === cat && p.slug !== currentSlug);
-  const items = [...pick(OSHI_GUIDE_CATEGORY), ...pick(MOCHICO_GUIDE_CATEGORY)].slice(0, 6);
+  const items = [...new Set([...getUpcomingOshiPosts(currentSlug, 6), ...pick(OSHI_GUIDE_CATEGORY), ...pick(MOCHICO_GUIDE_CATEGORY)])].slice(0, 6);
   if (items.length === 0) return null;
   return (
     <aside className={s.related} aria-labelledby="related-reads-title">
