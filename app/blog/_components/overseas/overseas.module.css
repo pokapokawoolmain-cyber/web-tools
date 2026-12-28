@@ -266,6 +266,8 @@
 .planet .art { position: absolute; left: 50%; bottom: -212px; width: 540px; margin-left: -235px; z-index: 0; }
 .planet .copy { padding-top: 18px; }
 .planet .h1 { font-size: clamp(32px, 9.2vw, 66px); }
+/* 台湾の書体は線が細いので、縁取りで太らせて赤に負けないようにする */
+.tw .planet .h1, .tw .planet .body h2 { -webkit-text-stroke: .045em currentColor; paint-order: stroke fill; }
 .en .planet .h1 { font-size: clamp(26px, 7.4vw, 56px); line-height: 1.2; letter-spacing: -.03em; }
 .en .planet .body h2 { font-size: clamp(21px, 5.6vw, 31px); letter-spacing: -.02em; }
 .planet .facts li { background: var(--ink); color: #fff; border-color: var(--ink); border-radius: 99px; }
