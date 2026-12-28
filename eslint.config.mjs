@@ -15,6 +15,8 @@ const eslintConfig = [
     rules: {
       // 不要なconsole.logを警告
       "no-console": ["warn", { allow: ["warn", "error"] }],
+      // Google への取得が一時的に失敗するとビルドが止まるため、書体は public/fonts に置く
+      "no-restricted-imports": ["error", { paths: [{ name: "next/font/google", message: "書体は public/fonts に置き、styles/fonts.css のように @font-face で読み込んでください。" }] }],
     },
   },
 ];

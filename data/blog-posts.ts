@@ -1840,10 +1840,10 @@ export const BLOG_POSTS: BlogPost[] = [
   },
   {
     slug: "side-job-tax-guide",
-    title: "副業の税金はいくら？確定申告が必要なケースと計算方法",
-    description: "副業収入がある場合の税金計算方法と確定申告が必要なケースを解説。年間20万円ルール、経費として認められるもの、納税額の計算方法まで。",
+    title: "副業の税金はいくら？20万円ルールと確定申告・住民税の申告、計算例つき",
+    description: "会社員の副業にかかる税金を計算例つきで解説。20万円ルールの正しい意味、20万円以下でも住民税の申告が必要な理由、所得税の速算表、令和8年分の確定申告の期間（2027年2月16日〜3月15日）、経費として認められるものまで。",
     publishedAt: "2026-05-12",
-    updatedAt: "2026-06-02",
+    updatedAt: "2026-12-28",
     category: "お金・投資",
     relatedToolId: "side-job-profit",
     relatedToolHref: "/tools/side-job-profit",

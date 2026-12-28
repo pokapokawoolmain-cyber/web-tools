@@ -34,6 +34,6 @@ export async function GET() {
         </div>
       </div>
     ),
-    { width: 1200, height: 630, fonts }
+    { width: 1200, height: 630, fonts: fonts.length > 0 ? fonts : undefined }
   );
 }

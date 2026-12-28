@@ -164,6 +164,11 @@ const nextConfig: NextConfig = {
           },
         ],
       },
+      {
+        // 書体のファイル名は中身のハッシュなので、変わらないものとして長くキャッシュする
+        source: "/fonts/:family/:file(.+\\.woff2)",
+        headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
+      },
     ];
   },
 };
