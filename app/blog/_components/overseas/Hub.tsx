@@ -5,6 +5,8 @@ import { mochicoIcons } from "@/lib/mochico/page-icons";
 import { overseasPosts } from "@/lib/overseas/posts";
 import { REGION, REGIONS, type Region } from "@/lib/overseas/types";
 import { UI } from "@/lib/overseas/ui";
+import { lookOf } from "@/lib/overseas/looks";
+import { Art } from "./Art";
 import { Shell } from "./Shell";
 import o from "./overseas.module.css";
 
@@ -30,15 +32,20 @@ export function OverseasHub({ region }: { region: Region }) {
   return (
     <Shell region={region}>
       <main className={o.hub}>
-        <h1>{ui.hubTitle}</h1>
-        <p>{ui.hubLead}</p>
+        <header className={o.hubHead}>
+          <h1>{ui.hubTitle}</h1>
+          <p>{ui.hubLead}</p>
+        </header>
         {(["live", "venue"] as const).map((k) => (
           <section key={k}>
             <h2>{ui[k]}</h2>
             <ul>
               {posts.filter((p) => p.kind === k).map((p) => (
-                <li key={p.slug}>
-                  <Link href={`/blog/${region}/${p.slug}`}><b>{p.title}</b><span>{p.description}</span></Link>
+                <li key={p.slug} className={o[lookOf(p)]}>
+                  <Link href={`/blog/${region}/${p.slug}`}>
+                    <span className={o.art}><Art look={lookOf(p)} region={region} /></span>
+                    <span className={o.poster}><b>{p.title}</b><span>{p.description}</span></span>
+                  </Link>
                 </li>
               ))}
             </ul>
