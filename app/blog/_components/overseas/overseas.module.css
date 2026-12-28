@@ -132,7 +132,7 @@
 .toc summary::after, .faq summary::after { content: "+"; flex: none; font-size: 26px; line-height: 1; font-weight: 500; }
 .toc[open] summary::after, .faq[open] summary::after { content: "–"; }
 .body .toc ol { margin: 0; }
-.toc a { display: inline-block; padding: 6px 0; color: var(--ink); font-weight: 600; }
+.toc a { display: block; padding: 6px 0; color: var(--ink); font-weight: 600; }
 .body .faq { margin: 0; border-bottom: 2px solid var(--line); }
 .faq summary { padding: 14px 0; line-height: 1.55; }
 .faq p { margin: 0 0 20px; }
