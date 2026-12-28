@@ -2,6 +2,7 @@
 import { ImageResponse } from "next/og";
 import { MascotSvg } from "@/lib/mochico/icon-render";
 import { loadFont } from "@/lib/mochico/article-og";
+import { ogFonts } from "@/lib/og/google-font";
 import { LP_DICT } from "@/lib/mochico/i18n/lp";
 import { LOCALE_FONT, type Locale } from "@/lib/mochico/i18n/locales";
 
@@ -14,10 +15,10 @@ export async function renderLpOg(locale: Locale): Promise<ImageResponse> {
   const L3 = b.ogL3;
   const family = LOCALE_FONT[locale];
   const [bold, regular] = await Promise.all([loadFont(L1 + "Mochicoモチコ", 800, family), loadFont(L2 + L3 + "モチコ", 500, family)]);
-  const fonts = [
-    ...(bold ? [{ name: "NotoJP", data: bold, weight: 800 as const, style: "normal" as const }] : []),
-    ...(regular ? [{ name: "NotoJP", data: regular, weight: 500 as const, style: "normal" as const }] : []),
-  ];
+  const fonts = ogFonts("NotoJP", [
+    { data: bold, weight: 800 },
+    { data: regular, weight: 500 },
+  ]);
   return new ImageResponse(
     (
       <div

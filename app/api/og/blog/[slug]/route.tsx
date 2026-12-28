@@ -135,7 +135,7 @@ export async function GET(_req: Request, { params }: { params: Promise<{ slug: s
     {
       width: 1200,
       height: 630,
-      fonts,
+      fonts: fonts.length > 0 ? fonts : undefined, // 空配列だと satori が落ちるため既定フォントで描く
       headers: { "Cache-Control": "public, max-age=86400, s-maxage=604800, stale-while-revalidate=86400" },
     }
   );
