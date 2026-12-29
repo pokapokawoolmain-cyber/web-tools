@@ -10,7 +10,6 @@ export function AffiliateFrame({
   slug,
   title,
   advertiser,
-  draft = false,
   pixel,
   children,
 }: {
@@ -19,8 +18,6 @@ export function AffiliateFrame({
   title: string;
   /** 広告の相手（じゃらんnet など） */
   advertiser: string;
-  /** 広告リンクが未設定の確認用表示（プレビュー環境だけ） */
-  draft?: boolean;
   /** 広告コードに付いている計測用の画像 */
   pixel?: string;
   children: ReactNode;
@@ -62,7 +59,6 @@ export function AffiliateFrame({
         <span className={s.pr}>PR</span>
         {title}
       </p>
-      {draft && <p className={s.draft}>確認用の表示です（広告リンクは未設定。本番には出ません）</p>}
       {children}
       <p className={s.note}>広告：{advertiser}。リンク先での申込み・購入により、ToolBoxJP が報酬を受け取ることがあります。</p>
       {pixel && (

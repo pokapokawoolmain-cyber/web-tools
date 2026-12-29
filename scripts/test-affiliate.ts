@@ -1,8 +1,8 @@
 // アフィリエイト枠のルールの確認（npm run test:affiliate）
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { AREAS, jalanAreaUrl } from "../lib/affiliate/areas";
-import { FREEE_HTML, JALAN, resolveJalan, withRedirect } from "../lib/affiliate/config";
+import { AREAS, jalanAreaUrl, type AreaKey } from "../lib/affiliate/areas";
+import { FREEE_HTML, JALAN_AREA_HTML, JALAN_BANNER_HTML } from "../lib/affiliate/config";
 import { MAX_FRAMES, PLACEMENTS } from "../lib/affiliate/placements";
 import { daysUntil, formatStopDates, upcomingStops } from "../lib/affiliate/stops";
 import { BLOG_POSTS } from "../data/blog-posts";
@@ -26,21 +26,20 @@ for (const [slug, p] of Object.entries(PLACEMENTS)) {
   }
 }
 
-// リンクの差し替えと、未設定のときの表示
-const deep = "https://px.a8.net/svt/ejp?a8mat=TEST&a8ejpredirect=https%3A%2F%2Fwww.jalan.net%2F";
-const out = withRedirect(deep, jalanAreaUrl("namba", "2027-02-19"))!;
-assert.equal(new URL(out).searchParams.get("a8ejpredirect"), jalanAreaUrl("namba", "2027-02-19"));
-assert.equal(new URL(out).searchParams.get("a8mat"), "TEST");
-assert.equal(withRedirect("https://px.a8.net/svt/ejp?a8mat=TEST", jalanAreaUrl("namba", "2027-02-19")), null);
-assert.equal(jalanAreaUrl("namba", "2027-02-19"), "https://www.jalan.net/270000/LRG_272900/?stayYear=2027&stayMonth=2&stayDay=19&stayCount=1&roomCount=1&adultNum=1");
-const none = { deepLink: null };
-assert.equal(resolveJalan(jalanAreaUrl("namba", "2027-02-19"), none, false), null, "本番では未設定の枠を出さない");
-assert.deepEqual(resolveJalan(jalanAreaUrl("namba", "2027-02-19"), none, true), { href: jalanAreaUrl("namba", "2027-02-19"), draft: true });
+// エリアの広告コード：A8 が発行した形のままで、行き先・文字・計測用画像がそのエリアのものか
+const CODE = /^<a href="https:\/\/px\.a8\.net\/svt\/ejp\?a8mat=([^&"]+)&a8ejpredirect=([^&"]+)" rel="nofollow">([^<]+)<\/a>\n<img border="0" width="1" height="1" src="https:\/\/www\d+\.a8\.net\/0\.gif\?a8mat=([^"]+)" alt="">$/;
+for (const [area, html] of Object.entries(JALAN_AREA_HTML) as [AreaKey, string][]) {
+  const [, mat, to, text, pixelMat] = html.match(CODE) ?? assert.fail(`${area}: A8 が発行した形ではない`);
+  assert.equal(decodeURIComponent(to), jalanAreaUrl(area), `${area}: 行き先`);
+  assert.equal(mat, pixelMat, `${area}: 計測用画像`);
+  assert.ok(mat.startsWith("4BJ1I1+GGEBOY+14CS+"), `${area}: じゃらんの広告ではない`);
+  assert.equal(text, AREAS[area].name, `${area}: 文字`);
+}
 // 発行された広告コードを変えていないか（A8 は改変を禁じている）。差し替えるときはここも新しいコードにする
 const A8_CODE = `<a href="https://px.a8.net/svt/ejp?a8mat=4BJ1I1+GGEBOY+14CS+6C9LD" rel="nofollow">
 <img border="0" width="120" height="60" alt="" src="https://www25.a8.net/svt/bgt?aid=261228889995&wid=001&eno=01&mid=s00000005230001065000&mc=1"></a>
 <img border="0" width="1" height="1" src="https://www17.a8.net/0.gif?a8mat=4BJ1I1+GGEBOY+14CS+6C9LD" alt="">`;
-assert.equal(JALAN.bannerHtml, A8_CODE);
+assert.equal(JALAN_BANNER_HTML, A8_CODE);
 assert.equal(FREEE_HTML, `<a href="https://px.a8.net/svt/ejp?a8mat=4BJ1I2+4620I+3SPO+9FDXOI" rel="nofollow">クラウド記帳代行で会計を自動化【freee会計】</a>
 <img border="0" width="1" height="1" src="https://www14.a8.net/0.gif?a8mat=4BJ1I2+4620I+3SPO+9FDXOI" alt="">`);
 

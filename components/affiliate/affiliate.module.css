@@ -55,15 +55,6 @@
   line-height: 1.75;
   color: var(--fr-sub);
 }
-.frame p.draft {
-  margin: 0 0 10px;
-  padding: 6px 10px;
-  border-radius: 8px;
-  background: #fff3c4;
-  color: #6b4a00;
-  font-size: 12.5px;
-  font-weight: 700;
-}
 .frame p.tip {
   margin: 12px 0 0;
   font-size: 13px;
@@ -113,7 +104,7 @@
   text-decoration: none;
   transition: transform 0.16s ease, box-shadow 0.16s ease;
 }
-.frame a.ticket:hover,
+.frame .linked:hover,
 .frame a.good:hover {
   transform: translateY(-2px);
   box-shadow: 0 0 0 2px var(--fr-accent), 0 14px 26px -18px rgba(27, 20, 48, 0.8);
@@ -181,6 +172,31 @@
   color: var(--fr-accent);
   text-decoration: underline;
   text-underline-offset: 4px;
+}
+
+/* 広告コードのリンク（文字はエリア名）を、チケット全体で押せるようにする */
+.linked {
+  position: relative;
+}
+.frame .linked .ticketArea a {
+  color: inherit;
+  text-decoration: none;
+}
+.linked .ticketArea a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 14px;
+}
+.frame .linked .ticketArea a:focus-visible {
+  outline: none;
+}
+.frame .linked .ticketArea a:focus-visible::after {
+  outline: 3px solid var(--fr-accent);
+  outline-offset: 3px;
+}
+.linked .ticketArea img {
+  position: absolute;
 }
 
 /* 発行されたままの広告バナー（120×60）と、その案内 */
@@ -293,11 +309,11 @@
   outline-offset: 3px;
 }
 @media (prefers-reduced-motion: reduce) {
-  .frame a.ticket,
+  .frame .linked,
   .frame a.good {
     transition: none;
   }
-  .frame a.ticket:hover,
+  .frame .linked:hover,
   .frame a.good:hover {
     transform: none;
   }
