@@ -42,8 +42,10 @@ export function AffiliateFrame({
     io.observe(el);
 
     const onClick = (e: MouseEvent) => {
-      const a = (e.target as Element | null)?.closest?.("a[data-affiliate-item]");
-      if (a) trackAffiliateClick(frame, slug, a.getAttribute("data-affiliate-item") ?? "");
+      // 発行されたままの広告コードには属性を足せないので、識別子は外側の要素からも探す
+      const a = (e.target as Element | null)?.closest?.("a[href]");
+      const item = a?.closest("[data-affiliate-item]")?.getAttribute("data-affiliate-item");
+      if (item) trackAffiliateClick(frame, slug, item);
     };
     el.addEventListener("click", onClick);
     el.addEventListener("auxclick", onClick); // ホイールクリックで開いた分

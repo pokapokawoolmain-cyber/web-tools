@@ -3,7 +3,7 @@
 //   置く記事は lib/affiliate/placements.ts、リンクは lib/affiliate/config.ts
 // ============================================================
 import { AREAS, jalanAreaUrl } from "@/lib/affiliate/areas";
-import { ESSENTIAL_LINKS, FREEE, JALAN, resolveFreee, resolveJalan, type AdLink, type EssentialKey } from "@/lib/affiliate/config";
+import { ESSENTIAL_LINKS, FREEE_HTML, JALAN, resolveJalan, type AdLink, type EssentialKey } from "@/lib/affiliate/config";
 import { PLACEMENTS, hasFrame } from "@/lib/affiliate/placements";
 import { AffiliateFrame } from "./AffiliateFrame";
 import { TravelStops, type LinkedStop } from "./TravelStops";
@@ -12,9 +12,15 @@ import s from "./affiliate.module.css";
 /** 遠征枠：会場・日程セクションの直後に置く（数字カードの直後には置かない） */
 export function TravelFrame({ slug }: { slug: string }) {
   const stops = hasFrame(slug, "travel") ? PLACEMENTS[slug].stops ?? [] : [];
+  // 商品リンクが無く、バナーの広告コードだけがあるとき：公演の一覧は案内だけにして、バナーをそのまま載せる
+  const banner = JALAN.deepLink ? null : JALAN.bannerHtml;
   let draft = false;
   const linked: LinkedStop[] = [];
   for (const st of stops) {
+    if (banner) {
+      linked.push({ ...st, areaName: AREAS[st.area].name });
+      continue;
+    }
     const link = resolveJalan(jalanAreaUrl(st.area, st.from));
     const undated = resolveJalan(jalanAreaUrl(st.area));
     if (!link || !undated) return null;
@@ -23,7 +29,7 @@ export function TravelFrame({ slug }: { slug: string }) {
   }
   if (linked.length === 0) return null;
   const buildDate = new Date(Date.now() + 9 * 3600_000).toISOString().slice(0, 10);
-  return <TravelStops slug={slug} stops={linked} buildDate={buildDate} draft={draft} deep={draft || !!JALAN.deepLink} pixel={(JALAN.deepLink ?? JALAN.fallback)?.pixel} />;
+  return <TravelStops slug={slug} stops={linked} buildDate={buildDate} draft={draft} bannerHtml={banner} pixel={JALAN.deepLink?.pixel} />;
 }
 
 const ESSENTIALS: { key: EssentialKey; name: string; how: string }[] = [
@@ -62,11 +68,9 @@ export function EssentialsFrame({ slug }: { slug: string }) {
 
 /** 会計枠：税金・副業記事の末尾 */
 export function AccountingFrame({ slug }: { slug: string }) {
-  if (!hasFrame(slug, "accounting")) return null;
-  const link = resolveFreee();
-  if (!link) return null;
+  if (!FREEE_HTML || !hasFrame(slug, "accounting")) return null;
   return (
-    <AffiliateFrame frame="accounting" slug={slug} title="副業の帳簿づけと確定申告に、freee会計" advertiser="freee会計（Wiz）" draft={link.draft} pixel={FREEE?.pixel}>
+    <AffiliateFrame frame="accounting" slug={slug} title="副業の帳簿づけと確定申告に、freee会計" advertiser="freee会計（Wiz）">
       <p className={s.lead}>申告の時期に、領収書の山と向き合わないために。会計ソフトは次の3つで比べると選びやすく、freee会計はどれにも対応しています。</p>
       <ol className={s.steps}>
         <li>
@@ -79,9 +83,9 @@ export function AccountingFrame({ slug }: { slug: string }) {
           <strong>続けやすさ</strong>スマホのアプリで記録できるか
         </li>
       </ol>
-      <a href={link.href} target="_blank" rel="sponsored nofollow noopener" className={s.cta} data-affiliate-item="freee">
-        freee会計の詳しい内容を見る<span aria-hidden="true">→</span>
-      </a>
+      {/* 広告コードは改変しない（発行されたまま出し、見た目は外側の CSS だけで整える） */}
+      <div className={s.cta} data-affiliate-item="freee" dangerouslySetInnerHTML={{ __html: FREEE_HTML }} />
+      <p className={s.ctaNote}>リンク先は、株式会社Wizの問い合わせフォームです。氏名・電話番号・メールアドレスの入力が必要です。</p>
     </AffiliateFrame>
   );
 }
