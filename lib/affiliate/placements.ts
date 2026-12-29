@@ -88,6 +88,21 @@ export const PLACEMENTS: Record<string, Placement> = {
       { area: "nagoya", venue: "バンテリンドーム ナゴヤ", from: "2027-02-20", to: "2027-02-21" },
     ],
   },
+  "mrs-green-apple-harmony2-goods": {
+    frames: LIVE,
+    stops: [
+      { area: "yokohama", venue: "Kアリーナ横浜", from: "2027-02-20", to: "2027-02-21" },
+      { area: "yokohama", venue: "Kアリーナ横浜", from: "2027-02-27", to: "2027-02-28" },
+      { area: "yokohama", venue: "Kアリーナ横浜", from: "2027-03-06", to: "2027-03-07" },
+      { area: "yokohama", venue: "Kアリーナ横浜", from: "2027-03-10", to: "2027-03-11" },
+      { area: "yokohama", venue: "Kアリーナ横浜", from: "2027-03-16", to: "2027-03-17" },
+      { area: "yokohama", venue: "Kアリーナ横浜", from: "2027-04-21", to: "2027-04-22" },
+      { area: "yokohama", venue: "Kアリーナ横浜", from: "2027-05-08", to: "2027-05-09" },
+      { area: "yokohama", venue: "Kアリーナ横浜", from: "2027-05-12", to: "2027-05-13" },
+      { area: "yokohama", venue: "Kアリーナ横浜", from: "2027-05-18", to: "2027-05-19" },
+      { area: "yokohama", venue: "Kアリーナ横浜", from: "2027-06-01", to: "2027-06-02" },
+    ],
+  },
   "side-job-tax-guide": { frames: ["accounting"] },
   "mercari-fees-guide": { frames: ["accounting"] },
 };

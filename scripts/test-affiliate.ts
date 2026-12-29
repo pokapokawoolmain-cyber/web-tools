@@ -16,7 +16,9 @@ for (const [slug, p] of Object.entries(PLACEMENTS)) {
   assert.ok(p.stops?.length, `${slug}: 公演が無い`);
   const [head] = src.split("<TravelFrame ");
   assert.doesNotMatch(head.trimEnd(), /<Stats(?:(?!\/>)[\s\S])*\/>$/, `${slug}: 数字カードの直後`);
-  assert.ok(head.includes('<H2 id="schedule"') && !head.includes("<ArticleAd"), `${slug}: 日程セクションの位置`);
+  const section = head.slice(head.lastIndexOf("<H2 "));
+  assert.match(section, /^<H2 id="(schedule|show)"/, `${slug}: 日程セクションの位置`);
+  assert.ok(!section.includes("<ArticleAd"), `${slug}: 記事内広告と同じセクション`);
   for (const st of p.stops!) {
     assert.ok(st.from <= st.to && AREAS[st.area], `${slug}: ${st.venue}`);
     // 会場名と公演日が、記事の本文にも書かれている（全角・半角の空白は無視）

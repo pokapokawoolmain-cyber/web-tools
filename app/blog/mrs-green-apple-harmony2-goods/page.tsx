@@ -7,6 +7,7 @@ import { DateCards } from "../_components/oshi/DateCards";
 import { GoodsBudget } from "../_components/oshi/LiveWidgets";
 import { Course, DontMiss, HeroNumbers, ListCta, PriceTable, SumRows, priceOf, sumItems, yen, type PriceGroup } from "../_components/oshi/GoodsFeature";
 import { LIVE_LISTS } from "../_components/oshi/live-lists";
+import { TravelFrame } from "@/components/affiliate/frames";
 import { VARIANTS } from "./variants";
 
 const SLUG = "mrs-green-apple-harmony2-goods";
@@ -234,23 +235,23 @@ export default function Page() {
       </H2>
       <ul>
         <li>
-          <strong>原宿</strong>：UNIVERSAL MUSIC STORE HARAJUKU、2/17(水)〜3/3(水)
+          <strong>原宿</strong>：UNIVERSAL MUSIC STORE HARAJUKU 1F・3F、2/17(水)〜3/3(水)。11:00〜20:00（最終入場 19:30）
         </li>
         <li>
-          <strong>新宿</strong>：新宿マルイ 本館、2/17(水)〜2/28(日)
+          <strong>新宿</strong>：新宿マルイ 本館 6F、2/17(水)〜2/28(日)。11:00〜20:00（最終入場 19:30）
         </li>
         <li>
-          <strong>横浜</strong>：スカイビル、2/17(水)〜3/21(日)
+          <strong>横浜</strong>：スカイビル 8F、2/17(水)〜3/21(日)。11:00〜19:30（最終入場 19:00）
         </li>
         <li>
-          <strong>大阪</strong>：ルクア サウス、3/5(金)〜3/14(日)
+          <strong>大阪</strong>：ルクア サウス 11F、3/5(金)〜3/14(日)。11:00〜19:30（最終入場 19:00）
         </li>
       </ul>
       <p>
         横浜のスカイビルは、3月の公演がすべて終わったあとの3/21まで開いています。<strong>ライブの前の日や次の日に寄れる</strong>ので、遠征の人にも使いやすい場所です。
       </p>
-      <Card kind="memo" label="入り方と購入特典は、これから発表">
-        <p>予約が必要かどうか、営業時間、購入者プレゼントの中身は、12/29の時点で「後日案内」です。5店目以降も、決まり次第お知らせがあります。</p>
+      <Card kind="memo" label="入り方と特典の中身は、これから発表">
+        <p>1会計で商品代金5,000円（税込）以上なら、POP-UP 限定の特典を先着で1点もらえます。特典の中身と、予約が必要かどうかなどの入場方法は、12/29の時点で「後日案内」です。5店目以降も、決まり次第お知らせがあります。</p>
       </Card>
 
       <H2 id="course" num={4}>
@@ -398,20 +399,25 @@ export default function Page() {
       <p>会場は、すべて Kアリーナ横浜です。</p>
       <h3>16:30開場・18:00開演</h3>
       <ul>
-        <li>2/20(土)・21(日)・27(土)・28(日)</li>
+        <li>2/20(土)・21(日)</li>
+        <li>2/27(土)・28(日)</li>
         <li>3/6(土)・7(日)</li>
         <li>5/8(土)・9(日)</li>
       </ul>
       <h3>17:30開場・19:00開演</h3>
       <ul>
-        <li>3/10(水)・11(木)・16(火)・17(水)</li>
+        <li>3/10(水)・11(木)</li>
+        <li>3/16(火)・17(水)</li>
         <li>4/21(水)・22(木)</li>
-        <li>5/12(水)・13(木)・18(火)・19(水)</li>
+        <li>5/12(水)・13(木)</li>
+        <li>5/18(火)・19(水)</li>
         <li>6/1(火)・2(水)</li>
       </ul>
       <p>
         チケットは全公演で顔写真の登録が必要です。申込者だけでなく同行者も、登録していないと入場できません。会場までの行き方や座席の見え方は「<Link href="/blog/k-arena-yokohama-guide">Kアリーナ横浜 完全ガイド</Link>」にまとめています。
       </p>
+      <TravelFrame slug={SLUG} />
+
       <Card kind="memo" label="まだ発表されていないこと（12/29時点）">
         <p>
           <strong>会場販売の時間と買い方、4/21公演分からのオンライン先行の日程、受注販売の受付期間と対象の商品</strong>は、どれも後日の案内です。会場はとても混みそうなので、公式はオンライン先行と POP-UP を使うように呼びかけています。
