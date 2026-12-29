@@ -268,7 +268,7 @@ export default function Page() {
         2/20〜3/17公演分のオンライン先行は<strong>12/30(水) 23:59まで</strong>。使えるのは、Ringo Jam の会員限定チケット先行で対象公演のチケットを買った国内の会員だけです。チケットがない人は、2/17から東京・横浜、3/5から大阪で開かれる POP-UP STORE で買えます。
       </p>
       <p>
-        チケットの種類ごとの買い方、全73種の値段、発送の予定は「<Link href="/blog/mrs-green-apple-harmony2-goods">ミセス「Harmony2」グッズの価格と買い方</Link>」にまとめました。
+        チケットの種類ごとの買い方、全35点の値段、発送の予定は「<Link href="/blog/mrs-green-apple-harmony2-goods">ミセス「Harmony2」グッズの価格と買い方</Link>」にまとめました。
       </p>
       <p>
         会場の行き方や見え方は「<Link href="/blog/k-arena-yokohama-guide">Kアリーナ横浜 完全ガイド</Link>」で紹介しています。

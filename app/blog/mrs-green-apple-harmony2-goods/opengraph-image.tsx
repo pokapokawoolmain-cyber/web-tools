@@ -10,6 +10,6 @@ export default function OpengraphImage() {
   return renderMochicoArticleOg({
     kicker: "推し活ガイド｜Mrs. GREEN APPLE",
     title: "Harmony2 グッズ",
-    subLines: ["全73種の価格とチケット別の買い方", "POP-UPは2/17から・Kアリーナ横浜"],
+    subLines: ["全35点の価格とチケット別の買い方", "POP-UPは2/17から・Kアリーナ横浜"],
   });
 }

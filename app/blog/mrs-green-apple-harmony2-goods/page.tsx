@@ -5,12 +5,18 @@ import { mochicoArticleMeta } from "../_components/mochico/meta";
 import { ArticleAd, Bubble, Card, Checklist, Figure, H2, MochicoNudge, OfficialLinks, OshiArticleLayout, Sources, Tldr, Toc, oshiStyles as s, type TocItem } from "../_components/oshi/OshiArticle";
 import { DateCards } from "../_components/oshi/DateCards";
 import { GoodsBudget } from "../_components/oshi/LiveWidgets";
-import { Course, DontMiss, HeroNumbers, PriceTable, SumRows, priceOf, sumItems, yen, type PriceGroup } from "../_components/oshi/GoodsFeature";
+import { Course, DontMiss, HeroNumbers, ListCta, PriceTable, SumRows, priceOf, sumItems, yen, type PriceGroup } from "../_components/oshi/GoodsFeature";
 import { LIVE_LISTS } from "../_components/oshi/live-lists";
+import { VARIANTS } from "./variants";
 
 const SLUG = "mrs-green-apple-harmony2-goods";
 const post = getBlogPost(SLUG)!;
-const items = LIVE_LISTS.mgaharmony2.items;
+const list = LIVE_LISTS.mgaharmony2;
+const LIST_URL = list.listUrl!;
+const LIST_COUNT = list.items.length;
+const LIST_TOTAL = sumItems(list.items);
+/** 色・柄・種類ごとに分けた全商品 */
+const items = VARIANTS;
 const p = (name: string) => priceOf(items, name);
 
 export const metadata = mochicoArticleMeta(post, [
@@ -93,7 +99,7 @@ const TOC: TocItem[] = [
   { id: "random", label: "ランダムはフォトカードだけ" },
   { id: "light", label: "持ち込めるライトスティック" },
   { id: "size", label: "Tシャツ・ロンT・スウェットのサイズ" },
-  { id: "price", label: "全73種の価格表と予算計算" },
+  { id: "price", label: "全35点の価格表と予算計算" },
   { id: "show", label: "全20公演の日程と、まだ分からないこと" },
 ];
 
@@ -110,17 +116,16 @@ export default function Page() {
       theme="mgaharmony2"
       heading={
         <>
-          ミセス「Harmony2」<mark style={{ whiteSpace: "nowrap" }}>グッズ全{items.length}種</mark>の価格と買い方
+          ミセス「Harmony2」<mark style={{ whiteSpace: "nowrap" }}>グッズ全{LIST_COUNT}点</mark>の価格と買い方
         </>
       }
       heroLead="花と蝶が舞う「Harmony2」のグッズが、12/28に発表されました。初登場のポピ・ラピ・ぺぺに、好きな形を選んで付けるチャームやピンズ。にぎやかなラインナップですが、オンライン先行を使えるかどうかは、チケットをどの先行で買ったかで決まります。まずは自分の買い場所から確かめましょう。"
       stickers={["2/20〜6/2 全20公演", "Kアリーナ横浜", "先行 12/30 23:59まで", "POP-UP 2/17から"]}
       heroExtra={
         <HeroNumbers
-          count={items.length}
-          countLabel="グッズ（色・柄ごと）"
-          total={TOTAL}
-          totalNote={`フィギュアは単品と3種セットの両方を計算。セットを除くと ${yen(TOTAL - p(FIG_SET))}`}
+          count={LIST_COUNT}
+          total={LIST_TOTAL}
+          totalNote={`チャームやピンズは1つ・いちばん安い種類で計算。色や種類まで全部なら${items.length}種・${yen(TOTAL)}`}
           days={[
             { label: "オンライン先行の締切まで", at: "2026-12-30T23:59:00+09:00", dateLabel: "12/30(水) 23:59（2/20〜3/17公演分）" },
             { label: "CD購入者限定先行の締切まで", at: "2027-01-05T23:59:00+09:00", dateLabel: "1/5(火) 23:59（チケット）" },
@@ -132,6 +137,10 @@ export default function Page() {
       }
       unofficialNote="この記事は、Mrs. GREEN APPLE の公式サイトと公式グッズ通販サイトの案内をもとに、ToolBoxJP 編集部がまとめた非公式のガイドです。出演者・主催者とは関係ありません。商品や受付の内容は変わることがあります（2026年12月29日時点）。"
     >
+      <ListCta href={LIST_URL} campaign={SLUG} placement="intro" title="ポピか、ラピか、ぺぺか。まずは予算から" button={`${LIST_COUNT}点から欲しいものを選ぶ`}>
+        Harmony2 のグッズ{LIST_COUNT}点が、値段つきのリストになっています。「欲しい」を付けると合計がその場で出るので、先行で買う分と POP-UP で見てから決める分を分けられます。
+      </ListCta>
+
       <Tldr
         items={[
           <>
@@ -285,6 +294,10 @@ export default function Page() {
         フィギュアは単品が{yen(p("フィギュア / Motoki ver."))}で、3種セットが{yen(p(FIG_SET))}。<strong>値段は単品3つと同じ</strong>ですが、紙の背景が付くのはセットだけです。3人そろえるなら、セットを選びましょう。
       </p>
 
+      <ListCta href={LIST_URL} campaign={SLUG} placement="inline" title="スウェットか、マスコット3つか" button="合計を見ながらリストで選ぶ">
+        スウェットは{yen(p("スウェット"))}、マスコット3種は{yen(p("マスコット / ポピ") * 3)}。値段が近いと迷います。チェックを付け外しして、自分の1万円、3万円を組んでみてください。
+      </ListCta>
+
       <ArticleAd />
 
       <H2 id="custom" num={5}>
@@ -363,8 +376,11 @@ export default function Page() {
       <p>ロングスリーブは、同じサイズのTシャツより身幅が4〜7cm広い、大きめのシルエットです。中に着込むかどうかも考えて選びましょう。</p>
 
       <H2 id="price" num={9}>
-        全{items.length}種の価格表と予算計算
+        全{LIST_COUNT}点の価格表と予算計算
       </H2>
+      <p>
+        値段が種類で変わるチャームやピンズは、行を分けて載せました。色や種類を1つずつ数えると、全部で{items.length}種あります。
+      </p>
       <PriceTable caption="Mrs. GREEN APPLE on “Harmony2” オフィシャルグッズ" items={TABLE_ITEMS} groups={PRICE_GROUPS} total={TOTAL} totalLabel={`全${items.length}種を1つずつ`} />
       <p className={s.tableNote}>
         価格は税込。
@@ -374,7 +390,7 @@ export default function Page() {
         で確認しました（2026年12月29日）。商品は追加・変更される場合があります。
       </p>
       <h3>チェックして予算を出す</h3>
-      <GoodsBudget items={items} listHref="/mochico" listLabel="Mochico で自分の買うものリストを作る" campaign={SLUG} />
+      <GoodsBudget items={items} listHref={LIST_URL} listLabel="選んだら Mochico に残す" campaign={SLUG} />
 
       <H2 id="show" num={10}>
         全20公演の日程と、まだ分からないこと
@@ -423,6 +439,9 @@ export default function Page() {
       />
       <Bubble>先行、POP-UP、受注販売。買える場所は3つ以上あるから、あわてて転売品に手を出さなくて大丈夫だよ。</Bubble>
 
+      <ListCta href={LIST_URL} campaign={SLUG} placement="footer" title="先行で買えた分、POP-UPで探す分" button="Harmony2のリストを開く">
+        買えたものを「持ってる」に変えていけば、残りがひと目で分かります。一緒に行く友だちにリンクを送ると、それぞれ自分のチェックを付けられます。
+      </ListCta>
       <MochicoNudge title="買ったチャーム、どれだっけ？をなくす" campaign={SLUG}>
         <p>
           Mochico（モチコ）は、公演ごとにグッズを記録できる無料のツールです。チャームやピンズの種類、フォトカードのダブりを残しておくと、POP-UP や会場で同じものを買わずにすみます。2026年のツアーのグッズは「<Link href="/blog/mrs-green-apple-shadows-kobe-goods">ミセス「SHADOWS」グッズの値段と買い方</Link>」で紹介しています。
