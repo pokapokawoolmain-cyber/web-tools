@@ -67,6 +67,7 @@ export const MOCHICO_ARTICLE_PATHS = [
   "/blog/sutopuri-dear-you-fanmeeting-2027-goods",
   "/blog/irumakun-10th-anniversary-popup-2027-goods",
   "/blog/snow-miku-2027-goods",
+  "/blog/mrs-green-apple-harmony2-goods",
   "/blog/befirst-dome-tour-2027-goods",
   "/blog/equal-love-tokyo-dome-goods",
   "/blog/ado-utattemita-tour-2027-goods",

@@ -20,6 +20,22 @@ export type BlogPost = {
 
 export const BLOG_POSTS: BlogPost[] = [
   {
+    slug: "mrs-green-apple-harmony2-goods",
+    title: "ミセス「Harmony2」グッズ全73種の価格と買い方｜先行は12/30 23:59まで・POP-UPは2/17から・チケット別に買える場所【Kアリーナ】",
+    description:
+      "Mrs. GREEN APPLE on “Harmony2”（2027年2/20〜6/2・Kアリーナ横浜）のグッズ全73種の価格一覧。オンライン先行を使えるチケットの種類、発送の予定、東京・横浜・大阪のPOP-UP、1万円・3万円コース、チャームとピンズの組み合わせ、Tシャツのサイズ、持ち込めるライトスティックをまとめました。",
+    publishedAt: "2026-12-29",
+    category: "推し活ガイド",
+    readingMinutes: 9,
+    faqs: [
+      { q: "Harmony2 のグッズはいつから買えますか？", a: "2/20〜3/17公演分のオンライン先行販売は、2026年12月28日(月)16:00〜12月30日(水)23:59です。対象は、Ringo Jam の会員限定チケット先行（最速先行・全会員＋CD購入者限定先行・全会員先行）で対象公演のチケットを買った申込者と同行者の国内会員です。4/21公演分からの受付は後日案内されます。" },
+      { q: "チケットがなくても買えますか？", a: "POP-UP STORE はチケットがなくても入場・購入できます。2027年2月17日(水)から原宿・新宿・横浜、3月5日(金)から大阪で開かれます。後日、受付期間中に注文した人全員に用意されるオンライン受注販売も予定されています。" },
+      { q: "1人何点まで買えますか？", a: "オンライン先行では、1会計につき各商品2点までです。Tシャツなどはサイズを問わず2点まで、MGA Special Photo Card Set “Harmony2”は15点までです。" },
+      { q: "ランダムのグッズはどれですか？", a: "公式がランダムと案内しているのは、3枚入り500円の MGA Special Photo Card Set “Harmony2”（全41種）です。チャームやピンズは好きな種類を選べます。" },
+      { q: "前に買ったライトスティックは使えますか？", a: "SHADOWS でも売られていた MGA Official Light Stick は、Harmony2 でも使えます。ほかに持ち込めるのは WELTRAUM Light Band です。Atlantis Light Stick や NOAH no HAKOBUNE Light Band、ほかのペンライトやサイリウムは持ち込めません。" },
+    ],
+  },
+  {
     slug: "snow-miku-2027-goods",
     title: "SNOW MIKU 2027 グッズ6点の価格｜合計27,100円・ねんどろいど雪ミクは2/4まで先着受付・札幌と小樽の買える場所【2/5〜7】",
     description:

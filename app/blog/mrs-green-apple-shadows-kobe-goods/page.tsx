@@ -33,7 +33,6 @@ export const metadata = mochicoArticleMeta(post, [
   "ミセス SHADOWS グッズ 値段",
   "SHADOWS ランダムフィギュア",
   "FLYING GHOST ミセス",
-  "ミセス Harmony2 グッズ",
 ]);
 
 const TOC: TocItem[] = [
@@ -265,34 +264,11 @@ export default function Page() {
       <p>
         ミセスの次のライブは、<strong>Kアリーナ横浜で2027年2/20から6/2まで全20公演</strong>の「Mrs. GREEN APPLE on “Harmony2”」です。グッズは12/28に発表されました。SHADOWSのグッズとは別の商品です。
       </p>
-      <div className={s.tableWrap} role="region" aria-label="Harmony2 グッズの買い方" tabIndex={0}>
-        <table className={s.table}>
-          <tbody>
-            <tr>
-              <th scope="row">オンライン先行販売</th>
-              <td>
-                <strong>12/28(月) 16:00〜12/30(水) 23:59</strong>。2/20〜3/17の公演分です。Ringo Jam の会員限定チケット先行で対象公演のチケットを買った、国内の会員が対象。在庫の上限に達すると、期間中でも終わることがあります
-              </td>
-            </tr>
-            <tr>
-              <th scope="row">POP-UP STORE</th>
-              <td>
-                チケットがなくても利用できます。原宿 2/17〜3/3、新宿マルイ 本館 2/17〜2/28、横浜スカイビル 2/17〜3/21、大阪 ルクア サウス 3/5〜3/14
-              </td>
-            </tr>
-            <tr>
-              <th scope="row">会場販売</th>
-              <td>各公演日に実施予定。詳細は後日案内</td>
-            </tr>
-            <tr>
-              <th scope="row">オンライン受注販売</th>
-              <td>後日予定。期間内に注文した人全員に用意される方式</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-      <p className={s.tableNote}>
-        全会員＋Pontaパス会員先行でチケットを買った人は、4/21公演分以降の受付から。CD購入者限定先行の人は、会場販売かPOP-UPの利用が案内されています（公式・12/28発表）。
+      <p>
+        2/20〜3/17公演分のオンライン先行は<strong>12/30(水) 23:59まで</strong>。使えるのは、Ringo Jam の会員限定チケット先行で対象公演のチケットを買った国内の会員だけです。チケットがない人は、2/17から東京・横浜、3/5から大阪で開かれる POP-UP STORE で買えます。
+      </p>
+      <p>
+        チケットの種類ごとの買い方、全73種の値段、発送の予定は「<Link href="/blog/mrs-green-apple-harmony2-goods">ミセス「Harmony2」グッズの価格と買い方</Link>」にまとめました。
       </p>
       <p>
         会場の行き方や見え方は「<Link href="/blog/k-arena-yokohama-guide">Kアリーナ横浜 完全ガイド</Link>」で紹介しています。

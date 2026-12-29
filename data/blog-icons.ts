@@ -81,6 +81,7 @@ export const BLOG_ICONS: Record<string, BlogIcon> = {
   // ライブのグッズ記事（アーティスト・ツアー名にちなむ）
   "yonezu-ghost-tour-goods": { icon: Ghost, color: LIVE },
   "snowman-all-suite-fukuoka-goods": { icon: Snowflake, color: "#7dd3fc" },
+  "mrs-green-apple-harmony2-goods": { icon: Flower2, color: "#b8447c" },
   "mrs-green-apple-shadows-kobe-goods": { icon: Apple, color: "#4ade80" },
   "yoasobi-superplanet-tokyo-dome-goods": { icon: Orbit, color: "#818cf8" },
   "bigbang-xx-cosmos-japan-goods": { icon: Crown, color: "#facc15" },
