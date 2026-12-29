@@ -7,7 +7,7 @@ import type { BudgetItem } from "./LiveWidgets";
 
 export type LiveList = { tour: string; listUrl: string | null; items: BudgetItem[] };
 
-export const LIVE_LISTS: Record<"enhypen" | "snowman" | "mga" | "numberi" | "yoasobi" | "bigbang" | "lesserafim" | "kawaiilab" | "milk" | "jump" | "txt" | "kismy" | "hinata" | "naniwa" | "bump" | "niziu" | "andteam" | "illit" | "starto" | "uverworld" | "fukuyama" | "travisjapan" | "befirst" | "equallove" | "ado" | "pjsekai" | "jeonghanjoshua" | "nexz" | "starglow" | "nogistar" | "glay" | "kinggnu" | "voltaction" | "hololive" | "hololiveseoul" | "chiikawa9090" | "genshin" | "lapostajo1" | "lapostaini" | "lapostadxteen" | "lapostako1keyz" | "lapostamei" | "lapostaissue" | "fruitszipper" | "candytune" | "sweetsteady" | "cutiestreet" | "morestar" | "bts" | "rofmao" | "bluearchive" | "haikyu" | "rayearth" | "heroaca" | "fujiikaze" | "stpr" | "irumakun" | "snowmiku", LiveList> = {
+export const LIVE_LISTS: Record<"enhypen" | "snowman" | "mga" | "numberi" | "yoasobi" | "bigbang" | "lesserafim" | "kawaiilab" | "milk" | "jump" | "txt" | "kismy" | "hinata" | "naniwa" | "bump" | "niziu" | "andteam" | "illit" | "starto" | "uverworld" | "fukuyama" | "travisjapan" | "befirst" | "equallove" | "ado" | "pjsekai" | "jeonghanjoshua" | "nexz" | "starglow" | "nogistar" | "glay" | "kinggnu" | "voltaction" | "hololive" | "hololiveseoul" | "chiikawa9090" | "genshin" | "lapostajo1" | "lapostaini" | "lapostadxteen" | "lapostako1keyz" | "lapostamei" | "lapostaissue" | "fruitszipper" | "candytune" | "sweetsteady" | "cutiestreet" | "morestar" | "bts" | "rofmao" | "bluearchive" | "haikyu" | "rayearth" | "heroaca" | "fujiikaze" | "stpr" | "irumakun" | "snowmiku" | "mgaharmony2", LiveList> = {
   numberi: {
     tour: "Number_i LIVE TOUR No.Ⅲ",
     listUrl: "https://www.toolboxjp.com/mochico/s/G6ptUDKSAeSWh62YdHchf24YdHc8Xr7EZggdAR5pslI",
@@ -1532,6 +1532,48 @@ export const LIVE_LISTS: Record<"enhypen" | "snowman" | "mga" | "numberi" | "yoa
       { name: "SNOW MIKU 2027 ハッピ", price: 7000 },
       { name: "SNOW MIKU 2027 マフラータオル", price: 2300 },
       { name: "ねんどろいど 雪ミク Snow Metamorph Ver.", price: 8300 },
+    ],
+  },
+  /** チャーム・ラバーチャーム・ピンズはまとめて1点・下限の価格（リストと同じ） */
+  mgaharmony2: {
+    tour: "Mrs. GREEN APPLE on “Harmony2”",
+    listUrl: "https://www.toolboxjp.com/mochico/s/rWGaa6PTXFtLP-q06mVl81oWvs3h-aeAlwOJDYnCZ0I",
+    items: [
+      { name: "MGA Official Light Stick", price: 6000 },
+      { name: "MGA Official Light Stick ミニチュア - ORIGINAL ver. -", price: 2900 },
+      { name: "Tシャツ A / ブラック", price: 5200 },
+      { name: "Tシャツ B / ペールイエロー", price: 4900 },
+      { name: "Tシャツ B / ライトピンク", price: 4900 },
+      { name: "Tシャツ B / ブラック", price: 4900 },
+      { name: "Tシャツ C / アイボリー", price: 4900 },
+      { name: "Tシャツ C / ブラック", price: 4900 },
+      { name: "Tシャツ D / ライトブルー", price: 4900 },
+      { name: "Tシャツ E / ブラック", price: 4900 },
+      { name: "ロングスリーブTシャツ / アクアブルー", price: 6000 },
+      { name: "ロングスリーブTシャツ / ネイビー", price: 6300 },
+      { name: "ロングスリーブTシャツ / ペールグリーン", price: 6000 },
+      { name: "スウェット", price: 8900 },
+      { name: "キービジュアルタオル", price: 2500 },
+      { name: "ジャガードロゴタオル", price: 2800 },
+      { name: "プリントロゴタオル", price: 2500 },
+      { name: "トートバッグ / A", price: 2800 },
+      { name: "トートバッグ / B", price: 2800 },
+      { name: "コーデュロイミニトートバッグ", price: 9900 },
+      { name: "ショッピングバッグ", price: 1900 },
+      { name: "ポーチ", price: 3800 },
+      { name: "マスコットポーチ", price: 3300 },
+      { name: "マスコット", price: 2900 },
+      { name: "ラバーバンド / ピンク", price: 1900 },
+      { name: "ラバーバンド / ブルー", price: 1900 },
+      { name: "フィギュア", price: 3900 },
+      { name: "フィギュア全3種セット", price: 11700 },
+      { name: "MGA Special Photo Card Set “Harmony2”", price: 500, random: true },
+      { name: "カスタムアイテム / ベースキーホルダー", price: 2400 },
+      { name: "カスタムアイテム / ラバーチャーム", price: 600 },
+      { name: "カスタムアイテム / ベースロゴカラビナ", price: 1800 },
+      { name: "カスタムアイテム / チャーム", price: 900 },
+      { name: "カスタムアイテム / ベースショルダーストラップ", price: 1600 },
+      { name: "カスタムアイテム / ピンズ", price: 1000 },
     ],
   },
 };

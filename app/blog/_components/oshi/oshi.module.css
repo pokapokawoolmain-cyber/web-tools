@@ -2264,3 +2264,18 @@
   --heroMuted: #f8eeff;
   background: #fefcff;
 }
+
+/* Harmony2：花と蝶の庭。深い緑に、花のピンクと若葉の光 */
+.themeMgaHarmony2 {
+  --accent: #b8447c;
+  --accentInk: #8c2c5b;
+  --lav: #fdf1f5;
+  --lavDeep: #f3cfdd;
+  --heroBg: linear-gradient(165deg, #12382f 0%, #2a6150 52%, #8a4468 100%);
+  --glow1: #b9e88f;
+  --glow2: #ff9fc6;
+  --glow3: #a9dcf5;
+  --markHi: rgba(255, 140, 185, 0.5);
+  --heroMuted: #f1f8ee;
+  background: #fefdfa;
+}

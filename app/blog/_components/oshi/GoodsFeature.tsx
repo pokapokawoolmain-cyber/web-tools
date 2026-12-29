@@ -112,7 +112,7 @@ export function SumRows({ rows }: { rows: { label: ReactNode; value: number; not
 
 export type PriceGroup = { title: string; rows: { name: string; note?: string }[] };
 /** 全点の価格表（スマホで横スクロールしない2列）。全商品が1回ずつ入っていないとビルドで止まる */
-export function PriceTable({ caption, items, groups, totalLabel }: { caption: string; items: BudgetItem[]; groups: PriceGroup[]; totalLabel?: string }) {
+export function PriceTable({ caption, items, groups, totalLabel, total }: { caption: string; items: BudgetItem[]; groups: PriceGroup[]; totalLabel?: string; /** 同じ価格の種類を1行にまとめた表で、全種類の合計を出すとき */ total?: number }) {
   const names = groups.flatMap((g) => g.rows.map((r) => r.name));
   if (names.length !== items.length || new Set(names).size !== names.length) throw new Error(`価格表の点数がリストと違います（表${names.length}点・リスト${items.length}点）`);
   return (
@@ -145,7 +145,7 @@ export function PriceTable({ caption, items, groups, totalLabel }: { caption: st
       <tfoot>
         <tr>
           <th scope="row">{totalLabel ?? `全${items.length}点の合計`}</th>
-          <td>{yen(sumItems(items))}</td>
+          <td>{yen(total ?? sumItems(items))}</td>
         </tr>
       </tfoot>
     </table>

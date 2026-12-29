@@ -560,7 +560,9 @@ export default function Page() {
       <p>
         グッズの価格や長野公演の様子は「
         <Link href="/blog/yonezu-ghost-tour-goods">米津玄師「GHOST」ツアーグッズ全21アイテムと物販攻略</Link>
-        」で詳しくまとめています。
+        」で詳しくまとめています。2027年2/20から全20公演ある Mrs. GREEN APPLE の「Harmony2」は「
+        <Link href="/blog/mrs-green-apple-harmony2-goods">ミセス「Harmony2」グッズの価格と買い方</Link>
+        」をどうぞ。
       </p>
 
       <H2 id="around" num={9}>

@@ -98,6 +98,7 @@ const LIVE_LIST_ARTICLES: Partial<Record<keyof typeof LIVE_LISTS, string>> = {
   stpr: "sutopuri-dear-you-fanmeeting-2027-goods",
   irumakun: "irumakun-10th-anniversary-popup-2027-goods",
   snowmiku: "snow-miku-2027-goods",
+  mgaharmony2: "mrs-green-apple-harmony2-goods",
 };
 
 const loadCatalogSummary = unstable_cache(

@@ -61,7 +61,8 @@ export const OSHI_EVENTS: Record<string, OshiEvent> = {
   "glay-exofire-arena-tour-goods": { genre: "artist", until: "2027-02-21" },
   "ado-utattemita-tour-2027-goods": { genre: "artist", until: "2027-02-28" },
   "yonezu-ghost-tour-goods": { genre: "artist", until: "2027-02-28" },
-  "mrs-green-apple-shadows-kobe-goods": { genre: "artist", until: "2027-03-24" },
+  "mrs-green-apple-shadows-kobe-goods": { genre: "artist", until: "2027-03-24", series: "mga" },
+  "mrs-green-apple-harmony2-goods": { genre: "artist", until: "2027-06-02", series: "mga" },
   "fujii-kaze-prema-world-tour-2027-goods": { genre: "artist", until: "2027-05-01" },
   "yoasobi-superplanet-tokyo-dome-goods": { genre: "artist", until: "2026-12-11" },
   // VTuber・配信者・バーチャル

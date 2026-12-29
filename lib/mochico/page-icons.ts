@@ -77,6 +77,7 @@ export const PAGE_ICON_BG: Record<string, IconBg> = {
   "laposta-2027-mei-goods": LAPOSTA,
   "le-sserafim-pureflow-kyocera-goods": ["#2f8fd0", "#0d3b7a"],
   "milk-shakariki-revolution-aichi-goods": ["#e0487f", "#2b6cb0"],
+  "mrs-green-apple-harmony2-goods": ["#f7b6cf", "#2a6150"],
   "mrs-green-apple-shadows-kobe-goods": ["#4ade80", "#2e1b4f"],
   "naniwa-danshi-nd5-plus-countdown-goods": ["#f2a93b", "#c8102e"],
   "nexz-saucin-the-world-japan-goods": ["#3b6cf0", "#101a3a"],

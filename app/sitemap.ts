@@ -227,6 +227,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${siteUrl}/blog/sutopuri-dear-you-fanmeeting-2027-goods`, lastModified: blogDate("sutopuri-dear-you-fanmeeting-2027-goods"), changeFrequency: "weekly", priority: 0.8 },
     { url: `${siteUrl}/blog/irumakun-10th-anniversary-popup-2027-goods`, lastModified: blogDate("irumakun-10th-anniversary-popup-2027-goods"), changeFrequency: "weekly", priority: 0.8 },
     { url: `${siteUrl}/blog/snow-miku-2027-goods`, lastModified: blogDate("snow-miku-2027-goods"), changeFrequency: "weekly", priority: 0.8 },
+    { url: `${siteUrl}/blog/mrs-green-apple-harmony2-goods`, lastModified: blogDate("mrs-green-apple-harmony2-goods"), changeFrequency: "weekly", priority: 0.8 },
     { url: `${siteUrl}/blog/befirst-dome-tour-2027-goods`, lastModified: blogDate("befirst-dome-tour-2027-goods"), changeFrequency: "weekly", priority: 0.8 },
     { url: `${siteUrl}/blog/equal-love-tokyo-dome-goods`, lastModified: blogDate("equal-love-tokyo-dome-goods"), changeFrequency: "weekly", priority: 0.8 },
     { url: `${siteUrl}/blog/ado-utattemita-tour-2027-goods`, lastModified: blogDate("ado-utattemita-tour-2027-goods"), changeFrequency: "weekly", priority: 0.8 },
