@@ -2279,3 +2279,73 @@
   --heroMuted: #f1f8ee;
   background: #fefdfa;
 }
+
+.themeRampage {
+  --accent: #b3202c;
+  --accentInk: #7d121c;
+  --lav: #fdf0ef;
+  --lavDeep: #f4cfcc;
+  --heroBg: linear-gradient(165deg, #14090c 0%, #4a0f18 55%, #96202a 100%);
+  --glow1: #ff5a3d;
+  --glow2: #ffc14a;
+  --glow3: #ff2f55;
+  --markHi: rgba(255, 193, 74, 0.45);
+  --heroMuted: #ffeceb;
+  background: #fffbfa;
+}
+
+.themeSkzoo {
+  --accent: #2f6b4f;
+  --accentInk: #1f4d38;
+  --lav: #eef7f1;
+  --lavDeep: #cbe5d6;
+  --heroBg: linear-gradient(165deg, #123527 0%, #1f5540 55%, #7d3434 100%);
+  --glow1: #ffe3a3;
+  --glow2: #bfeaff;
+  --glow3: #ff9d8f;
+  --markHi: rgba(255, 214, 120, 0.45);
+  --heroMuted: #edf8f1;
+  background: #fbfefc;
+}
+
+.themeTougenanki {
+  --accent: #a3173a;
+  --accentInk: #730d28;
+  --lav: #fcf0f4;
+  --lavDeep: #f0cbd7;
+  --heroBg: linear-gradient(165deg, #12070f 0%, #3a0c26 55%, #84143a 100%);
+  --glow1: #ff3b6b;
+  --glow2: #9a5cff;
+  --glow3: #ff8f6b;
+  --markHi: rgba(255, 70, 115, 0.45);
+  --heroMuted: #ffeaf0;
+  background: #fffafb;
+}
+
+.themeWhitebox {
+  --accent: #3f6fa3;
+  --accentInk: #274c75;
+  --lav: #f1f6fc;
+  --lavDeep: #d3e2f2;
+  --heroBg: linear-gradient(165deg, #1c2f49 0%, #34567f 55%, #5b7fa8 100%);
+  --glow1: #ffffff;
+  --glow2: #a9d4ff;
+  --glow3: #d9ccff;
+  --markHi: rgba(170, 210, 255, 0.5);
+  --heroMuted: #eef5fd;
+  background: #fcfdff;
+}
+
+.themeSkryu {
+  --accent: #1f6f8f;
+  --accentInk: #124c64;
+  --lav: #eef8fb;
+  --lavDeep: #c6e5ef;
+  --heroBg: linear-gradient(165deg, #0d2f42 0%, #1a5f7b 55%, #9a5a1c 100%);
+  --glow1: #ffc85a;
+  --glow2: #6fe0ff;
+  --glow3: #ff8c5a;
+  --markHi: rgba(255, 200, 90, 0.5);
+  --heroMuted: #eaf8fd;
+  background: #fbfefe;
+}
