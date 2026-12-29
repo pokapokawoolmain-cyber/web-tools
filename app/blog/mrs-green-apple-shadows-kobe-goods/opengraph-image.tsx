@@ -9,7 +9,7 @@ export const contentType = "image/png";
 export default function OpengraphImage() {
   return renderMochicoArticleOg({
     kicker: "推し活ガイド｜Mrs. GREEN APPLE",
-    title: "SHADOWS 神戸のグッズと楽しみ方",
-    subLines: ["価格一覧・購入制限・", "旅のしおり・FLYING GHOST"],
+    title: "SHADOWS グッズの値段と買い方",
+    subLines: ["全34アイテム・受注販売の予定・", "長野の振替公演 3/23・24"],
   });
 }
