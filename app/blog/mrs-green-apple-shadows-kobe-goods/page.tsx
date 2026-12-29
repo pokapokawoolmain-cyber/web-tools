@@ -26,22 +26,24 @@ const list = LIVE_LISTS.mga;
 const listHref = list.listUrl ?? "/mochico";
 
 export const metadata = mochicoArticleMeta(post, [
-  "ミセス 神戸 グッズ",
-  "Mrs. GREEN APPLE SHADOWS グッズ",
-  "Ringo Jam Tour SHADOWS 神戸",
-  "ミセス GLION ARENA KOBE",
-  "ミセス 旅のしおり 神戸",
-  "FLYING GHOST ミセス",
+  "ミセス SHADOWS グッズ",
+  "Mrs. GREEN APPLE SHADOWS グッズ 通販",
+  "ミセス SHADOWS 受注販売",
+  "ミセス SHADOWS 長野 振替公演",
+  "ミセス SHADOWS グッズ 値段",
   "SHADOWS ランダムフィギュア",
+  "FLYING GHOST ミセス",
+  "ミセス Harmony2 グッズ",
 ]);
 
 const TOC: TocItem[] = [
-  { id: "about", label: "「SHADOWS」神戸公演の基本情報" },
-  { id: "goods", label: "グッズ全34アイテムと予算計算" },
+  { id: "buy", label: "これからSHADOWSのグッズを買う方法" },
+  { id: "goods", label: "グッズ全34アイテムの値段と予算計算" },
   { id: "limits", label: "購入制限とランダムフィギュア" },
+  { id: "nagano", label: "長野の振替公演（2027年3/23・24）" },
   { id: "booth", label: "会場のお楽しみ：FLYING GHOST・くじ・フォトスポット" },
-  { id: "city", label: "神戸の街で：旅のしおりとCITY QUEST" },
-  { id: "entry", label: "入場（顔写真登録）と持ち物" },
+  { id: "harmony2", label: "2027年2月からの「Harmony2」のグッズ" },
+  { id: "record", label: "記録：終わった公演の会場販売と神戸の『旅のしおり』" },
 ];
 
 /** 自作の図：旅のしおりの配布スポットと会場の位置関係（簡略図） */
@@ -96,26 +98,26 @@ export default function Page() {
       theme="mga"
       heading={
         <>
-          Mrs. GREEN APPLE「SHADOWS」<mark>神戸公演</mark>のグッズと楽しみ方
+          Mrs. GREEN APPLE「SHADOWS」のグッズ<mark>値段一覧とこれからの買い方</mark>
         </>
       }
-      heroLead="Ringo Jam 10周年のファンクラブツアー「SHADOWS」。神戸・福岡・宮城・神奈川は終わり、残るのは愛知（12/27・12/28・Aichi Sky Expo）です。愛知の会場販売は両日 10:00 から。神戸で案内されたグッズ34アイテムの予算と購入制限、FLYING GHOST や『旅のしおり』などの楽しみ方をまとめました。"
-      stickers={["SHADOWS", "Ringo Jam", "全34アイテム", "次は愛知 12/27・28"]}
-      unofficialNote="この記事は、Mrs. GREEN APPLE の公式サイト・ファンクラブ「Ringo Jam」の案内、主催者（キョードーインフォメーション）の公演ページなどをもとに ToolBoxJP 編集部がまとめた非公式のガイドです。出演者・主催者とは関係ありません。会場での販売方法は公式の最新情報を確認してください（2026年12月22日時点）。"
+      heroLead="ファンクラブツアー「SHADOWS」は12/28の愛知で年内の公演が終わり、残るのは2027年3/23・24の長野（振替公演）だけです。グッズ全34アイテムの値段と予算計算、公式が予告しているオンライン受注販売、長野公演のチケットの扱い、2月に始まる「Harmony2」のグッズの買い方をまとめました。"
+      stickers={["SHADOWS", "全34アイテム", "次は長野 3/23・24", "受注販売は後日案内"]}
+      unofficialNote="この記事は、Mrs. GREEN APPLE の公式サイト・ファンクラブ「Ringo Jam」の案内、主催者の公演ページなどをもとに ToolBoxJP 編集部がまとめた非公式のガイドです。出演者・主催者とは関係ありません。会場での販売方法は公式の最新情報を確認してください（2026年12月29日時点）。"
     >
       <p>
         Mrs. GREEN APPLE のファンクラブ「Ringo Jam」の10周年を記念したツアー「Mrs. GREEN APPLE Ringo Jam Tour “SHADOWS”」。オリジナルキャラクターのゴースト「メメル」と「ジャミー」が登場する、遊び心たっぷりのツアーです。
       </p>
       <p>
-        神戸公演は<strong>12月2日(水)・3日(木) の GLION ARENA KOBE</strong>で行われました。2025年に開業した海辺の新しいアリーナで、約1万人規模です。11月の長野公演（11/18・19）は大森元貴さんの体調不良で 2027年3月23日・24日に延期されました。福岡（12/9・10）・宮城（12/15・16）・神奈川（12/19・20）も終わり、<strong>残りは 12/27(日)・12/28(月) の愛知 Aichi Sky Expo</strong>です（日程は下の表）。
+        2026年9月30日の香川から始まり、12月27日・28日の愛知で年内の公演が終わりました。11月の長野公演（11/18・19）は大森元貴さんの体調不良で延期になり、<strong>2027年3月23日(火)・24日(水) に振替公演</strong>があります。
       </p>
 
       <Tldr
         items={[
-          <>神戸・福岡・宮城・神奈川は終了。<strong>次は愛知 12/27(日)・28(月)</strong>。会場販売は 27日 10:00〜18:30・28日 10:00〜19:30（予定）、開演前はその日のチケットを持つ人だけ</>,
-          <>グッズは1会計で各商品2点まで（フォトカードセット15点・ランダムフィギュア9点・ネイルパーツ1点まで）</>,
-          <>神戸の街では 11/27〜12/6 に無料の『旅のしおり』を配布。CITY QUEST のデジタルラリーも</>,
-          <>愛知の会場限定Tシャツ（AICHI／ブラック×ピンク・5,300円・サイズ問わず1点まで）もある。販売場所は展示ホールB</>,
+          <><strong>オンライン受注販売が後日予定されています</strong>。受付期間中に注文すれば全員分が用意される方式です（受付の日程は12/29時点で確認できていません）</>,
+          <>公演前のオンライン先行販売は、全会場分が終了。公式ストアの愛知公演分も「販売終了」の表示です</>,
+          <>残る公演は<strong>長野 2027年3/23(火)・24(水)</strong>。11月のチケットは、対応する日の振替公演でそのまま使えます</>,
+          <>次のライブ「Harmony2」（2/20〜・Kアリーナ横浜）もグッズを発表済み。2/20〜3/17公演のオンライン先行は<strong>12/30(水) 23:59まで</strong>で、対象者が決まっています</>,
         ]}
       />
 
@@ -123,70 +125,47 @@ export default function Page() {
 
       <Toc items={TOC} />
 
-      <H2 id="about" num={1}>
-        「SHADOWS」神戸公演の基本情報
+      <H2 id="buy" num={1}>
+        これからSHADOWSのグッズを買う方法
       </H2>
-      <Stats
-        items={[
-          { num: <>18:00</>, label: "神戸公演の開演（2日間とも）" },
-          { num: <>15,000<small>円</small></>, label: "チケット（全席種・税込）" },
-          { num: <>約1万<small>人</small></>, label: "GLION ARENA KOBE の収容" },
-          { num: <>4<small>歳〜</small></>, label: "チケットが必要（3歳以下は入場不可）" },
-        ]}
-      />
-      <p>
-        席種は指定席・着席指定席・立見・注釈付き指定席・注釈付き着席指定席（いずれも15,000円）。着席指定席は公演中に立ち上がれません。立見はパイプ椅子・折りたたみ椅子・踏み台の持ち込みと使用が禁止されています。
-      </p>
-      <p>
-        会場までの行き方、帰りのシャトルバス、新神戸の最終新幹線に間に合うかは「
-        <Link href="/blog/glion-arena-kobe-guide">GLION ARENA KOBE 完全ガイド</Link>
-        」で詳しく解説しています。
-      </p>
-      <h3>このあとの日程</h3>
-      <p>「SHADOWS」は神戸のあとも続きます（公式特設サイトのスケジュールより・12/22 確認）。</p>
-      <div className={s.tableWrap} role="region" aria-label="SHADOWS 神戸のあとの日程" tabIndex={0}>
+      <p>公式は、SHADOWSのグッズの買い方を4つ案内しています。2026年12月29日時点の状況は次のとおりです。</p>
+      <div className={s.tableWrap} role="region" aria-label="SHADOWSグッズの買い方と今の状況" tabIndex={0}>
         <table className={s.table}>
           <tbody>
             <tr>
-              <th scope="row">福岡</th>
+              <th scope="row">オンライン受注販売</th>
               <td>
-                12/9(水)・12/10(木) マリンメッセ福岡A館（終了）
+                <strong>後日予定</strong>。受付期間中に注文した人全員に商品が用意される方式です。受付期間・対象の商品・届く時期は、公式の案内を待ちましょう
               </td>
             </tr>
             <tr>
-              <th scope="row">宮城</th>
-              <td>
-                12/15(火)・12/16(水) 宮城セキスイハイムスーパーアリーナ（終了）
-              </td>
+              <th scope="row">会場販売</th>
+              <td>残るのは長野（2027年3/23・24）。販売の時間・場所・買える人は、公演の前に公式で確認してください</td>
             </tr>
             <tr>
-              <th scope="row">神奈川</th>
-              <td>12/19(土)・12/20(日) ぴあアリーナMM（終了）</td>
+              <th scope="row">POP-UP STORE</th>
+              <td>最後に案内されていた愛知・名古屋グローバルゲートの会期は 12/29(火) まで（事前予約制）</td>
             </tr>
             <tr>
-              <th scope="row">愛知</th>
-              <td>
-                <strong>12/27(日) 開場16:00・開演17:00／12/28(月) 開場17:00・開演18:00</strong> Aichi Sky Expo（<Link href="/blog/aichi-sky-expo-guide">会場ガイド</Link>）
-              </td>
-            </tr>
-            <tr>
-              <th scope="row">長野（振替）</th>
-              <td>2027年3/23(火)・3/24(水) 長野市若里多目的スポーツアリーナ</td>
+              <th scope="row">オンライン先行販売</th>
+              <td>全会場分が終了（最後の神奈川・愛知公演分の受付は 10/16〜10/18 でした）</td>
             </tr>
           </tbody>
         </table>
       </div>
-      <p className={s.tableNote}>開場・開演の時刻や会場ごとの販売の案内は、各公演の前に公式特設サイトで確認してください。</p>
+      <Card kind="memo" label="急いで転売品を買う前に">
+        <p>受注販売は、在庫の早い者勝ちではありません。受付が始まったら期間内に注文できるように、欲しいものと予算を先に決めておくのがおすすめです。会場限定Tシャツのように、公式が「会場販売のみ」としている商品もあります。</p>
+      </Card>
 
       <H2 id="goods" num={2}>
-        グッズ全34アイテムと予算計算
+        グッズ全34アイテムの値段と予算計算
       </H2>
       <p>
         欲しいものに<strong>チェックを入れると合計がその場で出ます</strong>。Tシャツ・ロングスリーブは色ちがいで6種類あるので、推し色を先に決めておくと迷いません。
       </p>
       <GoodsBudget items={list.items} listHref={listHref} campaign="mrs-green-apple-shadows-kobe-goods" />
       <p className={s.tableNote}>
-        価格は公式発表をもとに作成した Mochico のリストの内容です（税込）。ナイロンブルゾン・ニット・グラフィックフォトのロンT・ネイルパーツ&シールは、10/2 からのオンライン先行で追加された商品です。会場で同じ商品が買えるかは、公式の最新情報を確認してください。
+        価格は公式発表をもとに作成した Mochico のリストの内容です（税込）。会場限定Tシャツは会場販売のみ、シュガーバターサンドの木はPOP-UPと会場販売のみの商品です。受注販売でどの商品が対象になるかは、公式の案内で確認してください。
       </p>
       <Bubble>
         ランダムフィギュアは「通常6種＋シークレット3種」の全9種。通常の6種だけなら「全6種セット」もあるよ。シークレットを狙うかどうかで予算が変わるね。
@@ -218,40 +197,50 @@ export default function Page() {
           </tbody>
         </table>
       </div>
-      <p className={s.tableNote}>出典：Mrs. GREEN APPLE オフィシャルグッズ「SHADOWS」オンライン先行の案内。</p>
+      <p className={s.tableNote}>出典：Mrs. GREEN APPLE オフィシャルグッズ「SHADOWS」オンライン先行の案内。長野の会場販売や受注販売では変わることがあります。</p>
       <p>
         ランダムグッズは、どの絵柄が出たかをその場で記録しておくと、ダブりの交換相手を探すときに便利です。Mochico のリストに参加すると、ランダム商品は<strong>絵柄ごとに個数</strong>を記録できます（記録のしかたは「
         <Link href="/blog/random-goods-management">ランダムグッズの管理方法</Link>
         」で紹介しています）。
       </p>
 
-      <h3>会場の販売時間と支払い方法</h3>
+      <H2 id="nagano" num={4}>
+        長野の振替公演（2027年3/23・24）
+      </H2>
+      <Stats
+        items={[
+          { num: <>3/23・24</>, label: "振替公演（火・水）" },
+          { num: <>17:00</>, label: "開場（2日間とも）" },
+          { num: <>18:00</>, label: "開演（2日間とも）" },
+        ]}
+      />
+      <p>会場は、延期前と同じ<strong>長野市若里多目的スポーツアリーナ（ビッグハット）</strong>です。</p>
       <ul>
-        <li>神戸の会場販売は 12/2・12/3 とも 10:00〜19:30（予定）でした。夕方まではその日の公演チケットを持つ人が対象で、そのあとは誰でも買える時間帯がありました。</li>
-        <li>福岡（12/9・12/10）の会場販売は 11:00〜19:30（予定）でした。</li>
         <li>
-          <strong>愛知（12/27・12/28）の会場販売は、展示ホールBで 12/27 が 10:00〜18:30、12/28 が 10:00〜19:30（予定）。</strong>12/27 は 17:00 まで、12/28 は 18:00 まではその日の公演チケットを持つ人だけ（列に並ぶときに券面を見せます）。そのあとは誰でも買えます。場内販売は 12/27 が 16:00〜17:00、12/28 が 17:00〜18:00（ライトスティック・タオル2種）で、終演後の販売は予定されていません（公式グッズページ・12/22 確認）。
+          <strong>11/18(水) のチケットは 3/23(火)、11/19(木) のチケットは 3/24(水)</strong> の公演でそのまま使えます。
         </li>
-        <li>
-          <strong>愛知の会場限定Tシャツ</strong>（AICHI／ブラック×ピンク・5,300円）はサイズを問わず1人1点まで。ワッペン・ピンズは会場では売られません。電波の状況で電子決済が使えないことがあるので、公式は現金の用意も呼びかけています。
-        </li>
-        <li>
-          記録：<strong>宮城（12/15・12/16）の会場販売は 11:00〜19:30（予定）でした。</strong>11:00〜18:00 はその日の公演チケットを持つ人だけで、列に並ぶときにチケットの券面を見せます。18:00 からは誰でも買えます。場内での販売は 17:00〜18:00 で、終演後の販売は予定されていません。販売場所はサブアリーナです（公式のグッズページ・12/11 のお知らせより・12/14 確認）。
-        </li>
-        <li>
-          宮城の会場限定Tシャツ（MIYAGI／ブラック×パープル・5,300円）は宮城だけの販売でした。
-        </li>
-        <li>
-          <strong>POP-UP STORE：</strong>愛知 名古屋グローバルゲート（12/19〜12/29）で開催中です（神奈川 スカイビルは 12/21、宮城 仙台駅前イービーンズは 12/20 で終了）。
-        </li>
-        <li>会場グッズの支払い方法は、公式のグッズページに記載がありません（12/4 確認）。会場の FLYING GHOST はキャッシュレスのみなので、現金とキャッシュレスの両方を用意していくと安心です。</li>
+        <li>公式アプリ「MGA App」は、当日までアンインストールしないでください。Plus member ID も退会しないように、公式が案内しています。</li>
+        <li>払い戻しの受付は 12/21(月) 11:59 で終わりました。申し込んだ人への返金は、2027年1月中に登録口座へ行われる予定です。</li>
       </ul>
+      <Checklist
+        title="長野公演の持ち物"
+        icon="👻"
+        items={[
+          { must: true, text: "チケットが入ったスマホ（MGA App）" },
+          { must: true, text: "キャッシュレス決済の手段と現金", why: "これまでの会場の FLYING GHOST は現金不可。愛知では、電波の状況に備えて現金の用意も呼びかけられていた" },
+          { text: "MGA Official Light Stick（持っている人）" },
+          { text: "防寒着", why: "3月の長野は朝晩が冷え込む" },
+          { text: "モバイルバッテリー" },
+          { text: "エコバッグ", why: "ブルゾンやニットなどかさばるグッズ用" },
+        ]}
+      />
 
       <ArticleAd />
 
-      <H2 id="booth" num={4}>
+      <H2 id="booth" num={5}>
         会場のお楽しみ：FLYING GHOST・くじ・フォトスポット
       </H2>
+      <p>年内の公演で案内されていた企画です。長野でも同じ内容で行われるかは、公演の前に公式特設サイトで確認してください。</p>
       <ul>
         <li>
           <strong>FLYING GHOST（有料ゲーム）：</strong>1回500円（税込）、Ringo Jam 会員（年会員・月会員）向け。1回の会計で最大10プレイ。支払いはクレジットカード（VISA・Mastercard・AMERICAN EXPRESS・JCB）と電子マネー（iD・QUICPay・交通系IC）のみで、現金は使えません。
@@ -270,58 +259,107 @@ export default function Page() {
         </li>
       </ul>
 
-      <H2 id="city" num={5}>
-        神戸の街で：旅のしおりとCITY QUEST
+      <H2 id="harmony2" num={6}>
+        2027年2月からの「Harmony2」のグッズ
       </H2>
       <p>
-        ツアーの開催都市では、全国の「JAM&apos;S」から寄せられた<strong>約2万件</strong>の推しスポット・グルメをまとめた冊子『旅のしおり』を無料で配っています。神戸の配布期間は <strong>11/27(金)〜12/6(日)</strong>。1人1冊で、各スポット・各日に配布数の上限があります。
+        ミセスの次のライブは、<strong>Kアリーナ横浜で2027年2/20から6/2まで全20公演</strong>の「Mrs. GREEN APPLE on “Harmony2”」です。グッズは12/28に発表されました。SHADOWSのグッズとは別の商品です。
       </p>
-      <Figure caption="編集部作成の簡略図。配布場所は神戸ジャーナルの記事によります。位置関係は実際の地図ではありません。最新の配布場所は公式特設サイトで確認してください。">
+      <div className={s.tableWrap} role="region" aria-label="Harmony2 グッズの買い方" tabIndex={0}>
+        <table className={s.table}>
+          <tbody>
+            <tr>
+              <th scope="row">オンライン先行販売</th>
+              <td>
+                <strong>12/28(月) 16:00〜12/30(水) 23:59</strong>。2/20〜3/17の公演分です。Ringo Jam の会員限定チケット先行で対象公演のチケットを買った、国内の会員が対象。在庫の上限に達すると、期間中でも終わることがあります
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">POP-UP STORE</th>
+              <td>
+                チケットがなくても利用できます。原宿 2/17〜3/3、新宿マルイ 本館 2/17〜2/28、横浜スカイビル 2/17〜3/21、大阪 ルクア サウス 3/5〜3/14
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">会場販売</th>
+              <td>各公演日に実施予定。詳細は後日案内</td>
+            </tr>
+            <tr>
+              <th scope="row">オンライン受注販売</th>
+              <td>後日予定。期間内に注文した人全員に用意される方式</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p className={s.tableNote}>
+        全会員＋Pontaパス会員先行でチケットを買った人は、4/21公演分以降の受付から。CD購入者限定先行の人は、会場販売かPOP-UPの利用が案内されています（公式・12/28発表）。
+      </p>
+      <p>
+        会場の行き方や見え方は「<Link href="/blog/k-arena-yokohama-guide">Kアリーナ横浜 完全ガイド</Link>」で紹介しています。
+      </p>
+
+      <H2 id="record" num={7}>
+        記録：終わった公演の会場販売と神戸の『旅のしおり』
+      </H2>
+      <h3>会場販売の時間（すべて公演前の予定）</h3>
+      <div className={s.tableWrap} role="region" aria-label="終わった公演の会場販売時間" tabIndex={0}>
+        <table className={s.table}>
+          <tbody>
+            <tr>
+              <th scope="row">神戸 12/2・3</th>
+              <td>GLION ARENA KOBE（<Link href="/blog/glion-arena-kobe-guide">会場ガイド</Link>）。10:00〜19:30</td>
+            </tr>
+            <tr>
+              <th scope="row">福岡 12/9・10</th>
+              <td>マリンメッセ福岡A館。11:00〜19:30</td>
+            </tr>
+            <tr>
+              <th scope="row">宮城 12/15・16</th>
+              <td>セキスイハイムスーパーアリーナ。11:00〜19:30（18:00まではその日のチケットを持つ人だけ）</td>
+            </tr>
+            <tr>
+              <th scope="row">愛知 12/27・28</th>
+              <td>
+                Aichi Sky Expo（<Link href="/blog/aichi-sky-expo-guide">会場ガイド</Link>）。27日 10:00〜18:30（17:00まではその日のチケットを持つ人だけ）、28日 10:00〜19:30（18:00まで同じ）
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        開演前は<strong>その日のチケットを持つ人だけ</strong>が買える時間帯で、列に並ぶときに券面を見せる方式でした。宮城・愛知では、終演後の販売は予定されていませんでした。会場限定Tシャツは5,300円で、デザインの色が会場ごとに違い、サイズを問わず1人1点まででした（宮城・愛知）。
+      </p>
+      <h3>神戸の『旅のしおり』と CITY QUEST</h3>
+      <p>
+        ツアーの開催都市では、全国の「JAM&apos;S」から寄せられた<strong>約2万件</strong>の推しスポット・グルメをまとめた冊子『旅のしおり』が無料で配られました。神戸の配布期間は 11/27〜12/6 でした（終了）。
+      </p>
+      <Figure caption="編集部作成の簡略図。配布場所は神戸ジャーナルの記事によります。位置関係は実際の地図ではありません。">
         <KobeSpots />
       </Figure>
-      <ul>
-        <li>
-          <strong>CITY QUEST デジタルラリー：</strong>対象スポットのQRコードを読み込むと、黄・赤・青のどれか1色のスタンプ（1個で壁紙）。3色そろえると「ご当地 THANK YOU VOICE」がもらえます。
-        </li>
-        <li>
-          <strong>POP-UP STORE：</strong>神戸マルイで 11/20〜12/6 に開催。
-        </li>
-      </ul>
+      <p>
+        <strong>CITY QUEST デジタルラリー</strong>は、対象スポットのQRコードを読み込むと黄・赤・青のどれか1色のスタンプがもらえる企画でした。3色そろえると「ご当地 THANK YOU VOICE」がもらえました。
+      </p>
       <Card kind="memo" label="しおりは非売品">
         <p>『旅のしおり』は非売品で、転売・オークション・フリマアプリへの出品は禁止されています。</p>
       </Card>
 
-      <H2 id="entry" num={6}>
-        入場（顔写真登録）と持ち物
-      </H2>
-      <Card kind="caution" label="全員、顔写真の登録が必要">
-        <p>
-          神戸公演は「顔写真登録【あり】のチケット」での入場でした。<strong>申込者も同行者も、事前に顔写真の登録が必要</strong>です。このあとの会場に行く人も、チケットの案内で登録の有無を確認し、まだの人は早めに済ませましょう。
-        </p>
-      </Card>
-      <Checklist
-        title="SHADOWS 神戸の持ち物"
-        icon="👻"
-        items={[
-          { must: true, text: "チケット（顔写真登録済み）が入ったスマホ" },
-          { must: true, text: "キャッシュレス決済の手段", why: "FLYING GHOST は現金不可。会場の飲食店もキャッシュレスのみ" },
-          { text: "MGA Official Light Stick（持っている人）" },
-          { text: "防寒着", why: "アリーナは海に囲まれた突堤の先。夜は海風で冷える" },
-          { text: "モバイルバッテリー", why: "スピードJAM'Sくじ・CITY QUEST・チケットでスマホを使う" },
-          { text: "エコバッグ", why: "ブルゾンやニットなどかさばるグッズ用" },
-        ]}
-      />
-      <MochicoListCard items={list.items} campaign="mrs-green-apple-shadows-kobe-goods" placement="footer" href={list.listUrl} tour="ミセス「SHADOWS」" goodsCount={list.items.length} note="神戸で買ったものをMochicoのリストでチェックしておけば、ランダムフィギュアのダブりも、次の公演で買い足すものもすぐ分かります。" />
+      <MochicoListCard items={list.items} campaign="mrs-green-apple-shadows-kobe-goods" placement="footer" href={list.listUrl} tour="ミセス「SHADOWS」" goodsCount={list.items.length} note="持っているものをMochicoのリストでチェックしておけば、ランダムフィギュアのダブりも、受注販売や長野公演で買い足すものもすぐ分かります。" />
 
       <OfficialLinks
         items={[
           { href: "https://mga.fannect.jp/pages/shadows", title: "オフィシャルグッズ「SHADOWS」", icon: "🛍️" },
           { href: "https://mrsgreenapple.com/feature/ringojamtour_shadows_special", title: "SHADOWS スペシャル企画（会場のお楽しみ）", icon: "👻" },
-          { href: "https://kyodo-osaka.co.jp/search/detail/13432", title: "キョードーインフォメーション（神戸公演）", icon: "🎫" },
+          { href: "https://mrsgreenapple.com/news/detail/23448", title: "長野公演の振替日程とチケットの扱い", icon: "🎫" },
+          { href: "https://mrsgreenapple.com/news/detail/23617", title: "「Harmony2」グッズの発表と買い方", icon: "🎵" },
         ]}
       />
       <Sources
         items={[
+          { href: "https://mrsgreenapple.com/news/detail/22849?lang=en", label: "Mrs. GREEN APPLE OFFICIAL SITE「SHADOWS」グッズの4つの販売方法（受注販売の予定・POP-UPの会期）" },
+          { href: "https://mrsgreenapple.com/news/detail/23448", label: "Mrs. GREEN APPLE OFFICIAL SITE「長野公演 振替日程決定とチケット払い戻しに関するご案内」" },
+          { href: "https://mrsgreenapple.com/news/detail/23617", label: "Mrs. GREEN APPLE OFFICIAL SITE「Harmony2」オフィシャルグッズの発表" },
+          { href: "https://mga.fannect.jp/blogs/news/20261228", label: "Mrs. GREEN APPLE OFFICIAL LIVE GOODS STORE「Harmony2」オンライン先行販売の案内" },
+          { href: "https://mrsgreenapple.com/news/detail/22985?lang=en", label: "Mrs. GREEN APPLE OFFICIAL SITE「Harmony2」公演日程" },
           { href: "https://kyodo-osaka.co.jp/search/detail/13432", label: "キョードーインフォメーション「Mrs. GREEN APPLE Ringo Jam Tour “SHADOWS”」（神戸公演の日時・席種・顔写真登録）" },
           { href: "https://mga.fannect.jp/pages/shadows", label: "Mrs. GREEN APPLE オフィシャルグッズ「SHADOWS」（ラインナップ・購入制限・オンライン先行）" },
           { href: "https://mrsgreenapple.com/feature/ringojamtour_shadows_special?lang=en", label: "Mrs. GREEN APPLE OFFICIAL SITE「SHADOWS」スペシャル企画（FLYING GHOST・くじ・フォトスポット・フードトラック）" },

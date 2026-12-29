@@ -125,7 +125,7 @@ export default function Page() {
       unofficialNote="この記事は、TOTTEI（GLION ARENA KOBE）の公式サイトと、ファンのブログなどの体験談をもとに ToolBoxJP 編集部がまとめた非公式のガイドです。会場の運営会社とは関係ありません。図はすべて編集部が作った簡略図です。バスの時刻・増便はイベントごとに神姫バスの最新情報を確認してください（2026年11月28日時点）。"
     >
       <p>
-        <strong>GLION ARENA KOBE（ジーライオンアリーナ神戸）</strong>は、2025年4月に開業した神戸のウォーターフロントのアリーナ。約1万人が入り、周りの「TOTTEI」というエリアと一体になっています。12月は Mrs. GREEN APPLE のファンクラブツアー「SHADOWS」（12/2・3）が予定されています。
+        <strong>GLION ARENA KOBE（ジーライオンアリーナ神戸）</strong>は、2025年4月に開業した神戸のウォーターフロントのアリーナ。約1万人が入り、周りの「TOTTEI」というエリアと一体になっています。12月は Mrs. GREEN APPLE のファンクラブツアー「SHADOWS」（12/2・3・終了）が開かれました。
       </p>
       <p>
         <span className={s.hl}>駐車場がなく、館内は現金が使えない</span>など、新しい会場ならではのルールがいくつかあります。先に押さえておけば当日も安心です。
@@ -241,14 +241,14 @@ export default function Page() {
       <H2 id="live" num={6}>
         ミセス「SHADOWS」（12/2・3・終了）
       </H2>
-      <p>ミセスの神戸公演は終了しました。「SHADOWS」は、このあと福岡（12/9・10）・宮城・神奈川・愛知と続きます。</p>
+      <p>ミセスの神戸公演は終了しました。「SHADOWS」の残りは、2027年3/23・24の長野（振替公演）です。</p>
       <ul>
         <li>開演は両日 18:00 で、全員「顔写真登録あり」のチケットでの入場でした。</li>
         <li>神戸の街の無料の『旅のしおり』配布（三宮・元町・ハーバーランドなど8か所）は 12/6 まで。</li>
         <li>会場のお楽しみ「FLYING GHOST」は1回500円で、支払いはキャッシュレスのみ。</li>
       </ul>
       <p>
-        グッズの価格・予算計算・会場のお楽しみは「<Link href="/blog/mrs-green-apple-shadows-kobe-goods">ミセス「SHADOWS」神戸公演のグッズと楽しみ方</Link>」で、
+        グッズの価格・予算計算・会場のお楽しみは「<Link href="/blog/mrs-green-apple-shadows-kobe-goods">ミセス「SHADOWS」のグッズの値段と買い方</Link>」で、
         {mga.listUrl ? (
           <>
             グッズリストは <a href={mga.listUrl} rel="nofollow">Mochico</a> で公開しています。
