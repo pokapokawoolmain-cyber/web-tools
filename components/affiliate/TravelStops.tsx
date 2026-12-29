@@ -69,7 +69,7 @@ export function TravelStops({ slug, stops, buildDate, bannerHtml }: { slug: stri
       <ul className={s.tickets}>{live.slice(0, FIRST).map(card)}</ul>
       {live.length > FIRST && (
         <details className={s.more}>
-          <summary>ほかの{live.length - FIRST}会場も見る</summary>
+          <summary>ほかの{live.length - FIRST}日程も見る</summary>
           <ul className={s.tickets}>{live.slice(FIRST).map(card)}</ul>
         </details>
       )}
