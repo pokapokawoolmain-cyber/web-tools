@@ -249,6 +249,9 @@ export default function Page() {
       </H2>
       <ul>
         <li>
+          <Link href="/blog/the-rampage-countdown-2026-2027-goods">THE RAMPAGE「COUNTDOWN LIVE 2026→2027」（2026年12月31日）</Link>：開場20:30・開演22:00。会場販売は 17:30〜開演後約30分（場外の特設売場）。
+        </li>
+        <li>
           <Link href="/blog/niziu-fes-2026-goods">NiziU「Who? U! NiziU Fes.」（2026年12月19日・20日）</Link>：12/19 は開場16:00・開演17:00、12/20 は開場15:00・開演16:00。会場販売は両日 11:00〜開演後30分。
         </li>
       </ul>

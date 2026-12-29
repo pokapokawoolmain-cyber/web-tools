@@ -99,6 +99,12 @@ const LIVE_LIST_ARTICLES: Partial<Record<keyof typeof LIVE_LISTS, string>> = {
   irumakun: "irumakun-10th-anniversary-popup-2027-goods",
   snowmiku: "snow-miku-2027-goods",
   mgaharmony2: "mrs-green-apple-harmony2-goods",
+  rampage: "the-rampage-countdown-2026-2027-goods",
+  skzoo: "skzoo-winter-village-popup-seoul-goods",
+  bigbangjakarta: "bigbang-xx-cosmos-jakarta-popup-goods",
+  tougenanki: "tougen-anki-tower-records-popup-vol2-goods",
+  whitebox: "yuzuru-hanyu-white-box-tour-goods",
+  skryu: "skryu-a-hall-new-world-tour-goods",
 };
 
 const loadCatalogSummary = unstable_cache(

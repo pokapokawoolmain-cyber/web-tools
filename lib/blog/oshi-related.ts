@@ -16,6 +16,8 @@ export const OSHI_EVENTS: Record<string, OshiEvent> = {
   // K-POP・K-POP系のグローバルグループ
   "txt-steal-the-wind-fukuoka-goods": { genre: "kpop", until: "2027-02-21" },
   "jeonghan-joshua-dreaming-japan-goods": { genre: "kpop", until: "2027-01-14" },
+  "bigbang-xx-cosmos-jakarta-popup-goods": { genre: "kpop", until: "2027-01-19" },
+  "skzoo-winter-village-popup-seoul-goods": { genre: "kpop", until: "2027-01-10" },
   "niziu-fes-2026-goods": { genre: "kpop", until: "2027-01-24" },
   "nexz-saucin-the-world-japan-goods": { genre: "kpop", until: "2027-01-31" },
   "enhypen-blood-saga-tokyo-dome-goods": { genre: "kpop", until: "2027-02-20" },
@@ -37,6 +39,7 @@ export const OSHI_EVENTS: Record<string, OshiEvent> = {
   "laposta-2027-ini-goods": { genre: "boys", until: "2027-02-06", series: "laposta" },
   "laposta-2027-dxteen-goods": { genre: "boys", until: "2027-02-06", series: "laposta" },
   "befirst-dome-tour-2027-goods": { genre: "boys", until: "2027-04-04" },
+  "the-rampage-countdown-2026-2027-goods": { genre: "boys", until: "2026-12-31" },
   "starglow-aurora-arena-tour-goods": { genre: "boys", until: "2027-04-11" },
   "number-i-no3-tour-goods": { genre: "boys", until: "2026-12-10" },
   // 女性グループ
@@ -59,6 +62,8 @@ export const OSHI_EVENTS: Record<string, OshiEvent> = {
   "bump-of-chicken-ratio-clavis-goods": { genre: "artist", until: "2027-02-10" },
   "king-gnu-kickoff-dome-goods": { genre: "artist", until: "2027-02-17" },
   "glay-exofire-arena-tour-goods": { genre: "artist", until: "2027-02-21" },
+  "skryu-a-hall-new-world-tour-goods": { genre: "artist", until: "2027-05-08" },
+  "yuzuru-hanyu-white-box-tour-goods": { genre: "artist", until: "2027-02-07" },
   "ado-utattemita-tour-2027-goods": { genre: "artist", until: "2027-02-28" },
   "yonezu-ghost-tour-goods": { genre: "artist", until: "2027-02-28" },
   "mrs-green-apple-shadows-kobe-goods": { genre: "artist", until: "2027-03-24", series: "mga" },
@@ -76,6 +81,7 @@ export const OSHI_EVENTS: Record<string, OshiEvent> = {
   // アニメ・ゲーム・キャラクター
   "comiket-109-ticket-guide": { genre: "anime", until: "2026-12-31" },
   "genshin-yukiguni-fantasia-popup-goods": { genre: "anime", until: "2027-01-16" },
+  "tougen-anki-tower-records-popup-vol2-goods": { genre: "anime", until: "2027-01-24" },
   "rayearth-popup-yurakucho-2027-goods": { genre: "anime", until: "2027-01-31" },
   "bluearchive-popup-shop-2027-goods": { genre: "anime", until: "2027-02-27" },
   "heroaca-exhibition-sendai-goods": { genre: "anime", until: "2027-02-28" },
