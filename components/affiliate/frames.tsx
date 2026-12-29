@@ -2,8 +2,8 @@
 // アフィリエイト枠（サーバー側）。記事のスラッグから、出すかどうか・リンク先を決める
 //   置く記事は lib/affiliate/placements.ts、リンクは lib/affiliate/config.ts
 // ============================================================
-import { AREAS, jalanAreaUrl } from "@/lib/affiliate/areas";
-import { ESSENTIAL_LINKS, FREEE_HTML, JALAN, resolveJalan, type AdLink, type EssentialKey } from "@/lib/affiliate/config";
+import { AREAS } from "@/lib/affiliate/areas";
+import { ESSENTIAL_LINKS, FREEE_HTML, JALAN_AREA_HTML, JALAN_BANNER_HTML, type AdLink, type EssentialKey } from "@/lib/affiliate/config";
 import { PLACEMENTS, hasFrame } from "@/lib/affiliate/placements";
 import { AffiliateFrame } from "./AffiliateFrame";
 import { TravelStops, type LinkedStop } from "./TravelStops";
@@ -12,24 +12,10 @@ import s from "./affiliate.module.css";
 /** 遠征枠：会場・日程セクションの直後に置く（数字カードの直後には置かない） */
 export function TravelFrame({ slug }: { slug: string }) {
   const stops = hasFrame(slug, "travel") ? PLACEMENTS[slug].stops ?? [] : [];
-  // 商品リンクが無く、バナーの広告コードだけがあるとき：公演の一覧は案内だけにして、バナーをそのまま載せる
-  const banner = JALAN.deepLink ? null : JALAN.bannerHtml;
-  let draft = false;
-  const linked: LinkedStop[] = [];
-  for (const st of stops) {
-    if (banner) {
-      linked.push({ ...st, areaName: AREAS[st.area].name });
-      continue;
-    }
-    const link = resolveJalan(jalanAreaUrl(st.area, st.from));
-    const undated = resolveJalan(jalanAreaUrl(st.area));
-    if (!link || !undated) return null;
-    draft = link.draft;
-    linked.push({ ...st, areaName: AREAS[st.area].name, href: link.href, hrefUndated: undated.href });
-  }
+  const linked: LinkedStop[] = stops.map((st) => ({ ...st, areaName: AREAS[st.area].name, linkHtml: JALAN_AREA_HTML[st.area] }));
   if (linked.length === 0) return null;
   const buildDate = new Date(Date.now() + 9 * 3600_000).toISOString().slice(0, 10);
-  return <TravelStops slug={slug} stops={linked} buildDate={buildDate} draft={draft} bannerHtml={banner} pixel={JALAN.deepLink?.pixel} />;
+  return <TravelStops slug={slug} stops={linked} buildDate={buildDate} bannerHtml={JALAN_BANNER_HTML} />;
 }
 
 const ESSENTIALS: { key: EssentialKey; name: string; how: string }[] = [
