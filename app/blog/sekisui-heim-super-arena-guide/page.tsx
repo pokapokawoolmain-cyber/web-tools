@@ -19,6 +19,7 @@ import {
   type TocItem,
   VenueBasics,
 } from "../_components/oshi/OshiArticle";
+import { VenueStayFrame } from "@/components/affiliate/frames";
 
 const post = getBlogPost("sekisui-heim-super-arena-guide")!;
 
@@ -231,6 +232,8 @@ export default function Page() {
       <Bubble>
         GHOSTの宮城公演は開演18:30。終演時間はまだ分からないから、新幹線で帰る人は泊まりも含めて早めに考えておこうね。
       </Bubble>
+
+      <VenueStayFrame slug={post.slug} />
 
       <H2 id="seat" num={4}>
         座席：スタンドは東西の2面だけ

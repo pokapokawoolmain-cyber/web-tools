@@ -20,6 +20,7 @@ import {
   VenueBasics,
 } from "../_components/oshi/OshiArticle";
 import { LIVE_LISTS } from "../_components/oshi/live-lists";
+import { VenueStayFrame } from "@/components/affiliate/frames";
 
 const post = getBlogPost("kyocera-dome-osaka-guide")!;
 
@@ -213,6 +214,8 @@ export default function Page() {
         ]}
       />
       <Bubble>新幹線で帰る人は、終演から新大阪の発車まで1時間半以上あけておくと安心。急ぐなら九条まで歩くのが定番だよ。</Bubble>
+
+      <VenueStayFrame slug={post.slug} />
 
       <H2 id="live" num={6}>
         Number_i（12/2・終了）の物販の例

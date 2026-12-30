@@ -20,6 +20,7 @@ import {
   VenueBasics,
 } from "../_components/oshi/OshiArticle";
 import { VenueMap } from "../_components/oshi/VenueMap";
+import { VenueStayFrame } from "@/components/affiliate/frames";
 
 const post = getBlogPost("ig-arena-guide")!;
 const CAMPAIGN = "ig-arena-guide";
@@ -168,6 +169,8 @@ export default function Page() {
       <Card kind="caution" label="車では行けません">
         <p>会場に駐車場はありません。周りの道路や近くのお店に車を止めるのも禁止と明記されています。送り迎えのための常設のタクシー乗降所もありません。</p>
       </Card>
+
+      <VenueStayFrame slug={post.slug} />
 
       <H2 id="exit" num={3}>
         帰り：混雑したときの別ルート

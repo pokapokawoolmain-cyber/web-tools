@@ -12,6 +12,18 @@ for (const [slug, p] of Object.entries(PLACEMENTS)) {
   assert.ok(p.frames.length <= MAX_FRAMES && new Set(p.frames).size === p.frames.length, `${slug}: 枠は${MAX_FRAMES}つまで`);
   const src = readFileSync(`app/blog/${slug}/page.tsx`, "utf8");
   assert.equal((src.match(/<TravelFrame /g) ?? []).length, p.frames.includes("travel") ? 1 : 0, `${slug}: 遠征枠の数`);
+  assert.equal((src.match(/<VenueStayFrame /g) ?? []).length, p.frames.includes("venue") ? 1 : 0, `${slug}: 会場ガイドの遠征枠の数`);
+  if (p.frames.includes("venue")) {
+    assert.ok(p.stay && JALAN_AREA_HTML[p.stay.area], `${slug}: エリアの広告コードが無い`);
+    const [before] = src.split("<VenueStayFrame ");
+    const sec = before.slice(before.lastIndexOf("<H2 "));
+    assert.match(sec, /^<H2 id="(access|exit)"/, `${slug}: 行き方・帰り方のセクションの位置`);
+    assert.ok(!sec.includes("<ArticleAd"), `${slug}: 記事内広告と同じセクション`);
+    // 会場名と、枠に書いた時間が、記事の本文にも書かれている
+    const flat = src.replace(/\s/g, "");
+    assert.ok(flat.includes(p.stay.venue.replace(/\s/g, "")), `${slug}: 会場名が記事に無い`);
+    for (const t of `${p.stay.ride.join(" ")} ${p.stay.note}`.match(/[\d〜]+(分|時間)/g) ?? []) assert.ok(flat.includes(t), `${slug}: ${t} が記事に無い`);
+  }
   if (!p.frames.includes("travel")) continue;
   assert.ok(p.stops?.length, `${slug}: 公演が無い`);
   const [head] = src.split("<TravelFrame ");

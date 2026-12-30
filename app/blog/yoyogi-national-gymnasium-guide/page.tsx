@@ -19,6 +19,7 @@ import {
   VenueBasics,
 } from "../_components/oshi/OshiArticle";
 import { LIVE_LISTS } from "../_components/oshi/live-lists";
+import { VenueStayFrame } from "@/components/affiliate/frames";
 
 const post = getBlogPost("yoyogi-national-gymnasium-guide")!;
 
@@ -282,6 +283,8 @@ export default function Page() {
       <Card kind="info" label="エレベーターを使う人へ">
         <p>東京メトロの明治神宮前駅・代々木公園駅は、11月・12月にエレベーターの点検で止まる日が公表されています。ベビーカーや車いすの人は、行く前に東京メトロの駅ページを確認しましょう。</p>
       </Card>
+
+      <VenueStayFrame slug={post.slug} />
 
       <H2 id="seat" num={3}>
         入口は「原宿口」と「渋谷口」。座席ブロックの読み方

@@ -19,6 +19,7 @@ import {
   type TocItem,
   VenueBasics,
 } from "../_components/oshi/OshiArticle";
+import { VenueStayFrame } from "@/components/affiliate/frames";
 
 const post = getBlogPost("k-arena-yokohama-guide")!;
 
@@ -378,6 +379,8 @@ export default function Page() {
       <Bubble>
         新幹線や夜行バスで帰る人は、「終演＋1時間半」くらいを目安に便を選ぶと安心だよ。
       </Bubble>
+
+      <VenueStayFrame slug={post.slug} />
 
       <H2 id="seat" num={4}>
         座席：LEVEL別の見え方と双眼鏡の倍率

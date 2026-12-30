@@ -5,12 +5,15 @@
 // ============================================================
 import type { AreaKey } from "./areas";
 
-export type FrameType = "travel" | "essentials" | "accounting";
+/** venue は会場ガイドの遠征枠。公演の記事（travel）と分けて集計する */
+export type FrameType = "travel" | "venue" | "essentials" | "accounting";
 export const MAX_FRAMES = 2;
 
 /** from / to は公演の初日と最終日（同じ会場で続く分をまとめる） */
 export type TravelStop = { area: AreaKey; venue: string; from: string; to: string };
-export type Placement = { frames: FrameType[]; stops?: TravelStop[] };
+/** 会場ガイドの遠征枠。ride は泊まるエリアと会場の近さ、note は選ぶ理由（どちらも記事に書いてある内容から） */
+export type VenueStay = { area: AreaKey; venue: string; ride: [string, string]; note: string };
+export type Placement = { frames: FrameType[]; stops?: TravelStop[]; stay?: VenueStay };
 
 const LIVE: FrameType[] = ["travel", "essentials"];
 
@@ -102,6 +105,51 @@ export const PLACEMENTS: Record<string, Placement> = {
       { area: "yokohama", venue: "Kアリーナ横浜", from: "2027-05-18", to: "2027-05-19" },
       { area: "yokohama", venue: "Kアリーナ横浜", from: "2027-06-01", to: "2027-06-02" },
     ],
+  },
+  // 会場ガイド（公演日に関係なく出し続ける）
+  "tokyo-dome-guide": {
+    frames: ["venue"],
+    stay: { area: "suidobashi", venue: "東京ドーム", ride: ["会場の", "まわり"], note: "終演直後は、水道橋駅も後楽園駅も混み合います。会場のまわりに泊まれば、帰りの電車を急がずにすみます。" },
+  },
+  "k-arena-yokohama-guide": {
+    frames: ["venue"],
+    stay: { area: "yokohama", venue: "Kアリーナ横浜", ride: ["横浜駅東口から", "徒歩9分"], note: "帰りは、横浜駅まで30分〜1時間超かかったという体験談もあります。横浜に泊まれば、終電を気にせず余韻にひたれます。" },
+  },
+  "kyocera-dome-osaka-guide": {
+    frames: ["venue"],
+    stay: { area: "namba", venue: "京セラドーム大阪", ride: ["心斎橋から", "地下鉄1本"], note: "心斎橋からは長堀鶴見緑地線でドーム前千代崎へ、難波からは阪神なんば線でドーム前へ、乗り換えなしで行けます。" },
+  },
+  "osaka-jo-hall-guide": {
+    frames: ["venue"],
+    stay: { area: "namba", venue: "大阪城ホール", ride: ["心斎橋から", "地下鉄1本"], note: "心斎橋からは長堀鶴見緑地線で大阪ビジネスパーク駅へ、乗り換えなしで行けます。駅から会場までは徒歩5分です。" },
+  },
+  "paypay-dome-fukuoka-guide": {
+    frames: ["venue"],
+    stay: { area: "fukuoka", venue: "みずほPayPayドーム福岡", ride: ["博多・天神から", "地下鉄1本"], note: "空港線で唐人町駅へ、そこから徒歩約15分。イベントの日は、博多と天神から直行の臨時バスも出ます。" },
+  },
+  "marine-messe-fukuoka-guide": {
+    frames: ["venue"],
+    stay: { area: "fukuoka", venue: "マリンメッセ福岡A館", ride: ["博多駅・天神から", "バス1本"], note: "博多駅と天神から、西鉄バスで「マリンメッセ前」へ。帰りにバスの列が長いときは、博多駅まで歩く方法もあります。" },
+  },
+  "sekisui-heim-super-arena-guide": {
+    frames: ["venue"],
+    stay: { area: "sendai", venue: "セキスイハイムスーパーアリーナ", ride: ["仙台駅東口から", "約40〜50分"], note: "主催者のシャトルバスは、仙台駅の東口側が乗り場です。夜公演の日は、終演の時間によって当日中に帰れないこともあります。" },
+  },
+  "ig-arena-guide": {
+    frames: ["venue"],
+    stay: { area: "nagoya", venue: "IGアリーナ", ride: ["名古屋駅から", "約15分"], note: "会場は名城公園駅を出てすぐ。名古屋に泊まれば、終演のあと新幹線の時間を気にせずにすみます。" },
+  },
+  "vantelin-dome-nagoya-guide": {
+    frames: ["venue"],
+    stay: { area: "nagoya", venue: "バンテリンドーム ナゴヤ", ride: ["大曽根からJRで", "約13分"], note: "公式が宿の多いエリアとして案内しているのは、名古屋駅のまわりと栄。大曽根からJRで名古屋駅へ約13分、矢田から地下鉄で栄へ約17分です。" },
+  },
+  "port-messe-nagoya-guide": {
+    frames: ["venue"],
+    stay: { area: "nagoya", venue: "ポートメッセなごや", ride: ["名古屋駅から", "約24分"], note: "名古屋駅からは、あおなみ線で乗り換えなし。帰りは駅がとても混むので、名古屋駅のまわりに泊まると予定を組みやすくなります。" },
+  },
+  "yoyogi-national-gymnasium-guide": {
+    frames: ["venue"],
+    stay: { area: "shibuya", venue: "代々木第一体育館", ride: ["渋谷駅から", "徒歩約15分"], note: "渋谷に泊まれば、会場まで歩いて向かえます。館内にロッカーはないので、大きな荷物を預けられる宿だと身軽です。" },
   },
   "side-job-tax-guide": { frames: ["accounting"] },
   "mercari-fees-guide": { frames: ["accounting"] },

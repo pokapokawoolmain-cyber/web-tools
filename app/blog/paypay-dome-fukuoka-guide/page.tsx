@@ -20,6 +20,7 @@ import {
   VenueBasics,
 } from "../_components/oshi/OshiArticle";
 import { LIVE_LISTS } from "../_components/oshi/live-lists";
+import { VenueStayFrame } from "@/components/affiliate/frames";
 
 const post = getBlogPost("paypay-dome-fukuoka-guide")!;
 
@@ -210,6 +211,8 @@ export default function Page() {
           ファンのガイドでは、唐人町から福岡空港駅までは混雑時に25〜30分かかるとされています。夜公演のあとの最終便（羽田行きは21時台など）に間に合わせるのはかなりギリギリ。<strong>博多・天神に泊まる前提</strong>で考えておくと安心です。
         </p>
       </Card>
+
+      <VenueStayFrame slug={post.slug} />
 
       <H2 id="cold" num={5}>
         海風と寒さの対策、周辺施設

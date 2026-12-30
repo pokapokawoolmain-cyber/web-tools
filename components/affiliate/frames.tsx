@@ -18,6 +18,33 @@ export function TravelFrame({ slug }: { slug: string }) {
   return <TravelStops slug={slug} stops={linked} buildDate={buildDate} bannerHtml={JALAN_BANNER_HTML} />;
 }
 
+/** 会場ガイドの遠征枠：行き方か帰り方のセクションの終わりに置く。エリアの広告コードが無い会場では出さない */
+export function VenueStayFrame({ slug }: { slug: string }) {
+  const stay = hasFrame(slug, "venue") ? PLACEMENTS[slug].stay : undefined;
+  const linkHtml = stay && JALAN_AREA_HTML[stay.area];
+  if (!stay || !linkHtml) return null;
+  return (
+    <AffiliateFrame frame="venue" slug={slug} title={`${stay.venue}へ遠征する人へ`} advertiser="じゃらんnet">
+      <p className={s.lead}>{stay.note}</p>
+      <div className={`${s.ticket} ${s.linked}`} data-affiliate-item={stay.area}>
+        <span className={s.stub}>
+          <span className={s.stubDate}>{stay.ride[0]}</span>
+          <span className={s.stubLeft}>{stay.ride[1]}</span>
+        </span>
+        <span className={s.ticketMain}>
+          <span className={s.ticketVenue}>泊まるエリアの目安</span>
+          {/* 広告コードは改変しない（発行されたまま出し、見た目は外側の CSS だけで整える） */}
+          <span className={s.ticketArea} dangerouslySetInnerHTML={{ __html: linkHtml }} />
+          <span className={s.ticketGo}>
+            宿を探す<span aria-hidden="true">→</span>
+          </span>
+        </span>
+      </div>
+      <p className={s.tip}>予約の前に、チケットの当落・宿のキャンセル料がかかり始める日・終演後の移動手段を確認しておくと安心です。</p>
+    </AffiliateFrame>
+  );
+}
+
 const ESSENTIALS: { key: EssentialKey; name: string; how: string }[] = [
   { key: "binoculars", name: "双眼鏡", how: "倍率だけでなく、明るさと重さも比べる。倍率が高いほど手ぶれしやすい" },
   { key: "earplugs", name: "ライブ用耳栓", how: "音をふさぐ型ではなく、音量を下げる型を。下がる音の大きさ（dB）を見る" },

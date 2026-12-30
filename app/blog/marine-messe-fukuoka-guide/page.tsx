@@ -19,6 +19,7 @@ import {
   type TocItem,
   VenueBasics,
 } from "../_components/oshi/OshiArticle";
+import { VenueStayFrame } from "@/components/affiliate/frames";
 
 const post = getBlogPost("marine-messe-fukuoka-guide")!;
 
@@ -254,6 +255,8 @@ export default function Page() {
           遠征ガイドでは、熊本方面は終演が早ければ帰れる可能性がある一方、鹿児島・長崎・大分・宮崎や、関西より遠い人は<strong>博多泊が前提</strong>とされています。最終の新幹線・特急の時刻を、終演時刻＋1時間半くらいで逆算しておきましょう。
         </p>
       </Card>
+
+      <VenueStayFrame slug={post.slug} />
 
       <H2 id="seat" num={4}>
         座席：アリーナ・スタンド・立見の見え方

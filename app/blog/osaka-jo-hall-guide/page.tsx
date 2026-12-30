@@ -19,6 +19,7 @@ import {
   type TocItem,
   VenueBasics,
 } from "../_components/oshi/OshiArticle";
+import { VenueStayFrame } from "@/components/affiliate/frames";
 
 const post = getBlogPost("osaka-jo-hall-guide")!;
 
@@ -348,6 +349,8 @@ export default function Page() {
       <Bubble>
         京橋はお店が多いから、少し時間をずらしてご飯を食べてから帰るのもアリだよ。
       </Bubble>
+
+      <VenueStayFrame slug={post.slug} />
 
       <H2 id="seat" num={4}>
         座席：アリーナ・スタンド・立見の見え方
