@@ -14,7 +14,7 @@ export const AFFILIATE_EVENT_REGISTRY = {
   affiliate_impression: {
     eventName: "affiliate_impression",
     category: "engagement",
-    description: "アフィリエイト枠の表示。frame_type（travel / essentials / accounting）・article_slug のみ付与。",
+    description: "アフィリエイト枠の表示。frame_type（travel / venue / hotel / essentials / accounting）・article_slug のみ付与。",
     service: "toolbox",
     northStarEligible: false,
     version: 1,

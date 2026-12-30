@@ -18,13 +18,18 @@ export function TravelFrame({ slug }: { slug: string }) {
   return <TravelStops slug={slug} stops={linked} buildDate={buildDate} bannerHtml={JALAN_BANNER_HTML} />;
 }
 
-/** 会場ガイドの遠征枠：行き方か帰り方のセクションの終わりに置く。エリアの広告コードが無い会場では出さない */
-export function VenueStayFrame({ slug }: { slug: string }) {
-  const stay = hasFrame(slug, "venue") ? PLACEMENTS[slug].stay : undefined;
+/** 会場ガイドの遠征枠：行き方か帰り方のセクションの終わりに置く */
+export const VenueStayFrame = ({ slug }: { slug: string }) => <StayFrame slug={slug} frame="venue" title={`${PLACEMENTS[slug]?.stay?.venue}へ遠征する人へ`} />;
+/** ホテル記事の遠征枠：宿の一覧の途中に置く */
+export const HotelFrame = ({ slug }: { slug: string }) => <StayFrame slug={slug} frame="hotel" title="遠征の日の空室を探す" />;
+
+/** エリアの広告コードが無い会場では出さない */
+function StayFrame({ slug, frame, title }: { slug: string; frame: "venue" | "hotel"; title: string }) {
+  const stay = hasFrame(slug, frame) ? PLACEMENTS[slug].stay : undefined;
   const linkHtml = stay && JALAN_AREA_HTML[stay.area];
   if (!stay || !linkHtml) return null;
   return (
-    <AffiliateFrame frame="venue" slug={slug} title={`${stay.venue}へ遠征する人へ`} advertiser="じゃらんnet">
+    <AffiliateFrame frame={frame} slug={slug} title={title} advertiser="じゃらんnet">
       <p className={s.lead}>{stay.note}</p>
       <div className={`${s.ticket} ${s.linked}`} data-affiliate-item={stay.area}>
         <span className={s.stub}>

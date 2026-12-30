@@ -2405,3 +2405,18 @@
   --heroMuted: #ebf9f7;
   background: #fbfefd;
 }
+
+/* Kアリーナ横浜のホテル：終演後の、夜の港 */
+.themeKarena {
+  --accent: #7c5cff;
+  --accentInk: #4a35b8;
+  --lav: #eff0ff;
+  --lavDeep: #cfd3ff;
+  --heroBg: linear-gradient(165deg, #0a0f2e 0%, #1d2766 60%, #5a3f94 100%);
+  --glow1: #ff5fa8;
+  --glow2: #ffd35c;
+  --glow3: #3f8cff;
+  --markHi: rgba(255, 211, 92, 0.42);
+  --heroMuted: #dfe5ff;
+  background: #fafbff;
+}

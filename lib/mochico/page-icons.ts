@@ -110,6 +110,7 @@ export const PAGE_ICON_BG: Record<string, IconBg> = {
   "glion-arena-kobe-guide": VENUE,
   "ig-arena-guide": ["#8fd19e", "#1f4f6e"],
   "k-arena-yokohama-guide": VENUE,
+  "k-arena-yokohama-hotels": ["#ffd35c", "#1d2766"],
   "kitakyushu-messe-guide": ["#f29a52", "#1f6fb2"],
   "kyocera-dome-osaka-guide": VENUE,
   "lala-arena-tokyo-bay-guide": ["#7fd0f0", "#0a7bbf"],

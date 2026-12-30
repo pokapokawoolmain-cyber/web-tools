@@ -24,6 +24,15 @@ for (const [slug, p] of Object.entries(PLACEMENTS)) {
     assert.ok(flat.includes(p.stay.venue.replace(/\s/g, "")), `${slug}: 会場名が記事に無い`);
     for (const t of `${p.stay.ride.join(" ")} ${p.stay.note}`.match(/[\d〜]+(分|時間)/g) ?? []) assert.ok(flat.includes(t), `${slug}: ${t} が記事に無い`);
   }
+  // ホテル記事：宿の一覧のセクションに置き、案内する場所の宿に触れている
+  assert.equal((src.match(/<HotelFrame /g) ?? []).length, p.frames.includes("hotel") ? 1 : 0, `${slug}: ホテル記事の遠征枠の数`);
+  if (p.frames.includes("hotel")) {
+    assert.ok(p.stay && JALAN_AREA_HTML[p.stay.area], `${slug}: エリアの広告コードが無い`);
+    const [before] = src.split("<HotelFrame ");
+    const sec = before.slice(before.lastIndexOf("<H2 "));
+    assert.match(sec, /^<H2 id="hotels"/, `${slug}: 宿の一覧のセクションの位置`);
+    assert.ok(!sec.includes("<ArticleAd") && src.includes(p.stay.venue), `${slug}: 記事内広告と同じセクション、または会場名が無い`);
+  }
   if (!p.frames.includes("travel")) continue;
   assert.ok(p.stops?.length, `${slug}: 公演が無い`);
   const [head] = src.split("<TravelFrame ");

@@ -20,6 +20,7 @@ export const MOCHICO_ARTICLE_PATHS = [
   "/blog/mochico-how-to-use",
   "/blog/yonezu-ghost-tour-goods",
   "/blog/k-arena-yokohama-guide",
+  "/blog/k-arena-yokohama-hotels",
   "/blog/live-ensei-checklist",
   "/blog/osaka-jo-hall-guide",
   "/blog/marine-messe-fukuoka-guide",
