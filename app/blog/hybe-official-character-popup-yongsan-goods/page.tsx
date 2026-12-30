@@ -157,7 +157,7 @@ export default function Page() {
           ]}
         />
       }
-      unofficialNote="この記事は、Mochico のリストに登録した情報をもとに ToolBoxJP 編集部がまとめた非公式のガイドです。HYBE・各レーベル・アーティストとは関係ありません。Weverse の公式のお知らせは、題名だけを確認でき、本文との照合はできていません。円の金額は100ウォン＝12.153円（2026年12月30日）で計算した目安です。"
+      unofficialNote="この記事は、Weverse の公式の利用案内と、Mochico のリストに登録した価格をもとに ToolBoxJP 編集部がまとめた非公式のガイドです。HYBE・各レーベル・アーティストとは関係ありません。円の金額は100ウォン＝12.153円（2026年12月30日）で計算した目安です。"
     >
       <ListCta href={LIST_URL} campaign={SLUG} placement="intro" title="8キャラ分、画像を見ながら選ぶ" button="34点のリストを開く">
         画像と円の目安つきのリストです。「欲しい」を付けると合計が出るので、推しが2組いても予算がすぐわかります。
@@ -166,8 +166,8 @@ export default function Page() {
       <Tldr
         items={[
           <>期間は <strong>2027年1/8(金)〜1/20(水)、11:00〜20:00</strong>。場所はソウルの HYBE 龍山1階</>,
-          <>入場は <strong>Weverse Spot での事前予約制</strong>、支払いは<strong>カードと Samsung Pay・Apple Pay だけ</strong></>,
-          <>日程・予約・値段は Mochico のリストの情報です。<strong>予約の前に、Weverse の公式のお知らせを見てください</strong></>,
+          <>入場は <strong>Weverse での事前予約制（1人週1回まで）</strong>、支払いは<strong>カードと Samsung Pay・Apple Pay だけ</strong></>,
+          <>入場は <strong>ログインした画面のQRコード</strong>で。スクリーンショットは使えず、20分以上の遅れは入場できません</>,
         ]}
       />
 
@@ -197,23 +197,32 @@ export default function Page() {
             </tr>
             <tr>
               <th scope="row">入場</th>
-              <td>Weverse Spot での事前予約制</td>
+              <td>Weverse の専用ページでの事前予約制</td>
             </tr>
             <tr>
               <th scope="row">支払い</th>
-              <td>クレジットカード、Samsung Pay、Apple Pay（現金は不可）</td>
+              <td>カード、Samsung Pay、Apple Pay（現金とQRコード決済は不可）</td>
             </tr>
           </tbody>
         </table>
       </div>
+      <h3>予約と入場の決まり</h3>
+      <ul>
+        <li>予約の受付は2026年12月29日(火)13:00に始まっています。Weverse のアカウントでログインして、専用ページから申し込みます。</li>
+        <li>1つの予約で入れるのは1人だけです。<strong>予約と利用は1人週1回まで</strong>です。</li>
+        <li>予約できる年齢は、アクセスする国・地域で決まります。韓国は満14歳以上、アメリカは満13歳以上、その他の国・地域は満16歳以上です。</li>
+        <li>入場には、ログインした画面のQRコードが必要です。<strong>スクリーンショットでは入れません。</strong></li>
+        <li>予約時間の10分前から、店の横の屋外スペースで待ちます。<strong>20分以上遅れると入れません。</strong></li>
+        <li>中にいられるのは最大1時間で、再入場はできません。</li>
+      </ul>
+      <p>
+        満席でも、キャンセルが出るとまた予約できるようになります。当日に空きがあれば、その場で予約して入ることもできます。予約の変更は、いったんキャンセルしてから取り直す形です。
+      </p>
       <Card kind="info" label="まだ確かめられていないこと（12/30時点）">
         <p>
-          予約の開始日時、当日枠の有無、会員でない人が予約できるか、購入制限、購入特典は確認できていません。上の表は Mochico のリストに登録した内容です。Weverse には、TOMORROW X TOGETHER と TWS のコミュニティに、このPOP-UPの公式の利用案内が出ています。
+          公式の利用案内には、グッズの値段、商品ごとの購入数の上限、購入特典の内容は書かれていません。購入数の上限は会場で確認できます。
         </p>
       </Card>
-      <p>
-        参考までに、同じ場所で12月15日〜27日に開かれたペンライトのPOP-UPでは、1つの予約で入れるのは1人だけで、入場には Weverse の QR コードが必要でした。スクリーンショットは使えませんでした。今回も同じとは限りませんが、友だちと行く人は1人ずつの予約を考えておくと安心です。
-      </p>
 
       <H2 id="oshi" num={2}>
         推し別の合計
@@ -267,7 +276,7 @@ export default function Page() {
           ))}
         </table>
       </div>
-      <p className={s.tableNote}>Mochico のリストに登録した価格です（2026年12月30日時点）。公式の価格表との照合はできていません。会場の表示と違うときは、会場の値段が正しいものです。</p>
+      <p className={s.tableNote}>Mochico のリストに登録した価格です（2026年12月30日時点）。公式の利用案内に値段は載っておらず、公式の価格表との照合はできていません。会場の表示と違うときは、会場の値段が正しいものです。</p>
       <Stats
         items={[
           { num: won(TOTAL_WON), label: "全34点を1つずつ" },
@@ -303,19 +312,18 @@ export default function Page() {
       </H2>
       <DontMiss
         items={[
-          { tag: "予約", title: "飛行機より先に、予約の条件を見る", text: "予約が取れないと入れない可能性があります。Weverse のお知らせで、受付の開始時刻と対象者を確かめてください。" },
-          { tag: "支払い", title: "現金だけで行かない", text: "リストの情報では現金が使えません。海外で使えるカードを用意してください。" },
-          { tag: "売り切れ", title: "34点が全部そろっているとは限らない", text: "在庫や、途中からの入荷の予定は確認できていません。" },
+          { tag: "予約", title: "飛行機より先に、予約の空きを見る", text: "各回に人数の上限があります。当日枠は空きがあるときだけなので、日程を決める前に予約してください。" },
+          { tag: "支払い", title: "現金だけで行かない", text: "現金とQRコード決済は使えません。本人名義でないカードは使えない場合があるので、自分のカードを用意してください。" },
+          { tag: "売り切れ", title: "34点が全部そろっているとは限らない", text: "公式の案内には、すべての商品が早く品切れになる場合があると書かれています。" },
         ]}
       />
       <Checklist
         title="HYBE龍山へ行く準備"
         icon={<ShoppingBag size={18} strokeWidth={2} />}
         items={[
-          { must: true, text: "Weverse のアカウントと、ログインしたスマホ", why: "予約が Weverse Spot のため" },
-          { must: true, text: "海外で使えるクレジットカード", why: "現金は使えない" },
-          { text: "パスポート", why: "本人確認に備えて" },
-          { text: "充電器と通信手段", why: "予約の画面を現地で開くため" },
+          { must: true, text: "Weverse のアカウントと、ログインしたスマホ", why: "予約と入場、会計でQRコードを見せるため" },
+          { must: true, text: "海外で使える自分名義のカード", why: "現金は使えない" },
+          { text: "充電器と通信手段", why: "QRコードの画面を現地で開くため" },
         ]}
       />
 
@@ -339,9 +347,8 @@ export default function Page() {
       />
       <Sources
         items={[
-          { href: LIST_URL, label: "Mochico のグッズリスト（日程・予約・支払い・ウォン価格、2026年12月30日登録）" },
-          { href: "https://weverse.io/txt/notice/42079", label: "Weverse「HYBE MUSIC GROUP OFFICIAL CHARACTER POP-UP Visit Guide」（題名のみ確認、2026年12月30日）" },
-          { href: "https://www.jemin.com/news/articleView.html?idxno=851929", label: "済民日報（12月のペンライトPOP-UPの住所・予約・入場の決まり、2026年12月30日確認）" },
+          { href: LIST_URL, label: "Mochico のグッズリスト（ウォン価格、2026年12月30日登録）" },
+          { href: "https://weverse.io/txt/notice/42079", label: "Weverse「HYBE MUSIC GROUP OFFICIAL CHARACTER POP-UPのご利用案内」（日程・場所・予約・入場・支払い、2026年12月30日確認）" },
           { href: "https://sports.khan.co.kr/en/article/202610221211007/", label: "スポーツ京郷（Gliddy が EVAN の公式キャラクターであること）" },
           { href: "https://sports.khan.co.kr/en/article/202609221829007", label: "スポーツ京郷（Twimi が TWS の公式キャラクターであること）" },
         ]}
