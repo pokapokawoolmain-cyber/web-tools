@@ -504,6 +504,11 @@ export default function Page() {
         <Link href="/blog/yonezu-ghost-tour-goods">米津玄師「GHOST」ツアーグッズ全21アイテムと物販攻略</Link>
         」にまとめています。
       </p>
+      <p>
+        2027年1月3日〜5日の関西ジュニアコンサートは、整理券が必要な時間と不要な時間があります。「
+        <Link href="/blog/kansai-junior-concert-2027-goods">関西ジュニアコンサート2027のグッズ</Link>
+        」を見てください。
+      </p>
 
       <MochicoNudge title="買ったグッズを、公演ごとに記録しておくなら">
         <p>

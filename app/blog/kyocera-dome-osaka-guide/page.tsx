@@ -250,6 +250,9 @@ export default function Page() {
           <strong>TXT「STEAL THE WIND」2027/1/30・31</strong>：「<Link href="/blog/txt-steal-the-wind-fukuoka-goods">TXT「STEAL THE WIND」グッズガイド</Link>」
         </li>
         <li>
+          <strong>Da-iCE「DAY DOME PHASE 2027」2027/2/13・14</strong>：「<Link href="/blog/da-ice-day-dome-phase-2027-goods">Da-iCE ドーム公演のグッズ</Link>」
+        </li>
+        <li>
           <strong>LE SSERAFIM「PUREFLOW」12/19・20</strong>：グループ初の京セラドーム公演。「<Link href="/blog/le-sserafim-pureflow-kyocera-goods">LE SSERAFIM「PUREFLOW」グッズガイド</Link>」
         </li>
       </ul>
