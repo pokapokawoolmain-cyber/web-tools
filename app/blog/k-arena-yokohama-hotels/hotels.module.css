@@ -277,6 +277,7 @@
 .finder .hotel {
   display: grid;
   grid-template-columns: 96px minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
   overflow: hidden;
   border-radius: 20px;
   background: #fff;
