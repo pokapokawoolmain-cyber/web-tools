@@ -29,14 +29,15 @@ for (const [slug, p] of Object.entries(PLACEMENTS)) {
   const [head] = src.split("<TravelFrame ");
   assert.doesNotMatch(head.trimEnd(), /<Stats(?:(?!\/>)[\s\S])*\/>$/, `${slug}: 数字カードの直後`);
   const section = head.slice(head.lastIndexOf("<H2 "));
-  assert.match(section, /^<H2 id="(schedule|show)"/, `${slug}: 日程セクションの位置`);
+  assert.match(section, /^<H2 id="(schedule|show|day)"/, `${slug}: 日程セクションの位置`);
   assert.ok(!section.includes("<ArticleAd"), `${slug}: 記事内広告と同じセクション`);
   for (const st of p.stops!) {
     assert.ok(st.from <= st.to && AREAS[st.area], `${slug}: ${st.venue}`);
     // 会場名と公演日が、記事の本文にも書かれている（全角・半角の空白は無視）
     const flat = src.replace(/\s/g, "");
     assert.ok(flat.includes(st.venue.replace(/\s/g, "")), `${slug}: ${st.venue} が記事に無い`);
-    assert.ok(src.includes(`${Number(st.from.slice(5, 7))}/${Number(st.from.slice(8))}`), `${slug}: ${st.from} が記事に無い`);
+    const [m, d] = [Number(st.from.slice(5, 7)), Number(st.from.slice(8))];
+    assert.ok(new RegExp(`\\b${m}/(?:[^/<\\n]*・)?${d}(?!\\d)`).test(src), `${slug}: ${st.from} が記事に無い`); // 「4/8(木)・10(土)」の書き方も認める
   }
 }
 

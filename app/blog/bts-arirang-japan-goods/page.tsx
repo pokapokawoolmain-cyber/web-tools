@@ -7,6 +7,7 @@ import { ArticleAd, Bubble, Card, Checklist, H2, MochicoNudge, OfficialLinks, Os
 import { GoodsBudget } from "../_components/oshi/LiveWidgets";
 import { Course, DontMiss, HeroNumbers, ListCta, PriceTable, SumRows, expectedDraws, priceOf, sumItems, yen, type PriceGroup } from "../_components/oshi/GoodsFeature";
 import { LIVE_LISTS } from "../_components/oshi/live-lists";
+import { TravelFrame } from "@/components/affiliate/frames";
 
 const SLUG = "bts-arirang-japan-goods";
 const post = getBlogPost(SLUG)!;
@@ -312,6 +313,7 @@ export default function Page() {
         <li>4/8(木)・10(土)・11(日)・24(土)・25(日)・27(火) 開場15:00・開演18:00</li>
         <li>4/28(水) 開場13:00・開演16:00</li>
       </ul>
+      <TravelFrame slug={post.slug} />
       <Card kind="caution" label="応援グッズと持ち物の公式ルール">
         <ul>
           <li>うちわ・ライトスティックは<strong>胸の高さ</strong>で使う</li>
