@@ -20,6 +20,7 @@ import {
   VenueBasics,
 } from "../_components/oshi/OshiArticle";
 import { LIVE_LISTS } from "../_components/oshi/live-lists";
+import { VenueStayFrame } from "@/components/affiliate/frames";
 
 const post = getBlogPost("glion-arena-kobe-guide")!;
 
@@ -237,6 +238,8 @@ export default function Page() {
           ガイド記事の調べ（2026年9月時点）では、新神戸発の東京方面の最終は21時台はじめ。18:00開演の平日公演だと、その日のうちに東京へ戻るのはかなり厳しいので、<strong>神戸・大阪に泊まる前提</strong>で考えるのがおすすめです。乗る便の時刻は必ず JR の公式で確認してください。
         </p>
       </Card>
+
+      <VenueStayFrame slug={post.slug} />
 
       <H2 id="live" num={6}>
         ミセス「SHADOWS」（12/2・3・終了）

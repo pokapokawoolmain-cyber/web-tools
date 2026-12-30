@@ -121,7 +121,7 @@ export const PLACEMENTS: Record<string, Placement> = {
   },
   "osaka-jo-hall-guide": {
     frames: ["venue"],
-    stay: { area: "namba", venue: "大阪城ホール", ride: ["心斎橋から", "地下鉄1本"], note: "心斎橋からは長堀鶴見緑地線で大阪ビジネスパーク駅へ、乗り換えなしで行けます。駅から会場までは徒歩5分です。" },
+    stay: { area: "osakajo", venue: "大阪城ホール", ride: ["京橋駅から", "徒歩約15分"], note: "京橋・大阪ビジネスパーク・天満橋あたりに泊まると、帰りの混雑をほぼ気にしなくていい、という遠征した人の声があります。" },
   },
   "paypay-dome-fukuoka-guide": {
     frames: ["venue"],
@@ -150,6 +150,10 @@ export const PLACEMENTS: Record<string, Placement> = {
   "yoyogi-national-gymnasium-guide": {
     frames: ["venue"],
     stay: { area: "shibuya", venue: "代々木第一体育館", ride: ["渋谷駅から", "徒歩約15分"], note: "渋谷に泊まれば、会場まで歩いて向かえます。館内にロッカーはないので、大きな荷物を預けられる宿だと身軽です。" },
+  },
+  "glion-arena-kobe-guide": {
+    frames: ["venue"],
+    stay: { area: "kobe", venue: "GLION ARENA KOBE", ride: ["三宮から徒歩で", "約17〜20分"], note: "帰りのシャトルバスは三ノ宮駅行きだけ。三宮のあたりに泊まれば、新神戸の最終の新幹線を気にせず最後まで楽しめます。" },
   },
   "side-job-tax-guide": { frames: ["accounting"] },
   "mercari-fees-guide": { frames: ["accounting"] },
