@@ -30,6 +30,10 @@ export const JALAN_AREA_HTML: Partial<Record<AreaKey, string>> = {
 <img border="0" width="1" height="1" src="https://www10.a8.net/0.gif?a8mat=4BJ1I1+GGEBOY+14CS+BW8O2" alt="">`,
   nagoya: `<a href="https://px.a8.net/svt/ejp?a8mat=4BJ1I1+GGEBOY+14CS+BW8O2&a8ejpredirect=https%3A%2F%2Fwww.jalan.net%2F230000%2FLRG_230200%2F" rel="nofollow">名古屋</a>
 <img border="0" width="1" height="1" src="https://www10.a8.net/0.gif?a8mat=4BJ1I1+GGEBOY+14CS+BW8O2" alt="">`,
+  osakajo: `<a href="https://px.a8.net/svt/ejp?a8mat=4BJ1I1+GGEBOY+14CS+BW8O2&a8ejpredirect=https%3A%2F%2Fwww.jalan.net%2F270000%2FLRG_272600%2F" rel="nofollow">大阪城・京橋</a>
+<img border="0" width="1" height="1" src="https://www10.a8.net/0.gif?a8mat=4BJ1I1+GGEBOY+14CS+BW8O2" alt="">`,
+  kobe: `<a href="https://px.a8.net/svt/ejp?a8mat=4BJ1I1+GGEBOY+14CS+BW8O2&a8ejpredirect=https%3A%2F%2Fwww.jalan.net%2F280000%2FLRG_280200%2F" rel="nofollow">神戸</a>
+<img border="0" width="1" height="1" src="https://www11.a8.net/0.gif?a8mat=4BJ1I1+GGEBOY+14CS+BW8O2" alt="">`,
 };
 /** 商品リンクが無いエリアの公演が残っているあいだ、枠の上に出すバナー */
 export const JALAN_BANNER_HTML = `<a href="https://px.a8.net/svt/ejp?a8mat=4BJ1I1+GGEBOY+14CS+6C9LD" rel="nofollow">
