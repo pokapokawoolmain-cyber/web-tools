@@ -9,7 +9,7 @@ export const contentType = "image/png";
 export default function OpengraphImage() {
   return renderMochicoArticleOg({
     kicker: "推し活ガイド｜Da-iCE",
-    title: "DAY DOME PHASE グッズ",
+    title: "ドーム公演 グッズ",
     subLines: ["全20点・合計86,600円", "東京までの出荷は1/4決済まで"],
   });
 }

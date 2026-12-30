@@ -9,7 +9,7 @@ export const contentType = "image/png";
 export default function OpengraphImage() {
   return renderMochicoArticleOg({
     kicker: "推し活ガイド｜BIGBANG",
-    title: "クアラルンプール POP-UP",
+    title: "KLポップアップ グッズ",
     subLines: ["全60点の値段・KL限定5点", "LaLaport BBCC 1/2〜1/17"],
   });
 }
