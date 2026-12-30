@@ -10,6 +10,7 @@ import type { LucideIcon } from "lucide-react";
 import {
   Music,
   Apple,
+  BedDouble,
   BookOpen,
   Building2,
   Calculator,
@@ -167,6 +168,7 @@ export const BLOG_ICONS: Record<string, BlogIcon> = {
   "paypay-dome-fukuoka-guide": { icon: Building2, color: VENUE },
   "vantelin-dome-nagoya-guide": { icon: Building2, color: VENUE },
   "k-arena-yokohama-guide": { icon: MapPin, color: VENUE },
+  "k-arena-yokohama-hotels": { icon: BedDouble, color: "#4a35b8" },
   "osaka-jo-hall-guide": { icon: Landmark, color: VENUE },
   "marine-messe-fukuoka-guide": { icon: MapPin, color: VENUE },
   "sekisui-heim-super-arena-guide": { icon: MapPin, color: VENUE },

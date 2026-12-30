@@ -5,13 +5,13 @@
 // ============================================================
 import type { AreaKey } from "./areas";
 
-/** venue は会場ガイドの遠征枠。公演の記事（travel）と分けて集計する */
-export type FrameType = "travel" | "venue" | "essentials" | "accounting";
+/** venue は会場ガイド、hotel は会場の近くのホテル記事の遠征枠。公演の記事（travel）と分けて集計する */
+export type FrameType = "travel" | "venue" | "hotel" | "essentials" | "accounting";
 export const MAX_FRAMES = 2;
 
 /** from / to は公演の初日と最終日（同じ会場で続く分をまとめる） */
 export type TravelStop = { area: AreaKey; venue: string; from: string; to: string };
-/** 会場ガイドの遠征枠。ride は泊まるエリアと会場の近さ、note は選ぶ理由（どちらも記事に書いてある内容から） */
+/** 会場ガイド・ホテル記事の遠征枠。ride は泊まるエリアと会場の近さ、note は選ぶ理由（どちらも記事に書いてある内容から） */
 export type VenueStay = { area: AreaKey; venue: string; ride: [string, string]; note: string };
 export type Placement = { frames: FrameType[]; stops?: TravelStop[]; stay?: VenueStay };
 
@@ -165,6 +165,11 @@ export const PLACEMENTS: Record<string, Placement> = {
   "glion-arena-kobe-guide": {
     frames: ["venue"],
     stay: { area: "kobe", venue: "GLION ARENA KOBE", ride: ["三宮から徒歩で", "約17〜20分"], note: "帰りのシャトルバスは三ノ宮駅行きだけ。三宮のあたりに泊まれば、新神戸の最終の新幹線を気にせず最後まで楽しめます。" },
+  },
+  // 会場の近くのホテル
+  "k-arena-yokohama-hotels": {
+    frames: ["hotel"],
+    stay: { area: "yokohama", venue: "Kアリーナ横浜", ride: ["会場から直線で", "1km以内も"], note: "気になる宿が見つかったら、行く日の空室と、チェックインできる時間を確かめておきましょう。" },
   },
   "side-job-tax-guide": { frames: ["accounting"] },
   "mercari-fees-guide": { frames: ["accounting"] },

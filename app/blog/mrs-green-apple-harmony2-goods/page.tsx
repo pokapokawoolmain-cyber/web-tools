@@ -414,7 +414,7 @@ export default function Page() {
         <li>6/1(火)・2(水)</li>
       </ul>
       <p>
-        チケットは全公演で顔写真の登録が必要です。申込者だけでなく同行者も、登録していないと入場できません。会場までの行き方や座席の見え方は「<Link href="/blog/k-arena-yokohama-guide">Kアリーナ横浜 完全ガイド</Link>」にまとめています。
+        チケットは全公演で顔写真の登録が必要です。申込者だけでなく同行者も、登録していないと入場できません。会場までの行き方や座席の見え方は「<Link href="/blog/k-arena-yokohama-guide">Kアリーナ横浜 完全ガイド</Link>」、泊まる人は「<Link href="/blog/k-arena-yokohama-hotels">会場の近くのホテル15軒</Link>」にまとめています。
       </p>
       <TravelFrame slug={SLUG} />
 

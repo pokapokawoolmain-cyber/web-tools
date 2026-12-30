@@ -576,7 +576,7 @@ export default function Page() {
           <strong>商業施設：</strong>横浜ベイクォーター、横浜ポルタ、スカイビル、そごう・西武横浜店（どれも横浜駅東口側。帰りの迂回ルート上のベイクォーターは時間調整にも便利）
         </li>
         <li>
-          <strong>ホテル：</strong>ヒルトン・ガーデン・イン横浜みなとみらい、THE SPLAISIR YOKOHAMA、三井ガーデンホテル横浜みなとみらいプレミア、横浜東急REIホテル、京急EXイン横浜駅東口 など（公式アクセスページで紹介）
+          <strong>ホテル：</strong>ヒルトン・ガーデン・イン横浜みなとみらい、THE SPLAISIR YOKOHAMA、三井ガーデンホテル横浜みなとみらいプレミア、横浜東急REIホテル、京急EXイン横浜駅東口 など（公式アクセスページで紹介）。会場から近い順の比較は「<Link href="/blog/k-arena-yokohama-hotels">Kアリーナ横浜の近くのホテル15軒</Link>」
         </li>
         <li>
           <strong>温浴施設：</strong>RAKUSPA BAY、万葉倶楽部 MM21（遠征の疲れを取りたい人に）
