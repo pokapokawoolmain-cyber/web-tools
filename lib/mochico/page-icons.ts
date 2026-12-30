@@ -84,6 +84,8 @@ export const PAGE_ICON_BG: Record<string, IconBg> = {
   "tougen-anki-tower-records-popup-vol2-goods": ["#d43a5c", "#1d0a1c"],
   "yuzuru-hanyu-white-box-tour-goods": ["#f4f9ff", "#8fb4dc"],
   "skryu-a-hall-new-world-tour-goods": ["#f6c65b", "#1f6f8f"],
+  "hybe-official-character-popup-yongsan-goods": ["#e4d9ff", "#6b4bc4"],
+  "frieren-okawa-bukubu-vol2-goods": ["#d5f3ee", "#2f7a78"],
   "bigbang-xx-cosmos-kuala-lumpur-popup-goods": ["#ffe9a8", "#8a5a00"],
   "kansai-junior-concert-2027-goods": ["#ffd9a0", "#c2410c"],
   "da-ice-day-dome-phase-2027-goods": ["#ff8a8f", "#2a0b10"],

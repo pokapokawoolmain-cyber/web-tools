@@ -20,6 +20,38 @@ export type BlogPost = {
 
 export const BLOG_POSTS: BlogPost[] = [
   {
+    slug: "hybe-official-character-popup-yongsan-goods",
+    title: "HYBE公式キャラクターPOP-UP グッズ全34点の値段｜PPULBATU・ENCHIN・MINITEENなど8キャラ・ソウル龍山【1/8〜1/20】",
+    description:
+      "HYBE MUSIC GROUP OFFICIAL CHARACTER POP-UP（ソウル・HYBE龍山、2027年1/8〜1/20）のグッズ全34点の値段を、ウォンと円の目安で一覧に。PPULBATU、ENCHIN、DEARLiT、Gliddy、FIM'S CLUB、MINITEEN、Twimi、BBNEXDOの推し別の合計と、行く前に確かめることをまとめました。",
+    publishedAt: "2026-12-30",
+    category: "推し活ガイド",
+    readingMinutes: 8,
+    faqs: [
+      { q: "HYBEの公式キャラクターPOP-UPはどこでいつ開かれますか？", a: "Mochicoのリストに登録した情報では、2027年1月8日(金)〜20日(水)の11:00〜20:00、ソウルのHYBE龍山1階です。最新の案内はWeverseの公式のお知らせで確認してください。" },
+      { q: "どのキャラクターのグッズがありますか？", a: "PPULBATU（TOMORROW X TOGETHER）、ENCHIN（ENHYPEN）、DEARLiT（ILLIT）、Gliddy（EVAN）、FIM'S CLUB（LE SSERAFIM）、MINITEEN（SEVENTEEN）、Twimi（TWS）、BBNEXDO（BOYNEXTDOOR）の8つです。" },
+      { q: "予約は必要ですか？", a: "リストに登録した情報では、Weverse Spotでの事前予約制です。予約の開始日時や当日枠の有無は、2026年12月30日の時点で編集部では確認できていません。" },
+      { q: "現金は使えますか？", a: "リストに登録した情報では、クレジットカード、Samsung Pay、Apple Payだけで、現金は使えません。" },
+      { q: "全部買うといくらですか？", a: "全34点を1つずつで698,000ウォン、円の目安で84,831円です（100ウォン＝12.153円、2026年12月30日時点で計算）。" },
+    ],
+  },
+  {
+    slug: "frieren-okawa-bukubu-vol2-goods",
+    title: "フリーレン×大川ぶくぶ 第2弾 グッズ全11点の価格｜通販は1/17 23:59まで・届くのは4月下旬・取扱い13店舗と特典",
+    description:
+      "『葬送のフリーレン』×大川ぶくぶ 第2弾（2026年12/29〜2027年1/17）のグッズ全11点・合計30,360円の価格一覧。ビックカメラとアニメガ×ソフマップの13店舗、1/17 23:59までのオンライン予約と4月下旬の発送、2,000円ごとのポストカード、推し1人分の値段をまとめました。",
+    publishedAt: "2026-12-30",
+    category: "推し活ガイド",
+    readingMinutes: 7,
+    faqs: [
+      { q: "いつ、どこで買えますか？", a: "2026年12月29日(火)〜2027年1月17日(日)に、ビックカメラ8店舗とアニメガ×ソフマップ5店舗、通販のアキバ☆ソフマップで買えます。" },
+      { q: "通販はいつまでですか？", a: "アキバ☆ソフマップのオンライン予約は、2027年1月17日(日)23:59までです。注文したあとのキャンセルはできません。" },
+      { q: "通販の商品はいつ届きますか？", a: "2027年4月下旬ごろから順に発送される予定です。" },
+      { q: "特典は何ですか？", a: "対象の商品を税込2,000円買うごとに、ポストカード（全10種）がランダムで1枚もらえます。10種のうち4種が大川ぶくぶさんの第2弾のイラストです。なくなり次第終了です。" },
+      { q: "全部買うといくらですか？", a: "全11点を1つずつで30,360円です。10種ある商品を全種そろえる場合は、もっと高くなります。" },
+    ],
+  },
+  {
     slug: "bigbang-xx-cosmos-kuala-lumpur-popup-goods",
     title: "BIGBANG クアラルンプールPOP-UP グッズ全60点の値段｜KL限定5点・RM220ごとのフォトカード・LaLaport BBCC【1/2〜1/17】",
     description:
