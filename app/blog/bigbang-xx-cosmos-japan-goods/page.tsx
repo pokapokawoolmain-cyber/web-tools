@@ -334,7 +334,7 @@ export default function Page() {
       <MochicoListCard items={list.items} campaign="bigbang-xx-cosmos-japan-goods" placement="footer" href={list.listUrl} tour="BIGBANG「XX : COSMOS」" goodsCount={list.items.length} note="会場で買ったものにチェックを入れておくと、オンラインで足りないものだけを確認できます。" />
 
       <p>
-        ツアーは海外で続きます。2027年1月のジャカルタ公演に合わせた限定グッズは「<Link href="/blog/bigbang-xx-cosmos-jakarta-popup-goods">BIGBANG ジャカルタPOP-UPのグッズ</Link>」にまとめました。
+        ツアーは海外で続きます。2027年1月のジャカルタ公演に合わせた限定グッズは「<Link href="/blog/bigbang-xx-cosmos-jakarta-popup-goods">BIGBANG ジャカルタPOP-UPのグッズ</Link>」に、クアラルンプールは「<Link href="/blog/bigbang-xx-cosmos-kuala-lumpur-popup-goods">BIGBANG クアラルンプールPOP-UPのグッズ</Link>」にまとめました。
       </p>
 
       <OfficialLinks

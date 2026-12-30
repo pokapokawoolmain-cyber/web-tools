@@ -217,7 +217,7 @@ export default function Page() {
         ]}
       />
       <p>
-        20周年ペンライトは、日本の方が約{yen(p(LIGHT) - LIGHT_JP)}安い計算です。日本で買える人は、先に用意してから行く方がお得。現地では、日本のリストにないものを優先しましょう。日本のグッズ34点は「<Link href="/blog/bigbang-xx-cosmos-japan-goods">BIGBANG 日本ドームツアーのグッズ</Link>」にまとめています。
+        20周年ペンライトは、日本の方が約{yen(p(LIGHT) - LIGHT_JP)}安い計算です。日本で買える人は、先に用意してから行く方がお得。現地では、日本のリストにないものを優先しましょう。日本のグッズ34点は「<Link href="/blog/bigbang-xx-cosmos-japan-goods">BIGBANG 日本ドームツアーのグッズ</Link>」にまとめています。1/2からは、クアラルンプールでも<Link href="/blog/bigbang-xx-cosmos-kuala-lumpur-popup-goods">別のPOP-UP</Link>が開かれます。
       </p>
 
       <H2 id="course" num={5}>

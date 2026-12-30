@@ -2349,3 +2349,31 @@
   --heroMuted: #eaf8fd;
   background: #fbfefe;
 }
+
+.themeKansaijr {
+  --accent: #c2410c;
+  --accentInk: #8a2c06;
+  --lav: #fff4ec;
+  --lavDeep: #fbd5bd;
+  --heroBg: linear-gradient(165deg, #3b1206 0%, #a83a10 55%, #d9772b 100%);
+  --glow1: #ffd166;
+  --glow2: #ff8fab;
+  --glow3: #ffe8b0;
+  --markHi: rgba(255, 209, 102, 0.5);
+  --heroMuted: #fff1e6;
+  background: #fffdfb;
+}
+
+.themeDaice {
+  --accent: #b42335;
+  --accentInk: #7c1322;
+  --lav: #fdf1f2;
+  --lavDeep: #f5cfd4;
+  --heroBg: linear-gradient(165deg, #0c0c10 0%, #3a0f18 55%, #a3202f 100%);
+  --glow1: #ff4d5e;
+  --glow2: #ffb36b;
+  --glow3: #ff8fa0;
+  --markHi: rgba(255, 90, 105, 0.4);
+  --heroMuted: #ffecee;
+  background: #fffcfc;
+}

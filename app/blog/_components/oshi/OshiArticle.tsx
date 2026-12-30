@@ -22,7 +22,7 @@ import { ServicePromoBottom, ServicePromoTop } from "@/components/blog/ServicePr
 
 export type TocItem = { id: string; label: string };
 
-export type OshiTheme = "default" | "jump" | "comiket" | "xmas" | "enhypen" | "snowman" | "mga" | "numberi" | "yoasobi" | "bigbang" | "lesserafim" | "kawaiilab" | "milk" | "heysayjump" | "txt" | "kismy" | "hinata" | "naniwa" | "sakura" | "bump" | "igarena" | "niziu" | "kitakyushu" | "andteam" | "illit" | "starto" | "lala" | "uver" | "fukuyama" | "travis" | "befirst" | "equal" | "ado" | "bts" | "rofmao" | "bluearchive" | "haikyu" | "rayearth" | "heroaca" | "fujiikaze" | "stpr" | "irumakun" | "snowmiku" | "mgaharmony2" | "rampage" | "skzoo" | "tougenanki" | "whitebox" | "skryu";
+export type OshiTheme = "default" | "jump" | "comiket" | "xmas" | "enhypen" | "snowman" | "mga" | "numberi" | "yoasobi" | "bigbang" | "lesserafim" | "kawaiilab" | "milk" | "heysayjump" | "txt" | "kismy" | "hinata" | "naniwa" | "sakura" | "bump" | "igarena" | "niziu" | "kitakyushu" | "andteam" | "illit" | "starto" | "lala" | "uver" | "fukuyama" | "travis" | "befirst" | "equal" | "ado" | "bts" | "rofmao" | "bluearchive" | "haikyu" | "rayearth" | "heroaca" | "fujiikaze" | "stpr" | "irumakun" | "snowmiku" | "mgaharmony2" | "rampage" | "skzoo" | "tougenanki" | "whitebox" | "skryu" | "kansaijr" | "daice";
 const THEME_CLASS: Record<OshiTheme, string | undefined> = {
   default: undefined,
   jump: s.themeJump,
@@ -73,9 +73,11 @@ const THEME_CLASS: Record<OshiTheme, string | undefined> = {
   tougenanki: s.themeTougenanki,
   whitebox: s.themeWhitebox,
   skryu: s.themeSkryu,
+  kansaijr: s.themeKansaijr,
+  daice: s.themeDaice,
 };
 /** ヒーローをガラス風・動く光にするライブ記事のテーマ */
-const LIVE_THEMES = new Set<OshiTheme>(["enhypen", "snowman", "mga", "numberi", "yoasobi", "bigbang", "lesserafim", "kawaiilab", "milk", "heysayjump", "txt", "kismy", "hinata", "naniwa", "sakura", "bump", "igarena", "niziu", "kitakyushu", "andteam", "illit", "starto", "lala", "uver", "fukuyama", "travis", "befirst", "equal", "ado", "bts", "rofmao", "bluearchive", "haikyu", "rayearth", "heroaca", "fujiikaze", "stpr", "irumakun", "snowmiku", "mgaharmony2", "rampage", "skzoo", "tougenanki", "whitebox", "skryu"]);
+const LIVE_THEMES = new Set<OshiTheme>(["enhypen", "snowman", "mga", "numberi", "yoasobi", "bigbang", "lesserafim", "kawaiilab", "milk", "heysayjump", "txt", "kismy", "hinata", "naniwa", "sakura", "bump", "igarena", "niziu", "kitakyushu", "andteam", "illit", "starto", "lala", "uver", "fukuyama", "travis", "befirst", "equal", "ado", "bts", "rofmao", "bluearchive", "haikyu", "rayearth", "heroaca", "fujiikaze", "stpr", "irumakun", "snowmiku", "mgaharmony2", "rampage", "skzoo", "tougenanki", "whitebox", "skryu", "kansaijr", "daice"]);
 
 /** 推し活ガイドのカテゴリ（関連記事はこのカテゴリと Mochico ガイドから集める） */
 export const OSHI_GUIDE_CATEGORY = "推し活ガイド";
