@@ -78,7 +78,7 @@ export function HotelFinder({ children }: { /** 広告枠 */ children: ReactNode
   const cards = shown.map((h) => {
     const isPicked = picks.includes(h.id);
     return (
-      <li key={h.id} id={`h-${h.id}`} className={s.hotel} data-video={!!h.video || undefined} style={{ viewTransitionName: `hotel-${h.id}` } as CSSProperties}>
+      <li key={h.id} id={`h-${h.id}`} className={s.hotel} style={{ viewTransitionName: `hotel-${h.id}` } as CSSProperties}>
         {h.video && (
           <figure className={s.film}>
             {/* 公式の動画を、YouTube の埋め込み機能でそのまま出す（画像を取り出して使わない） */}
@@ -86,6 +86,14 @@ export function HotelFinder({ children }: { /** 広告枠 */ children: ReactNode
             <figcaption>
               公式動画：{h.video.shows}（{h.video.by}）
             </figcaption>
+          </figure>
+        )}
+        {h.cg && (
+          <figure className={s.film}>
+            <span className={s.cgTag}>イメージCG</span>
+            {/* eslint-disable-next-line @next/next/no-img-element -- 2サイズの webp を用意済みで、変換の必要がない */}
+            <img src={`/blog/k-arena-hotels/${h.cg.file}-800.webp`} srcSet={`/blog/k-arena-hotels/${h.cg.file}-800.webp 800w, /blog/k-arena-hotels/${h.cg.file}-1200.webp 1200w`} sizes="(min-width: 1160px) 550px, (min-width: 1000px) 47vw, 95vw" width={1200} height={675} loading="lazy" decoding="async" alt={`${h.name}の外観のイメージCG。${h.cg.shows}`} />
+            <figcaption>編集部が作った外観のCG。実際の写真ではありません</figcaption>
           </figure>
         )}
         <div className={s.sky}>
