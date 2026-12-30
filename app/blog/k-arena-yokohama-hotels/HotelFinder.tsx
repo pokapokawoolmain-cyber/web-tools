@@ -8,6 +8,7 @@ import s from "./hotels.module.css";
 const FILTERS: { key: string; label: string; test: (h: Hotel) => boolean }[] = [
   { key: "minatomirai", label: "会場・みなとみらい側", test: (h) => h.side !== "yokohama" },
   { key: "yokohama", label: "横浜駅側", test: (h) => h.side === "yokohama" },
+  { key: "video", label: "動画で見られる", test: (h) => !!h.video },
   { key: "luggage", label: "荷物を預けられる", test: (h) => !!h.luggage },
   { key: "noon", label: "12時まで部屋にいられる", test: (h) => h.checkOut === "12:00" },
   { key: "bath", label: "大浴場がある", test: (h) => !!h.bath },
@@ -77,7 +78,16 @@ export function HotelFinder({ children }: { /** 広告枠 */ children: ReactNode
   const cards = shown.map((h) => {
     const isPicked = picks.includes(h.id);
     return (
-      <li key={h.id} id={`h-${h.id}`} className={s.hotel} style={{ viewTransitionName: `hotel-${h.id}` } as CSSProperties}>
+      <li key={h.id} id={`h-${h.id}`} className={s.hotel} data-video={!!h.video || undefined} style={{ viewTransitionName: `hotel-${h.id}` } as CSSProperties}>
+        {h.video && (
+          <figure className={s.film}>
+            {/* 公式の動画を、YouTube の埋め込み機能でそのまま出す（画像を取り出して使わない） */}
+            <iframe src={`https://www.youtube-nocookie.com/embed/${h.video.id}?rel=0&playsinline=1`} title={`${h.name}の公式動画（${h.video.shows}）`} loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowFullScreen referrerPolicy="strict-origin-when-cross-origin" />
+            <figcaption>
+              公式動画：{h.video.shows}（{h.video.by}）
+            </figcaption>
+          </figure>
+        )}
         <div className={s.sky}>
           <span className={s.no}>{h.no}</span>
           <Tower rooms={h.rooms} />

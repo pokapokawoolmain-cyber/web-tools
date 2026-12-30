@@ -522,3 +522,421 @@
     font-size: 32px;
   }
 }
+
+/* ── 地図の目印 ───────────────────────────── */
+.landmark {
+  fill: #26327a;
+  stroke: #a9b8ff;
+  stroke-width: 1.4;
+  stroke-linejoin: round;
+}
+.landmark text,
+.sea {
+  fill: #c5d0ff;
+  stroke: #0a0f2e;
+  stroke-width: 3px;
+  paint-order: stroke;
+  font-size: 11.5px;
+  font-weight: 700;
+}
+.sea {
+  fill: #8fd0ff;
+  font-size: 13px;
+  letter-spacing: 0.3em;
+}
+.glow {
+  fill: none;
+  stroke: #ffd98a;
+  stroke-width: 1.6;
+}
+.cabin {
+  fill: #ff8fc4;
+  stroke: none;
+}
+.tree {
+  fill: #2f8f73;
+  stroke: #7fe0c0;
+  stroke-width: 1;
+}
+.walk .compass svg {
+  flex: none;
+  width: 22px;
+  height: 22px;
+}
+.walk p.compass {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  margin: 0;
+  padding: 6px 10px;
+  border-radius: 12px;
+  background: rgba(10, 15, 46, 0.78);
+}
+.scale {
+  min-width: 34px;
+  max-width: 260px;
+  padding-bottom: 1px;
+  border: solid #fff;
+  border-width: 0 1.5px 1.5px;
+  font-size: 11.5px;
+  line-height: 1.5;
+  text-align: center;
+  color: #fff;
+}
+
+/* ── 冒頭の夜景 ───────────────────────────── */
+.skyline {
+  display: block;
+  width: calc(100% + 44px);
+  height: clamp(170px, 34vw, 260px);
+  margin: 18px -22px 0;
+}
+.cityLights rect {
+  fill: #ffd98a;
+}
+.wheel {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.ripples path {
+  opacity: 0.6;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .wheel {
+    animation: turn 40s linear infinite;
+  }
+  .cityLights rect {
+    animation: blink 7s ease-in-out infinite;
+  }
+  .beams path {
+    transform-origin: 258px 150px;
+    animation: sweep 5s ease-in-out infinite alternate;
+  }
+  .beams path:nth-child(2) {
+    animation-duration: 7s;
+    animation-direction: alternate-reverse;
+  }
+  .ripples path {
+    animation: ripple 4s ease-in-out infinite alternate;
+  }
+  .train {
+    animation: train 6s cubic-bezier(0.4, 0, 0.3, 1) infinite alternate;
+  }
+}
+@keyframes turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes blink {
+  0%,
+  88%,
+  100% {
+    opacity: 1;
+  }
+  94% {
+    opacity: 0.25;
+  }
+}
+@keyframes sweep {
+  from {
+    transform: rotate(-9deg);
+  }
+  to {
+    transform: rotate(9deg);
+  }
+}
+@keyframes ripple {
+  from {
+    transform: translateX(-5px);
+  }
+  to {
+    transform: translateX(5px);
+  }
+}
+@keyframes train {
+  from {
+    transform: translateX(-90px);
+  }
+  to {
+    transform: translateX(40px);
+  }
+}
+
+/* ── 3つの答え ────────────────────────────── */
+.answers p.answersTitle {
+  margin: 0.6em 0 14px;
+  font-size: clamp(22px, 6vw, 30px);
+  font-weight: 900;
+  line-height: 1.4;
+  color: var(--ink);
+}
+.answers.answers ul {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.answers.answers ul > li {
+  margin: 0;
+  list-style: none;
+}
+.answers li a {
+  position: relative;
+  display: grid;
+  align-content: start;
+  height: 100%;
+  overflow: hidden;
+  padding: 18px 18px 20px;
+  border-radius: 22px;
+  color: #fff;
+  text-decoration: none;
+  transition: transform 0.25s;
+}
+.answers li a:hover {
+  color: #fff;
+  text-decoration: none;
+  transform: translateY(-4px);
+}
+.toneHall {
+  background: radial-gradient(150px 110px at 92% 8%, #ff5fa8, transparent), linear-gradient(150deg, #1b1240, #4a2a86);
+}
+.toneBath {
+  background: radial-gradient(170px 120px at 90% 100%, #2ba7b8, transparent), linear-gradient(150deg, #0a1f45, #14507a);
+}
+.toneMorning {
+  background: radial-gradient(180px 130px at 88% 100%, #ffb45c, transparent), linear-gradient(150deg, #3b2a6e, #a3476b);
+}
+.q {
+  font-size: 14px;
+  font-weight: 800;
+}
+.big {
+  margin: 2px 0 6px;
+  font-size: 46px;
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+}
+.big small {
+  margin-left: 3px;
+  font-size: 17px;
+  letter-spacing: 0;
+}
+.who {
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 1.45;
+}
+.why {
+  margin-top: 4px;
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: #eceaff;
+}
+@media (min-width: 640px) {
+  .answers.answers ul {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .big {
+    font-size: 42px;
+  }
+}
+
+/* ── 一覧を、画面の幅いっぱいの帯に ─────────────── */
+.finder {
+  width: 100vw;
+  margin: 1.8em 0 2.4em calc(50% - 50vw);
+  padding: 26px max(16px, calc(50vw - 560px)) 34px;
+  background: linear-gradient(180deg, #e9ebff 0%, #f6f1ff 45%, #ffeff6 100%);
+}
+.finder .chips {
+  margin-top: 0;
+}
+@media (min-width: 1000px) {
+  .finder ul.list {
+    grid-template-columns: 1fr 1fr;
+    gap: 22px;
+  }
+  /* 動画のない宿は、となりの動画と高さがそろうように、夜の建物を横長に見せる */
+  .finder .hotel:not([data-video]) {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr;
+  }
+  .hotel:not([data-video]) .sky {
+    aspect-ratio: 16 / 9;
+    background: linear-gradient(180deg, #0a0f2e, #26307c 60%, #b0568f 84%, #12265c 84%);
+  }
+  .hotel:not([data-video]) .tower {
+    width: auto;
+    max-width: 150px;
+    max-height: 84%;
+    margin: 0 auto 7%;
+  }
+  .finder li.adSlot {
+    grid-column: 1 / -1;
+    width: min(100%, 760px);
+    justify-self: center;
+  }
+}
+.finder figure.film {
+  grid-column: 1 / -1;
+  margin: 0;
+}
+.film iframe {
+  display: block;
+  width: 100%;
+  min-height: 200px;
+  aspect-ratio: 16 / 9;
+  border: 0;
+  background: linear-gradient(135deg, #0a0f2e, #3b2f7d);
+}
+.finder .film figcaption {
+  margin: 0;
+  padding: 8px 16px;
+  border-bottom: 1px solid var(--line);
+  font-size: 12px;
+  line-height: 1.5;
+  text-align: left;
+  color: var(--muted);
+}
+
+/* ── どちら側に泊まるか ──────────────────────── */
+.sides {
+  display: grid;
+  gap: 16px;
+  margin: 1.4em 0;
+}
+.panel {
+  overflow: hidden;
+  border-radius: 24px;
+  color: #fff;
+}
+.toneSea {
+  background: linear-gradient(180deg, #16255f 0%, #1f4c93 34%, #0f2f63 100%);
+}
+.toneStation {
+  background: linear-gradient(180deg, #3a2468 0%, #b04f6d 34%, #5a2a55 100%);
+}
+.panel > svg {
+  display: block;
+  width: 100%;
+  height: 150px;
+}
+.panel > div {
+  padding: 16px 20px 20px;
+}
+.sides .panel h3 {
+  display: block;
+  margin: 0;
+  padding: 0;
+  font-size: 23px;
+  font-weight: 900;
+  color: #fff;
+}
+.sides .panel h3::before {
+  content: none;
+}
+.sides p.fit {
+  margin: 2px 0 12px;
+  font-size: 15px;
+  font-weight: 700;
+  color: #ffe08a;
+}
+.sides .panel ul {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 14.5px;
+  line-height: 1.7;
+}
+.sides .panel li {
+  margin: 0;
+  padding-top: 8px;
+  border-top: 1px solid rgba(255, 255, 255, 0.22);
+}
+@media (min-width: 640px) {
+  .sides {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* ── 当日の流れ：昼の空から、夜、翌朝へ ──────────── */
+.day {
+  --w: 74px;
+}
+ol.day.day {
+  position: relative;
+  display: grid;
+  gap: 12px;
+  margin: 1.4em 0;
+  padding: 0;
+  list-style: none;
+}
+.day > li {
+  display: grid;
+  grid-template-columns: var(--w) 1fr;
+  margin: 0 !important;
+  overflow: hidden;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 0 0 1px var(--line), 0 14px 30px -26px rgba(20, 27, 77, 0.8);
+}
+.when {
+  display: grid;
+  place-items: center;
+  padding: 14px 4px;
+  font-size: 15px;
+  font-weight: 900;
+  text-align: center;
+  color: #fff;
+  background: #141b4d;
+}
+.day > li:nth-child(1) .when {
+  background: linear-gradient(180deg, #2f7fc4, #8a5fb8);
+}
+.day > li:nth-child(2) .when {
+  background: linear-gradient(180deg, #8a4fae, #4a2a86);
+}
+.day > li:nth-child(3) .when {
+  background: linear-gradient(180deg, #4a2a86, #1d2766);
+}
+.day > li:nth-child(4) .when {
+  background: linear-gradient(180deg, #1d2766, #0a0f2e);
+}
+.day > li:nth-child(5) .when {
+  color: #3a1d00;
+  background: linear-gradient(180deg, #ff9d6b, #ffd98a);
+}
+.day > li > div {
+  padding: 14px 16px 15px;
+}
+.day p.dayTitle {
+  margin: 0 0 4px;
+  font-size: 17px;
+  font-weight: 900;
+  line-height: 1.5;
+  color: var(--ink);
+}
+.day p.dayText {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.8;
+}
+@media (min-width: 640px) {
+  .day {
+    --w: 112px;
+  }
+}
+@media (max-width: 639px) {
+  .walk .mapNote span {
+    display: none;
+  }
+}
