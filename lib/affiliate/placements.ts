@@ -106,6 +106,17 @@ export const PLACEMENTS: Record<string, Placement> = {
       { area: "yokohama", venue: "Kアリーナ横浜", from: "2027-06-01", to: "2027-06-02" },
     ],
   },
+  "bts-arirang-japan-goods": {
+    frames: LIVE,
+    stops: [
+      { area: "sapporo", venue: "大和ハウス プレミストドーム", from: "2027-03-27", to: "2027-03-28" },
+      // 国立競技場：外苑前駅から渋谷駅まで銀座線で1本
+      { area: "shibuya", venue: "MUFGスタジアム（国立競技場）", from: "2027-04-08", to: "2027-04-08" },
+      { area: "shibuya", venue: "MUFGスタジアム（国立競技場）", from: "2027-04-10", to: "2027-04-11" },
+      { area: "shibuya", venue: "MUFGスタジアム（国立競技場）", from: "2027-04-24", to: "2027-04-25" },
+      { area: "shibuya", venue: "MUFGスタジアム（国立競技場）", from: "2027-04-27", to: "2027-04-28" },
+    ],
+  },
   // 会場ガイド（公演日に関係なく出し続ける）
   "tokyo-dome-guide": {
     frames: ["venue"],
