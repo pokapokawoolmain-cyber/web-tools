@@ -171,7 +171,7 @@ export default function Page() {
           ]}
         />
       }
-      unofficialNote="この記事は、LaLaport BBCC の公式イベント案内と、Mochico のリストに登録した価格をもとに ToolBoxJP 編集部がまとめた非公式のガイドです。YG ENTERTAINMENT・主催者・店舗とは関係ありません。円の金額は1リンギット＝39.0546円（2026年12月30日）で計算した目安です。"
+      unofficialNote="この記事は、LaLaport BBCC の公式イベント案内、BIGBANG ツアーグッズ公式 Instagram の告知画像と、Mochico のリストに登録した価格をもとに ToolBoxJP 編集部がまとめた非公式のガイドです。YG ENTERTAINMENT・主催者・店舗とは関係ありません。円の金額は1リンギット＝39.0546円（2026年12月30日）で計算した目安です。"
     >
       <ListCta href={LIST_URL} campaign={SLUG} placement="intro" title="60点から、先にしぼっておく" button="60点を円の目安で見る">
         リストには円の目安とリンギットの値段が入っています。「欲しい」を付けると合計が出ます。品目ごとの画像はまだありません。
@@ -179,7 +179,7 @@ export default function Page() {
 
       <Tldr
         items={[
-          <>場所は <strong>LaLaport BBCC</strong>、期間は <strong>2027年1/2(土)〜1/17(日)</strong></>,
+          <>場所は <strong>LaLaport BBCC（L3-11a）</strong>、期間は <strong>2027年1/2(土)〜1/17(日)、10:00〜22:00</strong></>,
           <>KL限定は <strong>ブレスレットセット・ネームタグ・エコバッグ・Tシャツ・ジップアップパーカーの5点</strong></>,
           <>1回の会計で <strong>RM220ごとに公式フォトカード1枚</strong>。RM440なら2枚</>,
         ]}
@@ -203,11 +203,19 @@ export default function Page() {
           </thead>
           <tbody>
             <tr>
-              <th scope="row">LaLaport BBCC</th>
+              <th scope="row">LaLaport BBCC（L3-11a）</th>
               <td>
-                <strong>1/2(土)〜1/17(日)</strong>
+                <strong>1/2(土)〜1/17(日) 10:00〜22:00</strong>
                 <br />
                 この記事のPOP-UP
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Fahrenheit88（2階）</th>
+              <td>
+                12/26(土)〜1/10(日) 10:00〜22:00
+                <br />
+                同じツアーの公式POP-UP。12/28からは予約なしで入れる
               </td>
             </tr>
             <tr>
@@ -234,7 +242,7 @@ export default function Page() {
       </p>
       <Card kind="info" label="まだ確かめられていないこと（12/30時点）">
         <p>
-          Mochico のリストには「L3-11a、10:00〜22:00」と登録してありますが、LaLaport 公式のイベント案内には、区画の番号と営業時間の記載がありませんでした。入場の予約、1人あたりの購入制限、支払い方法の案内も見つけられていません。
+          LaLaport のPOP-UPについて、入場の予約、1人あたりの購入制限、支払い方法は確認できていません。公式 Instagram に「PURCHASE GUIDE」の投稿があるので、行く前に見てください。Fahrenheit88 の決まり（ペンライトは1会計2本まで、ほかの商品は同じもの3点まで）が、LaLaport でも同じとは限りません。
         </p>
       </Card>
 
@@ -331,8 +339,8 @@ export default function Page() {
         title="クアラルンプールPOP-UPの準備"
         icon={<ShoppingBag size={18} strokeWidth={2} />}
         items={[
-          { must: true, text: "LaLaport BBCC の公式案内で、当日の営業時間を見る" },
-          { must: true, text: "行き先が LaLaport か Ombak KLCC かを確かめる", why: "商品も特典も別" },
+          { must: true, text: "公式 Instagram の「PURCHASE GUIDE」で、予約と購入制限を見る" },
+          { must: true, text: "行き先が LaLaport・Fahrenheit88・Ombak KLCC のどれかを確かめる", why: "この記事の値段は LaLaport のもの" },
           { must: true, text: "海外で使えるカードと、少しの現金", why: "支払い方法は未確認" },
           { text: "手持ちの服のサイズ（着丈・身幅）のメモ", why: "サイズ表は未確認" },
           { text: "スーツケースの空き", why: "パーカーやジャケットはかさばる" },
@@ -351,12 +359,15 @@ export default function Page() {
       <OfficialLinks
         items={[
           { href: "https://mitsui-shopping-park.com.my/LaLaportBBCC/Events/eventDetail?id=3463&dian_id=1", title: "LaLaport BBCC のPOP-UP案内（公式）", icon: <MapPin size={18} strokeWidth={2} /> },
+          { href: "https://www.instagram.com/xxcosmos_official_merch/", title: "ツアーグッズ公式 Instagram（購入案内）", icon: <ShoppingBag size={18} strokeWidth={2} /> },
           { href: "https://ime.co/blog/tour/bigbang-2026-2027-world-tour-in-kuala-lumpur-malaysia/", title: "クアラルンプール公演の案内（主催 iMe）", icon: <CalendarDays size={18} strokeWidth={2} /> },
         ]}
       />
       <Sources
         items={[
           { href: "https://mitsui-shopping-park.com.my/LaLaportBBCC/Events/eventDetail?id=3463&dian_id=1", label: "LaLaport BUKIT BINTANG CITY CENTRE イベント案内（期間・フォトカードの条件、2026年12月30日確認）" },
+          { href: "https://www.instagram.com/xxcosmos_official_merch/", label: "BIGBANG ツアーグッズ公式 Instagram（LaLaport の区画・期間・時間と Fahrenheit88 の期間・時間。告知画像の1枚目のみ、2026年12月30日確認）" },
+          { href: "https://www.notonlytoy.com.my/pages/xxcosmos-kl", label: "NOT ONLY TOY（Fahrenheit88 の入場方法と購入制限、2026年12月30日確認）" },
           { href: "https://ime.co/blog/tour/bigbang-2026-2027-world-tour-in-kuala-lumpur-malaysia/", label: "iMe（公演の日程と会場、2026年12月30日確認）" },
           { href: "https://thesmartlocal.my/bigbang-pop-up-kl/", label: "The Smart Local（Ombak KLCC のPOP-UPの期間・時間・商品、2026年12月30日確認）" },
           { href: "https://newswav.com/article/bigbang-exhibition-kuala-lumpur-2027-tickets-dates-and-hours-A2612_rDCUMC", label: "Newswav（MITEC の展示会、2026年12月30日確認）" },

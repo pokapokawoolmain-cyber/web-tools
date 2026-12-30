@@ -23,15 +23,15 @@ export const BLOG_POSTS: BlogPost[] = [
     slug: "bigbang-xx-cosmos-kuala-lumpur-popup-goods",
     title: "BIGBANG クアラルンプールPOP-UP グッズ全60点の値段｜KL限定5点・RM220ごとのフォトカード・LaLaport BBCC【1/2〜1/17】",
     description:
-      "BIGBANG「XX : COSMOS」クアラルンプールPOP-UP（LaLaport BBCC・2027年1/2〜1/17）のグッズ全60点の値段を、リンギットと円の目安で一覧に。KL限定の5点、RM220ごとにもらえる公式フォトカード、Ombak KLCCの別のPOP-UPとの違い、1万円・3万円以内の組み合わせをまとめました。",
+      "BIGBANG「XX : COSMOS」クアラルンプールPOP-UP（LaLaport BBCC・2027年1/2〜1/17）のグッズ全60点の値段を、リンギットと円の目安で一覧に。KL限定の5点、RM220ごとにもらえる公式フォトカード、Fahrenheit88・Ombak KLCCのPOP-UPとの違い、1万円・3万円以内の組み合わせをまとめました。",
     publishedAt: "2026-12-30",
     category: "推し活ガイド",
     readingMinutes: 9,
     faqs: [
-      { q: "BIGBANGのクアラルンプールPOP-UPはどこでいつ開かれますか？", a: "LaLaport BBCC（Bukit Bintang City Centre）で、2027年1月2日(土)〜17日(日)です。LaLaport公式サイトのイベント案内で確認しました。" },
+      { q: "BIGBANGのクアラルンプールPOP-UPはどこでいつ開かれますか？", a: "LaLaport BBCC（Bukit Bintang City Centre）の L3-11a で、2027年1月2日(土)〜17日(日)の10:00〜22:00です。LaLaport公式サイトとツアーグッズの公式Instagramで確認しました。" },
       { q: "クアラルンプール限定のグッズはどれですか？", a: "KUALA LUMPUR EDITION の5点です。ブレスレットセット（RM37）、ネームタグ（RM95）、エコバッグ（RM110）、Tシャツ（RM250）、ジップアップパーカー（RM650）で、合計はRM1,142です。" },
       { q: "購入特典はありますか？", a: "1回の会計でRM220買うと公式フォトカードが1枚、RM440で2枚もらえます。その後もRM220ごとに1枚増えます。対象外の商品があり、数にも限りがあります。" },
-      { q: "Ombak KLCCのPOP-UPと同じものですか？", a: "別のPOP-UPです。Ombak KLCCはWeHiveの主催で1月11日(月)まで。マレーシア限定のTシャツなど、紹介されている商品と値段が違います。" },
+      { q: "Ombak KLCCのPOP-UPと同じものですか？", a: "別のPOP-UPです。Ombak KLCCはWeHiveの主催で1月11日(月)まで。マレーシア限定のTシャツなど、紹介されている商品と値段が違います。ツアー公式のPOP-UPは、LaLaport BBCCのほかにFahrenheit88（2階、1月10日(日)まで）もあります。" },
       { q: "全部買うといくらですか？", a: "全60点を1つずつでRM14,237、円の目安で556,017円です（1リンギット＝39.0546円、2026年12月30日時点で計算）。" },
     ],
   },
