@@ -9,7 +9,7 @@ export const contentType = "image/png";
 export default function OpengraphImage() {
   return renderMochicoArticleOg({
     kicker: "推し活ガイド｜HYBE",
-    title: "公式キャラ グッズ34点",
+    title: "公式キャラ グッズ",
     subLines: ["全34点の値段・8キャラ", "ソウル龍山 1/8〜1/20"],
   });
 }
