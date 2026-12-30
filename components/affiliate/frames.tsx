@@ -3,7 +3,7 @@
 //   置く記事は lib/affiliate/placements.ts、リンクは lib/affiliate/config.ts
 // ============================================================
 import { AREAS } from "@/lib/affiliate/areas";
-import { ESSENTIAL_LINKS, FREEE_HTML, JALAN_AREA_HTML, JALAN_BANNER_HTML, type AdLink, type EssentialKey } from "@/lib/affiliate/config";
+import { ESSENTIAL_HTML, FREEE_HTML, JALAN_AREA_HTML, JALAN_BANNER_HTML, type EssentialKey } from "@/lib/affiliate/config";
 import { PLACEMENTS, hasFrame } from "@/lib/affiliate/placements";
 import { AffiliateFrame } from "./AffiliateFrame";
 import { TravelStops, type LinkedStop } from "./TravelStops";
@@ -29,22 +29,21 @@ const ESSENTIALS: { key: EssentialKey; name: string; how: string }[] = [
 export function EssentialsFrame({ slug }: { slug: string }) {
   if (!hasFrame(slug, "essentials")) return null;
   const items = ESSENTIALS.flatMap((it) => {
-    const link: AdLink | null = ESSENTIAL_LINKS[it.key];
-    return link ? [{ ...it, link }] : [];
+    const html = ESSENTIAL_HTML[it.key];
+    return html ? [{ ...it, html }] : [];
   });
   if (items.length === 0) return null;
   return (
-    <AffiliateFrame frame="essentials" slug={slug} title="ライブ前にそろえる必需品の選び方" advertiser="楽天市場">
-      <ul className={s.goods}>
+    <AffiliateFrame frame="essentials" slug={slug} title={items.length > 1 ? "ライブ前にそろえる必需品の選び方" : `ライブ前に知っておきたい、${items[0].name}の選び方`} advertiser="楽天市場">
+      <ul className={items.length > 1 ? s.goods : `${s.goods} ${s.single}`}>
         {items.map((it) => (
           <li key={it.key}>
-            <a href={it.link.href} target="_blank" rel="sponsored nofollow noopener" className={s.good} data-affiliate-item={it.key}>
+            <div className={s.good} data-affiliate-item={it.key}>
               <span className={s.goodName}>{it.name}</span>
               <span className={s.goodHow}>{it.how}</span>
-              <span className={s.goodGo}>
-                楽天市場で探す<span aria-hidden="true">→</span>
-              </span>
-            </a>
+              {/* 広告コードは改変しない（発行されたまま出し、見た目は外側の CSS だけで整える） */}
+              <span className={s.goodGo} dangerouslySetInnerHTML={{ __html: it.html }} />
+            </div>
           </li>
         ))}
       </ul>

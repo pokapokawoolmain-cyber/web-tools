@@ -67,13 +67,6 @@
   line-height: 1.6;
   color: var(--fr-sub);
 }
-.pixel {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  border: 0;
-}
-
 /* 遠征枠：公演チケットの半券 */
 .frame ul.tickets,
 .frame ul.goods {
@@ -105,7 +98,7 @@
   transition: transform 0.16s ease, box-shadow 0.16s ease;
 }
 .frame .linked:hover,
-.frame a.good:hover {
+.frame .good:hover {
   transform: translateY(-2px);
   box-shadow: 0 0 0 2px var(--fr-accent), 0 14px 26px -18px rgba(27, 20, 48, 0.8);
 }
@@ -156,8 +149,10 @@
   font-weight: 800;
   color: var(--fr-accent);
 }
-.ticketGo span,
-.goodGo span,
+.ticketGo span {
+  display: inline-block;
+  margin-left: 6px;
+}
 .more {
   margin-top: 10px;
 }
@@ -231,7 +226,7 @@
 .frame ul.goods {
   margin-top: 12px;
 }
-.frame a.good {
+.frame .good {
   display: flex;
   flex-direction: column;
   height: 100%;
@@ -252,6 +247,38 @@
   font-size: 13.5px;
   line-height: 1.65;
   color: var(--fr-sub);
+}
+
+.frame .good {
+  position: relative;
+}
+.frame ul.single {
+  grid-template-columns: 1fr;
+}
+.frame .goodGo a {
+  color: inherit;
+  text-decoration: none;
+}
+.goodGo a::after {
+  content: "→";
+  margin-left: 6px;
+}
+/* カード全体で押せるようにする */
+.goodGo a::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 14px;
+}
+.frame .goodGo a:focus-visible {
+  outline: none;
+}
+.frame .goodGo a:focus-visible::before {
+  outline: 3px solid var(--fr-accent);
+  outline-offset: 3px;
+}
+.goodGo img {
+  position: absolute;
 }
 
 /* 会計枠 */
@@ -310,11 +337,11 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .frame .linked,
-  .frame a.good {
+  .frame .good {
     transition: none;
   }
   .frame .linked:hover,
-  .frame a.good:hover {
+  .frame .good:hover {
     transform: none;
   }
 }
