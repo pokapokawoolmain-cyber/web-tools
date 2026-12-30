@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { AREAS, jalanAreaUrl, type AreaKey } from "../lib/affiliate/areas";
-import { FREEE_HTML, JALAN_AREA_HTML, JALAN_BANNER_HTML } from "../lib/affiliate/config";
+import { ESSENTIAL_HTML, FREEE_HTML, JALAN_AREA_HTML, JALAN_BANNER_HTML } from "../lib/affiliate/config";
 import { MAX_FRAMES, PLACEMENTS } from "../lib/affiliate/placements";
 import { daysUntil, formatStopDates, upcomingStops } from "../lib/affiliate/stops";
 import { BLOG_POSTS } from "../data/blog-posts";
@@ -36,6 +36,20 @@ for (const [area, html] of Object.entries(JALAN_AREA_HTML) as [AreaKey, string][
   assert.equal(mat, pixelMat, `${area}: 計測用画像`);
   assert.ok(mat.startsWith("4BJ1I1+GGEBOY+14CS+"), `${area}: じゃらんの広告ではない`);
   assert.equal(text, AREAS[area].name, `${area}: 文字`);
+}
+// 必需品の広告コード：楽天ツールが発行した形のままで、行き先が楽天市場の検索結果か
+const RAKUTEN = /^<a href="(https:\/\/rpx\.a8\.net\/svt\/ejp\?a8mat=([^&"]+)&rakuten=y&a8ejpredirect=[^&"]+)" rel="nofollow">([^<]+)<\/a>\n<img border="0" width="1" height="1" src="https:\/\/www\d+\.a8\.net\/0\.gif\?a8mat=([^"]+)" alt="">$/;
+const WORDS = { binoculars: "双眼鏡", earplugs: "耳栓", "acrylic-case": "アクスタケース", "card-file": "トレカファイル" };
+for (const [key, html] of Object.entries(ESSENTIAL_HTML) as [keyof typeof WORDS, string][]) {
+  const [, href, mat, text, pixelMat] = html.match(RAKUTEN) ?? assert.fail(`${key}: 楽天ツールが発行した形ではない`);
+  assert.equal(mat, pixelMat, `${key}: 計測用画像`);
+  const hop = new URL(new URL(href).searchParams.get("a8ejpredirect")!);
+  assert.equal(hop.host, "hb.afl.rakuten.co.jp", `${key}: 楽天アフィリエイトの経由先`);
+  for (const p of ["pc", "m"]) {
+    const to = hop.searchParams.get(p)!;
+    assert.ok(to.startsWith("https://search.rakuten.co.jp/search/mall/") && decodeURIComponent(to).includes(WORDS[key]), `${key}: 行き先 ${p}`);
+  }
+  assert.ok(text.includes(WORDS[key]), `${key}: 文字`);
 }
 // 発行された広告コードを変えていないか（A8 は改変を禁じている）。差し替えるときはここも新しいコードにする
 const A8_CODE = `<a href="https://px.a8.net/svt/ejp?a8mat=4BJ1I1+GGEBOY+14CS+6C9LD" rel="nofollow">

@@ -7,9 +7,6 @@
 
 import type { AreaKey } from "./areas";
 
-/** A8.net などで発行した広告リンク。pixel は広告コードに付いている 1×1 画像の URL（計測用。あれば必ず入れる） */
-export type AdLink = { href: string; pixel?: string };
-
 /**
  * 遠征枠：じゃらんnet（A8.net）
  * A8 は広告コードの改変（文言・行き先・画像サイズの変更、リンクだけの取り出し）を禁じているため、発行されたコードを一字も変えずに貼る。
@@ -40,10 +37,18 @@ export const FREEE_HTML: string | null = `<a href="https://px.a8.net/svt/ejp?a8m
 <img border="0" width="1" height="1" src="https://www14.a8.net/0.gif?a8mat=4BJ1I2+4620I+3SPO+9FDXOI" alt="">`;
 
 export type EssentialKey = "binoculars" | "earplugs" | "acrylic-case" | "card-file";
-/** 必需品枠：楽天アフィリエイトの承認後に入れる。入っているものだけを表示し、1つも無ければ枠ごと出さない */
-export const ESSENTIAL_LINKS: Record<EssentialKey, AdLink | null> = {
-  binoculars: null,
-  earplugs: null,
-  "acrylic-case": null,
-  "card-file": null,
+/**
+ * 必需品枠：楽天市場（A8.net の楽天ツール「任意ページへのリンク作成」）。発行されたコードのまま載せる
+ * 改変すると成果にならない https://support.a8.net/a8/as/faq/manual/rakutentool.php
+ * 行き先は楽天市場の検索結果。入っているものだけを表示し、1つも無ければ枠ごと出さない
+ */
+export const ESSENTIAL_HTML: Partial<Record<EssentialKey, string>> = {
+  binoculars: `<a href="https://rpx.a8.net/svt/ejp?a8mat=4BJ1I1+D3JBW2+2HOM+BW8O1&rakuten=y&a8ejpredirect=http%3A%2F%2Fhb.afl.rakuten.co.jp%2Fhgc%2F0ea62065.34400275.0ea62066.204f04c0%2Fa26122809192_4BJ1I1_D3JBW2_2HOM_BW8O1%3Fpc%3Dhttps%253A%252F%252Fsearch.rakuten.co.jp%252Fsearch%252Fmall%252F%2525E5%25258F%25258C%2525E7%25259C%2525BC%2525E9%25258F%2525A1%252520%2525E3%252582%2525B3%2525E3%252583%2525B3%2525E3%252582%2525B5%2525E3%252583%2525BC%2525E3%252583%252588%252F%26m%3Dhttps%253A%252F%252Fsearch.rakuten.co.jp%252Fsearch%252Fmall%252F%2525E5%25258F%25258C%2525E7%25259C%2525BC%2525E9%25258F%2525A1%252520%2525E3%252582%2525B3%2525E3%252583%2525B3%2525E3%252582%2525B5%2525E3%252583%2525BC%2525E3%252583%252588%252F" rel="nofollow">双眼鏡を楽天市場で探す</a>
+<img border="0" width="1" height="1" src="https://www16.a8.net/0.gif?a8mat=4BJ1I1+D3JBW2+2HOM+BW8O1" alt="">`,
+  earplugs: `<a href="https://rpx.a8.net/svt/ejp?a8mat=4BJ1I1+D3JBW2+2HOM+BW8O1&rakuten=y&a8ejpredirect=http%3A%2F%2Fhb.afl.rakuten.co.jp%2Fhgc%2F0ea62065.34400275.0ea62066.204f04c0%2Fa26122809192_4BJ1I1_D3JBW2_2HOM_BW8O1%3Fpc%3Dhttps%253A%252F%252Fsearch.rakuten.co.jp%252Fsearch%252Fmall%252F%2525E3%252583%2525A9%2525E3%252582%2525A4%2525E3%252583%252596%2525E7%252594%2525A8%252520%2525E8%252580%2525B3%2525E6%2525A0%252593%252F%26m%3Dhttps%253A%252F%252Fsearch.rakuten.co.jp%252Fsearch%252Fmall%252F%2525E3%252583%2525A9%2525E3%252582%2525A4%2525E3%252583%252596%2525E7%252594%2525A8%252520%2525E8%252580%2525B3%2525E6%2525A0%252593%252F" rel="nofollow">ライブ用耳栓を楽天市場で探す</a>
+<img border="0" width="1" height="1" src="https://www16.a8.net/0.gif?a8mat=4BJ1I1+D3JBW2+2HOM+BW8O1" alt="">`,
+  "acrylic-case": `<a href="https://rpx.a8.net/svt/ejp?a8mat=4BJ1I1+D3JBW2+2HOM+BW8O1&rakuten=y&a8ejpredirect=http%3A%2F%2Fhb.afl.rakuten.co.jp%2Fhgc%2F0ea62065.34400275.0ea62066.204f04c0%2Fa26122809192_4BJ1I1_D3JBW2_2HOM_BW8O1%3Fpc%3Dhttps%253A%252F%252Fsearch.rakuten.co.jp%252Fsearch%252Fmall%252F%2525E3%252582%2525A2%2525E3%252582%2525AF%2525E3%252582%2525B9%2525E3%252582%2525BF%2525E3%252582%2525B1%2525E3%252583%2525BC%2525E3%252582%2525B9%252F%26m%3Dhttps%253A%252F%252Fsearch.rakuten.co.jp%252Fsearch%252Fmall%252F%2525E3%252582%2525A2%2525E3%252582%2525AF%2525E3%252582%2525B9%2525E3%252582%2525BF%2525E3%252582%2525B1%2525E3%252583%2525BC%2525E3%252582%2525B9%252F" rel="nofollow">アクスタケースを楽天市場で探す</a>
+<img border="0" width="1" height="1" src="https://www17.a8.net/0.gif?a8mat=4BJ1I1+D3JBW2+2HOM+BW8O1" alt="">`,
+  "card-file": `<a href="https://rpx.a8.net/svt/ejp?a8mat=4BJ1I1+D3JBW2+2HOM+BW8O1&rakuten=y&a8ejpredirect=http%3A%2F%2Fhb.afl.rakuten.co.jp%2Fhgc%2F0ea62065.34400275.0ea62066.204f04c0%2Fa26122809192_4BJ1I1_D3JBW2_2HOM_BW8O1%3Fpc%3Dhttps%253A%252F%252Fsearch.rakuten.co.jp%252Fsearch%252Fmall%252F%2525E3%252583%252588%2525E3%252583%2525AC%2525E3%252582%2525AB%2525E3%252583%252595%2525E3%252582%2525A1%2525E3%252582%2525A4%2525E3%252583%2525AB%252F%26m%3Dhttps%253A%252F%252Fsearch.rakuten.co.jp%252Fsearch%252Fmall%252F%2525E3%252583%252588%2525E3%252583%2525AC%2525E3%252582%2525AB%2525E3%252583%252595%2525E3%252582%2525A1%2525E3%252582%2525A4%2525E3%252583%2525AB%252F" rel="nofollow">トレカファイルを楽天市場で探す</a>
+<img border="0" width="1" height="1" src="https://www17.a8.net/0.gif?a8mat=4BJ1I1+D3JBW2+2HOM+BW8O1" alt="">`,
 };
