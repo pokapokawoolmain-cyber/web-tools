@@ -10,7 +10,6 @@ export function AffiliateFrame({
   slug,
   title,
   advertiser,
-  pixel,
   children,
 }: {
   frame: FrameType;
@@ -18,8 +17,6 @@ export function AffiliateFrame({
   title: string;
   /** 広告の相手（じゃらんnet など） */
   advertiser: string;
-  /** 広告コードに付いている計測用の画像 */
-  pixel?: string;
   children: ReactNode;
 }) {
   const ref = useRef<HTMLElement>(null);
@@ -61,10 +58,6 @@ export function AffiliateFrame({
       </p>
       {children}
       <p className={s.note}>広告：{advertiser}。リンク先での申込み・購入により、ToolBoxJP が報酬を受け取ることがあります。</p>
-      {pixel && (
-        // eslint-disable-next-line @next/next/no-img-element -- 広告コードの計測用画像（最適化を通すと計測できない）
-        <img src={pixel} alt="" width={1} height={1} className={s.pixel} />
-      )}
     </aside>
   );
 }
