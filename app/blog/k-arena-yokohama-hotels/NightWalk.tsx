@@ -11,10 +11,10 @@ type Step = { time: string; title: string; text: string; cam: [number, number, n
 const STEPS: Step[] = [
   { time: "終演", title: "アンコールが終わる", text: "Kアリーナ横浜は、全公演で規制退場。呼ばれるまでは席で待ちます。終演時は、決められたルート以外の階段が閉まります。", cam: [0, 20, 2.6], south: 0, west: 0, lit: [] },
   { time: "となりの宿", title: "いちばん近いのは、同じ街区のホテル", text: "①ヒルトン横浜は、会場のすぐとなり。会場からの直線距離は約120mです。", cam: [-90, 40, 3.2], south: 0, west: 0, lit: ["arena"] },
-  { time: "南へ出る", title: "新高島・みなとみらい駅の方面へ", text: "出る向きは大きく2つ。みなとみらい側に泊まる人は、横浜駅へ向かう人の流れとここで分かれます。みなとみらい駅の方へは、住宅地を避けてグランモール軸を通ります。", cam: [90, 420, 0.84], south: 1, west: 0, lit: ["arena", "minatomirai"] },
+  { time: "南へ出る", title: "新高島・みなとみらい駅の方面へ", text: "出る向きは大きく2つ。みなとみらい側に泊まる人は、横浜駅へ向かう人の流れとここで分かれます。みなとみらい駅の方へは、住宅地を避けてグランモール軸を通ります。", cam: [80, 495, 0.78], south: 1, west: 0, lit: ["arena", "minatomirai"] },
   { time: "西へ渡る", title: "横浜駅へは、水際線デッキを渡る", text: "観客の多くが向かう道です。会場を出てから、歩道橋の前で列が詰まったという体験談があります。駅に着くまで30分程度の人も、1時間半かかった人も。", cam: [-260, 10, 2.1], south: 1, west: 0.55, lit: ["arena"] },
   { time: "横浜駅", title: "川の向こうに、駅前の宿", text: "駅の東口に出たら、きた東口・西口のまわりに宿が集まっています。電車に乗らずに、部屋まで歩けます。", cam: [-650, -270, 1.2], south: 1, west: 1, lit: ["arena", "yokohama"] },
-  { time: "おやすみ", title: "出る向きで、宿を選ぶ", text: "人の流れと分かれて歩くなら、みなとみらい側。翌朝の電車が早いなら、横浜駅側。次は、15軒を近い順に見ていきます。", cam: [-168, 170, 0.56], south: 1, west: 1, lit: ["arena", "minatomirai", "yokohama"] },
+  { time: "おやすみ", title: "出る向きで、宿を選ぶ", text: "人の流れと分かれて歩くなら、みなとみらい側。翌朝の電車が早いなら、横浜駅側。次は、15軒を近い順に見ていきます。", cam: [-168, 195, 0.56], south: 1, west: 1, lit: ["arena", "minatomirai", "yokohama"] },
 ];
 
 const SOUTH = "M0 0 L-102 9 L-139 10 L-157 206 L-200 268 L-413 262";
@@ -24,6 +24,63 @@ const PLACES: { x: number; y: number; name: string }[] = [
   { x: 85, y: 845, name: "みなとみらい駅" },
   { x: -790, y: -110, name: "横浜駅" },
 ];
+
+/** near … 引きの場面では名前が重なるので、寄った場面だけに出す。
+ *  目印（位置はじゃらんの観光ページの地図から。絵は編集部作成） */
+const LANDMARKS: { x: number; y: number; name: string; art: "tower" | "wheel" | "mall" | "hall" | "park"; below?: boolean; right?: boolean; near?: boolean }[] = [
+  { x: 46, y: 1044, name: "ランドマークタワー", art: "tower", below: true },
+  { x: 566, y: 1058, name: "大観覧車", art: "wheel", below: true },
+  { x: -172, y: 966, name: "ぴあアリーナMM", art: "hall", below: true, near: true },
+  { x: -359, y: -223, name: "横浜ベイクォーター", art: "mall", below: true },
+  { x: -157, y: 150, name: "アンパンマン\nミュージアム", art: "mall", right: true, near: true },
+  { x: -411, y: 118, name: "日産本社", art: "mall", near: true },
+  { x: 390, y: 420, name: "臨港パーク", art: "park", below: true },
+];
+const SPOKES = [0, 45, 90, 135, 180, 225, 270, 315];
+
+/** 目印の絵。どの拡大率でも同じ大きさで見えるように、画面の px で描いて px 倍する */
+function Landmark({ art }: { art: (typeof LANDMARKS)[number]["art"] }) {
+  if (art === "tower")
+    return (
+      <>
+        <path d="M-7 0 L-5.5 -40 L5.5 -40 L7 0 Z" />
+        <path className={s.glow} d="M-4 -8h8M-4 -14h8M-3.8 -20h7.6M-3.6 -26h7.2M-3.4 -32h6.8" />
+        <path d="M0 -40v-7" />
+      </>
+    );
+  if (art === "wheel")
+    return (
+      <>
+        <path d="M-9 0 L0 -18 L9 0" fill="none" />
+        <g transform="translate(0 -18)">
+          <g className={s.wheel}>
+            <circle r="15" fill="none" />
+            {SPOKES.map((d) => (
+              <g key={d} transform={`rotate(${d})`}>
+                <path d="M0 0V-15" />
+                <circle className={s.cabin} cy="-15" r="2.4" />
+              </g>
+            ))}
+          </g>
+        </g>
+      </>
+    );
+  if (art === "hall") return <path d="M-14 0V-8Q0 -19 14 -8V0Z" />;
+  if (art === "park")
+    return (
+      <g className={s.tree}>
+        <circle cx="-7" cy="-7" r="5" />
+        <circle cx="3" cy="-9" r="6.5" />
+        <circle cx="11" cy="-6" r="4.5" />
+      </g>
+    );
+  return (
+    <>
+      <path d="M-12 0V-13H3V0ZM3 0V-9H13V0Z" />
+      <path className={s.glow} d="M-8 -9h7M-8 -5h7M6 -5h4" />
+    </>
+  );
+}
 
 export function NightWalk() {
   const root = useRef<HTMLDivElement>(null);
@@ -146,6 +203,20 @@ export function NightWalk() {
             <path className={s.line} data-walk="south" d={SOUTH} strokeWidth={4 * px} />
             <path className={s.line} data-walk="west" d={WEST} strokeWidth={4 * px} />
 
+            {LANDMARKS.filter((m) => !m.near || k > 0.7).map((m) => (
+              <g key={m.name} transform={`translate(${m.x} ${m.y}) scale(${px})`} className={s.landmark}>
+                <Landmark art={m.art} />
+                {m.name.split("\n").map((line, i, all) => (
+                  <text key={line} x={m.right ? 17 : 0} y={m.right ? 1 - (all.length - 1 - i) * 13 : m.below ? 14 : -19} textAnchor={m.right ? "start" : "middle"}>
+                    {line}
+                  </text>
+                ))}
+              </g>
+            ))}
+            <text className={s.sea} transform={`translate(230 -330) scale(${px})`} textAnchor="middle">
+              横浜港
+            </text>
+
             {PLACES.map((p) => (
               <g key={p.name} transform={`translate(${p.x} ${p.y})`} className={s.place}>
                 <rect x={-5 * px} y={-5 * px} width={10 * px} height={10 * px} rx={2 * px} />
@@ -173,7 +244,20 @@ export function NightWalk() {
             </g>
           </g>
         </svg>
-        <p className={s.mapNote}>編集部作成の簡略図。番号は会場から近い順</p>
+        <p className={s.compass} aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22">
+            <path d="M12 2 L17 13 L12 10.5 L7 13 Z" fill="#ffd35c" />
+            <text x="12" y="23" textAnchor="middle" fontSize="9" fontWeight="900" fill="#fff">
+              N
+            </text>
+          </svg>
+          <span className={s.scale} style={{ width: `${(200 / px).toFixed(1)}px` }}>
+            200m
+          </span>
+        </p>
+        <p className={s.mapNote}>
+          <span>編集部作成の</span>簡略図<span>。番号は会場から近い順</span>
+        </p>
       </div>
       <ol className={s.steps}>
         {STEPS.map((st, i) => (

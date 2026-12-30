@@ -2,9 +2,10 @@ import Link from "next/link";
 import { HotelFrame } from "@/components/affiliate/frames";
 import { getBlogPost } from "@/data/blog-posts";
 import { mochicoArticleMeta } from "../_components/mochico/meta";
-import { ArticleAd, Card, Checklist, H2, OshiArticleLayout, Sources, Tldr, Toc, type TocItem } from "../_components/oshi/OshiArticle";
+import { ArticleAd, Card, Checklist, H2, OshiArticleLayout, Sources, Toc, type TocItem } from "../_components/oshi/OshiArticle";
 import { HotelFinder } from "./HotelFinder";
 import { NightWalk } from "./NightWalk";
+import { Answers, LiveDay, Skyline, TwoSides } from "./Scenes";
 import { CHECKED, HOTELS } from "./hotels";
 
 const post = getBlogPost("k-arena-yokohama-hotels")!;
@@ -23,6 +24,7 @@ const TOC: TocItem[] = [
   { id: "walk", label: "終演後の帰り道を、地図で歩く" },
   { id: "hotels", label: "会場から近い順に15軒（絞り込み・比較）" },
   { id: "choose", label: "みなとみらい側と横浜駅側、どちらに泊まる？" },
+  { id: "day", label: "ライブの日の、宿の使い方" },
   { id: "book", label: "予約の前に確かめること" },
 ];
 
@@ -39,28 +41,17 @@ export default function Page() {
         </>
       }
       heroLead="アンコールの余韻のまま、部屋まで歩いて帰る。会場から直線で1km以内の宿を、夜の帰り道の地図といっしょにまとめました。"
+      heroExtra={<Skyline />}
       stickers={["会場から近い順", "15軒を比較", "帰り道の地図"]}
       unofficialNote="この記事は、会場の公式ページと宿の予約サイトの情報を編集部がまとめたものです。宿泊した感想ではありません。Kアリーナ横浜や各ホテルとは関係のない、非公式の記事です。"
     >
-      <Tldr
-        items={[
-          <>
-            会場にいちばん近いのは<strong>ヒルトン横浜</strong>（直線で約120m）。次が<strong>ヒルトン・ガーデン・イン横浜みなとみらい</strong>（約220m）
-          </>,
-          <>
-            会場を出る向きは2つ。<strong>みなとみらい側</strong>の宿なら、横浜駅へ向かう人の流れと別の道で帰れる
-          </>,
-          <>
-            終演後に大きなお風呂に入りたいなら、<strong>京急EXホテルみなとみらい横浜</strong>。宿泊者専用の大浴場が25:00まで
-          </>,
-        ]}
-      />
+      <Answers />
       <Toc items={TOC} />
 
       <H2 id="walk" num={1}>
         終演後の帰り道を、地図で歩く
       </H2>
-      <p>スクロールすると、会場から宿の方へ光が進みます。番号は、会場から近い順です。</p>
+      <p>スクロールすると、会場から宿の方へ光が進みます。番号は、会場から近い順です。地図は、編集部が作った簡略図です。</p>
       <NightWalk />
 
       <H2 id="hotels" num={2}>
@@ -74,21 +65,14 @@ export default function Page() {
       </HotelFinder>
       <Card kind="memo" label="この一覧の見方">
         <p>
-          距離は地図の座標から計算した<strong>直線距離</strong>です。実際に歩く道のりは、これより長くなります。終演後は通れる道も限られます。設備と時間は、{CHECKED}にじゃらんnetの各宿のページで確かめました。書かれていない設備が「ない」とは限りません。ビルの絵はイメージで、窓1つが約10室です。
+          距離は地図の座標から計算した<strong>直線距離</strong>です。実際に歩く道のりは、これより長くなります。終演後は通れる道も限られます。設備と時間は、{CHECKED}にじゃらんnetの各宿のページで確かめました。書かれていない設備が「ない」とは限りません。部屋や館内の様子は、ホテル公式の動画が見つかった7軒に付けました。ビルの絵はイメージで、窓1つが約10室です。
         </p>
       </Card>
 
       <H2 id="choose" num={3}>
         みなとみらい側と横浜駅側、どちらに泊まる？
       </H2>
-      <h3>みなとみらい側：駅の混雑と分かれて帰りたい人に</h3>
-      <p>
-        終演後は、観客の多くが横浜駅へ向かいます。駅に着くまで30分程度だった人も、1時間半かかった人もいます。新高島駅・みなとみらい駅の方面へ出れば、その流れとは別の道になります。翌日にみなとみらいを観光したい人にも向いています。
-      </p>
-      <h3>横浜駅側：翌朝の移動を楽にしたい人に</h3>
-      <p>
-        翌朝の新幹線や飛行機が早いなら、横浜駅のそばが便利です。公式の案内では、横浜駅から新横浜駅まで電車で約11分、羽田空港まで約22分。混雑の中を歩くことにはなりますが、電車に乗らずに宿まで着けます。
-      </p>
+      <TwoSides />
       <Card kind="point" label="キャリーケースは、先に宿へ">
         <p>
           会場のコインロッカーは現金のみで、キャリーケースの館内への持ち込みは控えるよう案内されています。開演前に宿へ寄って預けておくと身軽です。ロッカーやクロークの場所は「<Link href="/blog/k-arena-yokohama-guide">Kアリーナ横浜 完全ガイド</Link>」にまとめています。
@@ -97,7 +81,12 @@ export default function Page() {
 
       <ArticleAd />
 
-      <H2 id="book" num={4}>
+      <H2 id="day" num={4}>
+        ライブの日の、宿の使い方
+      </H2>
+      <LiveDay />
+
+      <H2 id="book" num={5}>
         予約の前に確かめること
       </H2>
       <Checklist
@@ -120,6 +109,7 @@ export default function Page() {
           { href: "https://k-arena.com/news/20260204-1/", label: "Kアリーナ横浜「入退場についてのお知らせ（高島水際線デッキを利用するルートのご案内）」" },
           { href: "https://k-arena.com/faq", label: "Kアリーナ横浜「よくあるご質問」（規制退場・ロッカー）" },
           { href: "https://www.welcome.city.yokohama.jp/spot/details.php?bbid=885", label: "横浜市観光情報サイト「Kアリーナ横浜」（会場の位置）" },
+          { href: "https://www.jalan.net/kankou/140000/140200/", label: "じゃらんnet「横浜の観光スポット」（地図の目印の位置）" },
           { href: "https://detail.chiebukuro.yahoo.co.jp/qa/question_detail/q11292526026", label: "Yahoo!知恵袋「Kアリーナ横浜の退場に2時間掛かるのでしょうか？」（帰りの所要時間の体験談）" },
           { href: "https://www.jalan.net/140000/LRG_140200/SML_140202/", label: `じゃらんnet「横浜・ベイエリアの宿」と各宿のページ（位置・時間・設備。${CHECKED}に確認）` },
         ]}

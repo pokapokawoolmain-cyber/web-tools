@@ -246,6 +246,11 @@ export default function PrivacyPage() {
                 "当サイトは、どの記事のどの広告枠が表示・クリックされたかを、アクセス解析で計測します。",
               ]}
             />
+            <P>
+              一部の記事では、YouTube（Google LLC）の動画を埋め込んで表示します。動画の表示や再生に伴い、Googleが閲覧に関する情報を取得する場合があります。取得された情報は、
+              <ExtLink href="https://policies.google.com/privacy">Googleのプライバシーポリシー</ExtLink>
+              に従って取り扱われます。
+            </P>
             <P>当サイトでは目的別に次のCookieを使用します。</P>
             <UL
               items={[
