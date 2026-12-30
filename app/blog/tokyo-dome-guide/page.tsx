@@ -20,6 +20,7 @@ import {
   VenueBasics,
 } from "../_components/oshi/OshiArticle";
 import { LIVE_LISTS } from "../_components/oshi/live-lists";
+import { VenueStayFrame } from "@/components/affiliate/frames";
 
 const post = getBlogPost("tokyo-dome-guide")!;
 
@@ -357,6 +358,8 @@ export default function Page() {
           { text: "春日駅は後楽園駅と地下通路でつながっていて、乗り換えにも使いやすい", from: "ロッカー解説ブログより" },
         ]}
       />
+      <VenueStayFrame slug={post.slug} />
+
       <MochicoNudge title="東京ドームで買ったグッズを、公演ごとに残すなら">
         <p>
           「Mochico（モチコ）」は、ライブごとにグッズを写真つきで一覧にして、持っているものをタップで記録できるアプリです。12月の東京ドーム公演のグッズリストも公開中です。

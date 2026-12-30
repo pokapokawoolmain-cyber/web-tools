@@ -37,6 +37,7 @@
   font-size: 19px;
   font-weight: 900;
   line-height: 1.45;
+  text-wrap: balance;
   color: var(--fr-ink);
 }
 .pr {

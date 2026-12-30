@@ -19,6 +19,7 @@ import {
   type TocItem,
   VenueBasics,
 } from "../_components/oshi/OshiArticle";
+import { VenueStayFrame } from "@/components/affiliate/frames";
 
 const post = getBlogPost("port-messe-nagoya-guide")!;
 
@@ -189,6 +190,8 @@ export default function Page() {
       <Card kind="caution" label="コンサートの日は入口が変わることも">
         <p>公式サイトでは、コンサートなどの日は入口が違ったり、迂回のルートになったりする場合があるので、時間に余裕を持って来るよう案内されています。</p>
       </Card>
+
+      <VenueStayFrame slug={post.slug} />
 
       <H2 id="exit" num={3}>
         帰り：なぜあおなみ線はあんなに混むのか

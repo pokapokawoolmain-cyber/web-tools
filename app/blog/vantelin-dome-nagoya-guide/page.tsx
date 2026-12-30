@@ -20,6 +20,7 @@ import {
   VenueBasics,
 } from "../_components/oshi/OshiArticle";
 import { LIVE_LISTS } from "../_components/oshi/live-lists";
+import { VenueStayFrame } from "@/components/affiliate/frames";
 
 const post = getBlogPost("vantelin-dome-nagoya-guide")!;
 
@@ -178,6 +179,8 @@ export default function Page() {
         ]}
       />
       <Bubble>名古屋駅から新幹線で帰る人は、大曽根からJRに乗るのがいちばん分かりやすいよ。終演から2時間くらいあけた便にしておくと安心。</Bubble>
+
+      <VenueStayFrame slug={post.slug} />
 
       <H2 id="locker" num={3}>
         ロッカーは2階コンコースの5か所だけ
