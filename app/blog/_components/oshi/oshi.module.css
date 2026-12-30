@@ -2377,3 +2377,31 @@
   --heroMuted: #ffecee;
   background: #fffcfc;
 }
+
+.themeHybechara {
+  --accent: #6b4bc4;
+  --accentInk: #43298c;
+  --lav: #f4f1fd;
+  --lavDeep: #dcd3f7;
+  --heroBg: linear-gradient(165deg, #1d1440 0%, #4a329a 55%, #c25b93 100%);
+  --glow1: #ffd36e;
+  --glow2: #8fe3ff;
+  --glow3: #ff9fd0;
+  --markHi: rgba(255, 211, 110, 0.5);
+  --heroMuted: #f3effe;
+  background: #fdfcff;
+}
+
+.themeFrierenbkub {
+  --accent: #2f7a78;
+  --accentInk: #1c5452;
+  --lav: #eef8f7;
+  --lavDeep: #c9e6e3;
+  --heroBg: linear-gradient(165deg, #12302f 0%, #24615f 55%, #8a7a3a 100%);
+  --glow1: #ffe39a;
+  --glow2: #9ff0e4;
+  --glow3: #d9c6ff;
+  --markHi: rgba(255, 227, 154, 0.5);
+  --heroMuted: #ebf9f7;
+  background: #fbfefd;
+}

@@ -105,6 +105,8 @@ const LIVE_LIST_ARTICLES: Partial<Record<keyof typeof LIVE_LISTS, string>> = {
   tougenanki: "tougen-anki-tower-records-popup-vol2-goods",
   whitebox: "yuzuru-hanyu-white-box-tour-goods",
   skryu: "skryu-a-hall-new-world-tour-goods",
+  hybechara: "hybe-official-character-popup-yongsan-goods",
+  frierenbkub: "frieren-okawa-bukubu-vol2-goods",
   bigbangkl: "bigbang-xx-cosmos-kuala-lumpur-popup-goods",
   kansaijr: "kansai-junior-concert-2027-goods",
   daice: "da-ice-day-dome-phase-2027-goods",

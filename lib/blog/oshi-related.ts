@@ -18,6 +18,7 @@ export const OSHI_EVENTS: Record<string, OshiEvent> = {
   "jeonghan-joshua-dreaming-japan-goods": { genre: "kpop", until: "2027-01-14" },
   "bigbang-xx-cosmos-jakarta-popup-goods": { genre: "kpop", until: "2027-01-19" },
   "bigbang-xx-cosmos-kuala-lumpur-popup-goods": { genre: "kpop", until: "2027-01-17" },
+  "hybe-official-character-popup-yongsan-goods": { genre: "kpop", until: "2027-01-20" },
   "skzoo-winter-village-popup-seoul-goods": { genre: "kpop", until: "2027-01-10" },
   "niziu-fes-2026-goods": { genre: "kpop", until: "2027-01-24" },
   "nexz-saucin-the-world-japan-goods": { genre: "kpop", until: "2027-01-31" },
@@ -84,6 +85,7 @@ export const OSHI_EVENTS: Record<string, OshiEvent> = {
   // アニメ・ゲーム・キャラクター
   "comiket-109-ticket-guide": { genre: "anime", until: "2026-12-31" },
   "genshin-yukiguni-fantasia-popup-goods": { genre: "anime", until: "2027-01-16" },
+  "frieren-okawa-bukubu-vol2-goods": { genre: "anime", until: "2027-01-17" },
   "tougen-anki-tower-records-popup-vol2-goods": { genre: "anime", until: "2027-01-24" },
   "rayearth-popup-yurakucho-2027-goods": { genre: "anime", until: "2027-01-31" },
   "bluearchive-popup-shop-2027-goods": { genre: "anime", until: "2027-02-27" },
