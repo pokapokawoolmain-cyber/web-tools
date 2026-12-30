@@ -277,6 +277,7 @@
 .finder .hotel {
   display: grid;
   grid-template-columns: 96px minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
   overflow: hidden;
   border-radius: 20px;
   background: #fff;
@@ -763,21 +764,6 @@
     grid-template-columns: 1fr 1fr;
     gap: 22px;
   }
-  /* 動画のない宿は、となりの動画と高さがそろうように、夜の建物を横長に見せる */
-  .finder .hotel:not([data-video]) {
-    grid-template-columns: 1fr;
-    grid-template-rows: auto 1fr;
-  }
-  .hotel:not([data-video]) .sky {
-    aspect-ratio: 16 / 9;
-    background: linear-gradient(180deg, #0a0f2e, #26307c 60%, #b0568f 84%, #12265c 84%);
-  }
-  .hotel:not([data-video]) .tower {
-    width: auto;
-    max-width: 150px;
-    max-height: 84%;
-    margin: 0 auto 7%;
-  }
   .finder li.adSlot {
     grid-column: 1 / -1;
     width: min(100%, 760px);
@@ -795,6 +781,27 @@
   aspect-ratio: 16 / 9;
   border: 0;
   background: linear-gradient(135deg, #0a0f2e, #3b2f7d);
+}
+.film img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+.film {
+  position: relative;
+}
+.cgTag {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 800;
+  color: #fff;
+  background: rgba(10, 15, 46, 0.82);
 }
 .finder .film figcaption {
   margin: 0;
