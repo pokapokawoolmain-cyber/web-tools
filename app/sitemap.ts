@@ -237,6 +237,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${siteUrl}/blog/skryu-a-hall-new-world-tour-goods`, lastModified: blogDate("skryu-a-hall-new-world-tour-goods"), changeFrequency: "weekly", priority: 0.8 },
     { url: `${siteUrl}/blog/hybe-official-character-popup-yongsan-goods`, lastModified: blogDate("hybe-official-character-popup-yongsan-goods"), changeFrequency: "weekly", priority: 0.8 },
     { url: `${siteUrl}/blog/frieren-okawa-bukubu-vol2-goods`, lastModified: blogDate("frieren-okawa-bukubu-vol2-goods"), changeFrequency: "weekly", priority: 0.8 },
+    { url: `${siteUrl}/blog/rou-sho-dual-edge-goods`, lastModified: blogDate("rou-sho-dual-edge-goods"), changeFrequency: "weekly", priority: 0.8 },
     { url: `${siteUrl}/blog/bigbang-xx-cosmos-kuala-lumpur-popup-goods`, lastModified: blogDate("bigbang-xx-cosmos-kuala-lumpur-popup-goods"), changeFrequency: "weekly", priority: 0.8 },
     { url: `${siteUrl}/blog/kansai-junior-concert-2027-goods`, lastModified: blogDate("kansai-junior-concert-2027-goods"), changeFrequency: "weekly", priority: 0.8 },
     { url: `${siteUrl}/blog/da-ice-day-dome-phase-2027-goods`, lastModified: blogDate("da-ice-day-dome-phase-2027-goods"), changeFrequency: "weekly", priority: 0.8 },

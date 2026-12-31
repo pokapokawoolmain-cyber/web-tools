@@ -77,6 +77,7 @@ export const MOCHICO_ARTICLE_PATHS = [
   "/blog/skryu-a-hall-new-world-tour-goods",
   "/blog/hybe-official-character-popup-yongsan-goods",
   "/blog/frieren-okawa-bukubu-vol2-goods",
+  "/blog/rou-sho-dual-edge-goods",
   "/blog/bigbang-xx-cosmos-kuala-lumpur-popup-goods",
   "/blog/kansai-junior-concert-2027-goods",
   "/blog/da-ice-day-dome-phase-2027-goods",

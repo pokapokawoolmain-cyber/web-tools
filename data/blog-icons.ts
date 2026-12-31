@@ -91,6 +91,7 @@ export const BLOG_ICONS: Record<string, BlogIcon> = {
   "skryu-a-hall-new-world-tour-goods": { icon: Mic, color: "#1f6f8f" },
   "hybe-official-character-popup-yongsan-goods": { icon: Heart, color: "#6b4bc4" },
   "frieren-okawa-bukubu-vol2-goods": { icon: Sparkles, color: "#2f7a78" },
+  "rou-sho-dual-edge-goods": { icon: Wind, color: "#2447b8" },
   "bigbang-xx-cosmos-kuala-lumpur-popup-goods": { icon: Crown, color: "#a87c00" },
   "kansai-junior-concert-2027-goods": { icon: Star, color: "#c2410c" },
   "da-ice-day-dome-phase-2027-goods": { icon: Flame, color: "#b42335" },

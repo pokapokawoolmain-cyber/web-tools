@@ -2406,6 +2406,21 @@
   background: #fbfefd;
 }
 
+/* Rou＆Sho「Dual Edge」：Wing ver. の青と Mellow ver. の桃色を、斜めの刃で分ける */
+.themeRousho {
+  --accent: #2447b8;
+  --accentInk: #1a3488;
+  --lav: #f0f3fd;
+  --lavDeep: #cfd9f7;
+  --heroBg: linear-gradient(118deg, #070d26 0%, #16297a 57.8%, #7d2f57 58%, #4a1737 100%);
+  --glow1: #6fa8ff;
+  --glow2: #ff9dbb;
+  --glow3: #ffe0a8;
+  --markHi: rgba(255, 157, 187, 0.5);
+  --heroMuted: #eef1ff;
+  background: #fbfcff;
+}
+
 /* Kアリーナ横浜のホテル：終演後の、夜の港 */
 .themeKarena {
   --accent: #7c5cff;

@@ -22,7 +22,7 @@ import { ServicePromoBottom, ServicePromoTop } from "@/components/blog/ServicePr
 
 export type TocItem = { id: string; label: string };
 
-export type OshiTheme = "default" | "jump" | "comiket" | "xmas" | "enhypen" | "snowman" | "mga" | "numberi" | "yoasobi" | "bigbang" | "lesserafim" | "kawaiilab" | "milk" | "heysayjump" | "txt" | "kismy" | "hinata" | "naniwa" | "sakura" | "bump" | "igarena" | "niziu" | "kitakyushu" | "andteam" | "illit" | "starto" | "lala" | "uver" | "fukuyama" | "travis" | "befirst" | "equal" | "ado" | "bts" | "rofmao" | "bluearchive" | "haikyu" | "rayearth" | "heroaca" | "fujiikaze" | "stpr" | "irumakun" | "snowmiku" | "mgaharmony2" | "rampage" | "skzoo" | "tougenanki" | "whitebox" | "skryu" | "kansaijr" | "daice" | "hybechara" | "frierenbkub" | "karena";
+export type OshiTheme = "default" | "jump" | "comiket" | "xmas" | "enhypen" | "snowman" | "mga" | "numberi" | "yoasobi" | "bigbang" | "lesserafim" | "kawaiilab" | "milk" | "heysayjump" | "txt" | "kismy" | "hinata" | "naniwa" | "sakura" | "bump" | "igarena" | "niziu" | "kitakyushu" | "andteam" | "illit" | "starto" | "lala" | "uver" | "fukuyama" | "travis" | "befirst" | "equal" | "ado" | "bts" | "rofmao" | "bluearchive" | "haikyu" | "rayearth" | "heroaca" | "fujiikaze" | "stpr" | "irumakun" | "snowmiku" | "mgaharmony2" | "rampage" | "skzoo" | "tougenanki" | "whitebox" | "skryu" | "kansaijr" | "daice" | "hybechara" | "frierenbkub" | "karena" | "rousho";
 const THEME_CLASS: Record<OshiTheme, string | undefined> = {
   default: undefined,
   jump: s.themeJump,
@@ -77,10 +77,11 @@ const THEME_CLASS: Record<OshiTheme, string | undefined> = {
   daice: s.themeDaice,
   hybechara: s.themeHybechara,
   frierenbkub: s.themeFrierenbkub,
+  rousho: s.themeRousho,
   karena: s.themeKarena,
 };
 /** ヒーローをガラス風・動く光にするライブ記事のテーマ */
-const LIVE_THEMES = new Set<OshiTheme>(["enhypen", "snowman", "mga", "numberi", "yoasobi", "bigbang", "lesserafim", "kawaiilab", "milk", "heysayjump", "txt", "kismy", "hinata", "naniwa", "sakura", "bump", "igarena", "niziu", "kitakyushu", "andteam", "illit", "starto", "lala", "uver", "fukuyama", "travis", "befirst", "equal", "ado", "bts", "rofmao", "bluearchive", "haikyu", "rayearth", "heroaca", "fujiikaze", "stpr", "irumakun", "snowmiku", "mgaharmony2", "rampage", "skzoo", "tougenanki", "whitebox", "skryu", "kansaijr", "daice", "hybechara", "frierenbkub", "karena"]);
+const LIVE_THEMES = new Set<OshiTheme>(["enhypen", "snowman", "mga", "numberi", "yoasobi", "bigbang", "lesserafim", "kawaiilab", "milk", "heysayjump", "txt", "kismy", "hinata", "naniwa", "sakura", "bump", "igarena", "niziu", "kitakyushu", "andteam", "illit", "starto", "lala", "uver", "fukuyama", "travis", "befirst", "equal", "ado", "bts", "rofmao", "bluearchive", "haikyu", "rayearth", "heroaca", "fujiikaze", "stpr", "irumakun", "snowmiku", "mgaharmony2", "rampage", "skzoo", "tougenanki", "whitebox", "skryu", "kansaijr", "daice", "hybechara", "frierenbkub", "karena", "rousho"]);
 
 /** 誌面の世界観を作り込んだテーマ。ほかの記事は、枠を減らした読みやすい組み（.calm。基準は docs/design-principles.md）にする */
 const PRINT_THEMES = new Set<OshiTheme>(["jump", "comiket", "xmas"]);

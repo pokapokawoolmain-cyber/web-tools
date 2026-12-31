@@ -7,7 +7,7 @@ import type { BudgetItem } from "./LiveWidgets";
 
 export type LiveList = { tour: string; listUrl: string | null; items: BudgetItem[] };
 
-export const LIVE_LISTS: Record<"enhypen" | "snowman" | "mga" | "numberi" | "yoasobi" | "bigbang" | "lesserafim" | "kawaiilab" | "milk" | "jump" | "txt" | "kismy" | "hinata" | "naniwa" | "bump" | "niziu" | "andteam" | "illit" | "starto" | "uverworld" | "fukuyama" | "travisjapan" | "befirst" | "equallove" | "ado" | "pjsekai" | "jeonghanjoshua" | "nexz" | "starglow" | "nogistar" | "glay" | "kinggnu" | "voltaction" | "hololive" | "hololiveseoul" | "chiikawa9090" | "genshin" | "lapostajo1" | "lapostaini" | "lapostadxteen" | "lapostako1keyz" | "lapostamei" | "lapostaissue" | "fruitszipper" | "candytune" | "sweetsteady" | "cutiestreet" | "morestar" | "bts" | "rofmao" | "bluearchive" | "haikyu" | "rayearth" | "heroaca" | "fujiikaze" | "stpr" | "irumakun" | "snowmiku" | "mgaharmony2" | "rampage" | "skzoo" | "bigbangjakarta" | "tougenanki" | "whitebox" | "skryu" | "bigbangkl" | "kansaijr" | "daice" | "hybechara" | "frierenbkub", LiveList> = {
+export const LIVE_LISTS: Record<"enhypen" | "snowman" | "mga" | "numberi" | "yoasobi" | "bigbang" | "lesserafim" | "kawaiilab" | "milk" | "jump" | "txt" | "kismy" | "hinata" | "naniwa" | "bump" | "niziu" | "andteam" | "illit" | "starto" | "uverworld" | "fukuyama" | "travisjapan" | "befirst" | "equallove" | "ado" | "pjsekai" | "jeonghanjoshua" | "nexz" | "starglow" | "nogistar" | "glay" | "kinggnu" | "voltaction" | "hololive" | "hololiveseoul" | "chiikawa9090" | "genshin" | "lapostajo1" | "lapostaini" | "lapostadxteen" | "lapostako1keyz" | "lapostamei" | "lapostaissue" | "fruitszipper" | "candytune" | "sweetsteady" | "cutiestreet" | "morestar" | "bts" | "rofmao" | "bluearchive" | "haikyu" | "rayearth" | "heroaca" | "fujiikaze" | "stpr" | "irumakun" | "snowmiku" | "mgaharmony2" | "rampage" | "skzoo" | "bigbangjakarta" | "tougenanki" | "whitebox" | "skryu" | "bigbangkl" | "kansaijr" | "daice" | "hybechara" | "frierenbkub" | "rousho", LiveList> = {
   numberi: {
     tour: "Number_i LIVE TOUR No.Ⅲ",
     listUrl: "https://www.toolboxjp.com/mochico/s/G6ptUDKSAeSWh62YdHchf24YdHc8Xr7EZggdAR5pslI",
@@ -1870,6 +1870,25 @@ export const LIVE_LISTS: Record<"enhypen" | "snowman" | "mga" | "numberi" | "yoa
       { name: "ビッグアクリルスタンド", price: 3300 },
       { name: "ダイカットクッション", price: 2200 },
       { name: "UCHINO別注バスタオル", price: 14300 },
+    ],
+  },
+  rousho: {
+    tour: "Rou＆Sho – Dual Edge -",
+    listUrl: "https://www.toolboxjp.com/mochico/s/2BOrqF_7bRiat8fyvaqrHSQyjDsydsbg_Z5etesCoDU",
+    items: [
+      { name: "ランダムコレクションカード", price: 350, random: true },
+      { name: "ランダム缶バッジ", price: 660, random: true },
+      { name: "アクリルスタンド", price: 1900 },
+      { name: "アクリルパーツ", price: 1500 },
+      { name: "ポスター", price: 2000 },
+      { name: "ステッカーセット", price: 2400 },
+      { name: "ダイカットクリアファイル", price: 1200 },
+      { name: "コレクトブック", price: 2700 },
+      { name: "フラットポーチ", price: 3200 },
+      { name: "バニティバッグ", price: 5500 },
+      { name: "バッグチャーム", price: 2800 },
+      { name: "にじぱぺコスチューム", price: 2800 },
+      { name: "ぬいぐるみマスコット", price: 2700 },
     ],
   },
 };
