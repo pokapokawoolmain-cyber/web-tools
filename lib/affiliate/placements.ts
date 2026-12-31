@@ -106,6 +106,10 @@ export const PLACEMENTS: Record<string, Placement> = {
       { area: "yokohama", venue: "Kアリーナ横浜", from: "2027-06-01", to: "2027-06-02" },
     ],
   },
+  "milk-shakariki-revolution-aichi-goods": {
+    frames: LIVE,
+    stops: [{ area: "yokohama", venue: "横浜アリーナ", from: "2027-01-15", to: "2027-01-17" }],
+  },
   "bts-arirang-japan-goods": {
     frames: LIVE,
     stops: [
