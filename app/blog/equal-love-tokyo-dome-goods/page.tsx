@@ -21,6 +21,7 @@ import {
 } from "../_components/oshi/OshiArticle";
 import { GoodsBudget, LiveCountdown } from "../_components/oshi/LiveWidgets";
 import { LIVE_LISTS } from "../_components/oshi/live-lists";
+import { TravelFrame } from "@/components/affiliate/frames";
 
 const post = getBlogPost("equal-love-tokyo-dome-goods")!;
 const CAMPAIGN = "equal-love-tokyo-dome-goods";
@@ -121,6 +122,7 @@ export default function Page() {
         </table>
       </div>
       <p className={s.tableNote}>出典：＝LOVE 公式サイト 東京ドーム特設サイト「SCHEDULE」と愛知公演のお知らせ（2026年12月20日確認）。</p>
+      <TravelFrame slug={post.slug} />
       <Stats
         items={[
           { num: <>4<small>公演</small></>, label: "東京ドーム2・バンテリンドーム2" },
