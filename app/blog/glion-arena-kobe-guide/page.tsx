@@ -194,7 +194,7 @@ export default function Page() {
       <ArticleAd />
 
       <H2 id="inside" num={4}>
-        館内：完全キャッシュレス・ロッカー・飲食
+        館内：完全<span style={{ whiteSpace: "nowrap" }}>キャッシュレス</span>・ロッカー・飲食
       </H2>
       <ul>
         <li>

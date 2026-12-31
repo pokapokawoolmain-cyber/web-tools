@@ -63,7 +63,7 @@ export function TravelStops({ slug, stops, buildDate, bannerHtml }: { slug: stri
       )}
       {linkedCount > 0 && (
         <p className={s.lead}>
-          行く公演が決まったら、次は宿。「宿を探す」を押すと、会場に行きやすいエリアの宿がじゃらんnetで開きます。日付は公演日に合わせて選んでください。
+          会場に行きやすいエリアの宿を、じゃらんnetで開きます。日付は公演日に合わせて選んでください。
         </p>
       )}
       <ul className={s.tickets}>{live.slice(0, FIRST).map(card)}</ul>
@@ -79,7 +79,7 @@ export function TravelStops({ slug, stops, buildDate, bannerHtml }: { slug: stri
           {banner}
         </>
       )}
-      <p className={s.tip}>予約の前に、チケットの当落・宿のキャンセル料がかかり始める日・終演後の移動手段を確認しておくと安心です。</p>
+      <p className={s.tip}>予約の前に、キャンセル料がかかり始める日を確認しておくと安心です。</p>
     </AffiliateFrame>
   );
 }

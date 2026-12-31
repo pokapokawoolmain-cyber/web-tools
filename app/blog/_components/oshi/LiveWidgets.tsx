@@ -49,6 +49,8 @@ const BANDS = [
   { key: "m", label: "2,001〜5,000円", test: (p: number) => p > 2000 && p <= 5000 },
   { key: "l", label: "5,001円〜", test: (p: number) => p > 5000 },
 ] as const;
+/** 最初に見せる数。残りはボタンで開く（HTML には全部入れておく） */
+const FIRST = 8;
 const yen = (n: number) => `¥${n.toLocaleString("ja-JP")}`;
 
 /**
@@ -57,6 +59,7 @@ const yen = (n: number) => `¥${n.toLocaleString("ja-JP")}`;
  */
 export function GoodsBudget({ items, listHref, listLabel, campaign }: { items: BudgetItem[]; listHref: string; listLabel?: string; campaign?: string }) {
   const [band, setBand] = useState<(typeof BANDS)[number]["key"]>("all");
+  const [open, setOpen] = useState(false);
   const [picked, setPicked] = useState<Set<number>>(() => new Set());
   const visible = useMemo(() => {
     const b = BANDS.find((x) => x.key === band)!;
@@ -87,8 +90,8 @@ export function GoodsBudget({ items, listHref, listLabel, campaign }: { items: B
         ))}
       </div>
       <ul className={s.goodsList}>
-        {visible.map(({ it, i }) => (
-          <li key={i}>
+        {visible.map(({ it, i }, n) => (
+          <li key={i} hidden={!open && n >= FIRST}>
             <label className={s.goodsRow}>
               <input type="checkbox" checked={picked.has(i)} onChange={() => toggle(i)} />
               <span className={s.goodsName}>
@@ -100,9 +103,20 @@ export function GoodsBudget({ items, listHref, listLabel, campaign }: { items: B
           </li>
         ))}
       </ul>
-      <div className={s.goodsSum} aria-live="polite">
+      {!open && visible.length > FIRST && (
+        <button type="button" className={s.goodsMore} onClick={() => setOpen(true)}>
+          残り{visible.length - FIRST}点を表示
+        </button>
+      )}
+      <div className={picked.size > 0 ? s.goodsSum : `${s.goodsSum} ${s.goodsSumIdle}`} aria-live="polite">
         <span>
-          えらんだ {picked.size} 点：<span className={s.goodsSumNum}>{yen(total)}</span>
+          {picked.size > 0 ? (
+            <>
+              えらんだ {picked.size} 点：<span className={s.goodsSumNum}>{yen(total)}</span>
+            </>
+          ) : (
+            "ほしいものにチェックを入れると、合計が出ます。"
+          )}
         </span>
         <a href={withUtm(listHref, campaign, "inline")} rel="nofollow">
           {listLabel ?? `全${listSummary(items).count}点・合計${yenLabel(listSummary(items).total)}のリストをMochicoで保存する`} →

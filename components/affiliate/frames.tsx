@@ -33,8 +33,7 @@ function StayFrame({ slug, frame, title }: { slug: string; frame: "venue" | "hot
       <p className={s.lead}>{stay.note}</p>
       <div className={`${s.ticket} ${s.linked}`} data-affiliate-item={stay.area}>
         <span className={s.stub}>
-          <span className={s.stubDate}>{stay.ride[0]}</span>
-          <span className={s.stubLeft}>{stay.ride[1]}</span>
+          <span className={s.stubDate}>{stay.ride.join("")}</span>
         </span>
         <span className={s.ticketMain}>
           <span className={s.ticketVenue}>泊まるエリアの目安</span>
@@ -45,7 +44,7 @@ function StayFrame({ slug, frame, title }: { slug: string; frame: "venue" | "hot
           </span>
         </span>
       </div>
-      <p className={s.tip}>予約の前に、チケットの当落・宿のキャンセル料がかかり始める日・終演後の移動手段を確認しておくと安心です。</p>
+      <p className={s.tip}>予約の前に、キャンセル料がかかり始める日を確認しておくと安心です。</p>
     </AffiliateFrame>
   );
 }
@@ -71,10 +70,9 @@ export function EssentialsFrame({ slug }: { slug: string }) {
         {items.map((it) => (
           <li key={it.key}>
             <div className={s.good} data-affiliate-item={it.key}>
-              <span className={s.goodName}>{it.name}</span>
-              <span className={s.goodHow}>{it.how}</span>
               {/* 広告コードは改変しない（発行されたまま出し、見た目は外側の CSS だけで整える） */}
               <span className={s.goodGo} dangerouslySetInnerHTML={{ __html: it.html }} />
+              <span className={s.goodHow}>{it.how}</span>
             </div>
           </li>
         ))}

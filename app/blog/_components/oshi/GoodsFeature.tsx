@@ -50,7 +50,7 @@ export function HeroNumbers({ count, total, days, totalNote, countLabel }: { cou
 /** 記事ごとに言葉を変える Mochico への案内 */
 export function ListCta({ href, campaign, placement, title, children, button }: { href: string; campaign: string; placement: CtaPlacement; title: string; children: ReactNode; button: string }) {
   return (
-    <aside className={f.cta} aria-label="Mochicoのグッズリスト">
+    <aside data-own-cta="" className={f.cta} aria-label="Mochicoのグッズリスト">
       <p className={f.ctaTitle}>{title}</p>
       <p className={f.ctaText}>{children}</p>
       <a href={withUtm(href, campaign, placement)} className={f.ctaButton} rel="nofollow">
