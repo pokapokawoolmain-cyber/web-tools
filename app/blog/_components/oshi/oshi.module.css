@@ -2420,3 +2420,689 @@
   --heroMuted: #dfe5ff;
   background: #fafbff;
 }
+
+/* ============================================================
+   読みやすい組み（.calm）。誌面を作り込んだ3テーマ（jump・comiket・xmas）以外の記事に効く
+   基準は docs/design-principles.md
+   - まとまりは余白と細い線で示す。枠と影で囲むのは広告と自社の案内だけ
+   - 文字は 14 / 16 / 20 / 28 の4段。色つきの文字は「押せるもの」だけ
+   ============================================================ */
+.calm {
+  --ink2: var(--ink);
+  --muted: #5f5a70;
+  --line: #e8e5ee;
+}
+.calm .paper {
+  background: #fff;
+  border: 0;
+  box-shadow: none;
+}
+.calm .body {
+  padding-top: 40px;
+  line-height: 1.8;
+}
+/* :where で強さを上げず、記事ごとの部品（goods-feature など）の指定を上書きしない */
+:where(.calm) .body strong {
+  font-weight: 700;
+}
+.calm .body h2 {
+  margin: 88px 0 20px;
+  padding: 0;
+  font-size: clamp(26px, 7vw, 34px);
+  font-weight: 800;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  text-wrap: pretty;
+  word-break: auto-phrase;
+  line-break: strict;
+  background: none;
+  border: 0;
+  border-radius: 0;
+}
+.calm .body h2 .num {
+  margin-bottom: 8px;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+:where(.calm) .body h3 {
+  margin: 48px 0 12px;
+  font-size: 20px;
+  line-height: 1.5;
+}
+:where(.calm) .body h3::before {
+  content: none;
+}
+.calm .body ul:not([class]) > li {
+  margin: 0.7em 0;
+}
+.calm .body li::marker {
+  color: var(--muted);
+}
+
+/* 先に結論 */
+.calm .tldr {
+  margin: 40px 0;
+  padding: 0;
+  background: none;
+  border: 0;
+  box-shadow: none;
+}
+.calm .tldrTitle {
+  margin: 0 0 12px !important;
+  padding: 0;
+  background: none;
+  color: var(--ink);
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: 0;
+}
+.calm .body .tldr ol {
+  counter-reset: tldr;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-bottom: 1px solid var(--line);
+}
+.calm .body .tldr li {
+  counter-increment: tldr;
+  position: relative;
+  margin: 0;
+  padding: 14px 0 14px 28px;
+  border-top: 1px solid var(--line);
+  font-weight: 500;
+  line-height: 1.7;
+}
+.calm .body .tldr li::before {
+  content: counter(tldr);
+  position: absolute;
+  left: 0;
+  color: var(--muted);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 開いて読むもの（もくじ・よくある質問・参考にした情報） */
+.calm .toc,
+.calm .faq,
+.calm .sources {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+  background: none;
+}
+.calm .toc {
+  margin: 40px 0 0;
+  border-bottom: 1px solid var(--line);
+}
+.calm .faq:last-of-type,
+.calm .sources {
+  border-bottom: 1px solid var(--line);
+}
+.calm .toc summary,
+.calm .faq summary,
+.calm .sources summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 56px;
+  padding: 14px 0;
+  margin: 0 !important;
+  list-style: none;
+  color: var(--ink);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.6;
+}
+.calm .toc summary::-webkit-details-marker,
+.calm .faq summary::-webkit-details-marker,
+.calm .sources summary::-webkit-details-marker {
+  display: none;
+}
+.calm .toc summary::after,
+.calm .faq summary::after,
+.calm .sources summary::after {
+  content: "";
+  flex: none;
+  width: 9px;
+  height: 9px;
+  margin: -4px 4px 0 0;
+  border: solid var(--muted);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+.calm .toc[open] summary::after,
+.calm .faq[open] summary::after,
+.calm .sources[open] summary::after {
+  margin-top: 6px;
+  transform: rotate(225deg);
+}
+.calm .body .toc ol,
+.calm .body .sources ul {
+  padding-bottom: 16px;
+  font-size: 16px;
+}
+.calm .body .sources ul {
+  font-size: 14px;
+}
+.calm .body .toc a {
+  display: inline-block;
+  padding: 6px 0;
+}
+.calm .faq p {
+  padding: 0 0 20px;
+}
+
+/* 公演日。日付の数字を主役にする */
+.body .shows {
+  list-style: none;
+  margin: 0 0 1.4em;
+  padding: 0;
+  border-bottom: 1px solid var(--line);
+}
+.body .shows > li {
+  display: grid;
+  grid-template-columns: 118px minmax(0, 1fr);
+  gap: 16px;
+  align-items: center;
+  margin: 0;
+  padding: 20px 0;
+  border-top: 1px solid var(--line);
+}
+.showDate {
+  display: grid;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+.showDate b {
+  font-size: 40px;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.showInfo {
+  display: grid;
+  gap: 2px;
+}
+.showVenue {
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.5;
+  word-break: auto-phrase;
+}
+.showTime {
+  font-size: 14px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* 項目と答え */
+.body .facts {
+  margin: 0 0 1.4em;
+  border-bottom: 1px solid var(--line);
+}
+.facts > div {
+  padding: 16px 0;
+  border-top: 1px solid var(--line);
+}
+.facts dt {
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.6;
+  color: var(--muted);
+}
+.facts dd {
+  margin: 2px 0 0;
+  line-height: 1.75;
+}
+@media (min-width: 640px) {
+  .facts > div {
+    display: grid;
+    grid-template-columns: 140px minmax(0, 1fr);
+    gap: 24px;
+  }
+  .facts dt {
+    line-height: 2.1;
+  }
+  .facts dd {
+    margin: 0;
+  }
+}
+
+/* 表 */
+.calm .tableWrap {
+  border: 0;
+  border-radius: 0;
+  border-bottom: 1px solid var(--line);
+}
+.calm .table {
+  font-size: 16px;
+  line-height: 1.65;
+}
+/* 3列以上は、横に切れにくいように1段小さくする */
+.calm .table:has(tr > :nth-child(3)) {
+  font-size: 14px;
+}
+.calm .table .price {
+  text-align: right;
+}
+.calm .table tr > :last-child {
+  padding-right: 0;
+}
+.calm .table caption {
+  padding: 0 0 8px;
+  font-size: 16px;
+}
+.calm .table th,
+.calm .table td {
+  padding: 14px 16px 14px 0;
+  border-bottom: 0;
+  border-top: 1px solid var(--line);
+}
+.calm .table thead th {
+  padding: 0 16px 8px 0;
+  border-top: 0;
+  background: none;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 500;
+}
+.calm .table tr.group th {
+  padding-top: 28px;
+  background: none;
+  color: var(--ink);
+  font-size: 16px;
+  font-weight: 800;
+}
+.calm .tableNote {
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+/* 数字 */
+.calm .stats {
+  grid-template-columns: repeat(auto-fit, minmax(96px, 1fr));
+  gap: 0;
+  margin: 32px 0;
+  padding: 20px 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.calm .stats:has(> :nth-child(4)) {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  row-gap: 24px;
+}
+.calm .stat {
+  padding: 0 8px 0 0;
+  text-align: left;
+  background: none;
+  border: 0;
+  border-radius: 0;
+}
+.calm .statNum {
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+.calm .stats:has(> :nth-child(3)):not(:has(> :nth-child(4))) .statNum {
+  font-size: 20px;
+}
+.calm .statNum small,
+.calm .statLabel {
+  font-size: 14px;
+}
+
+/* 補足・ひとこと：色の面は1色だけ */
+.calm .card {
+  margin: 28px 0;
+  padding: 20px;
+  border-radius: 16px;
+  background: #f6f5f9;
+  font-size: 16px;
+  line-height: 1.75;
+}
+.calm .cardLabel,
+.calm .card .cardLabel {
+  margin-bottom: 8px !important;
+  color: var(--ink);
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: 0;
+}
+.calm .bubble {
+  margin: 28px 0;
+}
+.calm .bubbleFace {
+  border: 0;
+  box-shadow: none;
+}
+.calm .bubbleBody {
+  padding: 14px 16px;
+  background: #f6f5f9;
+  border: 0;
+  font-size: 16px;
+  line-height: 1.75;
+}
+.calm .bubbleName {
+  font-size: 14px;
+  letter-spacing: 0;
+  color: var(--muted);
+}
+.calm .voices {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+}
+.calm .voicesTitle {
+  color: var(--ink);
+  font-size: 16px;
+}
+.calm .voiceText {
+  font-size: 16px;
+}
+.calm .voiceFrom,
+.calm .voicesNote {
+  font-size: 14px;
+}
+
+/* グッズ一覧 */
+.calm .goodsTotal {
+  margin-bottom: 20px;
+  font-size: 16px;
+}
+.calm .goodsTotal strong {
+  display: block;
+  margin: 0;
+  font-size: 34px;
+  font-weight: 800;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+.calm .goodsTotal small {
+  font-size: 14px;
+  color: var(--muted);
+  opacity: 1;
+}
+.calm .goodsTools {
+  flex-wrap: nowrap;
+  gap: 8px;
+  margin: 0 -20px 8px;
+  padding: 4px 20px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.calm .goodsChip {
+  flex: none;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 0;
+  background: #f1eff5;
+  font-size: 14px;
+  font-weight: 700;
+}
+.calm .goodsChip[aria-pressed="true"] {
+  background: var(--ink);
+}
+.calm .goodsList {
+  border: 0;
+  border-radius: 0;
+  border-bottom: 1px solid var(--line);
+}
+.calm .goodsRow {
+  gap: 14px;
+  min-height: 56px;
+  padding: 12px 0;
+  font-size: 16px;
+}
+.calm .goodsRow input {
+  width: 22px;
+  height: 22px;
+}
+.calm .goodsTag {
+  padding: 0;
+  background: none;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 500;
+  vertical-align: 0;
+}
+.calm .goodsPrice {
+  font-weight: 700;
+}
+.goodsMore {
+  display: block;
+  width: 100%;
+  min-height: 52px;
+  margin-top: 16px;
+  border-radius: 999px;
+  background: #f1eff5;
+  color: var(--ink);
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.goodsMore:hover {
+  background: #e7e4ee;
+}
+.calm .goodsSum {
+  font-size: 14px;
+}
+.calm .goodsSum a,
+.calm .goodsSumNote {
+  font-size: 14px;
+}
+.goodsSum.goodsSumIdle {
+  position: static;
+  display: block;
+  margin: 16px 0 24px;
+  padding: 0;
+  background: none;
+  color: var(--muted);
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+.goodsSumIdle a {
+  display: block;
+  padding: 10px 0;
+  color: var(--accentInk) !important;
+}
+.goodsSumIdle .goodsSumNote {
+  display: none;
+}
+
+/* 持ち物 */
+.calm .check {
+  margin: 0 0 32px;
+  border: 0;
+  border-radius: 0;
+}
+.calm .checkHead {
+  padding: 0 0 12px;
+  background: none;
+  font-size: 20px;
+  font-weight: 800;
+}
+.calm .body .check ul {
+  padding: 0;
+  border-bottom: 1px solid var(--line);
+}
+.calm .body .check li:first-child {
+  border-top: 1px solid var(--line);
+}
+.calm .check label {
+  gap: 14px;
+  min-height: 56px;
+  padding: 14px 0;
+  font-size: 16px;
+}
+.calm .check input {
+  width: 22px;
+  height: 22px;
+}
+.calm .body .check ul > li,
+.calm .body .voices ul > li {
+  margin: 0;
+}
+.calm .body .sources ul > li,
+.calm .body .plan ul > li {
+  margin: 0.4em 0;
+}
+.calm .checkWhy {
+  font-size: 14px;
+}
+.calm .must {
+  padding: 0;
+  background: none;
+  color: var(--pinkInk);
+  font-size: 14px;
+  vertical-align: 0;
+}
+
+/* 公式リンク */
+.calm .links {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+  margin: 40px 0 0;
+}
+.calm .link {
+  padding: 14px 0;
+  border: 0;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+}
+.calm .link:hover {
+  box-shadow: none;
+}
+.calm .link:hover .linkTitle {
+  text-decoration: underline;
+}
+.calm .linkIcon {
+  background: none;
+  width: 24px;
+  color: var(--muted);
+}
+.calm .linkTitle {
+  font-size: 16px;
+  font-weight: 700;
+}
+.calm .linkDomain {
+  font-size: 14px;
+}
+
+/* 自社の案内：記事の中では、グッズリストのカードに絞る */
+.calm .body:has(.listCard) [data-promo],
+.calm .body:has(.listCard) .nudge,
+.calm .body:has([data-own-cta]) [data-promo],
+.calm .body:has([data-own-cta]) .nudge {
+  display: none;
+}
+.calm .listCard {
+  margin: 48px 0;
+  padding: 24px 20px 20px;
+  border-radius: 20px;
+  background: #f6f5f9;
+  color: var(--ink);
+}
+.calm .listCard::before {
+  content: none;
+}
+.calm .listCardHead > :last-child {
+  min-width: 0;
+}
+.calm .listCardKicker {
+  display: none;
+}
+.calm .listCardTitle {
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.calm .listCard p {
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--ink);
+}
+.calm .listCardButton {
+  min-height: 52px;
+  border-radius: 999px;
+  background: var(--accentInk);
+  color: #fff !important;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.5;
+  box-shadow: none;
+}
+.calm .listCardNote {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+/* あわせて読みたい */
+.calm .related {
+  margin-top: 72px;
+}
+.calm .relatedTitle {
+  font-size: 28px;
+  font-weight: 800;
+}
+.calm .relatedList {
+  gap: 0;
+  column-gap: 32px;
+}
+.calm .relatedLink {
+  padding: 18px 0;
+  border: 0;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+  background: none;
+}
+.calm .relatedTag {
+  display: none;
+}
+.calm .relatedName {
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.65;
+  color: var(--ink);
+}
+.calm .relatedLink:hover .relatedName {
+  text-decoration: underline;
+}
+
+/* 日程の流れ */
+.calm .body .timeline {
+  border-left: 1px solid var(--line);
+}
+.calm .body .timeline li {
+  padding-bottom: 24px;
+}
+.calm .body .timeline li::before {
+  left: -5px;
+  top: 8px;
+  width: 9px;
+  height: 9px;
+  border: 0;
+  background: #b9b4c6;
+}
+.calm .body .timeline li.hot::before {
+  background: var(--accent);
+}
+.calm .tlDate {
+  font-size: 14px;
+  color: var(--muted);
+}
+.calm .tlText {
+  font-size: 16px;
+}

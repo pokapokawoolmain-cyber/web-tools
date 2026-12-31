@@ -209,7 +209,7 @@ export default function Page() {
       </Card>
 
       <H2 id="food" num={5}>
-        飲食：館内は完全キャッシュレス
+        飲食：館内は完全<span style={{ whiteSpace: "nowrap" }}>キャッシュレス</span>
       </H2>
       <ul>
         <li>

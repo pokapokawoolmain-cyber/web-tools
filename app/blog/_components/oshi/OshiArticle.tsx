@@ -82,6 +82,9 @@ const THEME_CLASS: Record<OshiTheme, string | undefined> = {
 /** ヒーローをガラス風・動く光にするライブ記事のテーマ */
 const LIVE_THEMES = new Set<OshiTheme>(["enhypen", "snowman", "mga", "numberi", "yoasobi", "bigbang", "lesserafim", "kawaiilab", "milk", "heysayjump", "txt", "kismy", "hinata", "naniwa", "sakura", "bump", "igarena", "niziu", "kitakyushu", "andteam", "illit", "starto", "lala", "uver", "fukuyama", "travis", "befirst", "equal", "ado", "bts", "rofmao", "bluearchive", "haikyu", "rayearth", "heroaca", "fujiikaze", "stpr", "irumakun", "snowmiku", "mgaharmony2", "rampage", "skzoo", "tougenanki", "whitebox", "skryu", "kansaijr", "daice", "hybechara", "frierenbkub", "karena"]);
 
+/** 誌面の世界観を作り込んだテーマ。ほかの記事は、枠を減らした読みやすい組み（.calm。基準は docs/design-principles.md）にする */
+const PRINT_THEMES = new Set<OshiTheme>(["jump", "comiket", "xmas"]);
+
 /** 推し活ガイドのカテゴリ（関連記事はこのカテゴリと Mochico ガイドから集める） */
 export const OSHI_GUIDE_CATEGORY = "推し活ガイド";
 
@@ -168,7 +171,7 @@ export function OshiArticleLayout({
 
   return (
     <ArticleLinkTracker slug={post.slug}>
-    <div className={`${s.page} ${THEME_CLASS[theme] ?? ""} ${LIVE_THEMES.has(theme) ? s.liveTheme : ""}`}>
+    <div className={`${s.page} ${THEME_CLASS[theme] ?? ""} ${LIVE_THEMES.has(theme) ? s.liveTheme : ""} ${PRINT_THEMES.has(theme) ? "" : s.calm}`}>
       <JsonLd data={schemas} />
 
       <nav aria-label="パンくずリスト" className={s.crumbs}>
@@ -296,8 +299,8 @@ function RelatedReads({ currentSlug }: { currentSlug: string }) {
 
 export function Toc({ items }: { items: TocItem[] }) {
   return (
-    <details className={s.toc} open>
-      <summary>もくじ</summary>
+    <details className={s.toc}>
+      <summary>もくじ（{items.length}項目）</summary>
       <nav aria-label="目次">
         <ol>
           {items.map((it) => (
@@ -324,7 +327,7 @@ export function H2({ id, num, children }: { id: string; num: number; children: R
 export function Tldr({ items }: { items: ReactNode[] }) {
   return (
     <div className={s.tldr}>
-      <p className={s.tldrTitle}>3行でいうと</p>
+      <p className={s.tldrTitle}>先に結論</p>
       <ol>
         {items.map((it, i) => (
           <li key={i}>{it}</li>
@@ -364,6 +367,43 @@ export function Card({
       <p className={s.cardLabel}>{label ?? CARD_LABEL[kind]}</p>
       {children}
     </div>
+  );
+}
+
+/** 公演日の一覧。日付の数字を主役にする（date は "1/19"、until は続く日の "20(水)"） */
+export type ShowRow = { date: string; day: string; until?: string; venue: ReactNode; time: string };
+export function ShowList({ label, items }: { label: string; items: ShowRow[] }) {
+  return (
+    <ul className={s.shows} aria-label={label}>
+      {items.map((it) => (
+        <li key={it.date}>
+          <span className={s.showDate}>
+            <b>{it.date}</b>
+            <span>
+              ({it.day}){it.until && <>・{it.until}</>}
+            </span>
+          </span>
+          <span className={s.showInfo}>
+            <span className={s.showVenue}>{it.venue}</span>
+            <span className={s.showTime}>{it.time}</span>
+          </span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/** 項目と答えを並べた一覧。長い箇条書きの代わりに使う */
+export function Facts({ items }: { items: { label: string; children: ReactNode }[] }) {
+  return (
+    <dl className={s.facts}>
+      {items.map((it) => (
+        <div key={it.label}>
+          <dt>{it.label}</dt>
+          <dd>{it.children}</dd>
+        </div>
+      ))}
+    </dl>
   );
 }
 
@@ -538,17 +578,10 @@ export function MochicoListCard({
         </span>
         <span>
           <span className={s.listCardKicker}>MOCHICO × グッズリスト</span>
-          <span className={s.listCardTitle}>{tour} のグッズを、Mochicoのリストで</span>
+          <span className={s.listCardTitle}>{tour}のグッズ{goodsCount}点を、1つのリストで</span>
         </span>
       </div>
-      <p>
-        全{goodsCount}アイテムを価格つきで一覧にしたリストを公開中。開くだけで見られて、Mochicoに参加すれば「買った・持ってる」を自分用に記録できます。友達とリストを共有しても、自分の記録は相手に見えません。
-      </p>
-      <div className={s.listCardStats}>
-        <span>全{goodsCount}アイテム</span>
-        <span>無料</span>
-        <span>アプリのダウンロード不要</span>
-      </div>
+      <p>全{goodsCount}アイテムを価格つきの一覧で見られます。「買った・持ってる」の記録もでき、自分の記録は相手に見えません。無料・ダウンロード不要。</p>
       {href ? (
         <a href={withUtm(href, campaign, placement)} className={s.listCardButton} rel="nofollow">
           {sum && sum.total > 0 ? `全${sum.count}点・合計${yenLabel(sum.total)}のリストをMochicoで管理する` : "グッズリストを開く"}
@@ -635,8 +668,8 @@ export function VenueBasics({
 
 export function Sources({ items }: { items: { href: string; label: string }[] }) {
   return (
-    <div className={s.sources}>
-      <p className={s.sourcesTitle}>この記事で参考にした情報</p>
+    <details className={s.sources}>
+      <summary className={s.sourcesTitle}>この記事で参考にした情報（{items.length}件）</summary>
       <ul>
         {items.map((it) => (
           <li key={it.href}>
@@ -646,7 +679,7 @@ export function Sources({ items }: { items: { href: string; label: string }[] })
           </li>
         ))}
       </ul>
-    </div>
+    </details>
   );
 }
 

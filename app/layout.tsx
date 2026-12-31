@@ -87,7 +87,8 @@ export default function RootLayout({
         {/* AdSenseローダー: 本番かつPublisher ID設定時のみ1回読み込む（lib/ads/config） */}
         <AdScript />
       </head>
-      <body className="font-sans bg-white dark:bg-zinc-950 text-slate-900 dark:text-slate-100 antialiased">
+      {/* google-anno-skip: AdSense の「広告インテント」が、本文の途中や画面の下に広告リンクを差し込むのを止める（通常の広告枠はそのまま） */}
+      <body className="google-anno-skip font-sans bg-white dark:bg-zinc-950 text-slate-900 dark:text-slate-100 antialiased">
         <JsonLd data={{
           "@context": "https://schema.org",
           "@type": "WebSite",

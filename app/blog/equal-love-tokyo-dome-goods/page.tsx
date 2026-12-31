@@ -5,15 +5,15 @@ import { mochicoArticleMeta } from "../_components/mochico/meta";
 import {
   ArticleAd,
   Bubble,
-  Card,
   Checklist,
+  Facts,
   H2,
   MochicoListCard,
   MochicoNudge,
   OfficialLinks,
   OshiArticleLayout,
+  ShowList,
   Sources,
-  Stats,
   Tldr,
   Toc,
   oshiStyles as s,
@@ -73,9 +73,7 @@ export default function Page() {
       }
       unofficialNote="この記事は、＝LOVE 公式サイト（東京ドーム特設サイト・お知らせ）と ＝LOVE OFFICIAL SHOP の情報をもとに ToolBoxJP 編集部がまとめた非公式のガイドです。アーティスト・主催者とは関係ありません。出かける前に必ず公式の最新情報を確認してください（2026年12月20日時点）。"
     >
-      <p>
-        ＝LOVE が、<strong>2027年1/19(火)・20(水) に東京ドーム</strong>のステージに立ちます。2月には <strong>2/24(水)・25(木) のバンテリンドーム ナゴヤ</strong>公演も。グッズは、1月の事前販売・事前配送のあと、会場でも売られる予定です（当日販売の詳細は「後日お知らせ」）。
-      </p>
+      <p>＝LOVE の東京ドーム公演は、<strong>2027年1/19(火)・20(水)</strong>。グッズは1月の事前販売・事前配送のあと、会場でも売られる予定です。</p>
 
       <Tldr
         items={[
@@ -94,61 +92,51 @@ export default function Page() {
       <H2 id="schedule" num={1}>
         東京ドーム・バンテリンドームの日程
       </H2>
-      <div className={s.tableWrap} role="region" aria-label="公演の日程" tabIndex={0}>
-        <table className={s.table}>
-          <thead>
-            <tr>
-              <th scope="col">日にち</th>
-              <th scope="col">会場</th>
-              <th scope="col">開場／開演</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <th scope="row">1/19(火)・20(水)</th>
-              <td>
-                <Link href="/blog/tokyo-dome-guide">東京ドーム</Link>
-              </td>
-              <td>16:00／18:00</td>
-            </tr>
-            <tr>
-              <th scope="row">2/24(水)・25(木)</th>
-              <td>
-                <Link href="/blog/vantelin-dome-nagoya-guide">バンテリンドーム ナゴヤ</Link>
-              </td>
-              <td>16:00／18:00</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-      <p className={s.tableNote}>出典：＝LOVE 公式サイト 東京ドーム特設サイト「SCHEDULE」と愛知公演のお知らせ（2026年12月20日確認）。</p>
-      <TravelFrame slug={post.slug} />
-      <Stats
+      <ShowList
+        label="公演の日程"
         items={[
-          { num: <>4<small>公演</small></>, label: "東京ドーム2・バンテリンドーム2" },
-          { num: <>36<small>種</small></>, label: "Mochico のリストのグッズ" },
-          { num: yen(TOTAL), label: "1つずつ買ったときの合計" },
+          { date: "1/19", day: "火", until: "20(水)", venue: <Link href="/blog/tokyo-dome-guide">東京ドーム</Link>, time: "開場16:00／開演18:00" },
+          { date: "2/24", day: "水", until: "25(木)", venue: <Link href="/blog/vantelin-dome-nagoya-guide">バンテリンドーム ナゴヤ</Link>, time: "開場16:00／開演18:00" },
         ]}
       />
-      <p>愛知公演の一般先行は 12/18(金) 18:00〜1/3(日) 23:59 に受付中です（通常チケット 13,000円・税込）。</p>
+      <p>愛知公演の一般先行は、<strong>1/3(日) 23:59 まで</strong>受付中です（通常チケット 13,000円・税込）。</p>
+      <TravelFrame slug={post.slug} />
 
       <H2 id="goods" num={2}>
         グッズ36種の価格と予算計算
       </H2>
-      <p>＝LOVE OFFICIAL SHOP の「＝LOVE in TOKYO DOME『全ては＝LOVE』」に並ぶアイテムです（色違いのキャップは別々、メンバー別は1つとして数えています）。</p>
       <GoodsBudget items={list.items} listHref={list.listUrl ?? "/mochico"} listLabel="このリストを Mochico で使う（無料）" campaign={CAMPAIGN} />
-      <p className={s.tableNote}>価格は ＝LOVE OFFICIAL SHOP（事前配送対象商品の一覧）で 2026年12月20日に確認（税込）。ランダム商品は1回分で計算しています。</p>
-      <ul>
-        <li>
-          <strong>ランダム</strong>：生写真セット（STADIUM LIVE 衣装・衣装②、各1,200円・全30種）、ミニフォトカード Vol.12（600円・全63種）、ID PHOTO ステッカーセット vol.10（800円・全30種）、4カットフォトカード vol.6（500円）、ランダム缶バッジ（600円）、ランダム硬質カードケース（800円）、ランダム ID PHOTO ステッカーケース（1,000円）。
-        </li>
-        <li>
-          <strong>メンバー別（全10種）</strong>：個別マフラータオル（2,900円）、個別ビッグうちわ（1,500円）、アクリルスタンドキーホルダー（各1,600円）、Fan Light のカスタムパーツ・アクセサリー（各1,500円）、サングラス（1,800円）など。
-        </li>
-        <li>
-          <strong>Official Fan Light</strong> は6,800円。ドームの記念には PHOTO BOOK（3,500円）やジップパーカー（7,600円）も。
-        </li>
-      </ul>
+      <p className={s.tableNote}>＝LOVE OFFICIAL SHOP（事前配送対象商品の一覧）で 2026年12月20日に確認した税込価格です。色違いのキャップは別々、メンバー別は1つとして数えています。</p>
+
+      <h3>ランダムは、何種類から1つ？</h3>
+      <div className={s.tableWrap} role="region" aria-label="ランダム商品の種類の数" tabIndex={0}>
+        <table className={s.table}>
+          <thead>
+            <tr>
+              <th scope="col">商品</th>
+              <th scope="col" className={s.price}>全種類</th>
+              <th scope="col" className={s.price}>1回</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">ミニフォトカード Vol.12</th>
+              <td className={s.price}>63種</td>
+              <td className={s.price}>600円</td>
+            </tr>
+            <tr>
+              <th scope="row">生写真セット（2つの衣装）</th>
+              <td className={s.price}>各30種</td>
+              <td className={s.price}>1,200円</td>
+            </tr>
+            <tr>
+              <th scope="row">ID PHOTO ステッカーセット vol.10</th>
+              <td className={s.price}>30種</td>
+              <td className={s.price}>800円</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
       <Bubble>ランダムが多いから、推しを引くまで回すと予算がふくらみがち。生写真は「何セットまで」と先に決めておこう。</Bubble>
 
       <ArticleAd />
@@ -156,58 +144,32 @@ export default function Page() {
       <H2 id="presale" num={3}>
         事前販売（サンシャインシティ）と事前配送
       </H2>
-      <div className={s.tableWrap} role="region" aria-label="事前販売の日時" tabIndex={0}>
-        <table className={s.table}>
-          <thead>
-            <tr>
-              <th scope="col">日にち</th>
-              <th scope="col">時間</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <th scope="row">1/8(金)</th>
-              <td>15:00〜21:00（30分ごとの12枠）</td>
-            </tr>
-            <tr>
-              <th scope="row">1/9(土)・10(日)</th>
-              <td>10:00〜21:00（30分ごとの22枠）</td>
-            </tr>
-            <tr>
-              <th scope="row">1/11(月・祝)</th>
-              <td>10:00〜20:00（30分ごとの20枠）</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-      <ul>
-        <li>
-          場所は<strong>池袋・サンシャインシティ 展示ホールA</strong>（ワールドインポートマートビル4F）。入場無料ですが、事前予約のチケット（=LOVE Official App で発券）が必要で、予約は 11/24 に締め切られています。
-        </li>
-        <li>支払いは現金・カード・電子マネー・QRコード決済。各商品とも数に限りがあります。</li>
-        <li>
-          <strong>特典</strong>：15,000円以上買うと、事前配送・事前販売限定のミニフォトカード（全1種）を1枚。
-        </li>
-        <li>
-          <strong>事前配送</strong>（受付は 12/1 で終了）は 1/8(金) ごろのお届け予定です。
-        </li>
-        <li>
-          <strong>当日の会場販売</strong>は「後日お知らせ」とされています。
-        </li>
-        <li>1/8〜1/20 には、三井アウトレットパーク・ららぽーととのコラボも行われます。</li>
-      </ul>
+      <Facts
+        items={[
+          { label: "日時", children: <>1/8(金) 15:00〜21:00<br />1/9(土)・10(日) 10:00〜21:00<br />1/11(月・祝) 10:00〜20:00</> },
+          { label: "場所", children: "池袋・サンシャインシティ 展示ホールA（ワールドインポートマートビル4F）" },
+          { label: "入るには", children: <><strong>事前予約のチケットが必要</strong>（30分ごとの入場枠）。予約は 11/24 に締め切られています。</> },
+          { label: "支払い", children: "現金・カード・電子マネー・QRコード決済" },
+          { label: "特典", children: "15,000円以上で、限定のミニフォトカード（全1種）を1枚" },
+          { label: "事前配送", children: "受付は 12/1 で終了。1/8(金) ごろのお届け予定です。" },
+          { label: "当日の会場販売", children: "公式は「後日お知らせ」としています。" },
+          { label: "コラボ", children: "1/8〜1/20 に、三井アウトレットパーク・ららぽーとで開催されます。" },
+        ]}
+      />
 
       <H2 id="rules" num={4}>
         ペンライトと本人確認のルール
       </H2>
-      <Card kind="caution" label="愛知公演のお知らせに書かれているルール">
-        <ul>
-          <li>公式グッズのペンライトより大きいもの（長さ26cm以上）、過度に光るペンライト、ケミカルライトは持ち込み・使用禁止。扇形・円形に改造したペンライト、光る飾り付きのうちわ・ボードも禁止です。</li>
-          <li>入場は<strong>顔写真付き電子チケット</strong>。事前に顔写真の登録が必要で、登録がないと入場できません。同行者も含めて本人確認書類を持っていきます。</li>
-          <li>飲酒・アルコールの持ち込み、後ろの人の視界をふさぐ行為や飛び跳ねる行為は禁止。撮影・録画・録音も禁止で、未就学児は入場できません。</li>
-        </ul>
-      </Card>
-      <p className={s.tableNote}>東京ドーム公演のルールは、読んだ公式ページには書かれていませんでした。チケットの案内で必ず確認してください。</p>
+      <p>愛知公演のお知らせに書かれているルールです。東京ドーム公演のルールは、確認した公式ページには書かれていませんでした。チケットの案内で必ず確認してください。</p>
+      <Facts
+        items={[
+          { label: "ペンライト", children: <><strong>長さ26cm以上は禁止</strong>。過度に光るもの、ケミカルライト、扇形・円形に改造したものも使えません。</> },
+          { label: "うちわ・ボード", children: "光る飾りを付けたものは禁止" },
+          { label: "入場", children: <><strong>顔写真付き電子チケット</strong>。事前に顔写真を登録しないと入場できません。同行者も本人確認書類を持っていきます。</> },
+          { label: "会場での禁止", children: "飲酒とアルコールの持ち込み、撮影・録画・録音、後ろの人の視界をふさぐ行為、飛び跳ねる行為" },
+          { label: "未就学児", children: "入場できません" },
+        ]}
+      />
 
       <H2 id="items" num={5}>
         持ち物チェックリスト

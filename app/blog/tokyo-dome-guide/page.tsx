@@ -328,7 +328,7 @@ export default function Page() {
       />
 
       <H2 id="rules" num={5}>
-        場内は完全キャッシュレス・持ち込み禁止のもの
+        場内は完全<span style={{ whiteSpace: "nowrap" }}>キャッシュレス</span>・持ち込み禁止のもの
       </H2>
       <ul>
         <li>
