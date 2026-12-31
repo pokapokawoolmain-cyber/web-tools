@@ -73,6 +73,10 @@ for (const [key, html] of Object.entries(ESSENTIAL_HTML) as [keyof typeof WORDS,
   }
   assert.ok(text.includes(WORDS[key]), `${key}: 文字`);
 }
+// 必需品・会計の枠には、弱点と向かない人も書く
+const frames = readFileSync("components/affiliate/frames.tsx", "utf8");
+for (const key of Object.keys(ESSENTIAL_HTML)) assert.match(frames, new RegExp(`key: "${key}".*weak: "[^"]+", unfit: "[^"]+"`), `${key}: 弱点・向かない人が無い`);
+assert.match(frames.slice(frames.indexOf("function AccountingFrame")), /<Limits\s+weak="[^"]+"\s+unfit="[^"]+"/, "会計枠: 弱点・向かない人が無い");
 // 発行された広告コードを変えていないか（A8 は改変を禁じている）。差し替えるときはここも新しいコードにする
 const A8_CODE = `<a href="https://px.a8.net/svt/ejp?a8mat=4BJ1I1+GGEBOY+14CS+6C9LD" rel="nofollow">
 <img border="0" width="120" height="60" alt="" src="https://www25.a8.net/svt/bgt?aid=261228889995&wid=001&eno=01&mid=s00000005230001065000&mc=1"></a>
