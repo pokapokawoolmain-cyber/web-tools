@@ -6,6 +6,7 @@ import { ArticleAd, Bubble, Card, Checklist, H2, MochicoNudge, OfficialLinks, Os
 import { GoodsBudget } from "../_components/oshi/LiveWidgets";
 import { Course, DontMiss, HeroNumbers, ListCta, PriceTable, priceOf, sumItems, yen, type PriceGroup } from "../_components/oshi/GoodsFeature";
 import { LIVE_LISTS } from "../_components/oshi/live-lists";
+import { TravelFrame } from "@/components/affiliate/frames";
 
 const SLUG = "da-ice-day-dome-phase-2027-goods";
 const post = getBlogPost(SLUG)!;
@@ -256,6 +257,7 @@ export default function Page() {
       <p>
         会場でもグッズが売られる予定ですが、販売の時間と場所は「後日案内」です（12月30日時点）。会場の様子は「<Link href="/blog/tokyo-dome-guide">東京ドームのガイド</Link>」と「<Link href="/blog/kyocera-dome-osaka-guide">京セラドーム大阪のガイド</Link>」にまとめています。
       </p>
+      <TravelFrame slug={post.slug} />
       <DontMiss
         items={[
           { tag: "発送", title: "発売日の違う予約商品は、一緒に買えない", text: "OFFICIAL WEB STORE では、予約商品と通常商品も同時に買えません。届く予定が違う通常商品は、いちばん遅いものに合わせてまとめて届きます。" },

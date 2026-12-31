@@ -38,7 +38,7 @@ for (const [slug, p] of Object.entries(PLACEMENTS)) {
   const [head] = src.split("<TravelFrame ");
   assert.doesNotMatch(head.trimEnd(), /<Stats(?:(?!\/>)[\s\S])*\/>$/, `${slug}: 数字カードの直後`);
   const section = head.slice(head.lastIndexOf("<H2 "));
-  assert.match(section, /^<H2 id="(schedule|show|day)"/, `${slug}: 日程セクションの位置`);
+  assert.match(section, /^<H2 id="(schedule|show|day|outline)"/, `${slug}: 日程セクションの位置`);
   assert.ok(!section.includes("<ArticleAd"), `${slug}: 記事内広告と同じセクション`);
   for (const st of p.stops!) {
     assert.ok(st.from <= st.to && AREAS[st.area], `${slug}: ${st.venue}`);

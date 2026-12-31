@@ -17,6 +17,7 @@ import {
 } from "../_components/oshi/OshiArticle";
 import { GoodsBudget, LiveCountdown } from "../_components/oshi/LiveWidgets";
 import { LIVE_LISTS } from "../_components/oshi/live-lists";
+import { TravelFrame } from "@/components/affiliate/frames";
 
 const SLUG = "king-gnu-kickoff-dome-goods";
 const post = getBlogPost(SLUG)!;
@@ -107,6 +108,7 @@ export default function Page() {
         <li>そのあと Lencore カード会員（1/12〜18）、HMV プレミアム会員・プレリクエスト（1/13〜18）の受付があり、当落は 1/22(金) 15:00。</li>
       </ul>
 
+      <TravelFrame slug={post.slug} />
       <H2 id="goods" num={2}>
         グッズ28点の価格と予算計算
       </H2>
