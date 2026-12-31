@@ -18,6 +18,7 @@ import {
 } from "../_components/oshi/OshiArticle";
 import { GoodsBudget, LiveCountdown } from "../_components/oshi/LiveWidgets";
 import { LIVE_LISTS } from "../_components/oshi/live-lists";
+import { TravelFrame } from "@/components/affiliate/frames";
 
 const post = getBlogPost("milk-shakariki-revolution-aichi-goods")!;
 const list = LIVE_LISTS.milk;
@@ -190,6 +191,7 @@ export default function Page() {
           ローチケのリセール（プレリクエスト先行のチケットだけ・抽選）は 1/8(金) 18:00〜1/11(月・祝) 23:59、結果は 1/13(水) 15:00 です。
         </li>
       </ul>
+      <TravelFrame slug={post.slug} />
 
       <H2 id="osaka" num={2}>
         【終了】大阪の会場販売と LINE 整理券
