@@ -1,4 +1,4 @@
-/* Kアリーナ横浜の近くのホテル：夜の港の帰り道と、窓に明かりがともるビル。
+/* 会場の近くのホテル記事：夜の帰り道の地図と、窓に明かりがともるビル。
    親の本文CSS（.body p / .body ul など）より優先させるため、.walk / .finder を重ねて指定する */
 
 /* ── 夜の帰り道（画面の幅いっぱい） ─────────────── */
@@ -446,6 +446,10 @@
   border-color: var(--line);
   color: var(--muted);
   cursor: default;
+}
+/* 広告コードをまだ設定していない記事では、場所ごと出さない */
+.finder li.adSlot:empty {
+  display: none;
 }
 .adSlot > aside {
   margin: 6px 0;
@@ -946,4 +950,89 @@ ol.day.day {
   .walk .mapNote span {
     display: none;
   }
+}
+
+/* ── 弱点 ───────────────────────────────── */
+.facts .weak dt {
+  font-weight: 800;
+  color: #a33a12;
+}
+
+/* ── エリアが3つのとき ─────────────────────── */
+@media (min-width: 640px) {
+  .sides.three {
+    grid-template-columns: 1fr;
+  }
+  .three .panel > svg {
+    height: 210px;
+  }
+}
+.tagWeak {
+  display: inline-block;
+  margin-right: 8px;
+  padding: 0 9px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.92);
+  color: #7a2a10;
+  font-size: 12.5px;
+  font-weight: 900;
+}
+
+/* ── 最終電車 ─────────────────────────────── */
+.trains {
+  margin: 1.6em 0;
+  padding: 22px 22px 18px;
+  border-radius: 24px;
+  background: #0a0f2e;
+  color: #fff;
+}
+.trains p.trainsTitle {
+  margin: 0 0 12px;
+  font-size: 18px;
+  font-weight: 900;
+  color: #fff;
+}
+.trains dl {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 0;
+}
+.trains dt {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #dfe5ff;
+}
+.trains dd {
+  margin: 0;
+  font-size: clamp(40px, 12vw, 60px);
+  font-weight: 900;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  color: #ffb84d;
+}
+.trains.trains ul {
+  display: grid;
+  gap: 10px;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.trains.trains li {
+  margin: 0;
+  padding-top: 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  font-size: 15px;
+  line-height: 1.75;
+  color: #dfe5ff;
+}
+.trains li b {
+  color: #fff;
+}
+.trains p.trainsNote {
+  margin: 14px 0 0;
+  font-size: 12.5px;
+  line-height: 1.7;
+  color: #b9c3ef;
 }

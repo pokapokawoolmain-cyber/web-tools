@@ -3,7 +3,7 @@ import { HotelFrame } from "@/components/affiliate/frames";
 import { getBlogPost } from "@/data/blog-posts";
 import { mochicoArticleMeta } from "../_components/mochico/meta";
 import { ArticleAd, Card, Checklist, H2, OshiArticleLayout, Sources, Toc, type TocItem } from "../_components/oshi/OshiArticle";
-import { HotelFinder } from "./HotelFinder";
+import { Finder } from "./Finder";
 import { NightWalk } from "./NightWalk";
 import { Answers, LiveDay, Skyline, TwoSides } from "./Scenes";
 import { CHECKED, HOTELS } from "./hotels";
@@ -60,9 +60,9 @@ export default function Page() {
       <p>
         じゃらんnetの横浜エリアに載っている宿のうち、会場から<strong>直線で1km以内</strong>にある{HOTELS.length}軒です。おすすめ度ではなく、距離の順に並べています。気になる宿は、3軒まで並べて比べられます。
       </p>
-      <HotelFinder>
+      <Finder>
         <HotelFrame slug={post.slug} />
-      </HotelFinder>
+      </Finder>
       <Card kind="memo" label="この一覧の見方">
         <p>
           距離は地図の座標から計算した<strong>直線距離</strong>です。実際に歩く道のりは、これより長くなります。終演後は通れる道も限られます。設備と時間は、{CHECKED}にじゃらんnetの各宿のページで確かめました。書かれていない設備が「ない」とは限りません。部屋や館内の様子は、ホテル公式の動画が見つかった7軒に付けました。残りの8軒は、編集部が特徴をもとに作った外観のCGで、細部や周りの景色は実際と違います。ビルの絵はイメージで、窓1つが約10室です。
