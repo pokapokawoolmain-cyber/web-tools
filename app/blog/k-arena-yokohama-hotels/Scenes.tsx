@@ -1,6 +1,6 @@
 // ホテル記事の見せ場（サーバー側）：夜の港の景色・3つの答え・泊まる側の比べ・当日の流れ。絵はすべて編集部作成
 import type { ReactNode } from "react";
-import s from "./hotels.module.css";
+import s from "../_components/hotels/hotels.module.css";
 
 const STARS = Array.from({ length: 34 }, (_, i) => [(i * 173) % 800, 8 + ((i * 67) % 92), 0.7 + ((i * 3) % 4) * 0.3]);
 const BLOCKS = [

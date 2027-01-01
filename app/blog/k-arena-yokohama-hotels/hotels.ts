@@ -1,34 +1,21 @@
 // Kアリーナ横浜の近くのホテル（会場から直線で1km以内）。2026-12-30 にじゃらんnetの各宿のページで確認した内容だけを書く
 //   x / y … 会場を原点にした位置（m。東が＋x、南が＋y）。じゃらんの地図の座標から計算
 //   no … 会場から近い順の番号（地図の番号と同じ）
+import type { BaseHotel } from "../_components/hotels/HotelFinder";
+
 export type Side = "arena" | "minatomirai" | "yokohama";
-export type Hotel = {
-  no: number;
-  id: string;
-  name: string;
+export type Hotel = BaseHotel & {
   side: Side;
   x: number;
   y: number;
   /** 地図の番号が重なるときのずらし幅（px） */
   nudge?: number;
-  station: string;
-  checkIn: string;
-  checkOut: string;
-  rooms: number;
-  /** 荷物の預かりについて書かれている内容（書かれていなければ無し） */
-  luggage?: string;
-  bath?: string;
-  point: string;
-  /** 動画のない宿の外観CG（編集部が3Dで作成。public/blog/k-arena-hotels/）。shows … 何を描いたか */
-  cg?: { file: string; shows: string };
-  /** ホテル公式チャンネルの YouTube 動画（投稿者を確かめたものだけ）。shows … 何が映っているか */
-  video?: { id: string; shows: string; by: string };
 };
 
 export const CHECKED = "2026年12月30日";
-export const SIDE_LABEL: Record<Side, string> = { arena: "会場のとなり", minatomirai: "みなとみらい側", yokohama: "横浜駅側" };
+const SIDE_LABEL: Record<Side, string> = { arena: "会場のとなり", minatomirai: "みなとみらい側", yokohama: "横浜駅側" };
 
-const RAW: Omit<Hotel, "no">[] = [
+const RAW: Omit<Hotel, "no" | "distance" | "area">[] = [
   { id: "347976", name: "ヒルトン横浜", side: "arena", x: -114, y: 34, station: "新高島駅4番出口から徒歩約5分", checkIn: "15:00", checkOut: "11:00", rooms: 339, luggage: "チェックイン当日なら、何時からでも預けられる", point: "会場と同じ街区に建つ。全室にレインシャワー", cg: { file: "hilton", shows: "白い格子の外壁のタワーと、横に並ぶKアリーナ横浜" } },
   { id: "386213", name: "ヒルトン・ガーデン・イン横浜みなとみらい", side: "minatomirai", x: 190, y: 111, station: "新高島駅・みなとみらい駅から徒歩7分", checkIn: "15:00", checkOut: "11:00", rooms: 228, point: "24時間使えるコインランドリーとフィットネスセンター", video: { id: "_JoUTCJryZc", shows: "ホテルの紹介", by: "ヒルトン・ガーデン・イン横浜みなとみらい" } },
   { id: "356154", name: "ザ・カハラ・ホテル＆リゾート 横浜", side: "minatomirai", x: 254, y: 226, station: "新高島駅・みなとみらい駅から徒歩約8分", checkIn: "15:00", checkOut: "12:00", rooms: 146, luggage: "チェックイン前に、1階で預けられる", point: "全室47㎡以上。シャワーブースと、足を伸ばせるバスタブつき", cg: { file: "kahala", shows: "青いガラス張りの建物" } },
@@ -46,6 +33,5 @@ const RAW: Omit<Hotel, "no">[] = [
   { id: "337752", name: "ヨコハマ グランド インターコンチネンタル ホテル", side: "minatomirai", x: 610, y: 771, station: "みなとみらい駅から徒歩約5分", checkIn: "15:00", checkOut: "11:00", rooms: 594, luggage: "1階のベルキャプテンデスクで預けられる", point: "15軒でいちばん部屋数が多い", cg: { file: "intercontinental", shows: "ヨットの帆の形をした、海辺の高層の建物" } },
 ];
 
-export const HOTELS: Hotel[] = RAW.map((h, i) => ({ ...h, no: i + 1 }));
-/** 会場からの直線距離（m、10m単位）。会場の座標は横浜市観光協会のページの地図から */
-export const distance = (h: Hotel) => Math.round(Math.hypot(h.x, h.y) / 10) * 10;
+/** 直線距離は10m単位。会場の座標は横浜市観光協会のページの地図から */
+export const HOTELS: Hotel[] = RAW.map((h, i) => ({ ...h, no: i + 1, distance: Math.round(Math.hypot(h.x, h.y) / 10) * 10, area: SIDE_LABEL[h.side] }));

@@ -134,6 +134,7 @@ export const PAGE_ICON_BG: Record<string, IconBg> = {
   "kitakyushu-messe-guide": ["#f29a52", "#1f6fb2"],
   "kyocera-dome-osaka-guide": VENUE,
   "lala-arena-tokyo-bay-guide": ["#7fd0f0", "#0a7bbf"],
+  "lala-arena-tokyo-bay-hotels": ["#ffd98a", "#06345a"],
   "marine-messe-fukuoka-guide": VENUE,
   "osaka-jo-hall-guide": VENUE,
   "paypay-dome-fukuoka-guide": VENUE,
