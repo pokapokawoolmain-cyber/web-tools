@@ -4,21 +4,23 @@ import { getBlogPost } from "@/data/blog-posts";
 import { mochicoArticleMeta } from "../_components/mochico/meta";
 import { ArticleAd, Bubble, Checklist, Facts, H2, MochicoNudge, OfficialLinks, OshiArticleLayout, Sources, Timeline, Tldr, Toc, oshiStyles as s, type TocItem } from "../_components/oshi/OshiArticle";
 import { GoodsBudget } from "../_components/oshi/LiveWidgets";
-import { Course, DontMiss, HeroNumbers, ListCta, PriceTable, sumItems } from "../_components/oshi/GoodsFeature";
+import { Course, DontMiss, HeroNumbers, ListCta, PriceTable, sumItems, yen } from "../_components/oshi/GoodsFeature";
 import { LIVE_LISTS } from "../_components/oshi/live-lists";
+import { FF40_GROUPS, FF40_ROWS } from "./price-rows";
 
 const SLUG = "ff40th-exhibition-tokyo-goods";
 const post = getBlogPost(SLUG)!;
 const list = LIVE_LISTS.ff40;
 const items = list.items;
 const TOTAL = sumItems(items);
+const SUKAJAN = sumItems(items.filter((i) => i.name.includes("スカジャン")));
 
 export const metadata = mochicoArticleMeta(post, ["FF40周年 グッズ", "FF展 グッズ 値段", "ファイナルファンタジー 40周年 展 東京国立博物館", "FF40周年記念展 チケット", "FF展 購入制限", "終わりなきファンタジーの世界 グッズ", "FF 表慶館 グッズ"]);
 
 const TOC: TocItem[] = [
   { id: "route", label: "展示が先、グッズは最後" },
   { id: "ticket", label: "いつ行く？ 前期・後期と夜の開館" },
-  { id: "price", label: "主なグッズ33種の価格表" },
+  { id: "price", label: "全142点の価格表" },
   { id: "art", label: "見返り美人とセフィロス。特別コレクション76点" },
   { id: "course", label: "5,000円・1万円・パーティーコース" },
   { id: "rule", label: "袋は5円、配送はなし" },
@@ -31,17 +33,16 @@ export default function Page() {
       theme="ff40"
       heading={
         <>
-          FF40周年記念展の<mark style={{ whiteSpace: "nowrap" }}>主なグッズ33種</mark>と、買い忘れないまわり方
+          FF40周年記念展の<mark style={{ whiteSpace: "nowrap" }}>グッズ142点</mark>と、買い忘れないまわり方
         </>
       }
-      heroLead={`上野の表慶館に、40年分のクリスタルが集まります。公式のグッズサイトに並ぶのは142点。この記事では主な33種と、日本美術×FFの特別コレクションの価格をまとめました。売り場に入れるのは1回の入館で1度きり。展示を先に見るのが正解です。`}
-      stickers={["1/8(金)〜4/4(日)", "東京国立博物館 表慶館", "オリジナルは各1個", "QR決済は不可"]}
+      heroLead={`上野の表慶館に、40年分のクリスタルが集まります。グッズは全142点。日本美術×FFの特別コレクションから、先行販売のパッケージアートTシャツまで、価格を1つの表にまとめました。売り場に入れるのは1回の入館で1度きり。展示を先に見るのが正解です。`}
+      stickers={["1/8(金)〜4/4(日)", "東京国立博物館 表慶館", "全142点", "QR決済は不可"]}
       heroExtra={
         <HeroNumbers
           count={items.length}
           total={TOTAL}
-          countLabel="主なグッズ"
-          totalNote="種類を選べる商品は1種類だけ買ったときの計算です"
+          totalNote="絵柄ちがいも1点ずつ数え、ランダムは1回分で計算しています"
           days={[
             { label: "早割チケットの締切まで", at: "2027-01-07T23:59:00+09:00", dateLabel: "1/7(木) 23:59" },
             { label: "開幕まで", at: "2027-01-08T09:30:00+09:00", dateLabel: "1/8(金) 9:30" },
@@ -126,68 +127,11 @@ export default function Page() {
       </div>
       <p>グッズの種類が前期と後期で入れ替わるかは、確認できていません。会場の建物や行き方は<Link href="/blog/tokyo-national-museum-hyokeikan-guide">表慶館のガイド</Link>へ。</p>
       <H2 id="price" num={3}>
-        主なグッズ33種の価格表
+        全142点の価格表
       </H2>
-      <PriceTable
-        caption="FF40周年記念展の主なグッズ"
-        items={items}
-        groups={[
-          {
-            title: "オリジナル：本・着る（各1個まで）",
-            rows: [
-              { name: "公式図録" },
-              { name: "公式ブックレット", note: "これだけ3個まで" },
-              { name: "キャップ タイトルロゴ（FFI）" },
-              { name: "キャップ ジョブマスター" },
-              { name: "グラフィカルシャツ サイファー vs オーディン" },
-              { name: "MA-1ジャケット 神羅カンパニー" },
-            ],
-          },
-          {
-            title: "オリジナル：飾る・使う（各1個まで）",
-            rows: [
-              { name: "ぬいぐるみ ギルガメッシュ達磨" },
-              { name: "アクリルブックエンド パロム＆ポロム" },
-              { name: "名台詞 バランスゲーム" },
-              { name: "マルチケース モグオのセーブブック" },
-              { name: "ジョッキ ケフカ" },
-              { name: "耳かき ユウナの杖" },
-              { name: "ワールドマップ マグネットコースター", note: "FFVI〜XI・6種から選ぶ" },
-              { name: "バスパウダーセット" },
-              { name: "正宗 ロングバームクーヘン" },
-            ],
-          },
-          {
-            title: "オリジナル：トレーディング（1BOXまで）",
-            rows: [
-              { name: "トレーディングキーホルダー WIRE FRAME", note: "6種" },
-              { name: "トレーディングキーホルダー BOSS COLLECTION", note: "7種" },
-              { name: "トレーディングミラーアクリルマグネット FFI〜VIII", note: "8種" },
-              { name: "トレーディングミラーアクリルマグネット FFIX〜XVI", note: "8種" },
-              { name: "トレーディングクリスタル型アクリルキーホルダー", note: "10種" },
-            ],
-          },
-          {
-            title: "先行販売（3個または3BOXまで）",
-            rows: [
-              { name: "40周年ぬいぐるみ チョコボ" },
-              { name: "40周年ぬいぐるみ モーグリ" },
-              { name: "パッケージアートTシャツ", note: "FFI〜XVI・16種から選ぶ" },
-              { name: "文字デザイン湯飲み", note: "ジョブ・召喚獣" },
-              { name: "クリアしおりセット" },
-              { name: "ステッカーセット" },
-              { name: "チョコインクッキー" },
-              { name: "ミュージックコレクションキーチェーン", note: "16種" },
-              { name: "アクリルキーホルダーコレクション", note: "16種" },
-              { name: "黒執事×FF キャンバスパネル" },
-              { name: "黒執事×FF ミニアクリルブロック", note: "A〜Fから選ぶ" },
-              { name: "黒執事×FF トレーディング缶バッジ", note: "18種" },
-              { name: "黒執事×FF トレーディングアクリルチャーム", note: "18種" },
-            ],
-          },
-        ]}
-      />
-      <p className={s.tableNote}>価格はグッズの特設サイトと紹介記事で確認しました（税込、2027年1月1日）。142点のうち、主な33種を載せています。商品名は、見分けやすいように短くしたものがあります。</p>
+      <p>絵柄やシリーズがちがっても価格が同じものは、1行にまとめています。「5点」とある行は、5つの中から選べるという意味です。</p>
+      <PriceTable caption="FF40周年記念展のグッズ" items={FF40_ROWS} groups={FF40_GROUPS} totalLabel={`全${items.length}点を1つずつ買う合計`} total={TOTAL} />
+      <p className={s.tableNote}>価格と購入制限はグッズの特設サイトと紹介記事で確認しました（税込、2027年1月2日）。Mochicoのリストに合わせて142点と数えています。商品名は、見分けやすいように短くしたものがあります。</p>
       <h3>チェックして予算を出す</h3>
       <GoodsBudget items={items} listHref={list.listUrl ?? "/mochico"} listLabel="買うものを Mochico で管理する" campaign={SLUG} />
       <ArticleAd />
@@ -206,17 +150,17 @@ export default function Page() {
           { label: "スカジャン（受注）", children: <>27,500円が2種、36,300円が1種</> },
         ]}
       />
-      <p>上の表や予算チェックには、特別コレクションを入れていません。買う予定の分は足して考えてください。</p>
+      <p>スカジャン3点は受注商品です。3点だけで{yen(SUKAJAN)}になるので、全142点の合計が大きく見えるのは、この3点と神羅のジャケットの分も入っているからです。</p>
       <H2 id="course" num={5}>
         5,000円・1万円・パーティーコース
       </H2>
-      <Course label="5,000円ほど" title="はじまりのパーティー" items={items} lines={[{ name: "公式ブックレット" }, { name: "ワールドマップ マグネットコースター" }, { name: "トレーディングクリスタル型アクリルキーホルダー" }]}>
+      <Course label="5,000円ほど" title="はじまりのパーティー" items={FF40_ROWS} lines={[{ name: "公式ブックレット" }, { name: "ワールドマップ マグネットコースター" }, { name: "トレーディングクリスタル型アクリルキーホルダー" }]}>
         薄くて軽いものだけで組みました。上野を歩いて回る日に向いています。
       </Course>
-      <Course label="1万円ほど" title="展示の記憶を、本棚へ" items={items} lines={[{ name: "公式図録" }, { name: "アクリルブックエンド パロム＆ポロム" }, { name: "耳かき ユウナの杖" }]}>
+      <Course label="1万円ほど" title="展示の記憶を、本棚へ" items={FF40_ROWS} lines={[{ name: "公式図録" }, { name: "アクリルブックエンド パロム＆ポロム" }, { name: "耳かき ユウナの杖" }]}>
         図録を、石化したパロムとポロムが支えてくれます。図録は重いので、かばんに余裕を。
       </Course>
-      <Course label="ぬいぐるみ3匹" title="チョコボとモーグリと達磨" items={items} lines={[{ name: "40周年ぬいぐるみ チョコボ" }, { name: "40周年ぬいぐるみ モーグリ" }, { name: "ぬいぐるみ ギルガメッシュ達磨" }]}>
+      <Course label="ぬいぐるみ3匹" title="チョコボとモーグリと達磨" items={FF40_ROWS} lines={[{ name: "40周年ぬいぐるみ（チョコボ／モーグリ）", qty: 2, note: "1匹ずつ" }, { name: "ぬいぐるみ ギルガメッシュ達磨" }]}>
         ギルガメッシュ達磨は1人1個まで。チョコボとモーグリは3個まで買えます。
       </Course>
       <H2 id="rule" num={6}>
@@ -269,7 +213,7 @@ export default function Page() {
       <Sources
         items={[
           { href: "https://www.jp.square-enix.com/ff40th/exhibition/", label: "FF40周年記念展 公式サイト（会期・時間・チケット・入場特典、2027年1月1日確認）" },
-          { href: "https://ff40th-exhibition-goods.com/", label: "グッズ特設サイト（商品・購入制限・売り場の利用方法・支払い、2027年1月1日確認）" },
+          { href: "https://ff40th-exhibition-goods.com/", label: "グッズ特設サイト（商品・購入制限・売り場の利用方法・支払い、2027年1月2日確認）" },
           { href: "https://jp.finalfantasy.com/40th_news/2001079/", label: "FINAL FANTASY 40周年のお知らせ（2027年1月1日確認）" },
           { href: "https://flamelitt.com/articles/ff40th-exhibition-goods-palom-porom-bookend-price-tickets/", label: "flamelitt（グッズの価格の紹介記事、2027年1月1日確認）" },
         ]}
