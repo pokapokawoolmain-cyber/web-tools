@@ -1893,7 +1893,7 @@ export const LIVE_LISTS: Record<"enhypen" | "snowman" | "mga" | "numberi" | "yoa
   },
   brunomars: {
     tour: "Bruno Mars - The Romantic Tour in Japan",
-    listUrl: null, // リストの共有リンクが届いたら入れる（記事の案内と「みんなのリスト」が自動で出る）
+    listUrl: "https://www.toolboxjp.com/mochico/s/xQAUPRFFfGbJu3cfOyEchFGQ0S5wCta4LGBZcQZ0cO4",
     items: [
       { name: "ROMANTIC TOUR CITY Tシャツ", price: 8000 },
       { name: "TOUR THE ROMANTIC WHITE Tシャツ", price: 8000 },
@@ -1932,7 +1932,7 @@ export const LIVE_LISTS: Record<"enhypen" | "snowman" | "mga" | "numberi" | "yoa
   },
   xmonogatari: {
     tour: "〈物語〉シリーズ×秘密結社holoX『X物語 -バツモノガタリ-』",
-    listUrl: null, // リストの共有リンクが届いたら入れる（記事の案内と「みんなのリスト」が自動で出る）
+    listUrl: "https://www.toolboxjp.com/mochico/s/741cs6ie-UqNmxXtypHk00zCHZcqsoKTtzZAKpkIruA",
     items: [
       { name: "特別ポスター", price: 11000 },
       { name: "ジップアップパーカー", price: 14300 },
