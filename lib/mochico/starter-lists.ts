@@ -115,6 +115,7 @@ const LIVE_LIST_ARTICLES: Partial<Record<keyof typeof LIVE_LISTS, string>> = {
   heroayomi: "heroaca-yomiuriland-2027-goods",
   bungo: "bungo-stray-dogs-tokyo-station-popup-2027-goods",
   cityhunter: "city-hunter-popup-nagoya-2027-goods",
+  evan: "evan-everlasting-tokyo-goods",
   matsui: "matsui-yusei-exhibition-tokyo-goods",
   twst: "twisted-wonderland-exhibition-ueno-goods",
   bigbangkl: "bigbang-xx-cosmos-kuala-lumpur-popup-goods",

@@ -10,6 +10,6 @@ export default function OpengraphImage() {
   return renderMochicoArticleOg({
     kicker: "グッズガイド｜ツイステ展 上野",
     title: "Seasonal Memories",
-    subLines: ["グッズ約40点の価格と", "上野からの新商品"],
+    subLines: ["グッズ41点の価格と", "上野からの新商品"],
   });
 }

@@ -133,9 +133,9 @@ export const BLOG_POSTS: BlogPost[] = [
   },
   {
     slug: "evan-everlasting-tokyo-goods",
-    title: "EVAN FAN LIVE「EVERLASTING」東京のグッズ14点｜公演前に届く締切・購入特典・会場販売の案内",
+    title: "EVAN FAN LIVE「EVERLASTING」東京のグッズ14点の価格｜公演前に届く締切・購入特典・会場販売の案内",
     description:
-      "EVAN FAN LIVE 'EVERLASTING' IN JAPAN（1/21・22 TOYOTA ARENA TOKYO）のグッズ14点と、Weverse Shopでの事前販売の買い方。公演前に届く支払い期限、5,000円ごとのフォトカード、変更後の開演時間をまとめました。",
+      "EVAN FAN LIVE 'EVERLASTING' IN JAPAN（1/21・22 TOYOTA ARENA TOKYO）のグッズ14点の価格と、Weverse Shopでの事前販売の買い方。公演前に届く支払い期限、5,000円ごとのフォトカード、変更後の開演時間をまとめました。",
     publishedAt: "2027-01-01",
     category: "推し活ガイド",
     readingMinutes: 6,
@@ -143,7 +143,7 @@ export const BLOG_POSTS: BlogPost[] = [
       { q: "EVANの東京公演のグッズはどこで買えますか？", a: "Weverse Shopで、2026年12月22日11:00から事前販売中です。なくなり次第終わります。" },
       { q: "公演の前に届きますか？", a: "1月6日(水)までに支払いを終えた注文は、1月21日の公演の前に届く見込みと案内されています。発送は1月中旬から順番です。" },
       { q: "会場でもグッズを買えますか？", a: "公式のグッズの案内には、会場での販売について書かれていません（2027年1月1日時点）。" },
-      { q: "グッズの価格はいくらですか？", a: "公式のお知らせに価格は書かれていません。Weverse Shopの商品ページで確かめてください。" },
+      { q: "グッズの価格はいくらですか？", a: "IMAGE PICKET 1,300円、ACRYLIC STAND 1,800円、TURTLE NECK 8,000円などで、14点を1つずつ買うと42,400円です。Mochicoのリストに登録した金額で、公式のお知らせには価格の記載がないため、注文の前にWeverse Shopの商品ページで確かめてください。" },
       { q: "開演は何時ですか？", a: "1/21(木)は開場18:00・開演19:30、1/22(金)は開場15:30・開演17:00です。1/21の昼公演は中止になりました。" },
     ],
   },
@@ -165,9 +165,9 @@ export const BLOG_POSTS: BlogPost[] = [
   },
   {
     slug: "twisted-wonderland-exhibition-ueno-goods",
-    title: "ツイステ展 上野のグッズ価格一覧｜約40点・上野からの新商品と個数制限・チケット（松坂屋 2/16〜3/8）",
+    title: "ツイステ展 上野のグッズ価格一覧｜41点・上野からの新商品と個数制限・チケット（松坂屋 2/16〜3/8）",
     description:
-      "松坂屋上野店で2/16〜3/8開催「ディズニー ツイステッドワンダーランド展 Seasonal Memories」のグッズ約40点の価格一覧。上野から登場の新商品、1人1個のぬいぐるみ、オーバーブロット7種、ローチケのチケットと持ちもののルールをまとめました。",
+      "松坂屋上野店で2/16〜3/8開催「ディズニー ツイステッドワンダーランド展 Seasonal Memories」のグッズ41点の価格一覧。上野から登場の新商品、1人1個のぬいぐるみ、オーバーブロット7種、ローチケのチケットと持ちもののルールをまとめました。",
     publishedAt: "2027-01-01",
     category: "推し活ガイド",
     readingMinutes: 7,
