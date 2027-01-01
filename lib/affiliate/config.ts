@@ -14,6 +14,8 @@ import type { AreaKey } from "./areas";
  */
 /** エリアごとの「商品リンク」。行き先は jalanAreaUrl(エリア)、文字は AREAS のエリア名で発行する。無いエリアはバナーで案内する */
 export const JALAN_AREA_HTML: Partial<Record<AreaKey, string>> = {
+  funabashi: `<a href="https://px.a8.net/svt/ejp?a8mat=4BJ1I1+GGEBOY+14CS+BW8O2&a8ejpredirect=https%3A%2F%2Fwww.jalan.net%2F120000%2FLRG_120500%2F" rel="nofollow">船橋・舞浜・幕張</a>
+<img border="0" width="1" height="1" src="https://www17.a8.net/0.gif?a8mat=4BJ1I1+GGEBOY+14CS+BW8O2" alt="">`,
   yokohama: `<a href="https://px.a8.net/svt/ejp?a8mat=4BJ1I1+GGEBOY+14CS+BW8O2&a8ejpredirect=https%3A%2F%2Fwww.jalan.net%2F140000%2FLRG_140200%2F" rel="nofollow">横浜</a>
 <img border="0" width="1" height="1" src="https://www17.a8.net/0.gif?a8mat=4BJ1I1+GGEBOY+14CS+BW8O2" alt="">`,
   kumamoto: `<a href="https://px.a8.net/svt/ejp?a8mat=4BJ1I1+GGEBOY+14CS+BW8O2&a8ejpredirect=https%3A%2F%2Fwww.jalan.net%2F430000%2FLRG_430200%2F" rel="nofollow">熊本</a>

@@ -227,6 +227,10 @@ export const PLACEMENTS: Record<string, Placement> = {
     frames: ["hotel"],
     stay: { area: "yokohama", venue: "Kアリーナ横浜", ride: ["会場から直線で", "1km以内も"], note: "気になる宿が見つかったら、行く日の空室と、チェックインできる時間を確かめておきましょう。" },
   },
+  "lala-arena-tokyo-bay-hotels": {
+    frames: ["hotel"],
+    stay: { area: "funabashi", venue: "ららアリーナ東京ベイ", ride: ["南船橋駅から", "電車で6〜8分"], note: "電車の時間は、海浜幕張駅までの場合です。気になる宿が見つかったら、行く日の空室と、チェックインできる時間を確かめておきましょう。" },
+  },
   "side-job-tax-guide": { frames: ["accounting"] },
   "mercari-fees-guide": { frames: ["accounting"] },
 };
