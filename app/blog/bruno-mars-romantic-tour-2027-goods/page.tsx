@@ -18,7 +18,7 @@ const p = (name: string) => priceOf(items, name);
 export const metadata = mochicoArticleMeta(post, ["ブルーノ・マーズ グッズ 2027", "Bruno Mars グッズ 値段", "ブルーノ・マーズ 物販 時間", "ブルーノ・マーズ 京セラドーム グッズ", "ブルーノ・マーズ 東京ドーム グッズ", "The Romantic Tour Japan グッズ", "ブルーノ・マーズ ライトスティック"]);
 
 const TOC: TocItem[] = [
-  { id: "schedule", label: "6都市11公演、売り場は何時に開く？" },
+  { id: "schedule", label: "6都市12公演、売り場は何時に開く？" },
   { id: "stage", label: "2時間前に開場、本人の登場は開演の45分後" },
   { id: "price", label: "全33点の価格表" },
   { id: "course", label: "5,000円・17,000円・3万円なら何が買える？" },
@@ -37,7 +37,7 @@ export default function Page() {
         </>
       }
       heroLead={`1月4日、名古屋から始まる「The Romantic Tour in Japan」。売り場が開く時間は、会場でも日でも違います。いちばん早い札幌は10:30、いちばん遅い大阪2日目は13:00。会場ごとの時間と、値段の目安を先に押さえましょう。`}
-      stickers={["1/4(月)〜1/28(木)", "6都市11公演", "チケットなしで買える", "QR決済は案内なし"]}
+      stickers={["1/4(月)〜1/28(木)", "6都市12公演", "チケットなしで買える", "QR決済は案内なし"]}
       heroExtra={
         <HeroNumbers
           count={items.length}
@@ -70,7 +70,7 @@ export default function Page() {
       />
       <Toc items={TOC} />
       <H2 id="schedule" num={1}>
-        6都市11公演、売り場は何時に開く？
+        6都市12公演、売り場は何時に開く？
       </H2>
       <p>売り場の時間は、終わりが書かれていません。公演の後も、列がなくなるまで買えます。</p>
       <div className={s.tableWrap} role="region" aria-label="Bruno Mars 日本公演のグッズ販売開始時間" tabIndex={0}>

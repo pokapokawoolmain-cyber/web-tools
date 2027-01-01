@@ -23,7 +23,7 @@ export const BLOG_POSTS: BlogPost[] = [
     slug: "bruno-mars-romantic-tour-2027-goods",
     title: "Bruno Mars 2027年 日本ドームツアーのグッズ全33点の価格｜6都市の物販開始時間・支払い方法・限定ポスター",
     description:
-      "Bruno Mars「The Romantic Tour in Japan」のグッズ全33点・合計253,500円の価格一覧。1/4名古屋から1/28東京まで、6都市11公演のグッズ販売開始時間と開場・開演を1つの表に。支払い方法、ベルーナドーム限定のブランケット、予算別の買い方もまとめました。",
+      "Bruno Mars「The Romantic Tour in Japan」のグッズ全33点・合計253,500円の価格一覧。1/4名古屋から1/28東京まで、6都市12公演のグッズ販売開始時間と開場・開演を1つの表に。支払い方法、ベルーナドーム限定のブランケット、予算別の買い方もまとめました。",
     publishedAt: "2027-01-01",
     category: "推し活ガイド",
     readingMinutes: 8,
