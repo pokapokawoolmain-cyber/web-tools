@@ -4,7 +4,8 @@
 #
 # きっかけ: Vercel の本番デプロイ成功（toolbox-jp プロジェクト）
 #   ※ 同じリポジトリの「web-tools」プロジェクトの本番は toolboxjp.com ではないので対象外
-# 送るもの: 直前のコミットからの差分で変わったページ（sitemap.xml に載っているものだけ）
+# 送るもの: 前回公開できた本番からの差分で変わったページ（sitemap.xml に載っているものだけ）
+#   ※ 続けてマージすると Vercel は途中のコミットのビルドを飛ばすので、直前のコミットとの差分では漏れる
 # 手動実行: URL を空白区切りで入れると、そのページだけ送る
 # ============================================================
 name: indexnow
@@ -19,6 +20,7 @@ on:
 
 permissions:
   contents: read
+  deployments: read
 
 concurrency:
   group: indexnow-${{ github.event.deployment.sha || github.run_id }}
@@ -41,7 +43,21 @@ jobs:
           node-version: 20
       - name: 変わったページを送る
         if: github.event_name == 'deployment_status'
-        run: node scripts/indexnow.mjs --changed "${{ github.event.deployment.sha }}^1" "${{ github.event.deployment.sha }}"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          HEAD_SHA: ${{ github.event.deployment.sha }}
+        run: |
+          # 前回公開できた本番のコミットを探す（見つからなければ直前のコミット）
+          base="${HEAD_SHA}^1"
+          while read -r id sha; do
+            [ "$sha" = "$HEAD_SHA" ] && continue
+            git merge-base --is-ancestor "$sha" "$HEAD_SHA" 2>/dev/null || continue
+            ok=$(gh api "repos/${GITHUB_REPOSITORY}/deployments/${id}/statuses" --jq 'any(.[]; .state == "success")' || true)
+            if [ "$ok" = "true" ]; then base="$sha"; break; fi
+          done < <(gh api -X GET "repos/${GITHUB_REPOSITORY}/deployments" \
+            -f environment="Production – toolbox-jp" -F per_page=30 --jq '.[] | "\(.id) \(.sha)"' || true)
+          echo "比較: ${base} → ${HEAD_SHA}"
+          node scripts/indexnow.mjs --changed "$base" "$HEAD_SHA"
       - name: 指定した URL を送る
         if: github.event_name == 'workflow_dispatch'
         env:
