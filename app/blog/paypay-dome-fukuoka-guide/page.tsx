@@ -245,6 +245,11 @@ export default function Page() {
           "グッズリストは Mochico で準備中です。"
         )}
       </p>
+      <Card kind="memo" label="次は1月の Bruno Mars">
+        <p>
+          <strong>1/23(土)・24(日)「The Romantic Tour」</strong>：1/23は開場15:00・開演17:00、1/24は開場14:30・開演16:30。グッズ売り場は両日12:00から。「<Link href="/blog/bruno-mars-romantic-tour-2027-goods">Bruno Mars 日本ドームツアーのグッズ</Link>」
+        </p>
+      </Card>
       <Card kind="memo" label="12月はほかにも">
         <ul>
           <li>

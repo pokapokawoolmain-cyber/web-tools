@@ -40,7 +40,7 @@ const TOC: TocItem[] = [
   { id: "locker", label: "ロッカーは2階コンコースの5か所だけ" },
   { id: "rules", label: "持ち込み禁止のもの・支払い・喫煙" },
   { id: "seat", label: "座席の見え方と双眼鏡" },
-  { id: "dec", label: "12月のバンテリンドームのライブ" },
+  { id: "dec", label: "12月・1月のバンテリンドームのライブ" },
 ];
 
 /** 自作の図：2つの駅と帰りの分散（簡略図） */
@@ -110,7 +110,7 @@ export default function Page() {
       unofficialNote="この記事は、バンテリンドーム ナゴヤの公式サイトと、ファンのブログなどの体験談をもとに ToolBoxJP 編集部がまとめた非公式のガイドです。会場の運営会社とは関係ありません。図はすべて編集部が作った簡略図です。ルールや動線は公演ごとに変わるので、主催者の最新情報もあわせて確認してください（2026年11月28日時点）。"
     >
       <p>
-        名古屋市東区の<strong>バンテリンドーム ナゴヤ</strong>は、1997年に開業したドーム。アリーナを使うライブでは最大約4万9千人が入ります。12月は BIGBANG（12/5・6）や ENHYPEN（12/26・27）の公演が予定されています。
+        名古屋市東区の<strong>バンテリンドーム ナゴヤ</strong>は、1997年に開業したドーム。アリーナを使うライブでは最大約4万9千人が入ります。2027年1月4日・5日には、Bruno Mars の日本ツアーがここから始まります。
       </p>
       <p>
         いちばんの注意点は<span className={s.hl}>帰り</span>。最寄りのナゴヤドーム前矢田駅へ向かう通路が人で埋まり、改札に入るまで数十分かかることも。帰りのルートを先に決めておきましょう。
@@ -223,9 +223,12 @@ export default function Page() {
       </Card>
 
       <H2 id="dec" num={6}>
-        12月のバンテリンドームのライブ
+        12月・1月のバンテリンドームのライブ
       </H2>
       <ul>
+        <li>
+          <strong>Bruno Mars「The Romantic Tour」2027/1/4(月)・5(火)</strong>：開場16:00・開演18:00（はじめの案内から1時間早まりました）。グッズ売り場は12:30から。「<Link href="/blog/bruno-mars-romantic-tour-2027-goods">Bruno Mars 日本ドームツアーのグッズ</Link>」
+        </li>
         <li>
           <strong>BIGBANG「XX : COSMOS」12/5(土)・6(日)</strong>：開場15:00・開演17:00。グッズは「<Link href="/blog/bigbang-xx-cosmos-japan-goods">BIGBANG「XX : COSMOS」グッズ完全ガイド</Link>」
           {bb.listUrl && (

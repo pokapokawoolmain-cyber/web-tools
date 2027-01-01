@@ -143,6 +143,7 @@ const DEC = [
   { date: "12/29(火)・12/30(水)・1/1(金・祝)", name: "Hey! Say! JUMP「Juliet」", last: "2027-01-01", href: "/blog/hey-say-jump-juliet-fukuoka-goods", list: LIVE_LISTS.jump.listUrl },
   { date: "2027/1/7(木)・1/8(金)", name: "TXT「STEAL THE WIND」", last: "2027-01-08", href: "/blog/txt-steal-the-wind-fukuoka-goods", list: LIVE_LISTS.txt.listUrl },
   { date: "2027/1/15(金)・1/16(土)", name: "なにわ男子「ND⁵⁺」", last: "2027-01-16", href: "/blog/naniwa-danshi-nd5-plus-countdown-goods", list: LIVE_LISTS.naniwa.listUrl },
+  { date: "2027/1/27(水)・1/28(木)", name: "Bruno Mars「The Romantic Tour」", last: "2027-01-28", href: "/blog/bruno-mars-romantic-tour-2027-goods", list: LIVE_LISTS.brunomars.listUrl },
   { date: "2027/2/4(木)", name: "Da-iCE「DAY DOME PHASE 2027」", last: "2027-02-04", href: "/blog/da-ice-day-dome-phase-2027-goods", list: LIVE_LISTS.daice.listUrl },
   { date: "2027/2/21(日)〜2/23(火・祝)", name: "Kis-My-Ft2「fan IS・・・・・・」", last: "2027-02-23", href: "/blog/kis-my-ft2-fan-is-kyocera-goods", list: LIVE_LISTS.kismy.listUrl },
 ];

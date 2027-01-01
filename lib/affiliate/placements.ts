@@ -60,6 +60,17 @@ export const PLACEMENTS: Record<string, Placement> = {
       { area: "shibuya", venue: "代々木第一体育館", from: "2027-01-23", to: "2027-01-24" },
     ],
   },
+  "bruno-mars-romantic-tour-2027-goods": {
+    frames: LIVE,
+    stops: [
+      { area: "nagoya", venue: "バンテリンドーム ナゴヤ", from: "2027-01-04", to: "2027-01-05" },
+      { area: "sapporo", venue: "大和ハウス プレミストドーム", from: "2027-01-10", to: "2027-01-11" },
+      { area: "ikebukuro", venue: "ベルーナドーム", from: "2027-01-15", to: "2027-01-16" },
+      { area: "namba", venue: "京セラドーム大阪", from: "2027-01-19", to: "2027-01-20" },
+      { area: "fukuoka", venue: "みずほPayPayドーム福岡", from: "2027-01-23", to: "2027-01-24" },
+      { area: "suidobashi", venue: "東京ドーム", from: "2027-01-27", to: "2027-01-28" },
+    ],
+  },
   "befirst-dome-tour-2027-goods": {
     frames: LIVE,
     stops: [
