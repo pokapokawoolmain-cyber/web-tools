@@ -1,0 +1,94 @@
+/* 会場ガイドの行き方の図：左に駅、右に会場までの道。太い線がおすすめの行き方 */
+.route {
+  margin: 28px 0;
+}
+
+.route ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.route li {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 28px;
+  margin: 0;
+  padding: 0 0 24px;
+}
+
+/* 駅と道のりの間を通る線。会場の枠まで続く */
+.route li::before {
+  content: "";
+  position: absolute;
+  top: 12px;
+  bottom: -12px;
+  left: 50%;
+  border-left: 2px dashed var(--lavDeep, #ddd6f3);
+  transform: translateX(-1px);
+}
+
+.route li::after {
+  content: "";
+  position: absolute;
+  top: 7px;
+  left: 50%;
+  width: 12px;
+  height: 12px;
+  border: 2px solid var(--accent, #6d28d9);
+  border-radius: 50%;
+  background: #fff;
+  transform: translateX(-50%);
+}
+
+.route li.main::before {
+  border-left: 4px solid var(--accent, #6d28d9);
+  transform: translateX(-2px);
+}
+
+.route li.main::after {
+  background: var(--accent, #6d28d9);
+}
+
+.from {
+  text-align: right;
+}
+
+.from,
+.path {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.route b {
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.route small {
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.goal {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 0;
+  padding: 16px;
+  border-radius: 12px;
+  background: var(--accentInk, #3b1a78);
+  color: #fff;
+  text-align: center;
+}
+
+.route figcaption {
+  margin-top: 12px;
+  font-size: 14px;
+  line-height: 1.7;
+}

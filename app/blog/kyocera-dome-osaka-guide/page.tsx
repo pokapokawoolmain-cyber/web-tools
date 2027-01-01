@@ -238,6 +238,9 @@ export default function Page() {
       <h3>ほかの12月前後のライブ</h3>
       <ul>
         <li>
+          <strong>Bruno Mars「The Romantic Tour」2027/1/19・20</strong>：両日とも開演18:30。グッズ売り場は1/19が12:00、1/20が13:00から。「<Link href="/blog/bruno-mars-romantic-tour-2027-goods">Bruno Mars 日本ドームツアーのグッズ</Link>」
+        </li>
+        <li>
           <strong>BIGBANG「XX : COSMOS」11/27〜29</strong>：大阪限定グッズやフード＆ドリンクも。「<Link href="/blog/bigbang-xx-cosmos-japan-goods">BIGBANG「XX : COSMOS」グッズ完全ガイド</Link>」
         </li>
         <li>

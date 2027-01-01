@@ -2421,6 +2421,156 @@
   background: #fbfcff;
 }
 
+/* Bruno Mars「The Romantic Tour」：深い赤のばらと、金の照明 */
+.themeBrunomars {
+  --accent: #a3182f;
+  --accentInk: #74101f;
+  --lav: #fdf0f1;
+  --lavDeep: #f4cdd2;
+  --heroBg: linear-gradient(160deg, #22050b 0%, #6d1020 56%, #a8502c 100%);
+  --glow1: #ff6b6b;
+  --glow2: #ffc46b;
+  --glow3: #ff9db0;
+  --markHi: rgba(255, 190, 110, 0.45);
+  --heroMuted: #ffeceb;
+  background: #fffbfa;
+}
+
+/* X物語展：黒地に、赤い×と紫 */
+.themeXmonogatari {
+  --accent: #8a1f5c;
+  --accentInk: #611341;
+  --lav: #fbf0f7;
+  --lavDeep: #eccadf;
+  --heroBg: linear-gradient(155deg, #0c0a12 0%, #2c1238 55%, #7a1838 100%);
+  --glow1: #b06bff;
+  --glow2: #ff4d6d;
+  --glow3: #ffd25a;
+  --markHi: rgba(255, 77, 109, 0.4);
+  --heroMuted: #f8edfb;
+  background: #fefbfe;
+}
+
+/* FF40周年記念展：クリスタルの青と、屏風の金 */
+.themeFf40 {
+  --accent: #1f5f9e;
+  --accentInk: #144372;
+  --lav: #eef6fc;
+  --lavDeep: #c8e0f3;
+  --heroBg: linear-gradient(160deg, #071a33 0%, #1c4f86 58%, #8a7434 100%);
+  --glow1: #7fe0ff;
+  --glow2: #ffe08a;
+  --glow3: #b9c8ff;
+  --markHi: rgba(255, 224, 138, 0.45);
+  --heroMuted: #ecf6ff;
+  background: #fafdff;
+}
+
+/* back number「Grateful Yesterdays」：夕方のスタジアムの、琥珀と藍 */
+.themeBacknumber {
+  --accent: #8f5a12;
+  --accentInk: #653e0a;
+  --lav: #fcf5ea;
+  --lavDeep: #efdcb9;
+  --heroBg: linear-gradient(165deg, #14213d 0%, #35507a 52%, #b8772a 100%);
+  --glow1: #ffc15e;
+  --glow2: #8fc1ff;
+  --glow3: #ffe3b0;
+  --markHi: rgba(255, 193, 94, 0.45);
+  --heroMuted: #f4f7ff;
+  background: #fffdf9;
+}
+
+/* ヒロアカ in よみうりランド：遊園地の青空と、ヒーローの赤・黄 */
+.themeHeroayomi {
+  --accent: #b32424;
+  --accentInk: #821616;
+  --lav: #fdf1ef;
+  --lavDeep: #f6cfca;
+  --heroBg: linear-gradient(165deg, #0b2f5c 0%, #1b6fae 55%, #c23a2c 100%);
+  --glow1: #ffd23d;
+  --glow2: #6fd3ff;
+  --glow3: #ff7a5c;
+  --markHi: rgba(255, 210, 61, 0.5);
+  --heroMuted: #eef7ff;
+  background: #fffcfb;
+}
+
+/* 文スト 黒の時代篇：黒いスーツと、琥珀色のグラス */
+.themeBungo {
+  --accent: #7a4b1e;
+  --accentInk: #563311;
+  --lav: #faf4ec;
+  --lavDeep: #e8d5bd;
+  --heroBg: linear-gradient(160deg, #0d0c0f 0%, #2a2126 55%, #6f4317 100%);
+  --glow1: #e0a04a;
+  --glow2: #8d7bb0;
+  --glow3: #f3d9a4;
+  --markHi: rgba(224, 160, 74, 0.45);
+  --heroMuted: #f7f1ea;
+  background: #fffdfa;
+}
+
+/* シティーハンター：夜の新宿のネオン */
+.themeCityhunter {
+  --accent: #b0195f;
+  --accentInk: #7d0f42;
+  --lav: #fdf0f6;
+  --lavDeep: #f6cadf;
+  --heroBg: linear-gradient(155deg, #0b0b2a 0%, #2a1a66 52%, #a01a68 100%);
+  --glow1: #ff4fa3;
+  --glow2: #3fd8ff;
+  --glow3: #ffd76b;
+  --markHi: rgba(255, 79, 163, 0.4);
+  --heroMuted: #f6f0ff;
+  background: #fffbfd;
+}
+
+/* EVAN「EVERLASTING」：明け方の青と、淡い光 */
+.themeEvan {
+  --accent: #3553a8;
+  --accentInk: #253b7c;
+  --lav: #f0f4fd;
+  --lavDeep: #cfdaf6;
+  --heroBg: linear-gradient(165deg, #0d1630 0%, #2c468c 56%, #7fa0d8 100%);
+  --glow1: #9cc4ff;
+  --glow2: #e6dcff;
+  --glow3: #bff0ff;
+  --markHi: rgba(190, 215, 255, 0.5);
+  --heroMuted: #f0f5ff;
+  background: #fbfcff;
+}
+
+/* 松井優征 原画展：原稿の白黒と、殺せんせーの黄 */
+.themeMatsui {
+  --accent: #6b5600;
+  --accentInk: #4b3c00;
+  --lav: #fbf8e6;
+  --lavDeep: #ebe2ad;
+  --heroBg: linear-gradient(155deg, #121212 0%, #33301f 55%, #8a7410 100%);
+  --glow1: #ffe23d;
+  --glow2: #7fd6ff;
+  --glow3: #c48bff;
+  --markHi: rgba(255, 226, 61, 0.5);
+  --heroMuted: #fbf8ea;
+  background: #fffefa;
+}
+
+/* ツイステ展：鏡の間の黒と、深い紫・緑の炎 */
+.themeTwst {
+  --accent: #5b2f8f;
+  --accentInk: #402067;
+  --lav: #f6f1fc;
+  --lavDeep: #dccbf0;
+  --heroBg: linear-gradient(160deg, #0b0914 0%, #2f1a55 55%, #1f5a4c 100%);
+  --glow1: #8dffb0;
+  --glow2: #b07bff;
+  --glow3: #ffd98a;
+  --markHi: rgba(141, 255, 176, 0.35);
+  --heroMuted: #f5effd;
+  background: #fdfbff;
+}
+
 /* Kアリーナ横浜のホテル：終演後の、夜の港 */
 .themeKarena {
   --accent: #7c5cff;
@@ -3120,4 +3270,11 @@
 }
 .calm .tlText {
   font-size: 16px;
+}
+
+/* 列が少ない表：見出しの列を折り返して、スマホの幅に収める */
+.tableFit th,
+.tableFit td {
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
