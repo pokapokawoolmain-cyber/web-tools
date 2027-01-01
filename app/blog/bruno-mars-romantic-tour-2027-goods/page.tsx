@@ -20,7 +20,7 @@ export const metadata = mochicoArticleMeta(post, ["ブルーノ・マーズ グ�
 const TOC: TocItem[] = [
   { id: "schedule", label: "6都市11公演、売り場は何時に開く？" },
   { id: "stage", label: "2時間前に開場、本人の登場は開演の45分後" },
-  { id: "price", label: "グッズの価格表" },
+  { id: "price", label: "全33点の価格表" },
   { id: "course", label: "5,000円・17,000円・3万円なら何が買える？" },
   { id: "rule", label: "売り場のルール：袋はなし、現金も少し" },
   { id: "limited", label: "ベルーナドームだけのブランケットと、16万5,000円の限定盤" },
@@ -33,7 +33,7 @@ export default function Page() {
       theme="brunomars"
       heading={
         <>
-          <span style={{ whiteSpace: "nowrap" }}>Bruno Mars</span> 日本ドームツアーの<mark>グッズ価格</mark>と、6都市の物販時間
+          <span style={{ whiteSpace: "nowrap" }}>Bruno Mars</span> 日本ドームツアーの<mark style={{ whiteSpace: "nowrap" }}>グッズ33点</mark>の価格と、6都市の物販時間
         </>
       }
       heroLead={`1月4日、名古屋から始まる「The Romantic Tour in Japan」。売り場が開く時間は、会場でも日でも違います。いちばん早い札幌は10:30、いちばん遅い大阪2日目は13:00。会場ごとの時間と、値段の目安を先に押さえましょう。`}
@@ -42,8 +42,7 @@ export default function Page() {
         <HeroNumbers
           count={items.length}
           total={TOTAL}
-          countLabel="価格がわかるグッズ"
-          totalNote="色や柄ちがいは1種類と数えた合計です"
+          totalNote="DJ Pee .Wee の5点も含みます"
           days={[
             { label: "名古屋公演の初日まで", at: "2027-01-04T12:30:00+09:00", dateLabel: "1/4(月) 12:30" },
             { label: "札幌公演の初日まで", at: "2027-01-10T10:30:00+09:00", dateLabel: "1/10(日) 10:30" },
@@ -54,7 +53,7 @@ export default function Page() {
           ]}
         />
       }
-      unofficialNote="この記事は、Live Nation Japan の公演ページと、グッズを紹介したサイトの情報をもとに ToolBoxJP 編集部がまとめた非公式のガイドです。アーティスト、主催者、レーベルとは関係ありません（2027年1月1日時点）。"
+      unofficialNote="この記事は、Live Nation Japan の公演ページと公式のグッズ画像をもとに ToolBoxJP 編集部がまとめた非公式のガイドです。アーティスト、主催者、レーベルとは関係ありません（2027年1月1日時点）。"
     >
       {list.listUrl && (
         <ListCta href={list.listUrl} campaign={SLUG} placement="intro" title="開場の前に、買うものを決めておこう" button="グッズのリストを開く">
@@ -233,51 +232,71 @@ export default function Page() {
           { label: "子ども", children: <>6歳未満は入場できません</> },
         ]}
       />
-      <Bubble>DJ Pee .Weeのグッズも売り場に並ぶよ。本人のグッズとは別の画像で案内されているから、列に並ぶ前に両方見ておこう。</Bubble>
+      <Bubble>DJ Pee .Weeのグッズも売り場に並ぶよ。Tシャツが6,000円、タオルが2,000円。Bruno本人のグッズより少し手ごろだよ。</Bubble>
       <H2 id="price" num={3}>
-        グッズの価格表
+        全33点の価格表
       </H2>
       <PriceTable
         caption="The Romantic Tour in Japan"
         items={items}
         groups={[
           {
-            title: "着る",
+            title: "Bruno Mars：着る",
             rows: [
-              { name: "Tシャツ", note: "4種・1枚の価格" },
-              { name: "ANGEL BABY クロップトップ" },
-              { name: "ROSE BLACK ロングスリーブ" },
-              { name: "ROMANTIC BLACK クルーネック" },
-              { name: "パーカー", note: "3種・1枚の価格" },
-              { name: "RED VARSITY JACKET" },
+              { name: "ROMANTIC TOUR CITY Tシャツ", note: "S〜2XL" },
+              { name: "TOUR THE ROMANTIC WHITE Tシャツ", note: "S〜2XL" },
+              { name: "COLLAGE Tシャツ", note: "S〜2XL" },
+              { name: "SILK SONIC ROMANTIC BLACK Tシャツ", note: "S〜2XL" },
+              { name: "ANGEL BABY クロップトップ", note: "S〜XL" },
+              { name: "ROSE BLACK ロングスリーブ", note: "S〜2XL" },
+              { name: "ROMANTIC BLACK クルーネック", note: "S〜2XL" },
+              { name: "AIRBRUSH BLACK ジップパーカー", note: "S〜2XL" },
+              { name: "AIRBRUSH BLACK プルオーバーパーカー", note: "S〜2XL" },
+              { name: "THE ROMANTIC RED パーカー", note: "S〜2XL" },
+              { name: "RED VARSITY JACKET", note: "S〜2XL" },
             ],
           },
           {
-            title: "会場で使う",
+            title: "Bruno Mars：会場で使う",
             rows: [
               { name: "ライトスティック", note: "ハート型" },
-              { name: "タオル", note: "白・赤" },
-              { name: "バンダナ", note: "赤・黒" },
+              { name: "タオル ホワイト" },
+              { name: "タオル レッド" },
+              { name: "バンダナ レッド" },
+              { name: "バンダナ ブラック" },
               { name: "扇子" },
               { name: "レインポンチョ" },
             ],
           },
           {
-            title: "小物",
+            title: "Bruno Mars：小物",
             rows: [
-              { name: "キャップ", note: "3種・1つの価格" },
-              { name: "ソックス", note: "黒" },
+              { name: "RED HAT", note: "キャップ" },
+              { name: "HAT CREAM/RED", note: "キャップ" },
+              { name: "BLACK DAD HAT", note: "キャップ" },
+              { name: "ソックス ブラック" },
               { name: "トートバッグ ナチュラル" },
               { name: "トートバッグ ホワイト" },
               { name: "キーホルダー" },
-              { name: "FUNKO" },
+              { name: "FUNKO", note: "フィギュア" },
               { name: "プログラム" },
+              { name: "CITY POSTER", note: "会場の名前と日付入り・数量限定" },
+            ],
+          },
+          {
+            title: "DJ Pee .Wee",
+            rows: [
+              { name: "DJ Pee .Wee POSTER BLACK Tシャツ", note: "S〜XXL" },
+              { name: "DJ Pee .Wee ROMANTIC TOUR JAPAN WHITE Tシャツ", note: "S〜XXL" },
+              { name: "DJ Pee .Wee パーカー", note: "S〜XXL" },
+              { name: "DJ Pee .Wee タオル" },
+              { name: "DJ Pee .Wee キャップ" },
             ],
           },
         ]}
       />
       <p className={s.tableNote}>
-        公式は価格を画像で案内しています。この表は、画像を文字に起こした紹介サイトの価格で、<strong>公式の画像とはまだ照合できていません</strong>。会場ごとに絵柄が違う「CITY POSTER」は数量限定で、価格を確認できていないため表に入れていません。DJ Pee .Weeのグッズも含みません。
+        価格は Live Nation Japan の公式グッズ画像で確認しました（税込、2027年1月1日）。商品名は、見分けやすいように一部をカタカナにしています。「CITY POSTER」は6都市で絵柄が違い、どの都市の分も2,000円です。
       </p>
       <h3>チェックして予算を出す</h3>
       <GoodsBudget items={items} listHref={list.listUrl ?? "/mochico"} listLabel="買うものを Mochico で管理する" campaign={SLUG} />
@@ -285,13 +304,13 @@ export default function Page() {
       <H2 id="course" num={4}>
         5,000円・17,000円・3万円なら何が買える？
       </H2>
-      <Course label="5,000円" title="1日を残す2点" items={items} lines={[{ name: "タオル", note: "白か赤" }, { name: "キーホルダー" }]}>
+      <Course label="5,000円" title="1日を残す2点" items={items} lines={[{ name: "タオル レッド", note: "ホワイトも同じ価格" }, { name: "キーホルダー" }]}>
         荷物を増やしたくない人向け。会場で使えるタオルに、ふだん持ち歩けるキーホルダーを足しました。
       </Course>
-      <Course label="17,000円" title="会場で光る、着る、振る" items={items} lines={[{ name: "Tシャツ" }, { name: "タオル" }, { name: "ライトスティック", note: "ハート型" }]}>
-        開場前にそろえておきたい3点です。Tシャツは4種あるので、柄を先に決めておくと列で迷いません。
+      <Course label="17,000円" title="会場で光る、着る、振る" items={items} lines={[{ name: "ROMANTIC TOUR CITY Tシャツ" }, { name: "タオル レッド" }, { name: "ライトスティック", note: "ハート型" }]}>
+        開場前にそろえておきたい3点です。Bruno MarsのTシャツは4種とも同じ8,000円。柄を先に決めておくと列で迷いません。
       </Course>
-      <Course label="30,000円" title="冬のドームを、帰り道まで" items={items} lines={[{ name: "パーカー" }, { name: "キャップ" }, { name: "ライトスティック" }, { name: "プログラム" }]}>
+      <Course label="30,000円" title="冬のドームを、帰り道まで" items={items} lines={[{ name: "THE ROMANTIC RED パーカー" }, { name: "RED HAT" }, { name: "ライトスティック" }, { name: "プログラム" }]}>
         1月の遠征なら、パーカーは帰りの上着にもなります。かさばるので、入れて帰る袋を忘れずに。
       </Course>
       <p>
@@ -302,7 +321,7 @@ export default function Page() {
       </H2>
       <Facts
         items={[
-          { label: "支払い", children: <>現金、クレジットカード（VISA・Mastercard・JCB・AMEX・Discover・Diners）、交通系IC、iD、QUICPay。通信の不調に備えて、現金の用意もすすめられています</> },
+          { label: "支払い", children: <>現金、クレジットカード（VISA・Mastercard・JCB・AMEX・Discover・Diners）、交通系IC、iD、QUICPay。カードは一括払いだけで、現金との併用はできません。会場で電子マネーのチャージもできないので、残高を確かめてから</> },
           { label: "買える数", children: <>購入制限がつく場合は、当日の売り場で発表されます</> },
           { label: "袋", children: <>会場では配られません。エコバッグを1枚持っていきましょう</> },
           { label: "徹夜", children: <>深夜や早朝から並ぶことは禁止されています</> },
@@ -357,7 +376,10 @@ export default function Page() {
       <Sources
         items={[
           { href: "https://www.livenationhip.co.jp/all-events/bruno-mars-tickets-ae147754", label: "Live Nation Japan「Bruno Mars」（公演時間・グッズ販売時間・支払い方法・注意事項、2027年1月1日確認）" },
-          { href: "https://simgorira.com/brunomars-japan-2027-campaign/", label: "simgorira（公式画像のグッズ価格を文字に起こした記事、2027年1月1日確認）" },
+          { href: "https://networksites.livenationinternational.com/networksites/apunvb3u/lineup_bm2027.jpg", label: "Live Nation Japan の公式グッズ画像（Bruno Mars、2027年1月1日確認）" },
+          { href: "https://networksites.livenationinternational.com/networksites/lpmbgcow/lineup_signage.jpg", label: "Live Nation Japan の公式グッズ画像（CITY POSTER、2027年1月1日確認）" },
+          { href: "https://networksites.livenationinternational.com/networksites/fy2pfbkn/lineup_djpeewee.png", label: "Live Nation Japan の公式グッズ画像（DJ Pee .Wee、2027年1月1日確認）" },
+          { href: "https://networksites.livenationinternational.com/networksites/32gjk1yo/payment_method.jpg", label: "Live Nation Japan の支払い方法の案内（2027年1月1日確認）" },
         ]}
       />
     </OshiArticleLayout>
