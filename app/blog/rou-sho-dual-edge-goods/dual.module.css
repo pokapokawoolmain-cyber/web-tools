@@ -1,0 +1,41 @@
+/* Wing ver. と Mellow ver. を左右で見比べる欄（この記事だけで使う） */
+.dual {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 20px;
+  margin: 24px 0;
+}
+.side {
+  min-width: 0;
+  padding-top: 14px;
+  border-top: 6px solid var(--edge);
+}
+.wing {
+  --edge: #2447b8;
+}
+.mellow {
+  --edge: #e58aa6;
+}
+.name {
+  margin: 0 0 12px;
+  font-size: 28px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+.name small {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+}
+.side dl {
+  margin: 0;
+}
+.side dt {
+  font-size: 14px;
+  color: var(--muted);
+}
+.side dd {
+  margin: 0 0 14px;
+  font-size: 16px;
+  line-height: 1.7;
+}

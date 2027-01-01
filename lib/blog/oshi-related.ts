@@ -78,6 +78,7 @@ export const OSHI_EVENTS: Record<string, OshiEvent> = {
   "hololive-records-music-stage-2027-goods": { genre: "voice", until: "2027-01-10" },
   "sutopuri-dear-you-fanmeeting-2027-goods": { genre: "voice", until: "2027-01-11" },
   "hololive-our-new-symphony-seoul-goods": { genre: "voice", until: "2027-01-23" },
+  "rou-sho-dual-edge-goods": { genre: "voice", until: "2027-01-17" },
   "voltaction-evolve-goods": { genre: "voice", until: "2027-01-24" },
   "snow-miku-2027-goods": { genre: "voice", until: "2027-02-07" },
   "pjsekai-colorful-live-6th-goods": { genre: "voice", until: "2027-02-26" },
