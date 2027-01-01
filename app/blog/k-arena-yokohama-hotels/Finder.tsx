@@ -13,7 +13,7 @@ const FILTERS: Filter<Hotel>[] = [
 ];
 
 export const Finder = ({ children }: { /** 広告枠 */ children: ReactNode }) => (
-  <HotelFinder hotels={HOTELS} filters={FILTERS} cgDir="k-arena-hotels">
+  <HotelFinder hotels={HOTELS} filters={FILTERS} cgDir="k-arena-hotels-v2">
     {children}
   </HotelFinder>
 );
