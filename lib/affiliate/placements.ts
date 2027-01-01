@@ -117,6 +117,40 @@ export const PLACEMENTS: Record<string, Placement> = {
       { area: "nagoya", venue: "バンテリンドーム ナゴヤ", from: "2027-02-24", to: "2027-02-25" },
     ],
   },
+  "naniwa-danshi-nd5-plus-countdown-goods": {
+    frames: LIVE,
+    stops: [
+      { area: "suidobashi", venue: "東京ドーム", from: "2027-01-15", to: "2027-01-16" },
+    ],
+  },
+  "da-ice-day-dome-phase-2027-goods": {
+    frames: LIVE,
+    stops: [
+      { area: "suidobashi", venue: "東京ドーム", from: "2027-02-04", to: "2027-02-04" },
+      { area: "namba", venue: "京セラドーム大阪", from: "2027-02-13", to: "2027-02-14" },
+    ],
+  },
+  "king-gnu-kickoff-dome-goods": {
+    frames: LIVE,
+    stops: [
+      { area: "suidobashi", venue: "東京ドーム", from: "2027-02-17", to: "2027-02-18" },
+      { area: "namba", venue: "京セラドーム大阪", from: "2027-03-13", to: "2027-03-14" },
+    ],
+  },
+  "uverworld-abunai-tour-2026-goods": {
+    frames: LIVE,
+    stops: [
+      // ヤンマースタジアム長居：長居駅からなんば・心斎橋まで御堂筋線で1本
+      { area: "namba", venue: "ヤンマースタジアム長居", from: "2027-04-10", to: "2027-04-10" },
+      { area: "suidobashi", venue: "東京ドーム", from: "2027-04-25", to: "2027-04-25" },
+    ],
+  },
+  "fujii-kaze-prema-world-tour-2027-goods": {
+    frames: LIVE,
+    stops: [
+      { area: "suidobashi", venue: "東京ドーム", from: "2027-04-14", to: "2027-04-15" },
+    ],
+  },
   "bts-arirang-japan-goods": {
     frames: LIVE,
     stops: [

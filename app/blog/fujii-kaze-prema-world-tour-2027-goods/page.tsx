@@ -7,6 +7,7 @@ import { ArticleAd, Bubble, Card, Checklist, H2, MochicoNudge, OfficialLinks, Os
 import { GoodsBudget } from "../_components/oshi/LiveWidgets";
 import { Course, DontMiss, HeroNumbers, ListCta, PriceTable, SumRows, expectedDraws, priceOf, sumItems, yen, type PriceGroup } from "../_components/oshi/GoodsFeature";
 import { LIVE_LISTS } from "../_components/oshi/live-lists";
+import { TravelFrame } from "@/components/affiliate/frames";
 
 const SLUG = "fujii-kaze-prema-world-tour-2027-goods";
 const post = getBlogPost(SLUG)!;
@@ -254,6 +255,7 @@ export default function Page() {
         <li>チケットの最速先行（抽選）は1/11(月)23:59まで</li>
         <li>追加公演のグッズと、整理券の有無は未発表</li>
       </ul>
+      <TravelFrame slug={post.slug} />
       <h3>5/1(土) バンコク・National Stadium</h3>
       <ul>
         <li>現地時間17:00開場、19:00開演。主催は LIVE NATION TERO</li>

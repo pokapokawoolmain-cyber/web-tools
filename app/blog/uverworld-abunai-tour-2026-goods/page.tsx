@@ -21,6 +21,7 @@ import {
 } from "../_components/oshi/OshiArticle";
 import { GoodsBudget, LiveCountdown } from "../_components/oshi/LiveWidgets";
 import { LIVE_LISTS } from "../_components/oshi/live-lists";
+import { TravelFrame } from "@/components/affiliate/frames";
 
 const post = getBlogPost("uverworld-abunai-tour-2026-goods")!;
 const CAMPAIGN = "uverworld-abunai-tour-2026-goods";
@@ -137,6 +138,7 @@ export default function Page() {
           <strong>販売場所</strong>：マリンメッセ福岡のどこで売るかは、公式グッズサイトに書かれていません（未発表・12/26 確認）。
         </li>
       </ul>
+      <TravelFrame slug={post.slug} />
       <Stats
         items={[
           { num: <>2<small>公演</small></>, label: "12/30・31 の残り（福岡）" },

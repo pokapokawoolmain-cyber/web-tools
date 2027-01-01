@@ -20,6 +20,7 @@ import {
 } from "../_components/oshi/OshiArticle";
 import { GoodsBudget, LiveCountdown } from "../_components/oshi/LiveWidgets";
 import { LIVE_LISTS } from "../_components/oshi/live-lists";
+import { TravelFrame } from "@/components/affiliate/frames";
 
 const post = getBlogPost("naniwa-danshi-nd5-plus-countdown-goods")!;
 const list = LIVE_LISTS.naniwa;
@@ -172,6 +173,7 @@ export default function Page() {
         </table>
       </div>
       <p className={s.tableNote}>日程は Storm Labels 公式X、開演時間はツアー「ND⁵」千葉公演（オーラス）での発表を伝えた投稿・報道によります。開場時間は未確認です。</p>
+      <TravelFrame slug={post.slug} />
       <Stats
         items={[
           { num: <>11,000<small>円</small></>, label: "ファミリークラブ会員チケット（税込）" },
