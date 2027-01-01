@@ -2,19 +2,20 @@
 // 終演後の帰り道。スクロールに合わせて、夜の地図の上を光が歩き、宿に明かりがともる
 //   地図は編集部作成の簡略図。宿・会場・道の目印は実際の座標、海や道の形はおおよそ
 //   JS が動かなくても、地図の全体と文章はそのまま読める
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import type { CSSProperties } from "react";
+import { useScrollMap } from "../_components/hotels/useScrollMap";
 import { HOTELS, type Side } from "./hotels";
-import s from "./hotels.module.css";
+import s from "../_components/hotels/hotels.module.css";
 
-type Step = { time: string; title: string; text: string; cam: [number, number, number]; south: number; west: number; lit: Side[] };
-// cam … 見る中心（m）と拡大率。south / west … その場面までに歩いた割合
+type Step = { time: string; title: string; text: string; cam: [number, number, number]; walk: { south: number; west: number }; lit: Side[] };
+// cam … 見る中心（m）と拡大率。walk … その場面までに歩いた割合
 const STEPS: Step[] = [
-  { time: "終演", title: "アンコールが終わる", text: "Kアリーナ横浜は、全公演で規制退場。呼ばれるまでは席で待ちます。終演時は、決められたルート以外の階段が閉まります。", cam: [0, 20, 2.6], south: 0, west: 0, lit: [] },
-  { time: "となりの宿", title: "いちばん近いのは、同じ街区のホテル", text: "①ヒルトン横浜は、会場のすぐとなり。会場からの直線距離は約120mです。", cam: [-90, 40, 3.2], south: 0, west: 0, lit: ["arena"] },
-  { time: "南へ出る", title: "新高島・みなとみらい駅の方面へ", text: "出る向きは大きく2つ。みなとみらい側に泊まる人は、横浜駅へ向かう人の流れとここで分かれます。みなとみらい駅の方へは、住宅地を避けてグランモール軸を通ります。", cam: [80, 495, 0.78], south: 1, west: 0, lit: ["arena", "minatomirai"] },
-  { time: "西へ渡る", title: "横浜駅へは、水際線デッキを渡る", text: "観客の多くが向かう道です。会場を出てから、歩道橋の前で列が詰まったという体験談があります。駅に着くまで30分程度の人も、1時間半かかった人も。", cam: [-260, 10, 2.1], south: 1, west: 0.55, lit: ["arena"] },
-  { time: "横浜駅", title: "川の向こうに、駅前の宿", text: "駅の東口に出たら、きた東口・西口のまわりに宿が集まっています。電車に乗らずに、部屋まで歩けます。", cam: [-650, -270, 1.2], south: 1, west: 1, lit: ["arena", "yokohama"] },
-  { time: "おやすみ", title: "出る向きで、宿を選ぶ", text: "人の流れと分かれて歩くなら、みなとみらい側。翌朝の電車が早いなら、横浜駅側。次は、15軒を近い順に見ていきます。", cam: [-168, 195, 0.56], south: 1, west: 1, lit: ["arena", "minatomirai", "yokohama"] },
+  { time: "終演", title: "アンコールが終わる", text: "Kアリーナ横浜は、全公演で規制退場。呼ばれるまでは席で待ちます。終演時は、決められたルート以外の階段が閉まります。", cam: [0, 20, 2.6], walk: { south: 0, west: 0 }, lit: [] },
+  { time: "となりの宿", title: "いちばん近いのは、同じ街区のホテル", text: "①ヒルトン横浜は、会場のすぐとなり。会場からの直線距離は約120mです。", cam: [-90, 40, 3.2], walk: { south: 0, west: 0 }, lit: ["arena"] },
+  { time: "南へ出る", title: "新高島・みなとみらい駅の方面へ", text: "出る向きは大きく2つ。みなとみらい側に泊まる人は、横浜駅へ向かう人の流れとここで分かれます。みなとみらい駅の方へは、住宅地を避けてグランモール軸を通ります。", cam: [80, 495, 0.78], walk: { south: 1, west: 0 }, lit: ["arena", "minatomirai"] },
+  { time: "西へ渡る", title: "横浜駅へは、水際線デッキを渡る", text: "観客の多くが向かう道です。会場を出てから、歩道橋の前で列が詰まったという体験談があります。駅に着くまで30分程度の人も、1時間半かかった人も。", cam: [-260, 10, 2.1], walk: { south: 1, west: 0.55 }, lit: ["arena"] },
+  { time: "横浜駅", title: "川の向こうに、駅前の宿", text: "駅の東口に出たら、きた東口・西口のまわりに宿が集まっています。電車に乗らずに、部屋まで歩けます。", cam: [-650, -270, 1.2], walk: { south: 1, west: 1 }, lit: ["arena", "yokohama"] },
+  { time: "おやすみ", title: "出る向きで、宿を選ぶ", text: "人の流れと分かれて歩くなら、みなとみらい側。翌朝の電車が早いなら、横浜駅側。次は、15軒を近い順に見ていきます。", cam: [-168, 195, 0.56], walk: { south: 1, west: 1 }, lit: ["arena", "minatomirai", "yokohama"] },
 ];
 
 const SOUTH = "M0 0 L-102 9 L-139 10 L-157 206 L-200 268 L-413 262";
@@ -83,73 +84,7 @@ function Landmark({ art }: { art: (typeof LANDMARKS)[number]["art"] }) {
 }
 
 export function NightWalk() {
-  const root = useRef<HTMLDivElement>(null);
-  const stage = useRef<HTMLDivElement>(null);
-  const [step, setStep] = useState(STEPS.length - 1); // サーバーの表示は全体図
-  const [live, setLive] = useState(false);
-  const [unit, setUnit] = useState(2.2); // 画面の1pxが、地図の何単位か
-
-  useEffect(() => {
-    const el = root.current;
-    const st = stage.current;
-    if (!el || !st) return;
-    const cards = [...el.querySelectorAll<HTMLElement>("[data-step]")];
-    const paths = [...el.querySelectorAll<SVGPathElement>("[data-walk]")];
-    const dot = el.querySelector<SVGGElement>("[data-dot]");
-    const lengths = paths.map((p) => p.getTotalLength());
-    const calm = matchMedia("(prefers-reduced-motion: reduce)");
-    let raf = 0;
-
-    const draw = () => {
-      raf = 0;
-      // 地図が上に固定されるスマホでは、文章が出てくる画面の下の方を基準にする
-      const line = innerHeight * (matchMedia("(min-width: 900px)").matches ? 0.55 : 0.78);
-      const mids = cards.map((c) => {
-        const r = c.getBoundingClientRect();
-        return r.top + r.height / 2;
-      });
-      let i = mids.findIndex((m) => m > line);
-      i = i === -1 ? cards.length - 1 : Math.max(0, i - 1);
-      const next = Math.min(i + 1, cards.length - 1);
-      const t = next === i ? 0 : Math.min(1, Math.max(0, (line - mids[i]) / (mids[next] - mids[i])));
-      const at = (k: "south" | "west") => (calm.matches ? STEPS[t > 0.5 ? next : i][k] : STEPS[i][k] + (STEPS[next][k] - STEPS[i][k]) * t);
-      const p = { south: at("south"), west: at("west") };
-      paths.forEach((path, n) => {
-        const k = path.dataset.walk as "south" | "west";
-        path.style.strokeDasharray = `${lengths[n]}`;
-        path.style.strokeDashoffset = `${lengths[n] * (1 - p[k])}`;
-      });
-      const west = p.west > 0.03; // デッキの方へ歩き出したら、光を移す
-      const n = west ? paths.findIndex((x) => x.dataset.walk === "west") : paths.findIndex((x) => x.dataset.walk === "south");
-      const pt = paths[n].getPointAtLength(lengths[n] * (west ? p.west : p.south));
-      dot?.setAttribute("transform", `translate(${pt.x} ${pt.y})`);
-      setStep(t > 0.5 ? next : i);
-    };
-    const ask = () => {
-      raf ||= requestAnimationFrame(draw);
-    };
-    const size = new ResizeObserver(() => {
-      setUnit(1000 / Math.min(st.clientWidth, st.clientHeight));
-      ask();
-    });
-    size.observe(st);
-    // 画面の近くにあるときだけ動かす
-    const io = new IntersectionObserver(([e]) => {
-      if (e.isIntersecting) {
-        addEventListener("scroll", ask, { passive: true });
-        ask();
-      } else removeEventListener("scroll", ask);
-    });
-    io.observe(el);
-    setLive(true);
-    return () => {
-      io.disconnect();
-      size.disconnect();
-      removeEventListener("scroll", ask);
-      cancelAnimationFrame(raf);
-    };
-  }, []);
-
+  const { root, stage, step, live, unit } = useScrollMap(STEPS);
   const [cx, cy, k] = STEPS[step].cam;
   const px = unit / k; // 地図の中で「画面の1px」にあたる長さ
   return (

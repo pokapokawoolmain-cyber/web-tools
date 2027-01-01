@@ -205,7 +205,7 @@ export default function Page() {
       </ul>
       <Card kind="memo" label="会場ガイドもどうぞ">
         <p>
-          宮城は<Link href="/blog/sekisui-heim-super-arena-guide">セキスイハイムスーパーアリーナ</Link>、福岡は<Link href="/blog/marine-messe-fukuoka-guide">マリンメッセ福岡</Link>、愛知は<Link href="/blog/aichi-sky-expo-guide">Aichi Sky Expo</Link>、千葉は<Link href="/blog/lala-arena-tokyo-bay-guide">ららアリーナ 東京ベイ</Link>、大阪は<Link href="/blog/osaka-jo-hall-guide">大阪城ホール</Link>のガイドに、アクセスや帰りの混雑をまとめています。
+          宮城は<Link href="/blog/sekisui-heim-super-arena-guide">セキスイハイムスーパーアリーナ</Link>、福岡は<Link href="/blog/marine-messe-fukuoka-guide">マリンメッセ福岡</Link>、愛知は<Link href="/blog/aichi-sky-expo-guide">Aichi Sky Expo</Link>、千葉は<Link href="/blog/lala-arena-tokyo-bay-guide">ららアリーナ 東京ベイ</Link>（泊まる人は<Link href="/blog/lala-arena-tokyo-bay-hotels">周辺のホテル14軒</Link>）、大阪は<Link href="/blog/osaka-jo-hall-guide">大阪城ホール</Link>のガイドに、アクセスや帰りの混雑をまとめています。
         </p>
       </Card>
 

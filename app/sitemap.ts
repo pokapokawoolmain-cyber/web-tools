@@ -181,6 +181,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${siteUrl}/blog/yonezu-ghost-tour-goods`, lastModified: blogDate("yonezu-ghost-tour-goods"), changeFrequency: "weekly", priority: 0.8 },
     { url: `${siteUrl}/blog/k-arena-yokohama-guide`, lastModified: blogDate("k-arena-yokohama-guide"), changeFrequency: "weekly", priority: 0.8 },
     { url: `${siteUrl}/blog/k-arena-yokohama-hotels`, lastModified: blogDate("k-arena-yokohama-hotels"), changeFrequency: "weekly", priority: 0.8 },
+    { url: `${siteUrl}/blog/lala-arena-tokyo-bay-hotels`, lastModified: blogDate("lala-arena-tokyo-bay-hotels"), changeFrequency: "weekly", priority: 0.8 },
     { url: `${siteUrl}/blog/live-ensei-checklist`, lastModified: blogDate("live-ensei-checklist"), changeFrequency: "weekly", priority: 0.8 },
     // SNS Starter Kit 関連記事（運営者向け2本・開発者向け2本）
     { url: `${siteUrl}/blog/community-sns-how-to-own`, lastModified: blogDate("community-sns-how-to-own"), changeFrequency: "monthly", priority: 0.8 },
