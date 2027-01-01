@@ -19,7 +19,7 @@ export const metadata = mochicoArticleMeta(post, ["ツイステ展 上野 グッ
 const TOC: TocItem[] = [
   { id: "ticket", label: "チケットはローチケだけ、当日券は残りがあれば" },
   { id: "new", label: "上野から登場する、4つの新商品" },
-  { id: "price", label: "価格表：40種類をまとめて" },
+  { id: "price", label: "価格表：41点をまとめて" },
   { id: "course", label: "350円から始める、推し寮の予算" },
 ];
 
@@ -30,11 +30,11 @@ export default function Page() {
       theme="twst"
       heading={
         <>
-          ツイステ展 上野の<mark style={{ whiteSpace: "nowrap" }}>グッズ約40点</mark>と、上野からの新商品
+          ツイステ展 上野の<mark style={{ whiteSpace: "nowrap" }}>グッズ41点</mark>と、上野からの新商品
         </>
       }
       heroLead={`黒い馬車が迎えに来るのは、2月16日の上野。松坂屋の6階に、ナイトレイブンカレッジの季節の思い出が並びます。ぬいぐるみは7章の衣装に着替えて、上野から登場。推しの寮が決まっている人も、まだ選べない人も、予算はこちらで。`}
-      stickers={["2/16(火)〜3/8(月)", "松坂屋上野店 6F", "約40点", "ぬいぐるみは各1個"]}
+      stickers={["2/16(火)〜3/8(月)", "松坂屋上野店 6F", "全41点", "ぬいぐるみは各1個"]}
       heroExtra={
         <HeroNumbers
           count={items.length}
@@ -131,9 +131,9 @@ export default function Page() {
             </tr>
             <tr>
               <th scope="row">ボトルテラリウムコレクション vol.2</th>
-              <td>ランダム</td>
+              <td>ランダム6種</td>
               <td>1,600円</td>
-              <td>売り場で確認</td>
+              <td>12点または2BOX</td>
             </tr>
             <tr>
               <th scope="row">ぷくぽこシール</th>
@@ -145,10 +145,10 @@ export default function Page() {
         </table>
       </div>
       <p>
-        ぬいぐるみは1人1個ずつなので、友だちの分までは買えないかもしれません。7種を全部そろえると{yen(p("ぬいぐるみ（7章の衣装）") * 7)}です。ボトルテラリウム vol.2の種類数は、ページによって6種と4種に分かれているため、確定していません。
+        ぬいぐるみは1人1個ずつなので、友だちの分までは買えないかもしれません。7種を全部そろえると{yen(p("ぬいぐるみ（7章の衣装）") * 7)}です。ボトルテラリウム vol.2は中身を選べないランダム商品です。展覧会の公式グッズ一覧では全6種ですが、4種と書いている案内もあるので、売り場でも確かめてください。
       </p>
       <H2 id="price" num={3}>
-        価格表：40種類をまとめて
+        価格表：41点をまとめて
       </H2>
       <PriceTable
         caption="ツイステッドワンダーランド展 Seasonal Memories"
@@ -160,7 +160,7 @@ export default function Page() {
               { name: "ぬいぐるみ（7章の衣装）", note: "7種・1つの価格" },
               { name: "ファーポーチ", note: "2種" },
               { name: "ぷくぽこシール", note: "2種" },
-              { name: "ボトルテラリウムコレクション vol.2", note: "ランダム" },
+              { name: "ボトルテラリウムコレクション vol.2", note: "ランダム・6種" },
             ],
           },
           {
@@ -216,13 +216,14 @@ export default function Page() {
               { name: "ゴーストカメラ風ショルダーポーチ", note: "再販売" },
               { name: "ショルダーストラップ", note: "8種" },
               { name: "スライドミラーチャーム", note: "2種" },
-              { name: "カスタムラバーチャーム", note: "600〜1,000円・表は下限の価格" },
+              { name: "カスタムラバーチャーム", note: "ベースの価格・パーツは別に各600円" },
             ],
           },
           {
             title: "部屋に置く・食べる",
             rows: [
               { name: "オイル入りオーナメント", note: "7種" },
+              { name: "ボトルテラリウムコレクション vol.1", note: "ランダム・5種" },
               { name: "ティーセット" },
               { name: "ベイクドショコラ" },
               { name: "キャンディ", note: "2種" },
@@ -231,7 +232,7 @@ export default function Page() {
           },
         ]}
       />
-      <p className={s.tableNote}>価格は展覧会の公式サイトと会場の案内で確認しました（税込、2027年1月1日）。前の会場から続く「ボトルテラリウムコレクション vol.1」（全5種・1,600円）は、表に入れていません。上野の品ぞろえは、会期中に変わる場合があります。</p>
+      <p className={s.tableNote}>価格は展覧会の公式サイトと会場の案内で確認しました（税込、2027年1月1日）。上野の品ぞろえは、会期中に変わる場合があります。</p>
       <h3>チェックして予算を出す</h3>
       <GoodsBudget items={items} listHref={list.listUrl ?? "/mochico"} listLabel="買うものを Mochico で管理する" campaign={SLUG} />
       <ArticleAd />

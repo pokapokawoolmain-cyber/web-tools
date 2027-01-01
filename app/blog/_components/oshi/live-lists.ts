@@ -7,7 +7,7 @@ import type { BudgetItem } from "./LiveWidgets";
 
 export type LiveList = { tour: string; listUrl: string | null; items: BudgetItem[] };
 
-export const LIVE_LISTS: Record<"enhypen" | "snowman" | "mga" | "numberi" | "yoasobi" | "bigbang" | "lesserafim" | "kawaiilab" | "milk" | "jump" | "txt" | "kismy" | "hinata" | "naniwa" | "bump" | "niziu" | "andteam" | "illit" | "starto" | "uverworld" | "fukuyama" | "travisjapan" | "befirst" | "equallove" | "ado" | "pjsekai" | "jeonghanjoshua" | "nexz" | "starglow" | "nogistar" | "glay" | "kinggnu" | "voltaction" | "hololive" | "hololiveseoul" | "chiikawa9090" | "genshin" | "lapostajo1" | "lapostaini" | "lapostadxteen" | "lapostako1keyz" | "lapostamei" | "lapostaissue" | "fruitszipper" | "candytune" | "sweetsteady" | "cutiestreet" | "morestar" | "bts" | "rofmao" | "bluearchive" | "haikyu" | "rayearth" | "heroaca" | "fujiikaze" | "stpr" | "irumakun" | "snowmiku" | "mgaharmony2" | "rampage" | "skzoo" | "bigbangjakarta" | "tougenanki" | "whitebox" | "skryu" | "bigbangkl" | "kansaijr" | "daice" | "hybechara" | "frierenbkub" | "rousho" | "brunomars" | "xmonogatari" | "ff40" | "backnumber" | "heroayomi" | "bungo" | "cityhunter" | "matsui" | "twst", LiveList> = {
+export const LIVE_LISTS: Record<"enhypen" | "snowman" | "mga" | "numberi" | "yoasobi" | "bigbang" | "lesserafim" | "kawaiilab" | "milk" | "jump" | "txt" | "kismy" | "hinata" | "naniwa" | "bump" | "niziu" | "andteam" | "illit" | "starto" | "uverworld" | "fukuyama" | "travisjapan" | "befirst" | "equallove" | "ado" | "pjsekai" | "jeonghanjoshua" | "nexz" | "starglow" | "nogistar" | "glay" | "kinggnu" | "voltaction" | "hololive" | "hololiveseoul" | "chiikawa9090" | "genshin" | "lapostajo1" | "lapostaini" | "lapostadxteen" | "lapostako1keyz" | "lapostamei" | "lapostaissue" | "fruitszipper" | "candytune" | "sweetsteady" | "cutiestreet" | "morestar" | "bts" | "rofmao" | "bluearchive" | "haikyu" | "rayearth" | "heroaca" | "fujiikaze" | "stpr" | "irumakun" | "snowmiku" | "mgaharmony2" | "rampage" | "skzoo" | "bigbangjakarta" | "tougenanki" | "whitebox" | "skryu" | "bigbangkl" | "kansaijr" | "daice" | "hybechara" | "frierenbkub" | "rousho" | "brunomars" | "xmonogatari" | "ff40" | "backnumber" | "heroayomi" | "bungo" | "cityhunter" | "evan" | "matsui" | "twst", LiveList> = {
   numberi: {
     tour: "Number_i LIVE TOUR No.Ⅲ",
     listUrl: "https://www.toolboxjp.com/mochico/s/G6ptUDKSAeSWh62YdHchf24YdHc8Xr7EZggdAR5pslI",
@@ -2131,9 +2131,29 @@ export const LIVE_LISTS: Record<"enhypen" | "snowman" | "mga" | "numberi" | "yoa
       { name: "携帯サイズ耐水ステッカー2枚セット", price: 880 },
     ],
   },
+  evan: {
+    tour: "EVAN FAN LIVE 'EVERLASTING' IN JAPAN",
+    listUrl: "https://www.toolboxjp.com/mochico/s/GJfMF3tJ7ZrF3LQWsd2iYITiWo_qPL1yGX3N8emgMwM",
+    items: [
+      { name: "IMAGE PICKET", price: 1300 },
+      { name: "CAN BADGE SET", price: 1500 },
+      { name: "ACRYLIC STAND", price: 1800 },
+      { name: "KEYRING", price: 1000, random: true },
+      { name: "ACCORDION BOOKLET", price: 2500 },
+      { name: "BAG", price: 5500 },
+      { name: "TURTLE NECK", price: 8000 },
+      { name: "L/S T-SHIRT", price: 6000 },
+      { name: "FACE TOWEL", price: 2500 },
+      { name: "PHOTO CARD CASE", price: 2500 },
+      { name: "BEANIE", price: 3500 },
+      { name: "LOGO KEYRING", price: 2000 },
+      { name: "Gliddy IMAGE PICKET GRIP", price: 1800 },
+      { name: "Gliddy POUCH", price: 2500 },
+    ],
+  },
   matsui: {
     tour: "松井優征 原画展 ～The Appeal of Human～（東京会場の新発売）",
-    listUrl: null, // リストの共有リンクが届いたら入れる（記事の案内と「みんなのリスト」が自動で出る）
+    listUrl: "https://www.toolboxjp.com/mochico/s/aApgqMS-G0_ecSENN82MNDCDkTT2vKqNwbE4OhgR6n4",
     items: [
       { name: "描き下ろしアクリルスタンド A", price: 2200 },
       { name: "描き下ろしアクリルスタンド B", price: 2200 },
@@ -2158,12 +2178,13 @@ export const LIVE_LISTS: Record<"enhypen" | "snowman" | "mga" | "numberi" | "yoa
   },
   twst: {
     tour: "ディズニー ツイステッドワンダーランド展 Seasonal Memories（上野）",
-    listUrl: null, // リストの共有リンクが届いたら入れる（記事の案内と「みんなのリスト」が自動で出る）
+    listUrl: "https://www.toolboxjp.com/mochico/s/vqNCO6b5YDm9nW-CCZVEtG4YKNqGjJnEjZ_NNwhtygk",
     items: [
       { name: "ぬいぐるみ（7章の衣装）", price: 3800 },
       { name: "ぷくぽこシール", price: 1200 },
       { name: "ファーポーチ", price: 2700 },
       { name: "ボトルテラリウムコレクション vol.2", price: 1600, random: true },
+      { name: "ボトルテラリウムコレクション vol.1", price: 1600, random: true },
       { name: "ぬいぐるみ（7章SSRカード衣装）", price: 3800 },
       { name: "アクリルスタンド（イベント衣装）", price: 1500 },
       { name: "缶バッジコレクション（イベント衣装）", price: 500, random: true },
@@ -2194,7 +2215,7 @@ export const LIVE_LISTS: Record<"enhypen" | "snowman" | "mga" | "numberi" | "yoa
       { name: "刺繍Tシャツ", price: 4000 },
       { name: "スライドミラーチャーム", price: 1800 },
       { name: "ヘアクリップ", price: 1500 },
-      { name: "カスタムラバーチャーム", price: 600 },
+      { name: "カスタムラバーチャーム", price: 1000 },
       { name: "ベイクドショコラ", price: 2800 },
       { name: "ティーセット", price: 2500 },
       { name: "キャンディ", price: 1500 },
