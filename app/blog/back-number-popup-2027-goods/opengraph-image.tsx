@@ -10,6 +10,6 @@ export default function OpengraphImage() {
   return renderMochicoArticleOg({
     kicker: "グッズガイド｜back number",
     title: "Grateful Yesterdays",
-    subLines: ["4都市の日程・予約と", "グッズ21点の価格"],
+    subLines: ["4都市の日程・予約と", "グッズ22点の価格"],
   });
 }

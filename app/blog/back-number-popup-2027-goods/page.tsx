@@ -19,7 +19,7 @@ export const metadata = mochicoArticleMeta(post, ["back number ポップアッ�
 const TOC: TocItem[] = [
   { id: "schedule", label: "4都市の会場と営業時間" },
   { id: "reserve", label: "予約が要るのは、この時間" },
-  { id: "price", label: "全21点の価格表" },
+  { id: "price", label: "全22点の価格表" },
   { id: "course", label: "6,000円のステッカーに、どう届かせる？" },
   { id: "online", label: "通販なら、2月下旬以降に届く" },
 ];
@@ -31,16 +31,16 @@ export default function Page() {
       theme="backnumber"
       heading={
         <>
-          <span style={{ whiteSpace: "nowrap" }}>back number</span> <span style={{ whiteSpace: "nowrap" }}>POP-UP STORE</span>、4都市の予約と<mark style={{ whiteSpace: "nowrap" }}>グッズ21点</mark>
+          <span style={{ whiteSpace: "nowrap" }}>back number</span> <span style={{ whiteSpace: "nowrap" }}>POP-UP STORE</span>、4都市の予約と<mark style={{ whiteSpace: "nowrap" }}>グッズ22点</mark>
         </>
       }
       heroLead={`東京の2週間が終わり、次は1月8日の博多へ。名古屋、大阪、仙台と、2月28日まで続きます。入場は無料。ただし、朝いちばんと最初の週末は予約が要ります。行く日が決まったら、時間の確認からどうぞ。`}
-      stickers={["1/8(金)〜2/28(日)", "福岡・愛知・大阪・宮城", "入場無料", "全21点・通販あり"]}
+      stickers={["1/8(金)〜2/28(日)", "福岡・愛知・大阪・宮城", "入場無料", "全22点・通販あり"]}
       heroExtra={
         <HeroNumbers
           count={items.length}
           total={TOTAL}
-          totalNote="ランダムのアクリルチャームは1個分で計算しています"
+          totalNote="アクリルチャームは1個分、NFCフォトキーホルダーは税別の価格で計算しています"
           days={[
             { label: "福岡の開幕まで", at: "2027-01-08T10:00:00+09:00", dateLabel: "1/8(金) 10:00" },
             { label: "愛知の開幕まで", at: "2027-01-23T11:00:00+09:00", dateLabel: "1/23(土) 11:00" },
@@ -53,7 +53,7 @@ export default function Page() {
       unofficialNote="この記事は、UNIVERSAL MUSIC STORE の案内ページをもとに ToolBoxJP 編集部がまとめた非公式のガイドです。アーティスト、所属事務所、会場とは関係ありません（2027年1月1日時点）。"
     >
       {list.listUrl && (
-        <ListCta href={list.listUrl} campaign={SLUG} placement="intro" title="昨日までの思い出に、何を足す？" button="21点のリストを開く">
+        <ListCta href={list.listUrl} campaign={SLUG} placement="intro" title="昨日までの思い出に、何を足す？" button="22点のリストを開く">
           「欲しい」を押すと合計がわかります。6,000円のステッカーに届くかどうかも、入場の前に確かめられます。
         </ListCta>
       )}
@@ -62,7 +62,7 @@ export default function Page() {
           <>福岡は<strong>1/8〜1/17</strong>、愛知は<strong>1/23〜1/31</strong>、大阪は<strong>2/5〜2/14</strong>、宮城は<strong>2/20〜2/28</strong></>,
           <>最初の週末はほぼ<strong>終日予約制</strong>。平日も昼過ぎまでは予約が必要。夕方は予約なしで入れる</>,
           <>会計は1回の入場につき1回。各商品<strong>おおむね3点まで</strong></>,
-          <>全21点は<strong>通販でも販売中</strong>。届くのは2月下旬以降</>,
+          <><strong>通販でも販売中</strong>で、届くのは2月下旬以降。NFCフォトキーホルダーとアクリルチャームは<strong>会場だけ</strong></>,
         ]}
       />
       <Toc items={TOC} />
@@ -127,7 +127,7 @@ export default function Page() {
       </p>
       <Bubble>予約なしでねらうなら、平日の夕方だね。売り切れの心配とはトレードオフ。ほしいものが決まっている人は、通販も見ておこう。</Bubble>
       <H2 id="price" num={3}>
-        全21点の価格表
+        全22点の価格表
       </H2>
       <PriceTable
         caption="POP-UP STORE “Grateful Yesterdays”"
@@ -140,7 +140,8 @@ export default function Page() {
               { name: "キービジュアルTシャツ GREIGE" },
               { name: "ロゴフォトTシャツ" },
               { name: "thank you sold out Tシャツ" },
-              { name: "asia graphic Tシャツ", note: "WHT・BLK" },
+              { name: "asia graphic Tシャツ WHT" },
+              { name: "asia graphic Tシャツ BLK" },
               { name: "リンガーT" },
               { name: "フーディー" },
             ],
@@ -162,7 +163,7 @@ export default function Page() {
               { name: "さめだるまぬいぐるみキーホルダーセット" },
               { name: "ミニチュアツアートラック", note: "8種・1台の価格" },
               { name: "ミニチュアCDキーホルダー", note: "9種・1個の価格" },
-              { name: "NFCフォトキーホルダー" },
+              { name: "NFCフォトキーホルダー", note: "会場限定・税別の価格" },
               { name: "ポストカードセット" },
               { name: "ラグマット" },
               { name: "ラベルドリンク" },
@@ -171,12 +172,12 @@ export default function Page() {
           {
             title: "ランダム",
             rows: [
-              { name: "ランダムめじるしアクリルチャーム", note: "全14種" },
+              { name: "ランダムめじるしアクリルチャーム", note: "全14種・会場限定のカプセルトイ" },
             ],
           },
         ]}
       />
-      <p className={s.tableNote}>価格は公式の案内ページで確認しました（税込、2027年1月1日）。NFCフォトキーホルダーは「1,500円（税別）」の案内だったので、10%の税込で{yen(p("NFCフォトキーホルダー"))}と計算しています。</p>
+      <p className={s.tableNote}>価格は公式の案内ページで確認しました（税込、2027年1月1日）。NFCフォトキーホルダーだけは「1,500円（外税）」の案内です。表と合計には税別の{yen(p("NFCフォトキーホルダー"))}で入れているので、会計では10%の税込で{yen(Math.round(p("NFCフォトキーホルダー") * 1.1))}になる見込みです。</p>
       <h3>チェックして予算を出す</h3>
       <GoodsBudget items={items} listHref={list.listUrl ?? "/mochico"} listLabel="買うものを Mochico で管理する" campaign={SLUG} />
       <ArticleAd />
@@ -218,13 +219,13 @@ export default function Page() {
             </tr>
             <tr>
               <th scope="row">買える数</th>
-              <td>各おおむね3点</td>
+              <td>各おおむね3点（アクリルチャームは14点）</td>
               <td>商品ページで確認</td>
             </tr>
             <tr>
               <th scope="row">商品</th>
-              <td>全21点</td>
-              <td>会場限定の商品はなし</td>
+              <td>全22点</td>
+              <td>会場限定のNFCフォトキーホルダーとアクリルチャームはなし</td>
             </tr>
           </tbody>
         </table>

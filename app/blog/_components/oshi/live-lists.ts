@@ -2005,13 +2005,14 @@ export const LIVE_LISTS: Record<"enhypen" | "snowman" | "mga" | "numberi" | "yoa
   },
   backnumber: {
     tour: "back number POP-UP STORE “Grateful Yesterdays”",
-    listUrl: null, // リストの共有リンクが届いたら入れる（記事の案内と「みんなのリスト」が自動で出る）
+    listUrl: "https://www.toolboxjp.com/mochico/s/LXWE6bX8NxZ8upbpwT5bQLNVMnZEVqg7OJDJJF6RrOM",
     items: [
       { name: "キービジュアルTシャツ SUMIKURO", price: 4500 },
       { name: "キービジュアルTシャツ GREIGE", price: 4500 },
       { name: "ロゴフォトTシャツ", price: 4500 },
       { name: "thank you sold out Tシャツ", price: 4000 },
-      { name: "asia graphic Tシャツ", price: 4000 },
+      { name: "asia graphic Tシャツ WHT", price: 4000 },
+      { name: "asia graphic Tシャツ BLK", price: 4000 },
       { name: "リンガーT", price: 4000 },
       { name: "フーディー", price: 9000 },
       { name: "ラグマット", price: 5500 },
@@ -2025,14 +2026,14 @@ export const LIVE_LISTS: Record<"enhypen" | "snowman" | "mga" | "numberi" | "yoa
       { name: "さめだるまぬいぐるみキーホルダーセット", price: 5800 },
       { name: "ミニチュアツアートラック", price: 1800 },
       { name: "ミニチュアCDキーホルダー", price: 1300 },
-      { name: "NFCフォトキーホルダー", price: 1650 },
+      { name: "NFCフォトキーホルダー", price: 1500 },
       { name: "ポストカードセット", price: 1500 },
       { name: "ランダムめじるしアクリルチャーム", price: 600, random: true },
     ],
   },
   heroayomi: {
     tour: "アニメ『僕のヒーローアカデミア』in よみうりランド",
-    listUrl: null, // リストの共有リンクが届いたら入れる（記事の案内と「みんなのリスト」が自動で出る）
+    listUrl: "https://www.toolboxjp.com/mochico/s/eaPu_T3FABgqTo7hgaYvzN25y4U7KPAcTPc0HxLfslg",
     items: [
       { name: "グリッター缶バッジ（よみうりランドver.）", price: 660, random: true },
       { name: "Ani-Frame（よみうりランドver.）", price: 330, random: true },
@@ -2058,7 +2059,7 @@ export const LIVE_LISTS: Record<"enhypen" | "snowman" | "mga" | "numberi" | "yoa
   },
   bungo: {
     tour: "文豪ストレイドッグス “出張” POP UP SHOP ～黒の時代篇～",
-    listUrl: null, // リストの共有リンクが届いたら入れる（記事の案内と「みんなのリスト」が自動で出る）
+    listUrl: "https://www.toolboxjp.com/mochico/s/2YjSDhXVMqAYzG5t8hGi2Ay0S4BWfATBIVX3lAPeBEQ",
     items: [
       { name: "BIGアクリルスタンド", price: 4400 },
       { name: "箔押し缶バッジ", price: 660, random: true },
@@ -2091,7 +2092,7 @@ export const LIVE_LISTS: Record<"enhypen" | "snowman" | "mga" | "numberi" | "yoa
   },
   cityhunter: {
     tour: "『シティーハンター』POP UP STORE ミッドナイト・ランデヴー（名古屋）",
-    listUrl: null, // リストの共有リンクが届いたら入れる（記事の案内と「みんなのリスト」が自動で出る）
+    listUrl: "https://www.toolboxjp.com/mochico/s/vho4sW8R65SV37QfPMMCg24kuf2iED2N6GiB6A5Sbq4",
     items: [
       { name: "ミッドナイト・ランデヴー Tシャツ", price: 5500 },
       { name: "スポットライト Tシャツ", price: 5500 },
