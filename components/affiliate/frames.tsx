@@ -49,12 +49,26 @@ function StayFrame({ slug, frame, title }: { slug: string; frame: "venue" | "hot
   );
 }
 
-const ESSENTIALS: { key: EssentialKey; name: string; how: string }[] = [
-  { key: "binoculars", name: "双眼鏡", how: "倍率だけでなく、明るさと重さも比べる。倍率が高いほど手ぶれしやすい" },
-  { key: "earplugs", name: "ライブ用耳栓", how: "音をふさぐ型ではなく、音量を下げる型を。下がる音の大きさ（dB）を見る" },
-  { key: "acrylic-case", name: "アクスタケース", how: "台座を外した本体の高さと幅を測り、ケースの内側の寸法と比べる" },
-  { key: "card-file", name: "トレカファイル", how: "スリーブに入れたまま収まるポケットか、ページを足せるかを見る" },
+const ESSENTIALS: { key: EssentialKey; name: string; how: string; weak: string; unfit: string }[] = [
+  { key: "binoculars", name: "双眼鏡", how: "倍率だけでなく、明るさと重さも比べる", weak: "倍率が高いほど、見える範囲が狭く、手ぶれも目立つ", unfit: "ステージに近い席の人。近いと全身が収まりにくい" },
+  { key: "earplugs", name: "ライブ用耳栓", how: "音をふさぐ型ではなく、音量を下げる型を。下がる音の大きさ（dB）を見る", weak: "耳に合う大きさでないと、外れたり、効き目が落ちたりする", unfit: "眠るときなど、音をしっかりふさぎたい人" },
+  { key: "acrylic-case", name: "アクスタケース", how: "台座を外した本体の高さと幅を測り、ケースの内側の寸法と比べる", weak: "大きいと入らず、小さいと中で動く", unfit: "何体もまとめて運びたい人。手帳型やバインダー型が合う" },
+  { key: "card-file", name: "トレカファイル", how: "スリーブに入れたまま収まるポケットか、ページを足せるかを見る", weak: "枚数が増えるほど、重く、かさばる", unfit: "持ち歩くのが1〜2枚だけの人。1枚用の硬いケースで足りる" },
 ];
+
+/** 弱点と向かない人。良い点だけを並べない */
+const Limits = ({ weak, unfit }: { weak: string; unfit: string }) => (
+  <dl className={s.limits}>
+    <div>
+      <dt>弱点</dt>
+      <dd>{weak}</dd>
+    </div>
+    <div>
+      <dt>向かない人</dt>
+      <dd>{unfit}</dd>
+    </div>
+  </dl>
+);
 
 /** 必需品枠：記事末尾、Mochico の案内の後。リンクが入っている商品だけを出し、1つも無ければ枠ごと出さない */
 export function EssentialsFrame({ slug }: { slug: string }) {
@@ -73,6 +87,7 @@ export function EssentialsFrame({ slug }: { slug: string }) {
               {/* 広告コードは改変しない（発行されたまま出し、見た目は外側の CSS だけで整える） */}
               <span className={s.goodGo} dangerouslySetInnerHTML={{ __html: it.html }} />
               <span className={s.goodHow}>{it.how}</span>
+              <Limits weak={it.weak} unfit={it.unfit} />
             </div>
           </li>
         ))}
@@ -98,6 +113,10 @@ export function AccountingFrame({ slug }: { slug: string }) {
           <strong>続けやすさ</strong>スマホのアプリで記録できるか
         </li>
       </ol>
+      <Limits
+        weak="使い続けるには利用料がかかる。このリンクからは、先に問い合わせが必要"
+        unfit="着なくなった服など、生活で使っていた物を売っただけの人。原則として税金がかからず、帳簿も要らない"
+      />
       {/* 広告コードは改変しない（発行されたまま出し、見た目は外側の CSS だけで整える） */}
       <div className={s.cta} data-affiliate-item="freee" dangerouslySetInnerHTML={{ __html: FREEE_HTML }} />
       <p className={s.ctaNote}>リンク先は、株式会社Wizの問い合わせフォームです。氏名・電話番号・メールアドレスの入力が必要です。</p>

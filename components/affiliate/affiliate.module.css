@@ -244,6 +244,33 @@
   line-height: 1.65;
   color: var(--fr-sub);
 }
+/* 弱点・向かない人 */
+.frame dl.limits {
+  display: grid;
+  gap: 2px;
+  margin: 6px 0 0;
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--fr-sub);
+}
+.limits > div {
+  display: grid;
+  grid-template-columns: 5.5em minmax(0, 1fr);
+  column-gap: 12px;
+}
+.frame .limits dt {
+  margin: 0;
+  white-space: nowrap;
+  font-weight: 700;
+  color: var(--fr-ink);
+}
+.frame .limits dd {
+  margin: 0;
+  text-wrap: pretty;
+}
+.frame ol.steps + dl.limits {
+  margin-top: 16px;
+}
 .frame .good:hover .goodGo {
   text-decoration: underline;
   text-underline-offset: 4px;
@@ -256,7 +283,7 @@
   text-decoration: none;
 }
 .goodGo a::after {
-  content: "→";
+  content: "\2060→";
   margin-left: 6px;
 }
 /* カード全体で押せるようにする */
