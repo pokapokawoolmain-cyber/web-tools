@@ -11,9 +11,9 @@
 // ============================================================
 import type { NextRequest } from "next/server";
 import { redirectTo } from "@/lib/goods/http";
-import { INVALID_LIST_ID, SHARE_COOKIE_MAX_AGE, SHARE_COOKIE_PATH, getSharedCatalog, isShareTokenFormat, shareCookieName, shareCookieValue, shareListId, staleShareCookies } from "@/lib/goods/share";
+import { INVALID_LIST_ID, SHARE_COOKIE_MAX_AGE, SHARE_COOKIE_PATH, getSharedCatalog, isShareTokenFormat, readShareToken, shareCookieName, shareCookieValue, shareListId, staleShareCookies } from "@/lib/goods/share";
 import { isLinkPreviewBot, sharePreviewHtml } from "@/lib/goods/share-preview";
-import { IN_APP_CAMPAIGN, SRC_COOKIE, SRC_COOKIE_MAX_AGE, SRC_COOKIE_PATH, cleanValue, encodeSrc, isBotUa } from "@/lib/goods/attribution";
+import { IN_APP_CAMPAIGN, SRC_COOKIE, SRC_COOKIE_MAX_AGE, SRC_COOKIE_PATH, cleanValue, encodeSrc, isBotUa, isPrefetch } from "@/lib/goods/attribution";
 import { goodsAdminClient } from "@/lib/goods/supabase/admin";
 import { LANG_PARAM, LOCALE_PARAM, parseLocale } from "@/lib/mochico/i18n/locales";
 
@@ -48,6 +48,8 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
   }
 
   const listId = isShareTokenFormat(shareToken) ? shareListId(shareToken) : INVALID_LIST_ID;
+  // このブラウザで開いたことのあるリスト（Cookie が残っている間）。開き直しは訪問に数えない
+  const reopened = listId !== INVALID_LIST_ID && readShareToken(request.cookies, listId) === shareToken;
   const res = redirectTo(`/mochico/s/view?l=${listId}`);
   res.headers.set("Referrer-Policy", "no-referrer");
   res.headers.set("Cache-Control", "private, no-store");
@@ -65,14 +67,17 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
   }
 
   // 流入元の計測（件数と記事slugだけ。トークンは渡さない）。失敗してもリダイレクトは止めない
-  if (!isBotUa(request.headers.get("user-agent"))) {
+  //   ボットと先読みは数えない。同じブラウザでの開き直しも数えない（紹介ページ・テンプレートと同じく、再訪で増やさない）
+  if (!isBotUa(request.headers.get("user-agent")) && !isPrefetch(request.headers)) {
     const q = request.nextUrl.searchParams;
     const campaign = cleanValue(q.get("utm_campaign"));
-    try {
-      const { error } = await goodsAdminClient().rpc("mochico_count_visit", { p_kind: "share", p_campaign: campaign });
-      if (error) console.error("[mochico-visit] rpc failed", error.code);
-    } catch {
-      console.error("[mochico-visit] unexpected failure");
+    if (!reopened) {
+      try {
+        const { error } = await goodsAdminClient().rpc("mochico_count_visit", { p_kind: "share", p_campaign: campaign });
+        if (error) console.error("[mochico-visit] rpc failed", error.code);
+      } catch {
+        console.error("[mochico-visit] unexpected failure");
+      }
     }
     // アプリ内の「人気のリストから始める」から来た場合は、登録のきっかけとして記録しない
     if (campaign !== IN_APP_CAMPAIGN && !request.cookies.get(SRC_COOKIE)) {

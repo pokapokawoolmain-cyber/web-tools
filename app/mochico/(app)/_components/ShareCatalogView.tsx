@@ -21,6 +21,7 @@ import { catalogTotal } from "@/lib/goods/share-total";
 import type { MyShareRecords } from "@/lib/goods/share-records";
 import { goodsBrowserClient } from "@/lib/goods/supabase/browser";
 import { sendVisit } from "@/components/mochico/AcquisitionBeacon";
+import { campaignFromCookies } from "@/lib/goods/attribution";
 import { useFx, useLocale, useT } from "@/lib/mochico/i18n/client";
 import { FX_SOURCE_URL, formatFx, fxRateLabel, type FxInfo } from "@/lib/mochico/i18n/fx";
 import { loadChecks, saveChecks, summarizeChecks, summarizeMarks, type ShareCheck, type ShareChecks } from "@/lib/goods/share-checks";
@@ -255,9 +256,12 @@ function useMyRecords(records: MyShareRecords | null) {
   return { items, toggle, failed };
 }
 
+/** ボタンの押下を、最初に来た記事（登録の流入元と同じ）に付けて数える */
+const countCta = () => sendVisit("share_cta", campaignFromCookies(document.cookie));
+
 /** ボタンからの追加（ログイン後の自動追加とは分けて数える） */
 function clickJoin(onJoin: () => void) {
-  sendVisit("share_cta");
+  countCta();
   onJoin();
 }
 
@@ -439,7 +443,7 @@ function JoinBar({ listId, relation, state, onJoin, summary, saveFailed, fx }: {
                   {t.openInMyEvents}
                 </Link>
               ) : relation.kind === "anonymous" ? (
-                <Link href={loginHref(listId)} onClick={() => sendVisit("share_cta")} className={button}>
+                <Link href={loginHref(listId)} onClick={countCta} className={button}>
                   <Plus className="h-4 w-4" aria-hidden="true" />
                   {cta}
                 </Link>

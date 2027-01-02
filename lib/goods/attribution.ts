@@ -46,3 +46,11 @@ export function decodeSrc(raw: string | undefined | null): { entry: Entry; sourc
 /** 計測から外すアクセス（クローラー・リンクプレビュー・監視） */
 export const isBotUa = (ua: string | null | undefined): boolean =>
   !ua || /bot|crawl|spider|slurp|preview|facebookexternalhit|embedly|headless|lighthouse|monitor|curl|wget|python|node-fetch|axios/i.test(ua);
+
+/** 先読み（リンクを押していないのにブラウザや Next.js が先に取りに来るアクセス）。「開いた」には数えない */
+export const isPrefetch = (h: { get(name: string): string | null }): boolean =>
+  h.get("next-router-prefetch") !== null || /prefetch|prerender/i.test(`${h.get("sec-purpose") ?? ""} ${h.get("purpose") ?? ""} ${h.get("x-moz") ?? ""}`);
+
+/** Cookie の文字列（document.cookie）から、最初に来た入口の記事slug を読む。無ければ '' */
+export const campaignFromCookies = (cookies: string): string =>
+  decodeSrc(cookies.split("; ").find((c) => c.startsWith(`${SRC_COOKIE}=`))?.slice(SRC_COOKIE.length + 1))?.campaign ?? "";
